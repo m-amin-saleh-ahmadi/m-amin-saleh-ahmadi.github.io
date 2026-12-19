@@ -207,16 +207,27 @@ def risk_exposure(body: ExposureRequest):
             inter=geom.intersection(hg)
             if inter.is_empty: continue
             if geom.geom_type=="Point": frac=1.0 if hg.covers(geom) else 0.0
-            elif geom.geom_type in ("LineString","MultiLineString"): frac=min(1.0,inter.length/geom.length) if geom.length else 0.0
-            elif geom.geom_type in ("Polygon","MultiPolygon"): frac=min(1.0,inter.area/geom.area) if geom.area else 0.0
+            elif geom.geom_type in ("LineString","MultiLineString"):
+                geod=CRS.from_epsg(4326).get_geod()
+                total_len=abs(geod.geometry_length(geom)); exposed_len=abs(geod.geometry_length(inter))
+                frac=min(1.0,exposed_len/total_len) if total_len else 0.0
+            elif geom.geom_type in ("Polygon","MultiPolygon"):
+                equal_area=Transformer.from_crs("EPSG:4326","EPSG:6933",always_xy=True)
+                ag=geom_transform(equal_area.transform,geom); ai=geom_transform(equal_area.transform,inter)
+                frac=min(1.0,ai.area/ag.area) if ag.area else 0.0
             else: frac=1.0
             if frac>0:
                 matches.append({"hazard_feature":hi,"fraction":frac,"intensity":hp.get(body.intensity_field),"hazard_id":hp.get(body.hazard_id_field)})
-        max_int=max([float(m["intensity"]) for m in matches if m["intensity"] is not None and str(m["intensity"]).replace(".","",1).replace("-","",1).isdigit()] or [0])
+        intensities=[]
+        for m in matches:
+            try:
+                if m["intensity"] is not None: intensities.append(float(m["intensity"]))
+            except (TypeError,ValueError): pass
+        max_int=max(intensities or [0])
         fraction=max([m["fraction"] for m in matches] or [0])
         row={**props,"asset_index":idx,"exposed_fraction":fraction,"exposed":fraction>0,"max_intensity":max_int,"hazard_intersections":len(matches),"hazard_matches":matches}
         rows.append(row);out.append({"type":"Feature","geometry":mapping(geom),"properties":row})
-    summary={"asset_count":len(assets),"exposed_assets":sum(x["exposed"] for x in rows),"unexposed_assets":sum(not x["exposed"] for x in rows),"exposed_fraction_mean":float(np.mean([x["exposed_fraction"] for x in rows])),"method":"Feature-level geometric overlay; line length and polygon area fractions are planar in input coordinate units. Reproject to a suitable local projected CRS for metric fractions. Raster hazards must use /raster/zonal or /raster/sample."}
+    summary={"asset_count":len(assets),"exposed_assets":sum(x["exposed"] for x in rows),"unexposed_assets":sum(not x["exposed"] for x in rows),"exposed_fraction_mean":float(np.mean([x["exposed_fraction"] for x in rows])),"method":"Feature-level geometric overlay; polygon fractions use global equal-area EPSG:6933 and line fractions use geodesic length on WGS84. Point-in-polygon uses exact geometry predicates. Raster hazards must use /raster/zonal or /raster/sample."}
     if body.admin:
         admins=_features(body.admin,"Administrative boundaries"); agg=[]
         for ag,ap,ai in admins:
@@ -256,8 +267,8 @@ def risk_aal(body: RiskRequest):
     order=np.argsort(rp);rp=rp[order];loss=loss[order]
     if len(np.unique(rp))!=len(rp): raise HTTPException(400,"Return periods must be unique.")
     p=1.0/rp
-    # Trapezoidal integration over exceedance probability; tail beyond largest RP is held at the largest-RP loss only as a stated approximation.
-    aal=float(trapezoid(loss,p)+loss[-1]*p[-1])
+    # Integrate with ascending exceedance probability; extrapolate a constant loss from the largest supplied return period down to zero probability.
+    aal=float(trapezoid(loss[::-1],p[::-1])+loss[-1]*p[-1])
     return {"stage":"Risk","metric":"AAL","aal":aal,"currency":"same as supplied loss","return_periods":rp.tolist(),"annual_exceedance_probabilities":p.tolist(),"losses":loss.tolist(),"method":"Trapezoidal integration of loss against annual exceedance probability plus constant-loss tail from the maximum return period to zero probability.","tail_assumption":"Constant loss equal to the maximum-return-period loss beyond the largest supplied return period; perform sensitivity analysis or supply a justified tail model.","dependence":body.dependence,"multi_hazard_note":"Do not interpret an additive sum of hazard-specific AALs as a joint-event/cascading-risk model. Dependent and cascading hazards require explicit joint event sets or conditional probability models."}
 
 class CBARequest(BaseModel):
