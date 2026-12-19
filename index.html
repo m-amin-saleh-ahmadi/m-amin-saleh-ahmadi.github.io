@@ -117,15 +117,15 @@
    <div class="field"><label>Asset value attribute</label><input id="rcValueField" value="asset_value"></div>
    <div class="field"><label>Hazard identifier attribute</label><input id="rcHazardIdField" value="hazard_id"></div>
   </div>
-  <div class="runrow"><button class="btn" id="rcRunExposure">1 · Calculate exposure</button><button class="btn secondary" id="rcRunLoss">2 · Estimate loss</button></div>
+  <div class="runrow"><button class="btn" id="rcRunExposure">1 · Calculate exposure</button><button class="btn secondary" id="rcRunLoss">2 · Estimate loss</button></div><div class="field"><label>Vulnerability source / citation</label><input id="rcCurveSource" value="Enter peer-reviewed source or validated local study"></div><button class="btn secondary" id="rcValidateCurve">Validate vulnerability curve structure</button><div id="rcCurveValidation" class="mini"></div>
   <div class="field"><label>Vulnerability curve JSON — pairs of [hazard intensity, damage ratio 0–1]</label><textarea id="rcCurve" rows="4">[[0,0],[0.5,0.05],[1,0.15],[2,0.4],[3,0.75],[4,1]]</textarea></div>
-  <div class="output" id="rcOutput"><div class="sub">Load hazard and asset GeoJSON files to begin. The engine computes polygon-area and line-length fractions; use an appropriate projected CRS for metric fractions.</div></div>
+  <div class="output" id="rcOutput"><div class="sub">Load hazard and asset GeoJSON files to begin. The engine computes polygon-area and line-length fractions; use an appropriate projected CRS for metric fractions.</div></div><div id="rcMap" style="height:300px;margin-top:10px;border-radius:10px;border:1px solid var(--line)"></div><div class="mini">Feature-level result map. Outputs can be exported from the browser using the download controls shown after analysis.</div>
  </div>
  <div class="card">
   <span class="kicker">02 · RISKCHANGES / RISK & CBA</span><h3>Annual exceedance curve and investment appraisal</h3>
   <div class="field"><label>Return periods (years, comma-separated)</label><input id="rcReturnPeriods" value="2,5,10,25,50,100"></div>
   <div class="field"><label>Corresponding losses (same currency, comma-separated)</label><input id="rcLosses" value="10000,30000,50000,90000,130000,180000"></div>
-  <button class="btn" id="rcRunAAL">3 · Calculate AAL</button><div class="output" id="rcAALOutput"><div class="sub">Enter losses from comparable hazard scenarios and their return periods.</div></div>
+  <button class="btn" id="rcRunAAL">3 · Calculate AAL</button><div class="field"><label>Multi-hazard event set JSON (hazard-specific curves; optional explicit joint events)</label><textarea id="rcMultiHazard" rows="5">{"model":"independent_additive","hazards":[{"name":"flood","return_periods":[2,10,50,100],"losses":[10000,50000,120000,180000]},{"name":"earthquake","return_periods":[2,10,50,100],"losses":[5000,20000,90000,150000]}],"joint_events":[]}</textarea></div><button class="btn secondary" id="rcRunMultiHazard">Calculate multi-hazard AAL</button><div class="output" id="rcMultiOutput"></div><div class="output" id="rcAALOutput"><div class="sub">Enter losses from comparable hazard scenarios and their return periods.</div></div>
   <div class="divider"></div>
   <div class="form-grid">
    <div class="field"><label>Baseline AAL</label><input id="rcBaseAAL" type="number" value="100000"></div>
@@ -543,5 +543,16 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  async function init(){health();try{const [c,cl]=await Promise.all([fetch('https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/data/catalog.json').then(r=>r.json()),fetch(API+'/climada/status').then(r=>r.json())]);$('masaDataCatalog').innerHTML=c.catalogues.map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p class="mini">'+esc(x.themes.join(' · '))+'</p><p class="mini">'+esc(x.access)+'</p><a href="'+esc(x.api)+'" target="_blank" rel="noopener">API / data access ↗</a></div>').join('');$('climadaStatus').innerHTML=cl.available?'<b>CLIMADA runtime available</b> · '+esc(cl.version):'CLIMADA is not installed in the lightweight free Render service. Use the reproducible Conda notebook in free Colab; upload native HDF5 Hazard, Exposures and ImpactFuncSet inputs.';}catch(e){$('climadaStatus').textContent='CLIMADA status check: '+e.message;}}
  init();
 })();
+
+
+ $('rcValidateCurve').onclick=async()=>{try{const d=await post('/risk/vulnerability/validate',{curves:[{hazard_type:'user-defined',hazard_subtype:'scenario',intensity_unit:'user-defined',asset_type:'default',region:'global',curve:JSON.parse($('rcCurve').value),source:$('rcCurveSource').value}]});show('rcCurveValidation',d.curves[0]);}catch(e){busy('rcCurveValidation','Curve validation failed: '+e.message);}};
+ $('rcRunMultiHazard').onclick=async()=>{try{const v=JSON.parse($('rcMultiHazard').value);const d=await post('/risk/multihazard',v);show('rcMultiOutput',d);}catch(e){busy('rcMultiOutput','Multi-hazard calculation failed: '+e.message);}};
+ let resultMap=null,resultLayer=null;
+ function drawResult(fc){if(!window.L||!$('rcMap'))return;try{if(!resultMap){resultMap=L.map('rcMap').setView([32,53],4);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(resultMap);}if(resultLayer)resultMap.removeLayer(resultLayer);resultLayer=L.geoJSON(fc,{style:f=>({color:f.properties?.exposed?'#e07a55':'#55a6a0',weight:1,fillOpacity:.2}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:f.properties?.exposed?'#e07a55':'#55a6a0'})}).addTo(resultMap);if(resultLayer.getBounds().isValid())resultMap.fitBounds(resultLayer.getBounds(),{padding:[12,12]});setTimeout(()=>resultMap.invalidateSize(),100);}catch(e){console.warn('Result map error',e);}}
+ function addDownload(target,fc,name){const blob=new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.textContent='Download GeoJSON result';a.className='pill';target.appendChild(a);}
+ const originalExposure=$('rcRunExposure').onclick;
+ $('rcRunExposure').onclick=async()=>{await originalExposure();if(exposure){drawResult(exposure);addDownload($('rcOutput'),exposure,'masa-exposure.geojson');}};
+ const originalLoss=$('rcRunLoss').onclick;
+ $('rcRunLoss').onclick=async()=>{await originalLoss();if(loss){drawResult(loss);addDownload($('rcOutput'),loss,'masa-loss.geojson');}};
 
 </script>
