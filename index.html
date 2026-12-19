@@ -96,6 +96,81 @@
 <div class="grid3" style="margin-top:12px"><div class="card"><span class="kicker">EXPOSURE FEATURES</span><h3 id="gisTotal">—</h3><p>Total valid exposure features.</p></div><div class="card"><span class="kicker">INTERSECTING FEATURES</span><h3 id="gisAffected">—</h3><p>Features intersecting the hazard footprint.</p></div><div class="card"><span class="kicker">AFFECTED SHARE</span><h3 id="gisShare">—</h3><p>Feature-count share, not area-weighted risk.</p></div></div>
 <div class="grid2" style="margin-top:12px"><div class="card"><span class="kicker">AGGREGATED EXPOSURE</span><div id="gisTotals" class="small">No analysis has been run.</div></div><div class="card"><span class="kicker">METHOD & LIMITATIONS</span><p class="small">Intersection is a binary footprint test using Turf.js. Point features are tested for spatial intersection; line and polygon features are counted when any part intersects. Attribute totals sum complete intersecting features, not clipped fractions. No hazard intensity sampling, depth-damage function, vulnerability model, population dasymetric redistribution, raster zonal statistics, CRS transformation or probabilistic loss is performed here. For decision-grade outputs use QGIS/InaSAFE, RiskChanges or CLIMADA with validated raster/vector inputs and documented impact functions.</p></div></div><div class="card" style="margin-top:12px"><span class="kicker">FEATURE-LEVEL IMPACT TABLE</span><div id="gisTable" class="small">Results will appear here.</div></div></section>
 
+<section class="section" id="riskchanges-suite">
+<div class="section-head"><div><div class="section-tag">01C / INTEGRATED SCIENTIFIC ENGINES</div><h2>RiskChanges · InaSAFE · CLIMADA · Sahana EDEN</h2><p>End-to-end workflow: hazard and exposure ingestion → spatial exposure → vulnerability and loss → probabilistic risk → cost-benefit analysis. Separate scenario-impact and emergency-management workflows are provided.</p></div><span class="pill">OPEN-SOURCE / FREE TIER</span></div>
+<div class="card" style="margin-bottom:13px">
+ <div class="kicker">BACKEND SERVICES</div><div id="riskApiStatus" class="notice">Connecting to the free Render geospatial API…</div>
+ <div class="grid3" style="margin-top:10px">
+  <div class="card"><b>RiskChanges-compatible engine</b><p class="mini">Feature exposure, fractional overlap, vulnerability interpolation, losses, AAL and CBA.</p><span class="pill">API workflow</span></div>
+  <div class="card"><b>InaSAFE-compatible impact</b><p class="mini">Scenario-based impact layers and affected-asset summaries. Official InaSAFE remains a QGIS plugin.</p><a href="https://inasafe.org/" target="_blank" rel="noopener">Official InaSAFE ↗</a></div>
+  <div class="card"><b>CLIMADA probabilistic engine</b><p class="mini">Native event-based modelling through CLIMADA HDF5 inputs and a reproducible Conda notebook.</p><a href="https://climada-python.readthedocs.io/en/stable/" target="_blank" rel="noopener">CLIMADA documentation ↗</a></div>
+ </div>
+</div>
+<div class="grid2">
+ <div class="card">
+  <span class="kicker">01 · RISKCHANGES / DATA INPUT</span><h3>Hazard, elements-at-risk & administrative boundaries</h3>
+  <div class="field"><label>Hazard GeoJSON (polygon footprints with numeric intensity)</label><input id="rcHazard" type="file" accept=".json,.geojson,application/geo+json"></div>
+  <div class="field"><label>Elements-at-risk GeoJSON (buildings, roads, people, facilities)</label><input id="rcAssets" type="file" accept=".json,.geojson,application/geo+json"></div>
+  <div class="field"><label>Administrative boundaries GeoJSON (optional)</label><input id="rcAdmin" type="file" accept=".json,.geojson,application/geo+json"></div>
+  <div class="form-grid">
+   <div class="field"><label>Hazard intensity attribute</label><input id="rcIntensityField" value="intensity"></div>
+   <div class="field"><label>Asset value attribute</label><input id="rcValueField" value="asset_value"></div>
+   <div class="field"><label>Hazard identifier attribute</label><input id="rcHazardIdField" value="hazard_id"></div>
+  </div>
+  <div class="runrow"><button class="btn" id="rcRunExposure">1 · Calculate exposure</button><button class="btn secondary" id="rcRunLoss">2 · Estimate loss</button></div>
+  <div class="field"><label>Vulnerability curve JSON — pairs of [hazard intensity, damage ratio 0–1]</label><textarea id="rcCurve" rows="4">[[0,0],[0.5,0.05],[1,0.15],[2,0.4],[3,0.75],[4,1]]</textarea></div>
+  <div class="output" id="rcOutput"><div class="sub">Load hazard and asset GeoJSON files to begin. The engine computes polygon-area and line-length fractions; use an appropriate projected CRS for metric fractions.</div></div>
+ </div>
+ <div class="card">
+  <span class="kicker">02 · RISKCHANGES / RISK & CBA</span><h3>Annual exceedance curve and investment appraisal</h3>
+  <div class="field"><label>Return periods (years, comma-separated)</label><input id="rcReturnPeriods" value="2,5,10,25,50,100"></div>
+  <div class="field"><label>Corresponding losses (same currency, comma-separated)</label><input id="rcLosses" value="10000,30000,50000,90000,130000,180000"></div>
+  <button class="btn" id="rcRunAAL">3 · Calculate AAL</button><div class="output" id="rcAALOutput"><div class="sub">Enter losses from comparable hazard scenarios and their return periods.</div></div>
+  <div class="divider"></div>
+  <div class="form-grid">
+   <div class="field"><label>Baseline AAL</label><input id="rcBaseAAL" type="number" value="100000"></div>
+   <div class="field"><label>Alternative AAL</label><input id="rcAltAAL" type="number" value="60000"></div>
+   <div class="field"><label>Capital cost (CAPEX)</label><input id="rcCapex" type="number" value="250000"></div>
+   <div class="field"><label>Annual O&amp;M</label><input id="rcOpex" type="number" value="5000"></div>
+   <div class="field"><label>Discount rate</label><input id="rcDiscount" type="number" step="0.01" value="0.05"></div>
+   <div class="field"><label>Project life (years)</label><input id="rcYears" type="number" value="30"></div>
+  </div>
+  <button class="btn" id="rcRunCBA">4 · Calculate NPV and BCR</button><div class="output" id="rcCBAOutput"><div class="sub">CBA uses discounted avoided annual losses; add uncertainty and non-market benefits separately.</div></div>
+ </div>
+</div>
+<div class="grid2" style="margin-top:13px">
+ <div class="card">
+  <span class="kicker">03 · INASAFE / SCENARIO IMPACT</span><h3>Impact functions and affected elements</h3>
+  <p class="mini">Uses the same hazard and exposure inputs. Supply impact curves by asset type. This is an InaSAFE-compatible scenario workflow, not a replacement for the official QGIS plugin and its complete impact-function library.</p>
+  <div class="field"><label>Asset type field</label><input id="inaAssetType" value="asset_type"></div>
+  <div class="field"><label>Hazard intensity field</label><input id="inaIntensity" value="depth_m"></div>
+  <div class="field"><label>Minimum impact threshold</label><input id="inaThreshold" type="number" step="0.01" value="0"></div>
+  <div class="field"><label>Impact curves JSON (key = asset type; fallback = default)</label><textarea id="inaCurves" rows="5">{"default":[[0,0],[0.2,0.05],[0.5,0.2],[1,0.5],[2,0.85],[3,1]]}</textarea></div>
+  <button class="btn" id="inaRun">Run scenario impact</button><div class="output" id="inaOutput"><div class="sub">Load hazard and exposure GeoJSON first.</div></div>
+  <a href="https://inasafe.org/manual/functionality/" target="_blank" rel="noopener">InaSAFE hazard, exposure and impact-function documentation ↗</a>
+ </div>
+ <div class="card">
+  <span class="kicker">04 · RASTER PROCESSING</span><h3>GeoTIFF clip, metadata and zonal statistics</h3>
+  <div class="field"><label>Input GeoTIFF</label><input id="rsRaster" type="file" accept=".tif,.tiff,image/tiff"></div>
+  <div class="field"><label>AOI / zones GeoJSON</label><input id="rsAOI" type="file" accept=".json,.geojson,application/geo+json"></div>
+  <div class="runrow"><button class="btn secondary" id="rsMetadata">Inspect raster</button><button class="btn" id="rsClip">Clip GeoTIFF to AOI</button><button class="btn secondary" id="rsZonal">Zonal statistics</button></div>
+  <div class="output" id="rsOutput"><div class="sub">Upload a georeferenced GeoTIFF and a valid WGS84 AOI GeoJSON.</div></div>
+  <div class="notice">Free-tier limits: maximum 100 MB per upload and 80 million raster pixels. Render free services may sleep when idle. Uploaded rasters are processed in memory and are not persisted.</div>
+ </div>
+</div>
+<div class="grid2" style="margin-top:13px">
+ <div class="card"><span class="kicker">05 · CLIMADA</span><h3>Probabilistic impact modelling</h3><p>CLIMADA requires native Hazard, Exposures and ImpactFuncSet inputs. The free reproducible notebook provides a native HDF5 end-to-end workflow. A full CLIMADA installation is not bundled into the small free Render service because its geospatial dependencies are Conda-based and resource-intensive.</p>
+  <div class="runrow"><a class="pill" href="https://colab.research.google.com/github/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/notebooks/CLIMADA_end_to_end_colab.ipynb" target="_blank" rel="noopener">Open CLIMADA notebook in Colab ↗</a><a class="pill" href="https://github.com/CLIMADA-project/climada_python" target="_blank" rel="noopener">CLIMADA GitHub ↗</a></div>
+  <div class="output" id="climadaStatus">Checking CLIMADA runtime…</div>
+ </div>
+ <div class="card"><span class="kicker">06 · SAHANA EDEN</span><h3>Emergency and humanitarian operations</h3><p>Use Sahana EDEN for incident management, organizations, facilities, volunteers, inventories, requests and 4W coordination. It is an operational information-management platform, not a hazard-probability model.</p>
+  <button class="btn secondary" id="edenStatusBtn">Check EDEN connector</button><div class="output" id="edenOutput"><div class="sub">Connector is optional. Configure your own Sahana EDEN URL and access token in the private Render environment; never put credentials in this public repository.</div></div>
+  <a href="https://sahana-eden.readthedocs.io/en/latest/" target="_blank" rel="noopener">Sahana EDEN developer documentation ↗</a>
+ </div>
+</div>
+<div class="card" style="margin-top:13px"><div class="kicker">07 · AUTHORITATIVE OPEN DATA</div><h3>Global geospatial and multi-hazard data catalogue</h3><p class="mini">26 public or free-access data portals and APIs. Registration, rate limits, data licences and national coverage vary.</p><div id="masaDataCatalog" class="grid3"><div class="sub">Loading data catalogue…</div></div><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/data/catalog.json" target="_blank" rel="noopener">View machine-readable data catalogue ↗</a></div>
+</section>
+
 <section class="section" id="risk-mapping"><div class="section-head"><div><div class="section-tag">01A / MULTI-HAZARD MAP INTELLIGENCE</div><h2>Interactive environmental hazard layers</h2><p>Switch between observed event feeds, satellite-derived indicators and your own spatial datasets. All overlays share one geographic view.</p></div><span class="pill">LAYER-BASED GIS</span></div>
 <div class="grid3"><div class="card"><span class="kicker">TECTONIC</span><h3>Earthquake occurrence & seismic context</h3><p>USGS event locations, magnitude, depth and event time. Historical occurrence is not a probabilistic seismic hazard map.</p><a class="pill" href="https://earthquake.usgs.gov/data/" target="_blank" rel="noopener">USGS data ↗</a></div><div class="card"><span class="kicker">HYDRO-METEOROLOGICAL</span><h3>Flood, precipitation & drought</h3><p>Connect observed rainfall, river discharge, flood extent, return-period depth grids and drought indices from authoritative services.</p><a class="pill" href="https://cds.climate.copernicus.eu/" target="_blank" rel="noopener">Copernicus Climate Data Store ↗</a></div><div class="card"><span class="kicker">WILDFIRE & HEAT</span><h3>Thermal anomalies & fire activity</h3><p>NASA satellite thermal-anomaly products provide detections subject to cloud, overpass and sensor limitations.</p><a class="pill" href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS ↗</a></div></div>
 <div class="grid2" style="margin-top:12px"><div class="card"><span class="kicker">RISKCHANGES WORKFLOW</span><h3>Hazard → exposure → loss → risk → CBA</h3><p>Spatial overlay of hazard rasters/vectors with points, lines, polygons and gridded elements-at-risk; intensity classification; exposed population, buildings, infrastructure and asset value; vulnerability functions; AAL and loss-exceedance analysis; administrative aggregation; alternative comparison.</p></div><div class="card"><span class="kicker">CLIMADA WORKFLOW</span><h3>Probabilistic impact & adaptation appraisal</h3><p>Event frequencies and intensity fields combined with georeferenced exposures and impact functions. Calculate event-level impacts, expected annual impact, return-period impact and avoided damage under adaptation options.</p></div></div>
@@ -440,6 +515,33 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-data-provenance-manifest.json';a.click();URL.revokeObjectURL(a.href);
  };
  refreshEvents();
+})();
+
+
+(()=>{
+ const API='https://masa-geospatial-raster-risk-api.onrender.com';
+ const $=id=>document.getElementById(id);
+ const readJSON=async input=>{const f=$(input).files?.[0];if(!f)throw Error('Please select a GeoJSON file.');return JSON.parse(await f.text());};
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const post=async(path,data)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({error:'Invalid API response'}));if(!r.ok)throw Error(j.detail||j.error||('HTTP '+r.status));return j;};
+ const show=(id,obj)=>{$(id).innerHTML='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(obj,null,2))+'</pre>';};
+ const busy=(id,msg)=>{$(id).textContent=msg;};
+ let hazard=null,assets=null,admin=null,exposure=null,loss=null,curves=null;
+ async function loadInputs(){hazard=await readJSON('rcHazard');assets=await readJSON('rcAssets');admin=$('rcAdmin').files.length?await readJSON('rcAdmin'):null;return {hazard,assets,admin};}
+ async function health(){try{const r=await fetch(API+'/health');if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();$('riskApiStatus').innerHTML='<b>API ONLINE</b> · '+esc(d.version)+' · '+esc(d.capabilities.join(', '));}catch(e){$('riskApiStatus').textContent='API unavailable or sleeping: '+e.message+' — free Render services may need a cold start.';}}
+ $('rcRunExposure').onclick=async()=>{try{busy('rcOutput','Calculating feature-level exposure…');await loadInputs();const d=await post('/risk/exposure',{hazard,elements_at_risk:assets,intensity_field:$('rcIntensityField').value,hazard_id_field:$('rcHazardIdField').value,admin});exposure=d;show('rcOutput',d.summary);}catch(e){busy('rcOutput','Exposure failed: '+e.message);}};
+ $('rcRunLoss').onclick=async()=>{try{if(!exposure)throw Error('Run exposure first.');const curve=JSON.parse($('rcCurve').value);const d=await post('/risk/loss',{exposure,intensity_field:'max_intensity',value_field:$('rcValueField').value,vulnerability_curve:curve,exposed_fraction_field:'exposed_fraction'});loss=d;show('rcOutput',d.summary);}catch(e){busy('rcOutput','Loss failed: '+e.message);}};
+ $('rcRunAAL').onclick=async()=>{try{const rp=$('rcReturnPeriods').value.split(',').map(Number),ls=$('rcLosses').value.split(',').map(Number);const d=await post('/risk/aal',{return_periods:rp,loss_scenarios:ls,dependence:'separate_hazards_additive'});show('rcAALOutput',d);}catch(e){busy('rcAALOutput','AAL failed: '+e.message);}};
+ $('rcRunCBA').onclick=async()=>{try{const d=await post('/risk/cba',{baseline_aal:+$('rcBaseAAL').value,alternative_aal:+$('rcAltAAL').value,capex:+$('rcCapex').value,annual_opex:+$('rcOpex').value,discount_rate:+$('rcDiscount').value,years:+$('rcYears').value});show('rcCBAOutput',d);}catch(e){busy('rcCBAOutput','CBA failed: '+e.message);}};
+ $('inaRun').onclick=async()=>{try{busy('inaOutput','Running scenario impact…');await loadInputs();const d=await post('/inasafe/scenario',{hazard,exposure:assets,intensity_field:$('inaIntensity').value,asset_type_field:$('inaAssetType').value,curves:JSON.parse($('inaCurves').value),threshold:+$('inaThreshold').value});show('inaOutput',d.summary);}catch(e){busy('inaOutput','InaSAFE-compatible impact failed: '+e.message);}};
+ const raster=()=>{const f=$('rsRaster').files?.[0];if(!f)throw Error('Select a GeoTIFF first.');return f;};
+ const aoi=async()=>await readJSON('rsAOI');
+ $('rsMetadata').onclick=async()=>{try{busy('rsOutput','Reading GeoTIFF metadata…');const fd=new FormData();fd.append('file',raster());const r=await fetch(API+'/raster/metadata',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw Error(d.detail||d.error);show('rsOutput',d);}catch(e){busy('rsOutput','Raster metadata failed: '+e.message);}};
+ $('rsClip').onclick=async()=>{try{busy('rsOutput','Clipping raster…');const fd=new FormData();fd.append('file',raster());fd.append('aoi',JSON.stringify(await aoi()));const r=await fetch(API+'/raster/clip',{method:'POST',body:fd});if(!r.ok){const d=await r.json();throw Error(d.detail||d.error||r.status);}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='masa_aoi_clip.tif';a.click();URL.revokeObjectURL(url);busy('rsOutput','GeoTIFF clip completed and downloaded.');}catch(e){busy('rsOutput','Raster clip failed: '+e.message);}};
+ $('rsZonal').onclick=async()=>{try{busy('rsOutput','Computing zonal statistics…');const fd=new FormData();fd.append('file',raster());fd.append('zones',JSON.stringify(await aoi()));const r=await fetch(API+'/raster/zonal',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw Error(d.detail||d.error);show('rsOutput',d);}catch(e){busy('rsOutput','Zonal statistics failed: '+e.message);}};
+ $('edenStatusBtn').onclick=async()=>{try{busy('edenOutput','Checking connector…');const r=await fetch(API+'/integrations/eden/status');const d=await r.json();show('edenOutput',d);}catch(e){busy('edenOutput','EDEN connector check failed: '+e.message);}};
+ async function init(){health();try{const [c,cl]=await Promise.all([fetch('https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/data/catalog.json').then(r=>r.json()),fetch(API+'/climada/status').then(r=>r.json())]);$('masaDataCatalog').innerHTML=c.catalogues.map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p class="mini">'+esc(x.themes.join(' · '))+'</p><p class="mini">'+esc(x.access)+'</p><a href="'+esc(x.api)+'" target="_blank" rel="noopener">API / data access ↗</a></div>').join('');$('climadaStatus').innerHTML=cl.available?'<b>CLIMADA runtime available</b> · '+esc(cl.version):'CLIMADA is not installed in the lightweight free Render service. Use the reproducible Conda notebook in free Colab; upload native HDF5 Hazard, Exposures and ImpactFuncSet inputs.';}catch(e){$('climadaStatus').textContent='CLIMADA status check: '+e.message;}}
+ init();
 })();
 
 </script>
