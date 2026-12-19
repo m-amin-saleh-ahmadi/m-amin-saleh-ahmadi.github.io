@@ -119,7 +119,7 @@
   </div>
   <div class="runrow"><button class="btn" id="rcRunExposure">1 · Calculate exposure</button><button class="btn secondary" id="rcRunLoss">2 · Estimate loss</button></div><div class="field"><label>Vulnerability source / citation</label><input id="rcCurveSource" value="Enter peer-reviewed source or validated local study"></div><button class="btn secondary" id="rcValidateCurve">Validate vulnerability curve structure</button><div id="rcCurveValidation" class="mini"></div>
   <div class="field"><label>Vulnerability curve JSON — pairs of [hazard intensity, damage ratio 0–1]</label><textarea id="rcCurve" rows="4">[[0,0],[0.5,0.05],[1,0.15],[2,0.4],[3,0.75],[4,1]]</textarea></div>
-  <div class="output" id="rcOutput"><div class="sub">Load hazard and asset GeoJSON files to begin. The engine computes polygon-area and line-length fractions; use an appropriate projected CRS for metric fractions.</div></div><div id="rcMap" style="height:300px;margin-top:10px;border-radius:10px;border:1px solid var(--line)"></div><div class="mini">Feature-level result map. Outputs can be exported from the browser using the download controls shown after analysis.</div>
+  <button class="btn secondary" id="rcRunAggregate">Aggregate results by administrative boundaries</button><div class="output" id="rcAggregateOutput"></div><div class="output" id="rcOutput"><div class="sub">Load hazard and asset GeoJSON files to begin. The engine computes polygon-area and line-length fractions; use an appropriate projected CRS for metric fractions.</div></div><div id="rcMap" style="height:300px;margin-top:10px;border-radius:10px;border:1px solid var(--line)"></div><div class="mini">Feature-level result map. Outputs can be exported from the browser using the download controls shown after analysis.</div>
  </div>
  <div class="card">
   <span class="kicker">02 · RISKCHANGES / RISK & CBA</span><h3>Annual exceedance curve and investment appraisal</h3>
@@ -575,5 +575,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  $('rcRunExposure').onclick=async()=>{await originalExposure();if(exposure){drawResult(exposure);addDownload($('rcOutput'),exposure,'masa-exposure.geojson');}};
  const originalLoss=$('rcRunLoss').onclick;
  $('rcRunLoss').onclick=async()=>{await originalLoss();if(loss){drawResult(loss);addDownload($('rcOutput'),loss,'masa-loss.geojson');}};
+
+
+ $('rcRunAggregate').onclick=async()=>{try{if(!admin)admin=$('rcAdmin').files.length?await readJSON('rcAdmin'):null;if(!admin)throw Error('Upload an administrative boundary GeoJSON first.');const results=loss||exposure;if(!results)throw Error('Run exposure or loss first.');const d=await post('/risk?op=aggregate',{results,admin,value_fields:[$('rcValueField').value]});show('rcAggregateOutput',d.summary||{admin_units:d.features?.length});drawResult(d);addDownload($('rcAggregateOutput'),d,'masa-admin-aggregated-results.geojson');}catch(e){busy('rcAggregateOutput','Aggregation failed: '+e.message);}};
 
 </script>
