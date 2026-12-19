@@ -22,7 +22,7 @@
 <header class="topbar"><a class="brand" href="#home"><span class="brandmark">M.A.S.A.</span><span>M.A.S.A. <small>ENGINEERING INTELLIGENCE</small></span></a><div class="topright"><a href="https://github.com/m-amin-saleh-ahmadi">GitHub ↗</a><button id="themeInfo" type="button">Research workspace</button></div></header>
 <div class="layout">
 <aside class="sidebar"><div class="side-label">WORKSPACE NAVIGATION</div><nav class="nav">
-<a class="active" href="#home"><span class="ico">◈</span>Overview</a><a href="#observatory"><span class="ico">◎</span>GIS & Hazard Maps</a><a href="#risk-mapping"><span class="ico">◍</span>Hazard Layer Catalogue</a><a href="#gis-analysis"><span class="ico">▦</span>GIS Spatial Analysis</a><a href="#operational-tools"><span class="ico">⌘</span>InaSAFE & Sahana</a><a href="#aal-lab"><span class="ico">∫</span>AAL & Risk Reduction</a><a href="#risk"><span class="ico">◉</span>Multi-hazard Risk Lab</a><a href="#resilience"><span class="ico">◇</span>Resilience Lab</a><a href="#social"><span class="ico">▦</span>Social & Economic Risk</a><a href="#probabilistic"><span class="ico">∿</span>Probabilistic Lab</a><a href="#engineering"><span class="ico">⌁</span>Engineering Calculators</a><a href="#decision"><span class="ico">⇢</span>Decision Support</a><a href="#ai"><span class="ico">✳</span>AI Research Gateway</a><a href="#data"><span class="ico">▤</span>Data Observatory</a><a href="#library"><span class="ico">⌕</span>Scientific Library</a><a href="#universities"><span class="ico">⌂</span>Universities & Methods</a><a href="#profile"><span class="ico">◌</span>Academic Profile</a></nav><div class="side-foot">MODEL GOVERNANCE<br>Transparent assumptions · Reproducible calculations · Evidence traceability<br><span class="pill">SCREENING / RESEARCH</span></div></aside>
+<a class="active" href="#home"><span class="ico">◈</span>Overview</a><a href="#observatory"><span class="ico">◎</span>GIS & Hazard Maps</a><a href="#risk-mapping"><span class="ico">◍</span>Hazard Layer Catalogue</a><a href="#gis-analysis"><span class="ico">▦</span>GIS Spatial Analysis</a><a href="#geo-data-hub"><span class="ico">▧</span>Geospatial Data Hub</a><a href="#operational-tools"><span class="ico">⌘</span>InaSAFE & Sahana</a><a href="#aal-lab"><span class="ico">∫</span>AAL & Risk Reduction</a><a href="#risk"><span class="ico">◉</span>Multi-hazard Risk Lab</a><a href="#resilience"><span class="ico">◇</span>Resilience Lab</a><a href="#social"><span class="ico">▦</span>Social & Economic Risk</a><a href="#probabilistic"><span class="ico">∿</span>Probabilistic Lab</a><a href="#engineering"><span class="ico">⌁</span>Engineering Calculators</a><a href="#decision"><span class="ico">⇢</span>Decision Support</a><a href="#ai"><span class="ico">✳</span>AI Research Gateway</a><a href="#data"><span class="ico">▤</span>Data Observatory</a><a href="#library"><span class="ico">⌕</span>Scientific Library</a><a href="#universities"><span class="ico">⌂</span>Universities & Methods</a><a href="#profile"><span class="ico">◌</span>Academic Profile</a></nav><div class="side-foot">MODEL GOVERNANCE<br>Transparent assumptions · Reproducible calculations · Evidence traceability<br><span class="pill">SCREENING / RESEARCH</span></div></aside>
 <main class="main">
 <section class="hero" id="home"><div class="eyebrow">MULTI-HAZARD · RESILIENCE · GEOINTELLIGENCE</div><h1>Engineering calculations, AI research and multi-hazard intelligence — in one workspace.</h1><p>A research-led computational environment for exploring hazard processes, exposure, vulnerability, consequences, uncertainty and resilience. Use interactive modules to define assumptions, run transparent calculations and inspect outputs before moving to calibrated domain models.</p><div class="hero-actions"><a class="btn" href="#risk">Open Risk Analytics ↗</a><a class="btn secondary" href="#observatory">Explore Hazard Observatory</a><a class="btn secondary" href="#resilience">Resilience Modelling</a></div></section>
 <div class="metrics"><div class="metric"><small>RISK DOMAINS</small><strong>05</strong><span>Environmental · Social · Economic · Political · Infrastructure</span></div><div class="metric"><small>CORE COMPONENTS</small><strong>06</strong><span>Hazard · Exposure · Vulnerability · Capacity · Impact · Uncertainty</span></div><div class="metric"><small>RESILIENCE CAPACITIES</small><strong>04R</strong><span>Robustness · Redundancy · Resourcefulness · Rapidity</span></div><div class="metric"><small>COMPUTATIONAL MODULES</small><strong>10+</strong><span>Interactive screening and engineering tools</span></div></div>
@@ -31,6 +31,64 @@
 <div class="map-wrap"><div class="map-toolbar"><button id="refreshQuakes">↻ Refresh earthquake feed</button><button id="toggleSatellite">Satellite imagery</button><label for="geoFile">＋ Import GeoJSON<input id="geoFile" type="file" accept=".json,.geojson,application/geo+json,application/json"></label><button id="clearGeo">Clear imported layer</button><span class="map-status" id="mapStatus">Waiting for map library…</span></div><div id="hazardMap" aria-label="Interactive global hazard map"></div><div class="map-note">Sources: OpenStreetMap basemap · USGS GeoJSON earthquake catalogue (past 7 days) · NASA GIBS MODIS true-colour, thermal-anomaly and observed flood-extent overlays. Satellite flood and thermal layers are remotely sensed observations, not forecasts, official warnings or calibrated probabilistic hazard surfaces. GeoJSON import is processed in your browser.</div></div>
 <div class="grid3" style="margin-top:12px"><div class="card"><span class="kicker">EARTHQUAKE EVENTS</span><h3 id="quakeCount">Loading event catalogue…</h3><p>USGS magnitude 2.5+ feed, past seven days. Select a marker for event metadata.</p><a class="pill" href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">USGS event map ↗</a></div><div class="card"><span class="kicker">FLOOD OBSERVATION</span><h3>Copernicus & GloFAS</h3><p>Access rapid mapping, flood forecasts and hydrological monitoring products.</p><a class="pill" href="https://global-flood.emergency.copernicus.eu/" target="_blank" rel="noopener">Open flood portal ↗</a></div><div class="card"><span class="kicker">FIRE & THERMAL ANOMALIES</span><h3>NASA FIRMS</h3><p>Satellite active-fire detections; inspect acquisition time, confidence and sensor coverage.</p><a class="pill" href="https://firms.modaps.eosdis.nasa.gov/map/" target="_blank" rel="noopener">Open fire map ↗</a></div></div></section>
 
+
+
+<section class="section" id="geo-data-hub">
+<div class="section-head"><div><div class="section-tag">01B / OPEN GEOSPATIAL INFRASTRUCTURE</div><h2>Geospatial data hub & multi-hazard layers</h2><p>Live event feeds, satellite imagery services, open-data catalogues, AOI-based discovery, population queries and browser-side vector processing.</p></div><span class="pill" id="hubStatus">READY TO CONNECT</span></div>
+<div class="card" style="margin-bottom:13px">
+ <div class="kicker">LIVE MAP · BASEMAPS · REMOTE SENSING · HAZARD FEEDS</div>
+ <div class="actions" style="margin:10px 0;display:flex;gap:7px;flex-wrap:wrap">
+  <button class="secondary" id="hubRefreshEvents">↻ Refresh USGS + GDACS</button>
+  <button class="secondary" id="hubZoomAOI">Zoom to AOI</button>
+  <button class="secondary" id="hubClearLayers">Clear user layers</button>
+  <label class="pill" for="hubGeoJSON" style="cursor:pointer">＋ Import GeoJSON<input id="hubGeoJSON" type="file" accept=".geojson,.json,application/geo+json,application/json" style="display:none"></label>
+  <label class="pill" for="hubCSV" style="cursor:pointer">＋ Import CSV<input id="hubCSV" type="file" accept=".csv,text/csv" style="display:none"></label>
+ </div>
+ <div id="hubMap" style="height:490px;border-radius:10px;border:1px solid var(--line);z-index:1"></div>
+ <div class="small" style="margin-top:8px;color:var(--muted)">Draw an AOI polygon using the map toolbar. Live feeds and NASA GIBS are visual/context layers; they are not automatically calibrated hazard probability surfaces. GeoJSON inputs are assumed EPSG:4326 unless verified otherwise.</div>
+</div>
+<div class="grid2">
+ <div class="card"><span class="kicker">01 · LAYER REGISTRY</span><h3>Map layer manager</h3><div id="hubLayerList" class="mini">No user layers loaded. Base maps and imagery are available in the map layer control.</div><div class="notice">Layer order and opacity are controlled through Leaflet's layer manager. Reprojection, raster resampling and large-file tiling require a GIS backend.</div></div>
+ <div class="card"><span class="kicker">02 · VECTOR PREPROCESSING</span><h3>Clip, inspect and export</h3><div class="form-grid">
+  <div class="field"><label>Input vector layer</label><select id="hubVectorSelect"><option value="">Import a GeoJSON layer</option></select></div>
+  <div class="field"><label>Numeric attribute for summary</label><select id="hubValueField"><option value="">Auto-detect numeric field</option></select></div>
+ </div><div class="runrow"><button class="btn" id="hubClip">Clip to AOI</button><button class="btn secondary" id="hubSummarise">Summarise selected layer</button><button class="btn secondary" id="hubExport">Export result GeoJSON</button></div><div class="output" id="hubVectorOutput"><div class="sub">Import GeoJSON and draw an AOI to begin. Polygon features are geometrically intersected; points are spatially selected; line features are split and filtered by AOI.</div></div></div>
+</div>
+<div class="grid2" style="margin-top:13px">
+ <div class="card"><span class="kicker">03 · EARTH OBSERVATION CATALOGUE</span><h3>Copernicus Sentinel STAC search</h3><p>Search Sentinel-1 GRD and Sentinel-2 L2A items by AOI and time window. Results are catalogue records, not downloaded rasters.</p><div class="form-grid">
+  <div class="field"><label>Start date</label><input id="hubStacStart" type="date"></div><div class="field"><label>End date</label><input id="hubStacEnd" type="date"></div>
+  <div class="field"><label>Mission / collection</label><select id="hubStacCollection"><option value="sentinel-2-l2a">Sentinel-2 L2A · optical</option><option value="sentinel-1-grd">Sentinel-1 GRD · SAR</option><option value="sentinel-1-rtc">Sentinel-1 RTC (if indexed)</option></select></div>
+  <div class="field"><label>Maximum records</label><select id="hubStacLimit"><option>5</option><option selected>10</option><option>20</option></select></div>
+ </div><div class="runrow"><button class="btn" id="hubStacSearch">Search STAC catalogue</button><a class="pill" href="https://browser.stac.dataspace.copernicus.eu/" target="_blank" rel="noopener">Open STAC browser ↗</a></div><div class="output" id="hubStacResults"><div class="sub">An AOI is required for a spatially constrained catalogue search.</div></div></div>
+ <div class="card"><span class="kicker">04 · POPULATION / DEMOGRAPHY</span><h3>WorldPop population query</h3><p>Query population totals for the drawn polygon using the WorldPop v3 API. Results depend on available country/year coverage and API availability.</p><div class="form-grid"><div class="field"><label>Year</label><select id="hubPopYear"><option>2025</option><option>2024</option><option>2023</option><option>2020</option><option>2015</option><option>2030</option></select></div><div class="field"><label>Population indicator</label><select disabled><option>Population count · people</option></select></div></div><div class="runrow"><button class="btn" id="hubPopQuery">Estimate AOI population</button><a class="pill" href="https://api.worldpop.org/v3/documentation" target="_blank" rel="noopener">API documentation ↗</a></div><div class="output" id="hubPopOutput"><div class="sub">Draw an AOI polygon first. WorldPop output is a modelled gridded estimate, not a census count.</div></div></div>
+</div>
+<div class="grid2" style="margin-top:13px">
+ <div class="card"><span class="kicker">05 · OPEN MAP FEATURE QUERY</span><h3>OpenStreetMap / Overpass</h3><p>Query selected facility classes inside the current map extent. Respect Overpass instance limits and OpenStreetMap attribution.</p><div class="form-grid"><div class="field"><label>Feature class</label><select id="hubOsmType"><option value="amenity=hospital">Hospitals</option><option value="amenity=school">Schools</option><option value="amenity=fire_station">Fire stations</option><option value="amenity=police">Police stations</option><option value="amenity=shelter">Shelters</option><option value="power=substation">Power substations</option><option value="waterway=river">Rivers</option></select></div><div class="field"><label>Maximum elements</label><select id="hubOsmLimit"><option>100</option><option selected>300</option><option>500</option></select></div></div><div class="runrow"><button class="btn" id="hubOsmQuery">Query map extent</button><a class="pill" href="https://overpass-turbo.eu/" target="_blank" rel="noopener">Overpass Turbo ↗</a></div><div class="output" id="hubOsmOutput"><div class="sub">Open data completeness varies by country and feature class. Verify critical infrastructure against authoritative inventories.</div></div></div>
+ <div class="card"><span class="kicker">06 · DATA QUALITY & EXPORT</span><h3>Input validation and provenance</h3><div id="hubQuality" class="mini">No imported data inspected yet.</div><div class="runrow"><button class="btn secondary" id="hubDownloadManifest">Download source & layer manifest</button></div><div class="notice">The browser module checks GeoJSON structure and coordinate ranges; it cannot infer a wrong CRS, validate positional accuracy, repair every topology defect or certify source completeness.</div></div>
+</div>
+<div class="card" style="margin-top:13px"><span class="kicker">OPEN DATA & API DIRECTORY</span><h3>Authoritative data services and scientific infrastructure</h3>
+<div class="resource-grid grid3">
+<a href="https://documentation.dataspace.copernicus.eu/APIs.html" target="_blank" rel="noopener"><strong>Copernicus Data Space APIs</strong><span>Sentinel catalogue, STAC, OData, openEO, processing and downloads.</span></a>
+<a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener"><strong>NASA GIBS</strong><span>WMTS/WMS/TWMS satellite imagery and time-enabled visualization.</span></a>
+<a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener"><strong>NASA FIRMS</strong><span>Near-real-time active fire detections; registration/API key may be required.</span></a>
+<a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener"><strong>USGS FDSN Event API</strong><span>Earthquake catalog, GeoJSON query, magnitude and time filters.</span></a>
+<a href="https://www.gdacs.org/" target="_blank" rel="noopener"><strong>GDACS</strong><span>Global disaster alerts and event geospatial API.</span></a>
+<a href="https://global-flood.emergency.copernicus.eu/" target="_blank" rel="noopener"><strong>Copernicus GloFAS / GFM</strong><span>Global flood forecasts and monitoring products; data access terms apply.</span></a>
+<a href="https://api.worldpop.org/v3/" target="_blank" rel="noopener"><strong>WorldPop API</strong><span>Population, age/sex and area-based GeoJSON queries.</span></a>
+<a href="https://ghsl.jrc.ec.europa.eu/" target="_blank" rel="noopener"><strong>JRC GHSL</strong><span>Built-up surface, population and settlement layers.</span></a>
+<a href="https://www.opentopography.org/developers" target="_blank" rel="noopener"><strong>OpenTopography</strong><span>DEM catalog and elevation APIs; key required for API access.</span></a>
+<a href="https://www.chc.ucsb.edu/data/chirps" target="_blank" rel="noopener"><strong>CHIRPS</strong><span>Precipitation estimates for drought and hydroclimate analysis.</span></a>
+<a href="https://cds.climate.copernicus.eu/" target="_blank" rel="noopener"><strong>Copernicus Climate Data Store</strong><span>ERA5, climate projections and climate indicators; account/API setup.</span></a>
+<a href="https://www.emdat.be/" target="_blank" rel="noopener"><strong>EM-DAT</strong><span>Disaster impact database; registration and licensing conditions apply.</span></a>
+<a href="https://www.desinventar.net/" target="_blank" rel="noopener"><strong>DesInventar Sendai</strong><span>Subnational disaster loss and damage records where available.</span></a>
+<a href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><strong>OpenStreetMap</strong><span>Open basemap and volunteered geographic information.</span></a>
+<a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener"><strong>NASA Earthdata</strong><span>Earth observation archives, APIs and authenticated data services.</span></a>
+<a href="https://www.geonames.org/" target="_blank" rel="noopener"><strong>GeoNames</strong><span>Global gazetteer and geographic reference data.</span></a>
+<a href="https://www.geoboundaries.org/" target="_blank" rel="noopener"><strong>geoBoundaries</strong><span>Open administrative boundaries with source metadata.</span></a>
+<a href="https://www.hydrosheds.org/" target="_blank" rel="noopener"><strong>HydroSHEDS</strong><span>Hydrography, river networks and watershed derivatives.</span></a>
+<a href="https://www.un-spider.org/" target="_blank" rel="noopener"><strong>UN-SPIDER</strong><span>Disaster management support, recommended practices and EO resources.</span></a>
+</div></div>
+</section>
 
 <section class="section" id="gis-analysis"><div class="section-head"><div><div class="section-tag">01A / SPATIAL ANALYSIS WORKBENCH</div><h2>GIS exposure & impact analysis</h2><p>Browser-side vector GIS workflow: validate GeoJSON, overlay hazard footprints with elements-at-risk, aggregate exposed attributes, inspect results and export impact features.</p></div><span class="pill">LOCAL PROCESSING · EPSG:4326</span></div>
 <div class="card" style="margin-bottom:12px"><div class="kicker">INTERACTIVE GIS CANVAS · DRAW / EDIT / CLIP</div><div class="actions" style="margin:10px 0"><label class="pill" for="gisMapHazard">＋ Add hazard GeoJSON<input id="gisMapHazard" type="file" accept=".geojson,.json,application/geo+json,application/json" style="display:none"></label><label class="pill" for="gisMapExposure">＋ Add exposure GeoJSON<input id="gisMapExposure" type="file" accept=".geojson,.json,application/geo+json,application/json" style="display:none"></label><button class="secondary" id="gisZoomAll">Zoom to layers</button><button class="secondary" id="gisClearDraw">Clear drawn polygons</button></div><div id="gisMap" style="height:440px;border-radius:12px;border:1px solid var(--line);z-index:1"></div><p class="small">Draw an Area of Interest (AOI) using the polygon tool. Edit or delete polygons with the map toolbar. AOI is used as the clip boundary. GeoJSON inputs must be WGS84 longitude/latitude.</p></div><div class="grid2"><div class="card"><span class="kicker">01 · HAZARD FOOTPRINT</span><h3>Load hazard GeoJSON</h3><p>Polygon or multipolygon hazard extent. Use a documented scenario and intensity threshold; this module does not infer hazard probability from an observed footprint.</p><input id="gisHazardFile" type="file" accept=".geojson,.json,application/geo+json,application/json"><div class="small" id="gisHazardMeta">No hazard layer loaded.</div></div><div class="card"><span class="kicker">02 · ELEMENTS AT RISK</span><h3>Load exposure GeoJSON</h3><p>Points, lines or polygons representing people, buildings, facilities, roads or assets. Preserve numeric attributes for aggregation.</p><input id="gisExposureFile" type="file" accept=".geojson,.json,application/geo+json,application/json"><div class="small" id="gisExposureMeta">No exposure layer loaded.</div></div></div>
@@ -233,4 +291,141 @@ async function run(){if(!ex)return alert('Load an exposure layer first.');if(!hz
 function download(){if(!out)return;const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download='masa-gis-clipped-exposure.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisExposureFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('gisMapHazard').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisMapExposure').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('runGIS').addEventListener('click',run);$('exportGIS').addEventListener('click',download);$('gisZoomAll').addEventListener('click',()=>{const g=L.featureGroup([...(hzL?[hzL]:[]),...(exL?[exL]:[]),drawn]);if(g.getLayers().length&&g.getBounds().isValid())map.fitBounds(g.getBounds(),{padding:[20,20]});});$('gisClearDraw').addEventListener('click',()=>{drawn.clearLayers();setAOI()});$('clearGIS').addEventListener('click',()=>{hz=ex=out=null;['gisHazardFile','gisExposureFile','gisMapHazard','gisMapExposure'].forEach(id=>$(id).value='');[hzL,exL,resultL].forEach(l=>l&&map.removeLayer(l));hzL=exL=resultL=null;drawn.clearLayers();setAOI();$('gisHazardMeta').textContent='No hazard layer loaded.';$('gisExposureMeta').textContent='No exposure layer loaded.';$('gisTotal').textContent=$('gisAffected').textContent=$('gisShare').textContent='—';$('gisTotals').textContent=$('gisTable').textContent='No analysis has been run.';$('exportGIS').disabled=true;options();});init();
 })();
+
+/* M.A.S.A. Geospatial Data Hub — browser-side open-data connectors */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const status=(msg,ok=true)=>{const e=$('hubStatus');if(e){e.textContent=msg;e.style.color=ok?'#83d8c8':'#efad82'}};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const today=new Date(), iso=today.toISOString().slice(0,10);
+ $('hubStacEnd').value=iso; $('hubStacStart').value=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+ const map=L.map('hubMap',{preferCanvas:true}).setView([30,15],2);
+ const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+ const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
+ const gibs='https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi';
+ const date=iso;
+ const nasaTrue=L.tileLayer.wms(gibs,{layers:'MODIS_Terra_CorrectedReflectance_TrueColor',format:'image/jpeg',transparent:false,version:'1.1.1',time:date,attribution:'NASA GIBS'});
+ const nasaFire=L.tileLayer.wms(gibs,{layers:'MODIS_Terra_Thermal_Anomalies_All',format:'image/png',transparent:true,version:'1.1.1',time:date,attribution:'NASA FIRMS / GIBS'});
+ const nasaFlood=L.tileLayer.wms(gibs,{layers:'MODIS_Terra_Flood_2-Day',format:'image/png',transparent:true,version:'1.1.1',time:date,attribution:'NASA GIBS'});
+ const base={'OpenStreetMap':osm,'Esri Satellite':esri};
+ const overlays={'NASA MODIS True Color (daily)':nasaTrue,'NASA Active Fire Anomalies':nasaFire,'NASA Flood 2-Day (where available)':nasaFlood};
+ L.control.layers(base,overlays,{collapsed:true}).addTo(map); L.control.scale().addTo(map);
+ const drawn=L.featureGroup().addTo(map);
+ if(L.Control.Draw){map.addControl(new L.Control.Draw({draw:{polygon:{allowIntersection:false,showArea:true},polyline:false,rectangle:false,circle:false,circlemarker:false,marker:false},edit:{featureGroup:drawn}}));}
+ let aoi=null, layers=[], selectedResult=null, eventLayer=null, osmLayer=null, csvRows=[];
+ const setAOI=()=>{const fs=drawn.toGeoJSON().features;aoi=fs.length?fs[fs.length-1]:null;};
+ map.on(L.Draw? 'draw:created':'draw:created',e=>{drawn.clearLayers();drawn.addLayer(e.layer);setAOI();});
+ map.on('draw:edited',setAOI);map.on('draw:deleted',setAOI);
+ const bounds=()=>{const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];};
+ const featureCollection=x=>x.type==='FeatureCollection'?x:x.type==='Feature' ? {type:'FeatureCollection',features:[x]} : {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:x}]};
+ function renderRegistry(){
+  $('hubLayerList').innerHTML=layers.length?layers.map((l,i)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #263f52"><span>'+esc(l.name)+' <small>('+l.data.features.length+' features)</small></span><span><button data-zoom="'+i+'" class="secondary">Zoom</button> <button data-remove="'+i+'" class="secondary">×</button></span></div>').join(''):'No user layers loaded.';
+  $('hubVectorSelect').innerHTML='<option value="">Select a vector layer</option>'+layers.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join('');
+  $('hubLayerList').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const l=layers[+b.dataset.zoom].leaflet;if(l&&l.getBounds&&l.getBounds().isValid())map.fitBounds(l.getBounds());});
+  $('hubLayerList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=+b.dataset.remove;map.removeLayer(layers[i].leaflet);layers.splice(i,1);renderRegistry();});
+ }
+ function loadGeoJSON(data,name){
+  const fc=featureCollection(data);
+  if(!fc.features.length)throw Error('GeoJSON contains no features.');
+  const valid=fc.features.filter(f=>f&&f.geometry&&f.geometry.coordinates);
+  if(!valid.length)throw Error('No valid geometry features found.');
+  const out={type:'FeatureCollection',features:valid};
+  const lyr=L.geoJSON(out,{style:()=>({color:'#4ed0c1',weight:2,fillOpacity:.16}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#4ed0c1',fillOpacity:.8})}).addTo(map);
+  const rec={name,data:out,leaflet:lyr,source:'User upload',added:new Date().toISOString()};
+  layers.push(rec);selectedResult=out;renderRegistry();
+  if(lyr.getBounds().isValid())map.fitBounds(lyr.getBounds(),{maxZoom:12});
+  $('hubQuality').textContent=name+': '+valid.length+' features; '+valid.filter(f=>f.geometry.type.includes('Polygon')).length+' polygonal, '+valid.filter(f=>f.geometry.type.includes('Line')).length+' linear, '+valid.filter(f=>f.geometry.type.includes('Point')).length+' point geometries. Coordinate range checked; CRS identity not verified.';
+  return rec;
+ }
+ $('hubGeoJSON').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{loadGeoJSON(JSON.parse(await f.text()),f.name);status('GEOJSON LOADED');}catch(err){status('IMPORT ERROR',false);alert(err.message);}e.target.value='';});
+ $('hubCSV').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();const lines=t.split(/\r?\n/).filter(Boolean);const parse=line=>line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)?.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))||[];const headers=parse(lines.shift()||'');csvRows=lines.map(line=>Object.fromEntries(parse(line).map((v,i)=>[headers[i]||('field_'+i),v])));$('hubQuality').textContent='CSV '+f.name+': '+csvRows.length+' rows; '+headers.length+' columns. Tabular data is stored for inspection only; spatial joins require a coordinate or geometry field.';status('CSV IMPORTED');e.target.value='';});
+ $('hubVectorSelect').addEventListener('change',()=>{const l=layers[+$('hubVectorSelect').value];const fields=l?.data.features[0]?.properties||{};$('hubValueField').innerHTML='<option value="">No aggregation</option>'+Object.keys(fields).filter(k=>l.data.features.some(f=>Number.isFinite(Number(f.properties?.[k]))&&f.properties?.[k]!==null&&f.properties?.[k]!=='' )).map(k=>'<option>'+esc(k)+'</option>').join('');});
+ function clipFeature(f,poly){
+  try{
+   const type=f.geometry.type;
+   if(type.includes('Polygon'))return turf.intersect(turf.featureCollection([f,poly]));
+   if(type.includes('Point'))return turf.booleanPointInPolygon(f,poly)?f:null;
+   if(type.includes('Line')){
+    const split=turf.lineSplit(f,turf.polygonToLine(poly));const keep=split.features.filter(seg=>{const mid=turf.along(seg,turf.length(seg)/2);return turf.booleanPointInPolygon(mid,poly);});
+    return keep.length?keep:null;
+   }
+   return turf.booleanIntersects(f,poly)?f:null;
+  }catch(e){return null;}
+ }
+ $('hubClip').onclick=()=>{
+  const idx=+$('hubVectorSelect').value,l=layers[idx];if(!l||!aoi){$('hubVectorOutput').innerHTML='<div class="sub">Select a layer and draw an AOI polygon first.</div>';return;}
+  const fs=[];for(const f of l.data.features){const x=clipFeature(f,aoi);if(Array.isArray(x))fs.push(...x);else if(x)fs.push(x);}
+  selectedResult={type:'FeatureCollection',features:fs};const out=L.geoJSON(selectedResult,{style:{color:'#ffbd67',weight:2,fillOpacity:.2},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#ffbd67'})}).addTo(map);
+  layers.push({name:'Clip: '+l.name,data:selectedResult,leaflet:out,source:'Turf.js AOI overlay',added:new Date().toISOString()});renderRegistry();
+  $('hubVectorOutput').innerHTML='<div class="big">'+fs.length+'</div><div class="sub">Features retained after AOI operation from '+l.data.features.length+' input features. Polygon intersections are clipped; points selected by inclusion; lines split and segments retained by midpoint. Empty/invalid geometries may be omitted.</div>';
+ };
+ $('hubSummarise').onclick=()=>{
+  const l=layers[+$('hubVectorSelect').value];if(!l){$('hubVectorOutput').textContent='Select a vector layer.';return;}
+  const key=$('hubValueField').value, vals=key?l.data.features.map(f=>Number(f.properties?.[key])).filter(Number.isFinite):[];
+  const sum=vals.reduce((a,b)=>a+b,0),mean=vals.length?sum/vals.length:null;
+  $('hubVectorOutput').innerHTML='<div class="big">'+l.data.features.length+'</div><div class="sub">Feature count'+(key?'<br>Field '+esc(key)+' · valid values '+vals.length+' · sum '+sum.toLocaleString(undefined,{maximumFractionDigits:3})+' · mean '+(mean===null?'—':mean.toFixed(3)):'')+'</div>';
+ };
+ $('hubExport').onclick=()=>{if(!selectedResult){alert('No analysis result available.');return;}const blob=new Blob([JSON.stringify(selectedResult,null,2)],{type:'application/geo+json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-geospatial-result.geojson';a.click();URL.revokeObjectURL(a.href);};
+ $('hubZoomAOI').onclick=()=>{if(aoi){const b=L.geoJSON(aoi).getBounds();if(b.isValid())map.fitBounds(b);}else alert('Draw an AOI polygon first.');};
+ $('hubClearLayers').onclick=()=>{layers.forEach(l=>map.removeLayer(l.leaflet));layers=[];selectedResult=null;renderRegistry();$('hubVectorOutput').textContent='User layers cleared.';};
+ async function refreshEvents(){
+  status('FETCHING LIVE FEEDS…');
+  if(eventLayer)map.removeLayer(eventLayer);
+  const group=L.layerGroup();
+  const sources=[
+   ['USGS earthquakes','https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson'],
+   ['GDACS alerts','https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?fromdate='+new Date(Date.now()-7*86400000).toISOString().slice(0,10)+'&todate='+iso]
+  ];
+  const results=await Promise.allSettled(sources.map(async ([name,url])=>{const res=await fetch(url);if(!res.ok)throw Error(name+' HTTP '+res.status);return {name,data:await res.json()};}));
+  let count=0,summary=[];
+  results.forEach((r,i)=>{if(r.status!=='fulfilled'){summary.push(sources[i][0]+': unavailable (CORS/network/provider response).');return;}
+   const fs=r.value.data.features||r.value.data.events||[];
+   fs.forEach(f=>{const g=f.geometry,coords=g?.coordinates;if(!coords||coords.length<2)return;const p=f.properties||{},lat=coords[1],lon=coords[0];if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+    const title=p.title||p.eventname||p.name||r.value.name;const marker=L.circleMarker([lat,lon],{radius:5,color:r.value.name==='USGS earthquakes'?'#ff8b76':'#e9bd64',fillOpacity:.8}).bindPopup('<b>'+esc(title)+'</b><br>'+esc(p.mag??p.alertlevel??p.alert??'')+'<br>'+esc(p.time?new Date(p.time).toLocaleString():p.fromdate||''));group.addLayer(marker);count++;});
+   summary.push(r.value.name+': '+fs.length+' records.');
+  });
+  eventLayer=group.addTo(map);status('LIVE FEEDS: '+count+' FEATURES',true);$('hubQuality').textContent=summary.join(' · ')+' Feed availability and event schemas may vary.';
+ }
+ $('hubRefreshEvents').onclick=refreshEvents;
+ $('hubStacSearch').onclick=async()=>{
+  if(!aoi){$('hubStacResults').textContent='Draw an AOI polygon first.';return;}
+  const start=$('hubStacStart').value,end=$('hubStacEnd').value,collection=$('hubStacCollection').value,limit=+$('hubStacLimit').value;
+  $('hubStacResults').textContent='Searching Copernicus STAC…';
+  try{
+   const body={collections:[collection],intersects:aoi.geometry,datetime:start+'/'+end,limit};
+   const res=await fetch('https://stac.dataspace.copernicus.eu/v1/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   if(!res.ok)throw Error('STAC HTTP '+res.status);
+   const data=await res.json(),fs=data.features||[];
+   $('hubStacResults').innerHTML=fs.length?fs.map(f=>'<div style="padding:8px 0;border-bottom:1px solid #29465b"><b>'+esc(f.id)+'</b><div class="mini">'+esc(f.properties?.datetime||'')+' · cloud '+esc(f.properties?.['eo:cloud_cover']??'n/a')+'%</div><a class="pill" target="_blank" rel="noopener" href="'+esc(f.links?.find(x=>x.rel==='self')?.href||'https://browser.stac.dataspace.copernicus.eu/')+'">Item metadata ↗</a></div>').join(''):'No matching items returned for this AOI/date/collection.';
+   status('STAC: '+fs.length+' ITEMS');
+  }catch(err){$('hubStacResults').textContent='Catalogue request failed: '+err.message+'. Open the STAC browser or configure a backend proxy if cross-origin requests are blocked.';status('STAC UNAVAILABLE',false);}
+ };
+ $('hubPopQuery').onclick=async()=>{
+  if(!aoi){$('hubPopOutput').textContent='Draw an AOI polygon first.';return;}
+  $('hubPopOutput').textContent='Querying WorldPop…';
+  try{
+   const res=await fetch('https://api.worldpop.org/v3/population',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({geojson:aoi,year:+$('hubPopYear').value})});
+   if(!res.ok)throw Error('WorldPop HTTP '+res.status);const d=await res.json();
+   $('hubPopOutput').innerHTML='<div class="big">'+esc(d.data?.total_population??d.total_population??d.data?.population??'Response received')+'</div><div class="sub">WorldPop API response · year '+esc($('hubPopYear').value)+' · '+esc(d.status||'status not supplied')+'<br>Inspect the provider response and metadata before using the estimate in a formal exposure assessment.</div>';
+   status('WORLDPOP RESPONSE RECEIVED');
+  }catch(err){$('hubPopOutput').textContent='WorldPop request failed: '+err.message+'. Verify endpoint availability, response schema and browser CORS policy.';status('WORLDPOP UNAVAILABLE',false);}
+ };
+ $('hubOsmQuery').onclick=async()=>{
+  const [w,s,e,n]=bounds(),[k,v]=$('hubOsmType').value.split('='),lim=+$('hubOsmLimit').value;
+  $('hubOsmOutput').textContent='Querying Overpass…';
+  const q='[out:json][timeout:25];(node["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+');way["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+');relation["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+'););out center tags '+lim+';';
+  try{
+   const res=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+   if(!res.ok)throw Error('Overpass HTTP '+res.status);const d=await res.json();if(osmLayer)map.removeLayer(osmLayer);osmLayer=L.layerGroup();
+   d.elements.slice(0,lim).forEach(el=>{const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return;osmLayer.addLayer(L.circleMarker([lat,lon],{radius:4,color:'#7ac5e4',fillOpacity:.8}).bindPopup(esc(el.tags?.name||k+'='+v)));});
+   osmLayer.addTo(map);$('hubOsmOutput').innerHTML='<div class="big">'+d.elements.length+'</div><div class="sub">OSM elements returned in current extent. Display capped at '+lim+'. Validate critical assets independently.</div>';status('OSM: '+d.elements.length+' FEATURES');
+  }catch(err){$('hubOsmOutput').textContent='Overpass query failed: '+err.message+'. Try again later or use Overpass Turbo.';status('OVERPASS UNAVAILABLE',false);}
+ };
+ $('hubDownloadManifest').onclick=()=>{
+  const manifest={project:'M.A.S.A. Geospatial Data Hub',generated:new Date().toISOString(),map_bounds:bounds(),aoi:aoi,basemaps:['OpenStreetMap','Esri World Imagery'],services:['NASA GIBS WMS','Copernicus Data Space STAC','USGS FDSN GeoJSON','GDACS API','WorldPop v3 API','OpenStreetMap Overpass'],layers:layers.map(l=>({name:l.name,source:l.source,feature_count:l.data.features.length,added:l.added})),limitations:['Browser-side vector processing only','No automatic CRS transformation','No raster pixel extraction or reprojection','No authenticated provider credentials stored in browser','Provider coverage and API terms must be checked']};
+  const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-data-provenance-manifest.json';a.click();URL.revokeObjectURL(a.href);
+ };
+ refreshEvents();
+})();
+
 </script>
