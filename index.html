@@ -57,7 +57,7 @@
 <div class="grid2" style="margin-top:13px">
  <div class="card"><span class="kicker">03 · EARTH OBSERVATION CATALOGUE</span><h3>Copernicus Sentinel STAC search</h3><p>Search Sentinel-1 GRD and Sentinel-2 L2A items by AOI and time window. Results are catalogue records, not downloaded rasters.</p><div class="form-grid">
   <div class="field"><label>Start date</label><input id="hubStacStart" type="date"></div><div class="field"><label>End date</label><input id="hubStacEnd" type="date"></div>
-  <div class="field"><label>Mission / collection</label><select id="hubStacCollection"><option value="sentinel-2-l2a">Sentinel-2 L2A · optical</option><option value="sentinel-1-grd">Sentinel-1 GRD · SAR</option><option value="sentinel-1-rtc">Sentinel-1 RTC (if indexed)</option></select></div>
+  <div class="field"><label>STAC provider</label><select id="hubStacProvider"><option value="copernicus">Copernicus Data Space</option><option value="earth_search">Earth Search · AWS</option><option value="planetary_computer">Microsoft Planetary Computer</option></select></div><div class="field"><label>Mission / collection</label><select id="hubStacCollection"><option value="sentinel-2-l2a">Sentinel-2 L2A · optical</option><option value="sentinel-1-grd">Sentinel-1 GRD · SAR</option><option value="sentinel-1-rtc">Sentinel-1 RTC · Copernicus</option><option value="landsat-c2-l2">Landsat Collection 2 L2</option><option value="cop-dem-glo-30">Copernicus DEM GLO-30</option><option value="era5-pds">ERA5 · Planetary Computer</option></select></div>
   <div class="field"><label>Maximum records</label><select id="hubStacLimit"><option>5</option><option selected>10</option><option>20</option></select></div>
  </div><div class="runrow"><button class="btn" id="hubStacSearch">Search STAC catalogue</button><a class="pill" href="https://browser.stac.dataspace.copernicus.eu/" target="_blank" rel="noopener">Open STAC browser ↗</a></div><div class="output" id="hubStacResults"><div class="sub">An AOI is required for a spatially constrained catalogue search.</div></div></div>
  <div class="card"><span class="kicker">04 · POPULATION / DEMOGRAPHY</span><h3>WorldPop population query</h3><p>Query population totals for the drawn polygon using the WorldPop v3 API. Results depend on available country/year coverage and API availability.</p><div class="form-grid"><div class="field"><label>Year</label><select id="hubPopYear"><option>2025</option><option>2024</option><option>2023</option><option>2020</option><option>2015</option><option>2030</option></select></div><div class="field"><label>Population indicator</label><select disabled><option>Population count · people</option></select></div></div><div class="runrow"><button class="btn" id="hubPopQuery">Estimate AOI population</button><a class="pill" href="https://api.worldpop.org/v3/documentation" target="_blank" rel="noopener">API documentation ↗</a></div><div class="output" id="hubPopOutput"><div class="sub">Draw an AOI polygon first. WorldPop output is a modelled gridded estimate, not a census count.</div></div></div>
@@ -478,10 +478,10 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  $('hubRefreshEvents').onclick=refreshEvents;
  $('hubStacSearch').onclick=async()=>{
   if(!aoi){$('hubStacResults').textContent='Draw an AOI polygon first.';return;}
-  const start=$('hubStacStart').value,end=$('hubStacEnd').value,collection=$('hubStacCollection').value,limit=+$('hubStacLimit').value;
-  $('hubStacResults').textContent='Searching Copernicus STAC…';
+  const start=$('hubStacStart').value,end=$('hubStacEnd').value,collection=$('hubStacCollection').value,provider=$('hubStacProvider').value,limit=+$('hubStacLimit').value;
+  $('hubStacResults').textContent='Searching selected STAC provider…';
   try{
-   const body={collection,geometry:aoi.geometry,start,end,limit};
+   const body={provider,collection,geometry:aoi.geometry,start,end,limit};
    const res=await fetch(API_BASE+'/stac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    if(!res.ok)throw Error('STAC HTTP '+res.status);
    const data=await res.json(),fs=data.features||[];
