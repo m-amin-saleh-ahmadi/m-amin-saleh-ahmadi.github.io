@@ -1,71 +1,239 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;M.A.S.A. | Multi-Hazard Risk &amp; Resilience Engineering&lt;/title&gt;
-    &lt;style&gt;
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
-        .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; flex: 1; }
-        header { text-align: center; padding: 3rem 0 2rem; }
-        h1 { font-size: 2.4rem; font-weight: 700; background: linear-gradient(135deg, #58a6ff, #3fb950); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 0.5rem; }
-        .subtitle { font-size: 1.15rem; color: #8b949e; margin-bottom: 0.3rem; }
-        .subtitle-fa { font-size: 1.1rem; color: #8b949e; direction: rtl; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        section { margin: 1.5rem 0; padding: 1.8rem; background: #161b22; border: 1px solid #30363d; border-radius: 12px; }
-        h2 { color: #58a6ff; font-size: 1.3rem; margin-bottom: 1rem; }
-        h2 .fa { color: #3fb950; font-size: 1.1rem; }
-        p { margin-bottom: 0.8rem; color: #c9d1d9; }
-        .fa-text { direction: rtl; text-align: right; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        ul { padding-left: 1.5rem; margin: 0.5rem 0; }
-        ul li { margin-bottom: 0.4rem; }
-        .links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0; }
-        .links a { display: inline-block; padding: 0.7rem 1.5rem; background: #21262d; color: #58a6ff; text-decoration: none; border-radius: 8px; border: 1px solid #30363d; font-weight: 500; transition: all 0.2s ease; }
-        .links a:hover { background: #30363d; border-color: #58a6ff; }
-        footer { text-align: center; padding: 1.5rem; color: #484f58; font-size: 0.85rem; border-top: 1px solid #21262d; }
-        @media (max-width: 600px) {
-            h1 { font-size: 1.6rem; }
-            .container { padding: 1rem; }
-            section { padding: 1.2rem; }
-            .links { flex-direction: column; align-items: center; }
-        }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="container"&gt;
-        &lt;header&gt;
-            &lt;h1&gt;M.A.S.A.&lt;/h1&gt;
-            &lt;p class="subtitle"&gt;Multi-Hazard Risk &amp; Resilience Engineering&lt;/p&gt;
-            &lt;p class="subtitle-fa"&gt;مهندسی تاب‌آوری و ریسک چندخطر&lt;/p&gt;
-        &lt;/header&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="M.A.S.A. — Research in multi-hazard risk assessment, disaster risk reduction, resilience engineering, and computational risk modelling.">
+  <meta property="og:title" content="M.A.S.A. | Multi-Hazard Risk & Resilience Engineering">
+  <meta property="og:description" content="Research portfolio and computational knowledge platform for multi-hazard risk and resilience engineering.">
+  <meta property="og:type" content="website">
+  <title>M.A.S.A. | Multi-Hazard Risk &amp; Resilience Engineering</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1422;
+      --surface: #111f32;
+      --surface-2: #162840;
+      --line: #263c55;
+      --text: #e8f0f8;
+      --muted: #a9bacb;
+      --blue: #70b7ff;
+      --teal: #55d6c2;
+      --gold: #e7bd72;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.75 Inter, "Segoe UI", Tahoma, sans-serif;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--teal); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(11,20,34,.88); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: var(--max); margin: auto; min-height: 68px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { color: var(--text); font-weight: 800; letter-spacing: .16em; font-size: 1.05rem; }
+    .brand span { color: var(--teal); }
+    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+    .navlinks a { color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover { color: var(--text); }
+    .lang {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 8px; padding: 7px 11px; cursor: pointer; font: inherit; font-size: .82rem;
+    }
+    .wrap { max-width: var(--max); margin: auto; padding: 0 24px; }
+    .hero {
+      padding: 92px 0 76px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 82% 15%, rgba(52,126,180,.20), transparent 38%),
+                  radial-gradient(ellipse at 8% 85%, rgba(48,170,155,.12), transparent 34%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0 12px; }
+    h1 .dot { color: var(--teal); }
+    .hero h2 { color: #c4d6e8; font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 500; margin: 0 0 20px; }
+    .lead { max-width: 780px; color: var(--muted); font-size: 1.08rem; }
+    .lead-fa { max-width: 780px; color: #c3d2df; direction: rtl; text-align: left; font-size: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 11px 17px;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); font-weight: 650; font-size: .9rem;
+    }
+    .btn.primary { background: #176b83; border-color: #238da0; color: white; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--teal); color: white; }
+    .section { padding: 68px 0; border-bottom: 1px solid rgba(38,60,85,.72); }
+    .section-head { margin-bottom: 28px; }
+    .kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 750; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 7px 0 8px; letter-spacing: -.03em; }
+    .section-intro { color: var(--muted); max-width: 790px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card {
+      grid-column: span 4; background: linear-gradient(155deg, var(--surface), #0f1b2b);
+      border: 1px solid var(--line); border-radius: 13px; padding: 22px;
+    }
+    .card.wide { grid-column: span 6; }
+    .card.full { grid-column: span 12; }
+    .card h3 { margin: 0 0 9px; font-size: 1.06rem; color: var(--text); }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { border: 1px solid #31516a; color: #b8d7e8; background: #14283b; padding: 4px 9px; border-radius: 99px; font-size: .75rem; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 24px; }
+    .step { padding: 17px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .step b { display: block; color: var(--teal); font-size: .78rem; margin-bottom: 7px; }
+    .step span { font-size: .88rem; color: var(--text); }
+    .project { border-left: 3px solid var(--teal); padding: 5px 0 5px 20px; }
+    .project h3 { margin: 0 0 8px; }
+    .project p { color: var(--muted); margin: 0 0 12px; }
+    .profileline { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--muted); font-size: .9rem; }
+    .profileline strong { color: var(--text); }
+    .note { border: 1px solid #5b4b2d; background: rgba(117,87,35,.12); border-radius: 10px; padding: 16px 18px; color: #e5d4ad; font-size: .9rem; }
+    .fa { direction: rtl; text-align: right; font-family: Tahoma, "Segoe UI", sans-serif; }
+    .fa-block { direction: rtl; text-align: right; color: var(--muted); }
+    footer { padding: 28px 0 38px; color: #8194a8; font-size: .82rem; }
+    footer .footrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    [data-lang="fa"] { display: none; }
+    body.persian [data-lang="en"] { display: none; }
+    body.persian [data-lang="fa"] { display: initial; }
+    @media (max-width: 800px) {
+      .card { grid-column: span 6; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .nav { align-items: flex-start; padding-top: 14px; padding-bottom: 14px; }
+      .navlinks { gap: 10px 14px; justify-content: flex-end; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 17px; }
+      .nav { padding-left: 17px; padding-right: 17px; flex-direction: column; }
+      .navlinks { justify-content: flex-start; }
+      .hero { padding: 64px 0 54px; }
+      .card, .card.wide { grid-column: span 12; }
+      .steps { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">M<span>.</span>A<span>.</span>S<span>.</span>A<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#research">Research</a><a href="#methods">Methods</a>
+        <a href="#projects">Projects</a><a href="#profile">Profile</a>
+        <button class="lang" id="langToggle" type="button" aria-label="Switch language">فارسی</button>
+      </div>
+    </nav>
+  </div>
 
-        &lt;section&gt;
-            &lt;h2&gt;About / درباره&lt;/h2&gt;
-            &lt;p&gt;M.A.S.A. is a research and engineering initiative focused on multi-hazard risk assessment, resilience modeling, and disaster risk reduction. We develop computational frameworks and data-driven tools to understand, model, and mitigate cascading natural hazards.&lt;/p&gt;
-            &lt;p class="fa-text"&gt;ماسا یک ابتکار تحقیقاتی و مهندسی است که بر ارزیابی ریسک چندخطر، مدل‌سازی تاب‌آوری و کاهش اثرات بلایا تمرکز دارد. ما چارچوب‌های محاسباتی و ابزارهای داده‌محور برای درک، مدل‌سازی و کاهش خطرات طبیعی آبشاری توسعه می‌دهیم.&lt;/p&gt;
-        &lt;/section&gt;
+  <main>
+    <header class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">Research Portfolio · Computational Risk Science</div>
+        <h1>M.A.S.A<span class="dot">.</span></h1>
+        <h2>Multi-Hazard Risk &amp; Resilience Engineering</h2>
+        <p class="lead" data-lang="en">An independent research and engineering initiative advancing evidence-based approaches to multi-hazard risk assessment, disaster risk reduction, and resilient development through spatial analysis, probabilistic modelling, and computational decision support.</p>
+        <p class="lead lead-fa fa" data-lang="fa">یک ابتکار مستقل پژوهشی و مهندسی برای توسعه رویکردهای مبتنی بر شواهد در ارزیابی ریسک چندمخاطره‌ای، کاهش خطر بلایا و توسعه تاب‌آور؛ با تکیه بر تحلیل مکانی، مدل‌سازی احتمالاتی و پشتیبانی محاسباتی تصمیم.</p>
+        <div class="actions">
+          <a class="btn primary" href="#research">Explore Research</a>
+          <a class="btn" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          <a class="btn" href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io" target="_blank" rel="noopener noreferrer">Website Repository ↗</a>
+        </div>
+      </div>
+    </header>
 
-        &lt;section&gt;
-            &lt;h2&gt;Focus Areas / حوزه‌های تمرکز&lt;/h2&gt;
-            &lt;p&gt;• Multi-Hazard Risk Assessment&lt;br&gt;
- • Resilience Engineering &amp; Modeling&lt;br&gt;
- • Cascading Disaster Analysis&lt;br&gt;
- • Computational Risk Reduction Strategies&lt;/p&gt;
-            &lt;p class="fa-text"&gt;• ارزیابی ریسک چندخطر&lt;br&gt;
- • مهندسی و مدل‌سازی تاب‌آوری&lt;br&gt;
- • تحلیل بلایای آبشاری&lt;br&gt;
- • استراتژی‌های کاهش ریسک محاسباتی&lt;/p&gt;
-        &lt;/section&gt;
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">01 / About</div><h2>Research mission</h2></div>
+        <p class="section-intro" data-lang="en">M.A.S.A. focuses on the interactions among natural, climate-related, and cascading hazards, and on how risk information can inform decisions across cities, regions, and critical infrastructure systems. The central objective is to connect hazard and exposure data, vulnerability analysis, uncertainty quantification, and resilience-oriented planning in transparent, reproducible workflows.</p>
+        <p class="section-intro fa-block" data-lang="fa">تمرکز M.A.S.A. بر برهم‌کنش مخاطرات طبیعی، اقلیمی و آبشاری و نقش اطلاعات ریسک در تصمیم‌گیری برای شهرها، مناطق و زیرساخت‌های حیاتی است. هدف محوری، پیوند داده‌های مخاطره و مواجهه، تحلیل آسیب‌پذیری، کمی‌سازی عدم‌قطعیت و برنامه‌ریزی تاب‌آور در گردش‌کارهایی شفاف و بازتولیدپذیر است.</p>
+      </div>
+    </section>
 
-        &lt;div class="links"&gt;
-            &lt;a href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener"&gt;GitHub Profile&lt;/a&gt;
-            &lt;a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io" target="_blank" rel="noopener"&gt;Repository&lt;/a&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
+    <section class="section" id="research">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">02 / Research agenda</div><h2>Research domains</h2><p class="section-intro">An integrated agenda spanning hazard processes, risk analytics, infrastructure, and decision-making.</p></div>
+        <div class="grid">
+          <article class="card"><h3>Multi-Hazard Risk Assessment</h3><p>Spatial and probabilistic characterization of interacting natural and climate-related hazards, exposure, vulnerability, and risk.</p><div class="taglist"><span class="tag">Multi-hazard</span><span class="tag">GIS</span><span class="tag">Uncertainty</span></div></article>
+          <article class="card"><h3>Cascading &amp; Compound Events</h3><p>Analysis of dependencies, triggering relationships, and domino effects across hazard events and interconnected systems.</p><div class="taglist"><span class="tag">Cascading risk</span><span class="tag">Dependencies</span></div></article>
+          <article class="card"><h3>Resilience Engineering</h3><p>Assessment of system performance, robustness, recovery, and adaptation for urban and critical infrastructure systems.</p><div class="taglist"><span class="tag">Resilience</span><span class="tag">Infrastructure</span></div></article>
+          <article class="card"><h3>Disaster Risk Reduction</h3><p>Evidence-informed prevention, mitigation, preparedness, and risk-sensitive development planning.</p><div class="taglist"><span class="tag">DRR</span><span class="tag">Sendai Framework</span></div></article>
+          <article class="card"><h3>Physics-Informed &amp; Data-Driven Modelling</h3><p>Exploration of physics-informed learning, data assimilation, sensor observations, and statistical learning for dynamic risk analysis.</p><div class="taglist"><span class="tag">PINNs</span><span class="tag">Data fusion</span><span class="tag">ML</span></div></article>
+          <article class="card"><h3>Decision Support &amp; Optimization</h3><p>Multi-criteria and optimization methods to support urban development, infrastructure investment, and risk-informed policy.</p><div class="taglist"><span class="tag">MCDA</span><span class="tag">Optimization</span><span class="tag">DSS</span></div></article>
+        </div>
+      </div>
+    </section>
 
-    &lt;footer&gt;
-        &lt;p&gt;&amp;copy; 2026 M.A.S.A. | Multi-Hazard Risk &amp; Resilience Engineering&lt;/p&gt;
-        &lt;p&gt;مهندسی تاب‌آوری و ریسک چندخطر&lt;/p&gt;
-    &lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+    <section class="section" id="methods">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">03 / Methods &amp; workflow</div><h2>From observations to decisions</h2><p class="section-intro">A proposed analytical architecture. Specific methods are selected and validated according to the hazard process, data availability, and decision context.</p></div>
+        <div class="steps">
+          <div class="step"><b>01 · OBSERVE</b><span>Monitoring, remote sensing, inventories, and historical event data</span></div>
+          <div class="step"><b>02 · CHARACTERIZE</b><span>Hazard, exposure, vulnerability, and system dependencies</span></div>
+          <div class="step"><b>03 · MODEL</b><span>Physical simulation, probabilistic analysis, and statistical learning</span></div>
+          <div class="step"><b>04 · EVALUATE</b><span>Uncertainty, scenarios, sensitivity, and resilience metrics</span></div>
+          <div class="step"><b>05 · INFORM</b><span>Risk maps, decision-support tools, and planning options</span></div>
+        </div>
+        <div class="grid" style="margin-top:18px">
+          <article class="card wide"><h3>Computational methods</h3><p>Hydrodynamic and hazard simulation; Bayesian and probabilistic approaches; spatial statistics; machine learning; physics-informed neural networks; data assimilation; and multi-criteria decision analysis.</p></article>
+          <article class="card wide"><h3>Validation principles</h3><p>Historical-event hindcasting, comparison with observations, sensitivity and uncertainty analysis, transparent assumptions, and expert-based evaluation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">04 / Selected research work</div><h2>Projects &amp; academic work</h2></div>
+        <div class="project">
+          <h3>Flood Risk and Structural-Standard Assessment — Poldokhtar, Iran</h3>
+          <p>Master’s research concerning flood-resilient structural standards in the context of the 2019 (1398) flood events. The reported analytical workflow combined HEC-RAS hydraulic modelling with PROMETHEE and ELECTRE multi-criteria methods.</p>
+          <div class="taglist"><span class="tag">HEC-RAS</span><span class="tag">PROMETHEE</span><span class="tag">ELECTRE</span><span class="tag">Flood risk</span></div>
+        </div>
+        <div class="note" style="margin-top:24px">This portfolio distinguishes completed academic work from research directions currently under development. No journal publications or conference papers are listed here unless bibliographic details are verified and supplied.</div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">05 / Academic profile</div><h2>Education &amp; professional focus</h2></div>
+        <div class="grid">
+          <article class="card wide"><h3>MSc in Natural Disasters Engineering</h3><p>University of Tehran · 2019–2022</p></article>
+          <article class="card wide"><h3>BSc in Civil Engineering</h3><p>Islamic Azad University</p></article>
+          <article class="card full"><h3>Research interests</h3><p>Disaster risk reduction · Multi-hazard risk assessment · Resilience engineering · Spatial and probabilistic modelling · Critical infrastructure · Physics-informed machine learning · Risk-informed development planning</p></article>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">Explore code &amp; research repositories ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">06 / Connect</div><h2>Research collaboration</h2><p class="section-intro">For research exchange, technical collaboration, and academic discussion, visit the GitHub profile and project repositories.</p></div>
+        <a class="btn" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">GitHub · m-amin-saleh-ahmadi ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footrow">
+      <span>© 2026 M.A.S.A. · Multi-Hazard Risk &amp; Resilience Engineering</span>
+      <span>Research-led · Evidence-based · Reproducible</span>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('langToggle');
+    toggle.addEventListener('click', () => {
+      const isPersian = document.body.classList.toggle('persian');
+      document.documentElement.lang = isPersian ? 'fa' : 'en';
+      toggle.textContent = isPersian ? 'English' : 'فارسی';
+    });
+  </script>
+</body>
+</html>
