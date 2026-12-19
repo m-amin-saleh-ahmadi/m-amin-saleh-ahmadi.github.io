@@ -53,9 +53,13 @@ async def read_upload(file: UploadFile):
         ds.close();mem.close();raise HTTPException(400,"Raster has no CRS. Define its CRS before analysis.")
     return mem,ds
 
+@app.get("/")
+def root():
+    return {"service":"M.A.S.A. Geospatial & Risk API","status":"ok","docs":"/docs","health":"/health"}
+
 @app.get("/health")
 def health():
-    return {"service":"M.A.S.A. Raster API","status":"ok","version":"1.0.0","capabilities":["geotiff-metadata","raster-clip","zonal-statistics","point-sampling","raster-reprojection","vector-reprojection","geometry-validation"],"limits":{"uploadBytes":MAX_UPLOAD,"pixels":MAX_PIXELS},"storage":"ephemeral in-memory; no uploaded data is persisted"}
+    return {"service":"M.A.S.A. Geospatial & Risk API","status":"ok","version":"1.1.0","capabilities":["geotiff-metadata","raster-clip","zonal-statistics","point-sampling","raster-reprojection","vector-reprojection","geometry-validation","risk-exposure","vulnerability-loss","average-annual-loss","cost-benefit-analysis","multi-hazard-joint-events","administrative-aggregation","uncertainty-propagation","inasafe-compatible-scenario-impact","climada-hdf5-adapter","sahana-eden-connector-status"],"limits":{"uploadBytes":MAX_UPLOAD,"pixels":MAX_PIXELS,"geojsonFeatures":5000,"renderPlan":"free; cold starts and ephemeral storage"},"storage":"ephemeral in-memory; uploaded data is not persisted","scientificLimitations":["InaSAFE endpoint is scenario-compatible, not the official QGIS plugin runtime","CLIMADA is optional and not installed in the lightweight service","Sahana EDEN requires a separately operated instance and private credentials","multi-hazard dependence requires explicit joint-event sets"]}
 
 @app.post("/raster/metadata")
 async def raster_metadata(file: UploadFile=File(...)):
