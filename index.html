@@ -297,6 +297,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const $=id=>document.getElementById(id);
  const status=(msg,ok=true)=>{const e=$('hubStatus');if(e){e.textContent=msg;e.style.color=ok?'#83d8c8':'#efad82'}};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const API_BASE='https://masa-geospatial-engine-disaster-engineering.vercel.app/api';
+ fetch(API_BASE+'/health').then(r=>r.ok?r.json():Promise.reject()).then(()=>status('BACKEND API ONLINE')).catch(()=>status('BACKEND DEPLOYING / OFFLINE',false));
  const today=new Date(), iso=today.toISOString().slice(0,10);
  $('hubStacEnd').value=iso; $('hubStacStart').value=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
  const map=L.map('hubMap',{preferCanvas:true}).setView([30,15],2);
@@ -372,11 +374,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   status('FETCHING LIVE FEEDS…');
   if(eventLayer)map.removeLayer(eventLayer);
   const group=L.layerGroup();
-  const sources=[
-   ['USGS earthquakes','https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson'],
-   ['GDACS alerts','https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?fromdate='+new Date(Date.now()-7*86400000).toISOString().slice(0,10)+'&todate='+iso]
-  ];
-  const results=await Promise.allSettled(sources.map(async ([name,url])=>{const res=await fetch(url);if(!res.ok)throw Error(name+' HTTP '+res.status);return {name,data:await res.json()};}));
+  const sources=[['USGS earthquakes',API_BASE+'/events?source=usgs'],['GDACS alerts',API_BASE+'/events?source=gdacs']];
+  const results=await Promise.allSettled(sources.map(async ([name,url])=>{const res=await fetch(url);if(!res.ok)throw Error(name+' HTTP '+res.status);const j=await res.json();return {name,data:j.data||j};}));
   let count=0,summary=[];
   results.forEach((r,i)=>{if(r.status!=='fulfilled'){summary.push(sources[i][0]+': unavailable (CORS/network/provider response).');return;}
    const fs=r.value.data.features||r.value.data.events||[];
@@ -392,8 +391,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   const start=$('hubStacStart').value,end=$('hubStacEnd').value,collection=$('hubStacCollection').value,limit=+$('hubStacLimit').value;
   $('hubStacResults').textContent='Searching Copernicus STAC…';
   try{
-   const body={collections:[collection],intersects:aoi.geometry,datetime:start+'/'+end,limit};
-   const res=await fetch('https://stac.dataspace.copernicus.eu/v1/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   const body={collection,geometry:aoi.geometry,start,end,limit};
+   const res=await fetch(API_BASE+'/stac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    if(!res.ok)throw Error('STAC HTTP '+res.status);
    const data=await res.json(),fs=data.features||[];
    $('hubStacResults').innerHTML=fs.length?fs.map(f=>'<div style="padding:8px 0;border-bottom:1px solid #29465b"><b>'+esc(f.id)+'</b><div class="mini">'+esc(f.properties?.datetime||'')+' · cloud '+esc(f.properties?.['eo:cloud_cover']??'n/a')+'%</div><a class="pill" target="_blank" rel="noopener" href="'+esc(f.links?.find(x=>x.rel==='self')?.href||'https://browser.stac.dataspace.copernicus.eu/')+'">Item metadata ↗</a></div>').join(''):'No matching items returned for this AOI/date/collection.';
@@ -404,9 +403,9 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   if(!aoi){$('hubPopOutput').textContent='Draw an AOI polygon first.';return;}
   $('hubPopOutput').textContent='Querying WorldPop…';
   try{
-   const res=await fetch('https://api.worldpop.org/v3/population',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({geojson:aoi,year:+$('hubPopYear').value})});
-   if(!res.ok)throw Error('WorldPop HTTP '+res.status);const d=await res.json();
-   $('hubPopOutput').innerHTML='<div class="big">'+esc(d.data?.total_population??d.total_population??d.data?.population??'Response received')+'</div><div class="sub">WorldPop API response · year '+esc($('hubPopYear').value)+' · '+esc(d.status||'status not supplied')+'<br>Inspect the provider response and metadata before using the estimate in a formal exposure assessment.</div>';
+   const res=await fetch(API_BASE+'/population',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({geometry:aoi.geometry,year:+$('hubPopYear').value})});
+   if(!res.ok)throw Error('WorldPop HTTP '+res.status);const d=await res.json(),payload=d.response||d;
+   $('hubPopOutput').innerHTML='<div class="big">'+esc(payload.data?.total_population??payload.total_population??payload.data?.population??payload.taskid??'Response received')+'</div><div class="sub">WorldPop API response · year '+esc($('hubPopYear').value)+' · '+esc(payload.status||'status not supplied')+'<br><code>'+esc(JSON.stringify(payload).slice(0,700))+'</code><br>Inspect provider metadata before formal exposure assessment.</div>';
    status('WORLDPOP RESPONSE RECEIVED');
   }catch(err){$('hubPopOutput').textContent='WorldPop request failed: '+err.message+'. Verify endpoint availability, response schema and browser CORS policy.';status('WORLDPOP UNAVAILABLE',false);}
  };
@@ -415,7 +414,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   $('hubOsmOutput').textContent='Querying Overpass…';
   const q='[out:json][timeout:25];(node["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+');way["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+');relation["'+k+'"="'+v+'"]('+s+','+w+','+n+','+e+'););out center tags '+lim+';';
   try{
-   const res=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+   const res=await fetch(API_BASE+'/overpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({featureClass:$('hubOsmType').value.split('=')[1]==='fire_station'?'fire_station':$('hubOsmType').value.split('=')[1]==='hospital'?'hospital':$('hubOsmType').value.split('=')[1]==='school'?'school':$('hubOsmType').value.split('=')[1]==='police'?'police':$('hubOsmType').value.split('=')[1]==='shelter'?'shelter':$('hubOsmType').value.split('=')[1]==='substation'?'substation':'river',bbox:[w,s,e,n],limit:lim})});
    if(!res.ok)throw Error('Overpass HTTP '+res.status);const d=await res.json();if(osmLayer)map.removeLayer(osmLayer);osmLayer=L.layerGroup();
    d.elements.slice(0,lim).forEach(el=>{const lat=el.lat??el.center?.lat,lon=el.lon??el.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))return;osmLayer.addLayer(L.circleMarker([lat,lon],{radius:4,color:'#7ac5e4',fillOpacity:.8}).bindPopup(esc(el.tags?.name||k+'='+v)));});
    osmLayer.addTo(map);$('hubOsmOutput').innerHTML='<div class="big">'+d.elements.length+'</div><div class="sub">OSM elements returned in current extent. Display capped at '+lim+'. Validate critical assets independently.</div>';status('OSM: '+d.elements.length+' FEATURES');
