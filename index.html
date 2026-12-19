@@ -1,239 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2d">
-  <meta name="description" content="M.A.S.A. — Research in multi-hazard risk assessment, disaster risk reduction, resilience engineering, and computational risk modelling.">
-  <meta property="og:title" content="M.A.S.A. | Multi-Hazard Risk & Resilience Engineering">
-  <meta property="og:description" content="Research portfolio and computational knowledge platform for multi-hazard risk and resilience engineering.">
-  <meta property="og:type" content="website">
-  <title>M.A.S.A. | Multi-Hazard Risk &amp; Resilience Engineering</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b1422;
-      --surface: #111f32;
-      --surface-2: #162840;
-      --line: #263c55;
-      --text: #e8f0f8;
-      --muted: #a9bacb;
-      --blue: #70b7ff;
-      --teal: #55d6c2;
-      --gold: #e7bd72;
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.75 Inter, "Segoe UI", Tahoma, sans-serif;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { color: var(--teal); }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
-      background: rgba(11,20,34,.88); border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      max-width: var(--max); margin: auto; min-height: 68px; padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .brand { color: var(--text); font-weight: 800; letter-spacing: .16em; font-size: 1.05rem; }
-    .brand span { color: var(--teal); }
-    .navlinks { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
-    .navlinks a { color: var(--muted); font-size: .88rem; }
-    .navlinks a:hover { color: var(--text); }
-    .lang {
-      border: 1px solid var(--line); background: var(--surface); color: var(--text);
-      border-radius: 8px; padding: 7px 11px; cursor: pointer; font: inherit; font-size: .82rem;
-    }
-    .wrap { max-width: var(--max); margin: auto; padding: 0 24px; }
-    .hero {
-      padding: 92px 0 76px; position: relative; overflow: hidden;
-      background: radial-gradient(ellipse at 82% 15%, rgba(52,126,180,.20), transparent 38%),
-                  radial-gradient(ellipse at 8% 85%, rgba(48,170,155,.12), transparent 34%);
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0 12px; }
-    h1 .dot { color: var(--teal); }
-    .hero h2 { color: #c4d6e8; font-size: clamp(1.05rem, 2.4vw, 1.5rem); font-weight: 500; margin: 0 0 20px; }
-    .lead { max-width: 780px; color: var(--muted); font-size: 1.08rem; }
-    .lead-fa { max-width: 780px; color: #c3d2df; direction: rtl; text-align: left; font-size: 1rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; padding: 11px 17px;
-      border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
-      color: var(--text); font-weight: 650; font-size: .9rem;
-    }
-    .btn.primary { background: #176b83; border-color: #238da0; color: white; }
-    .btn:hover { transform: translateY(-1px); border-color: var(--teal); color: white; }
-    .section { padding: 68px 0; border-bottom: 1px solid rgba(38,60,85,.72); }
-    .section-head { margin-bottom: 28px; }
-    .kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 750; }
-    h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 7px 0 8px; letter-spacing: -.03em; }
-    .section-intro { color: var(--muted); max-width: 790px; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
-    .card {
-      grid-column: span 4; background: linear-gradient(155deg, var(--surface), #0f1b2b);
-      border: 1px solid var(--line); border-radius: 13px; padding: 22px;
-    }
-    .card.wide { grid-column: span 6; }
-    .card.full { grid-column: span 12; }
-    .card h3 { margin: 0 0 9px; font-size: 1.06rem; color: var(--text); }
-    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
-    .taglist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .tag { border: 1px solid #31516a; color: #b8d7e8; background: #14283b; padding: 4px 9px; border-radius: 99px; font-size: .75rem; }
-    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 24px; }
-    .step { padding: 17px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-    .step b { display: block; color: var(--teal); font-size: .78rem; margin-bottom: 7px; }
-    .step span { font-size: .88rem; color: var(--text); }
-    .project { border-left: 3px solid var(--teal); padding: 5px 0 5px 20px; }
-    .project h3 { margin: 0 0 8px; }
-    .project p { color: var(--muted); margin: 0 0 12px; }
-    .profileline { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--muted); font-size: .9rem; }
-    .profileline strong { color: var(--text); }
-    .note { border: 1px solid #5b4b2d; background: rgba(117,87,35,.12); border-radius: 10px; padding: 16px 18px; color: #e5d4ad; font-size: .9rem; }
-    .fa { direction: rtl; text-align: right; font-family: Tahoma, "Segoe UI", sans-serif; }
-    .fa-block { direction: rtl; text-align: right; color: var(--muted); }
-    footer { padding: 28px 0 38px; color: #8194a8; font-size: .82rem; }
-    footer .footrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    [data-lang="fa"] { display: none; }
-    body.persian [data-lang="en"] { display: none; }
-    body.persian [data-lang="fa"] { display: initial; }
-    @media (max-width: 800px) {
-      .card { grid-column: span 6; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .nav { align-items: flex-start; padding-top: 14px; padding-bottom: 14px; }
-      .navlinks { gap: 10px 14px; justify-content: flex-end; }
-    }
-    @media (max-width: 560px) {
-      .wrap { padding: 0 17px; }
-      .nav { padding-left: 17px; padding-right: 17px; flex-direction: column; }
-      .navlinks { justify-content: flex-start; }
-      .hero { padding: 64px 0 54px; }
-      .card, .card.wide { grid-column: span 12; }
-      .steps { grid-template-columns: 1fr; }
-      .section { padding: 48px 0; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="M.A.S.A. Research & Engineering Workspace — multi-hazard risk, geospatial intelligence, resilience engineering and computational decision support.">
+<meta property="og:title" content="M.A.S.A. | Research & Engineering Workspace">
+<meta property="og:description" content="A multi-hazard research and engineering workspace for risk science, GIS, modelling and resilient development.">
+<title>M.A.S.A. | Research & Engineering Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Manrope,Inter,system-ui,sans-serif;color:#e8eef7;background:#08121f;font-synthesis:none;--bg:#071321;--panel:#0b1b2b;--panel2:#11283a;--line:#29475d;--text:#e8f0f6;--muted:#9eb2c2;--cyan:#56b8d2;--teal:#4fc5bd;--green:#63c69a;--gold:#e6b45e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 70% -15%,#1b3c52,transparent 42%),#08121f;color:var(--text)}a{color:inherit}button{font:inherit;cursor:pointer}
+.mp-shell{min-height:100vh;background:radial-gradient(ellipse at 88% 2%,#24546a35,transparent 32%),linear-gradient(180deg,#071321 0%,#091827 100%)}
+.mp-header{height:76px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(7,19,33,.96);border-bottom:1px solid #20384b;backdrop-filter:blur(16px)}
+.mp-brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}.mp-brand>i{width:38px;height:38px;border:1px solid var(--teal);border-radius:10px;display:grid;place-items:center;color:var(--teal);font-style:normal;font-weight:800}.mp-brand span{display:grid;gap:3px}.mp-brand b{font-size:18px;letter-spacing:.14em}.mp-brand small{font:9px 'DM Mono',monospace;letter-spacing:.13em;color:#90a4b5}
+.mp-head-right{display:flex;gap:14px;align-items:center;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:var(--green)}.mp-head-right button{background:#102438;border:1px solid #31516a;color:#e8f0f6;border-radius:7px;padding:8px 12px}
+.mp-layout{display:grid;grid-template-columns:246px minmax(0,1fr);max-width:1800px;margin:auto}.mp-sidebar{position:sticky;top:76px;height:calc(100vh - 76px);padding:24px 13px;border-right:1px solid #20384b;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.mp-side-label{padding:0 12px 12px;font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#71899c}.mp-sidebar>a{display:flex;align-items:center;gap:11px;text-decoration:none;color:#a8bac8;padding:10px 11px;border:1px solid transparent;border-radius:8px;font-size:12px;transition:.18s}.mp-sidebar>a:hover{background:#102438;border-color:#29475d;color:#fff}.mp-sidebar>a.active{background:#0a66c2;border-color:#5ba6e4;color:#fff;box-shadow:0 6px 18px #021d3b35}.mp-sidebar>a span{font:9px 'DM Mono',monospace;color:#56b8d2;font-variant-numeric:tabular-nums}.mp-sidebar>a.active span{color:#d8edff}.mp-sidebar>a b{margin-left:auto;color:#63c69a;font-size:9px}.mp-side-foot{margin-top:auto;padding:15px 11px;border-top:1px solid #20384b;color:#71899c;font:8px/2 'DM Mono',monospace;letter-spacing:.1em}
+.mp-main{min-width:0;padding:30px clamp(18px,3.5vw,58px) 20px}.mp-intro{padding:20px 0 25px;border-bottom:1px solid #20384b}.mp-eyebrow,.mp-kicker{font:9px 'DM Mono',monospace;letter-spacing:.17em;color:var(--cyan);font-weight:700}.mp-intro h1{font-size:clamp(28px,3.7vw,44px);line-height:1.12;max-width:900px;margin:13px 0;color:#f2f7fa;letter-spacing:-.04em}.mp-intro p{max-width:780px;color:#9eb2c2;line-height:1.75;font-size:13px;margin:0}.mp-page-content{padding:26px 0 48px}
+.mp-home-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:22px;align-items:center;padding:clamp(24px,3.5vw,46px);border:1px solid #35566d;border-radius:17px;background:linear-gradient(118deg,#112a40 0%,#0d2135 48%,#102b3c 100%);overflow:hidden;box-shadow:0 22px 65px #0003}.mp-home-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#b9d6e008 1px,transparent 1px),linear-gradient(90deg,#b9d6e008 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,#000,transparent 88%)}
+.mp-home-hero>div:first-child{position:relative;z-index:2}.mp-home-hero h2{font-size:clamp(27px,3.2vw,43px);line-height:1.16;letter-spacing:-.04em;max-width:740px;margin:17px 0 14px}.mp-home-hero p{font-size:13px;line-height:1.8;color:#a8bac8;max-width:700px}.mp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.mp-actions a{display:inline-flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #42657a;border-radius:7px;background:#102a3c;color:#d9e8ef;text-decoration:none;font-size:11px;font-weight:700}.mp-actions a:first-child{background:#75d7c6;color:#08212a;border-color:#8ce8d7}.mp-actions a:hover{transform:translateY(-2px)}
+.mp-home-orbit{height:270px;position:relative;display:grid;place-items:center;isolation:isolate}.mp-orbit-core{width:155px;height:155px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#67c9bd66,#1a687b55 25%,#0b263e 65%,#071523 80%);border:1px solid #76cfc45c;box-shadow:inset -18px -18px 38px #020d1a,0 0 55px #40b9b329;color:#a8f0e2;font:18px 'DM Mono',monospace}.mp-home-orbit:before,.mp-home-orbit:after{content:"";position:absolute;width:245px;height:115px;border:1px solid #74d8ca45;border-radius:50%;transform:rotate(-28deg);z-index:-1}.mp-home-orbit:after{width:280px;height:160px;transform:rotate(48deg);border-color:#d5a96e38}.mp-home-orbit>span{position:absolute;font:8px 'DM Mono',monospace;letter-spacing:.14em;color:#a6c5d0;background:#0a1c2bdc;border:1px solid #315367;padding:7px 9px;border-radius:4px}.mp-home-orbit>span:nth-of-type(1){top:4%;left:40%}.mp-home-orbit>span:nth-of-type(2){left:0;top:47%}.mp-home-orbit>span:nth-of-type(3){right:0;top:42%}.mp-home-orbit>span:nth-of-type(4){bottom:4%;left:35%}
+.mp-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:15px 0 30px}.mp-stat-grid>div{background:linear-gradient(145deg,#11283a,#0d1d2d);border:1px solid #2a475c;border-radius:10px;padding:17px}.mp-stat-grid b{display:block;color:#8ad9cf;font:26px 'DM Mono',monospace}.mp-stat-grid span{color:#90a4b5;font-size:10px}
+.mp-section-title{font-size:19px;margin:30px 0 14px;letter-spacing:-.02em}.mp-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mp-card-grid>a{text-decoration:none;color:inherit}.mp-module{height:100%;min-height:150px;background:linear-gradient(145deg,#122b3e,#0b1b2b);border:1px solid #29475d;border-radius:11px;padding:17px;transition:.18s}.mp-module:hover{border-color:#62c8c0;transform:translateY(-3px)}.mp-module small{color:#56b8d2;font:8px 'DM Mono',monospace;letter-spacing:.12em}.mp-module h3{margin:9px 0;font-size:14px;color:#e8f0f6}.mp-module p{font-size:11px;line-height:1.7;color:#9eb2c2;margin:0 0 12px}.mp-module strong{font:9px 'DM Mono',monospace;color:#63c69a}
+.mp-home-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.mp-home-quick a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:15px;background:#0d2031;border:1px solid #2b4a60;border-radius:9px}.mp-home-quick a>b{font:12px 'DM Mono',monospace;color:#79d3c7}.mp-home-quick strong,.mp-home-quick small{display:block}.mp-home-quick strong{font-size:11px}.mp-home-quick small{font-size:9px;color:#91a8ba;margin-top:4px}.mp-home-quick i{margin-left:auto;color:#63c69a;font-style:normal}
+.mp-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mp-panel{background:linear-gradient(135deg,#102438,#0b1b2b);border:1px solid #29475d;border-radius:12px;padding:19px}.mp-panel h3{font-size:13px;margin:0 0 8px}.mp-panel p,.mp-panel li{color:#9eb2c2;font-size:11px;line-height:1.75}.mp-panel ul{padding-left:18px;margin:8px 0}.mp-chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.mp-chip{font:8px 'DM Mono',monospace;color:#b8e4dc;border:1px solid #315d64;background:#12313a;padding:6px 8px;border-radius:30px}
+.mp-section{scroll-margin-top:94px;padding:26px 0;border-bottom:1px solid #20384b}.mp-section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.mp-section-head small{font:8px 'DM Mono',monospace;color:#56b8d2;letter-spacing:.15em}.mp-section-head h2{font-size:22px;margin:6px 0 0;letter-spacing:-.03em}.mp-section-head p{max-width:620px;color:#9eb2c2;font-size:11px;line-height:1.7;margin:5px 0 0}
+.mp-link{color:#8adbd1;text-decoration:none;font-size:10px}.mp-link:hover{text-decoration:underline}.mp-table{width:100%;border-collapse:collapse;font-size:10px}.mp-table th,.mp-table td{text-align:left;padding:10px;border-bottom:1px solid #294356}.mp-table th{color:#81d1c8;font:8px 'DM Mono',monospace;letter-spacing:.1em}.mp-table td{color:#b4c5d0}.mp-table tr:hover td{background:#102438}
+.mp-note{margin-top:17px;padding:13px 16px;background:#1a2935;border-left:3px solid var(--gold);border-radius:6px;color:#c0cbd3;font-size:10px;line-height:1.7}
+.mp-footer{border-top:1px solid #20384b;padding:18px 0;color:#8298a9;font:8px 'DM Mono',monospace;letter-spacing:.1em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mp-footer b{color:#63c69a}
+@media(max-width:1050px){.mp-layout{grid-template-columns:205px minmax(0,1fr)}.mp-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-home-hero{grid-template-columns:minmax(0,1fr) 250px}}
+@media(max-width:760px){.mp-header{height:auto;min-height:68px;padding:10px 14px}.mp-brand small{font-size:7px}.mp-head-right>span{display:none}.mp-layout{display:block}.mp-sidebar{position:sticky;top:68px;z-index:40;height:auto;display:flex;flex-direction:row;overflow-x:auto;white-space:nowrap;padding:8px;background:#091827;border-right:0;border-bottom:1px solid #20384b}.mp-side-label,.mp-side-foot{display:none}.mp-sidebar>a{flex:0 0 auto;padding:9px 11px;font-size:10px}.mp-sidebar>a b{display:none}.mp-main{padding:18px 14px}.mp-intro{padding:12px 0 20px}.mp-page-content{padding-top:18px}.mp-home-hero{grid-template-columns:1fr;padding:23px 18px}.mp-home-orbit{height:210px;transform:scale(.82)}.mp-stat-grid{grid-template-columns:repeat(2,1fr)}.mp-card-grid,.mp-home-quick,.mp-panel-grid{grid-template-columns:1fr}.mp-section-head{align-items:start;flex-direction:column}.mp-footer{font-size:7px}}
+@media(max-width:430px){.mp-home-hero h2{font-size:26px}.mp-home-orbit{transform:scale(.72);margin:-12px 0}.mp-stat-grid{gap:7px}.mp-stat-grid>div{padding:12px}.mp-stat-grid b{font-size:21px}.mp-card-grid{grid-template-columns:1fr}}
+a:focus-visible,button:focus-visible{outline:2px solid #78d7cd;outline-offset:3px}::selection{background:#3b8991;color:#fff}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home">M<span>.</span>A<span>.</span>S<span>.</span>A<span>.</span></a>
-      <div class="navlinks">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#methods">Methods</a>
-        <a href="#projects">Projects</a><a href="#profile">Profile</a>
-        <button class="lang" id="langToggle" type="button" aria-label="Switch language">فارسی</button>
-      </div>
-    </nav>
-  </div>
+<div class="mp-shell">
+<header class="mp-header">
+<a class="mp-brand" href="#overview"><i>M</i><span><b>M.A.S.A.</b><small>RESEARCH & ENGINEERING WORKSPACE</small></span></a>
+<div class="mp-head-right"><span>● RESEARCH ENVIRONMENT</span><button id="langToggle" type="button">فارسی</button></div>
+</header>
+<div class="mp-layout">
+<aside class="mp-sidebar" aria-label="Workspace navigation">
+<div class="mp-side-label">WORKSPACE MODULES</div>
+<a href="#overview" class="active"><span>00</span>Overview<b>●</b></a>
+<a href="#geospatial"><span>01</span>GIS & Maps</a>
+<a href="#data"><span>02</span>Data Observatory</a>
+<a href="#risk"><span>03</span>Risk Analytics</a>
+<a href="#engineering"><span>04</span>Engineering</a>
+<a href="#foresight"><span>05</span>Foresight</a>
+<a href="#ai"><span>06</span>AI Research</a>
+<a href="#hazards"><span>07</span>Hazard Systems</a>
+<a href="#cascades"><span>08</span>Cascading Risk</a>
+<a href="#probabilistic"><span>09</span>Probabilistic Lab</a>
+<a href="#monitoring"><span>10</span>Monitoring & EWS</a>
+<a href="#projects"><span>11</span>Project Studio</a>
+<a href="#literature"><span>12</span>Research Library</a>
+<a href="#references"><span>13</span>Scientific Library</a>
+<a href="#decision"><span>14</span>Decision Support</a>
+<a href="#resilience"><span>15</span>Resilience Lab</a>
+<a href="#social"><span>16</span>Social Risk</a>
+<div class="mp-side-foot">M.A.S.A. / 2026<br>PRE-ALPHA RESEARCH BUILD<br>OPEN SCIENCE · EVIDENCE-LED</div>
+</aside>
+<main class="mp-main">
+<div class="mp-intro" id="overview"><div class="mp-eyebrow">M.A.S.A. / RESEARCH & ENGINEERING PLATFORM</div><h1>Multi-hazard intelligence for resilient development</h1><p>A research and engineering environment connecting Earth observation, geospatial data, risk science and computational methods.</p></div>
+<div class="mp-page-content">
+<section class="mp-home-hero">
+<div><span class="mp-kicker">M.A.S.A. · ENGINEERING & RESEARCH WORKSPACE</span><h2>Engineering calculations, AI research and multi-hazard intelligence — in one workspace.</h2><p>Access practical engineering tools, geospatial evidence, scientific literature and AI-assisted workflows from the home dashboard.</p><div class="mp-actions"><a href="#engineering">Engineering workspace ↗</a><a href="#geospatial">Open GIS & maps ↗</a><a href="#risk">Risk analytics ↗</a></div></div>
+<div class="mp-home-orbit"><div class="mp-orbit-core">M.A.S.A.</div><span>DATA</span><span>MODELS</span><span>AI</span><span>DECISIONS</span></div>
+</section>
+<div class="mp-stat-grid"><div><b>22+</b><span>Hazard & exposure themes</span></div><div><b>18</b><span>Authoritative data gateways</span></div><div><b>03</b><span>Observation & map layers</span></div><div><b>17</b><span>Workspace modules</span></div></div>
+<div class="mp-home-quick"><a href="#engineering"><b>01</b><span><strong>Engineering calculators</strong><small>Hydraulics · coating · structural methods</small></span><i>↗</i></a><a href="#ai"><b>02</b><span><strong>AI research gateway</strong><small>Literature · technical reasoning · coding</small></span><i>↗</i></a><a href="#geospatial"><b>03</b><span><strong>GIS & risk intelligence</strong><small>Maps · hazards · exposure · analysis</small></span><i>↗</i></a></div>
+<h2 class="mp-section-title">Explore the platform</h2>
+<div class="mp-card-grid">
+<a href="#geospatial"><article class="mp-module"><small>GEOSPATIAL</small><h3>GIS & Maps</h3><p>Study areas, geospatial layers, remote sensing and hazard footprints.</p><strong>Open module ↗</strong></article></a>
+<a href="#data"><article class="mp-module"><small>DATA</small><h3>Data Observatory</h3><p>Authoritative global gateways for hazard, exposure, climate and terrain data.</p><strong>Open module ↗</strong></article></a>
+<a href="#risk"><article class="mp-module"><small>RISK SCIENCE</small><h3>Risk Analytics</h3><p>Scenario-based screening, uncertainty-aware risk and expected impact.</p><strong>Open module ↗</strong></article></a>
+<a href="#engineering"><article class="mp-module"><small>ENGINEERING</small><h3>Engineering</h3><p>Hydraulics, coating, structural reliability and engineering calculations.</p><strong>Open module ↗</strong></article></a>
+<a href="#foresight"><article class="mp-module"><small>FORESIGHT</small><h3>Foresight</h3><p>Future scenarios, adaptation pathways and risk-sensitive planning.</p><strong>Open module ↗</strong></article></a>
+<a href="#ai"><article class="mp-module"><small>AI RESEARCH</small><h3>AI Research</h3><p>AI-assisted research synthesis, technical reasoning and reproducible workflows.</p><strong>Open module ↗</strong></article></a>
+</div>
+<div class="mp-note">Research prototype · Pre-alpha. Calculator outputs and screening concepts require validation before operational or engineering use. External data gateways are links to source providers, not a claim that every feed is connected in this static GitHub Pages edition.</div>
 
-  <main>
-    <header class="hero" id="home">
-      <div class="wrap">
-        <div class="eyebrow">Research Portfolio · Computational Risk Science</div>
-        <h1>M.A.S.A<span class="dot">.</span></h1>
-        <h2>Multi-Hazard Risk &amp; Resilience Engineering</h2>
-        <p class="lead" data-lang="en">An independent research and engineering initiative advancing evidence-based approaches to multi-hazard risk assessment, disaster risk reduction, and resilient development through spatial analysis, probabilistic modelling, and computational decision support.</p>
-        <p class="lead lead-fa fa" data-lang="fa">یک ابتکار مستقل پژوهشی و مهندسی برای توسعه رویکردهای مبتنی بر شواهد در ارزیابی ریسک چندمخاطره‌ای، کاهش خطر بلایا و توسعه تاب‌آور؛ با تکیه بر تحلیل مکانی، مدل‌سازی احتمالاتی و پشتیبانی محاسباتی تصمیم.</p>
-        <div class="actions">
-          <a class="btn primary" href="#research">Explore Research</a>
-          <a class="btn" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-          <a class="btn" href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io" target="_blank" rel="noopener noreferrer">Website Repository ↗</a>
-        </div>
-      </div>
-    </header>
+<section class="mp-section" id="geospatial"><div class="mp-section-head"><div><small>01 / GEOSPATIAL INTELLIGENCE</small><h2>GIS & Maps</h2><p>Geospatial workbench concept for study areas, satellite evidence, hazard footprints and spatial analysis.</p></div><a class="mp-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap ↗</a></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Map & imagery services</h3><p>Connect MapLibre-compatible basemaps, Sentinel imagery, NASA GIBS layers and open geospatial services. The GitHub Pages edition presents verified source gateways and workflow references.</p><div class="mp-chip-row"><span class="mp-chip">MapLibre GL JS</span><span class="mp-chip">NASA GIBS</span><span class="mp-chip">Sentinel</span><span class="mp-chip">GeoJSON</span></div></article><article class="mp-panel"><h3>Spatial workflow</h3><ul><li>Define area of interest and coordinate reference system.</li><li>Overlay hazard, exposure, terrain and infrastructure data.</li><li>Document resolution, vintage, provenance and uncertainty.</li><li>Export reproducible maps and spatial summaries.</li></ul></article></div></section>
 
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">01 / About</div><h2>Research mission</h2></div>
-        <p class="section-intro" data-lang="en">M.A.S.A. focuses on the interactions among natural, climate-related, and cascading hazards, and on how risk information can inform decisions across cities, regions, and critical infrastructure systems. The central objective is to connect hazard and exposure data, vulnerability analysis, uncertainty quantification, and resilience-oriented planning in transparent, reproducible workflows.</p>
-        <p class="section-intro fa-block" data-lang="fa">تمرکز M.A.S.A. بر برهم‌کنش مخاطرات طبیعی، اقلیمی و آبشاری و نقش اطلاعات ریسک در تصمیم‌گیری برای شهرها، مناطق و زیرساخت‌های حیاتی است. هدف محوری، پیوند داده‌های مخاطره و مواجهه، تحلیل آسیب‌پذیری، کمی‌سازی عدم‌قطعیت و برنامه‌ریزی تاب‌آور در گردش‌کارهایی شفاف و بازتولیدپذیر است.</p>
-      </div>
-    </section>
+<section class="mp-section" id="data"><div class="mp-section-head"><div><small>02 / OPEN DATA</small><h2>Data Observatory</h2><p>Curated gateways to open, authoritative environmental and exposure datasets.</p></div></div><div class="mp-card-grid">
+<a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener"><article class="mp-module"><small>EARTH OBSERVATION</small><h3>Copernicus Data Space</h3><p>Sentinel imagery, STAC catalogues, OData and openEO.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://emergency.copernicus.eu/" target="_blank" rel="noopener"><article class="mp-module"><small>EMERGENCY MAPPING</small><h3>Copernicus EMS</h3><p>Flood, wildfire, drought and rapid mapping products.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener"><article class="mp-module"><small>SEISMIC DATA</small><h3>USGS Earthquake Hazards</h3><p>ComCat event catalogue, seismic observations and hazard science.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener"><article class="mp-module"><small>EARTH SCIENCE</small><h3>NASA Earthdata</h3><p>Satellite imagery, climate, land and atmospheric observations.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://www.worldpop.org/" target="_blank" rel="noopener"><article class="mp-module"><small>POPULATION</small><h3>WorldPop</h3><p>Gridded population counts and demographic exposure datasets.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://human-settlement.emergency.copernicus.eu/" target="_blank" rel="noopener"><article class="mp-module"><small>SETTLEMENT EXPOSURE</small><h3>Global Human Settlement Layer</h3><p>Built-up area, population and settlement indicators.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://opentopography.org/" target="_blank" rel="noopener"><article class="mp-module"><small>TERRAIN</small><h3>OpenTopography</h3><p>Elevation models, lidar and terrain data services.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://www.gdacs.org/" target="_blank" rel="noopener"><article class="mp-module"><small>GLOBAL ALERTS</small><h3>GDACS</h3><p>Global disaster alerts and event information.</p><strong>Official portal ↗</strong></article></a>
+<a href="https://openalex.org/" target="_blank" rel="noopener"><article class="mp-module"><small>RESEARCH METADATA</small><h3>OpenAlex</h3><p>Open scholarly metadata and literature discovery.</p><strong>Official portal ↗</strong></article></a>
+</div></section>
 
-    <section class="section" id="research">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">02 / Research agenda</div><h2>Research domains</h2><p class="section-intro">An integrated agenda spanning hazard processes, risk analytics, infrastructure, and decision-making.</p></div>
-        <div class="grid">
-          <article class="card"><h3>Multi-Hazard Risk Assessment</h3><p>Spatial and probabilistic characterization of interacting natural and climate-related hazards, exposure, vulnerability, and risk.</p><div class="taglist"><span class="tag">Multi-hazard</span><span class="tag">GIS</span><span class="tag">Uncertainty</span></div></article>
-          <article class="card"><h3>Cascading &amp; Compound Events</h3><p>Analysis of dependencies, triggering relationships, and domino effects across hazard events and interconnected systems.</p><div class="taglist"><span class="tag">Cascading risk</span><span class="tag">Dependencies</span></div></article>
-          <article class="card"><h3>Resilience Engineering</h3><p>Assessment of system performance, robustness, recovery, and adaptation for urban and critical infrastructure systems.</p><div class="taglist"><span class="tag">Resilience</span><span class="tag">Infrastructure</span></div></article>
-          <article class="card"><h3>Disaster Risk Reduction</h3><p>Evidence-informed prevention, mitigation, preparedness, and risk-sensitive development planning.</p><div class="taglist"><span class="tag">DRR</span><span class="tag">Sendai Framework</span></div></article>
-          <article class="card"><h3>Physics-Informed &amp; Data-Driven Modelling</h3><p>Exploration of physics-informed learning, data assimilation, sensor observations, and statistical learning for dynamic risk analysis.</p><div class="taglist"><span class="tag">PINNs</span><span class="tag">Data fusion</span><span class="tag">ML</span></div></article>
-          <article class="card"><h3>Decision Support &amp; Optimization</h3><p>Multi-criteria and optimization methods to support urban development, infrastructure investment, and risk-informed policy.</p><div class="taglist"><span class="tag">MCDA</span><span class="tag">Optimization</span><span class="tag">DSS</span></div></article>
-        </div>
-      </div>
-    </section>
+<section class="mp-section" id="risk"><div class="mp-section-head"><div><small>03 / RISK SCIENCE</small><h2>Multi-hazard Risk Analytics</h2><p>Risk assessment architecture combining hazard, exposure, vulnerability and uncertainty.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Risk formulation</h3><p>Risk analysis should make the hazard scenario, exposure inventory, vulnerability model, temporal and spatial probability, and uncertainty explicit. Avoid treating compound or cascading events as independent without evidence.</p><div class="mp-chip-row"><span class="mp-chip">Hazard</span><span class="mp-chip">Exposure</span><span class="mp-chip">Vulnerability</span><span class="mp-chip">Capacity</span><span class="mp-chip">Uncertainty</span></div></article><article class="mp-panel"><h3>Analytical outputs</h3><ul><li>Scenario-based risk and expected annual impact.</li><li>Spatial screening and hotspot identification.</li><li>Uncertainty and sensitivity summaries.</li><li>Risk-informed development and investment options.</li></ul></article></div></section>
 
-    <section class="section" id="methods">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">03 / Methods &amp; workflow</div><h2>From observations to decisions</h2><p class="section-intro">A proposed analytical architecture. Specific methods are selected and validated according to the hazard process, data availability, and decision context.</p></div>
-        <div class="steps">
-          <div class="step"><b>01 · OBSERVE</b><span>Monitoring, remote sensing, inventories, and historical event data</span></div>
-          <div class="step"><b>02 · CHARACTERIZE</b><span>Hazard, exposure, vulnerability, and system dependencies</span></div>
-          <div class="step"><b>03 · MODEL</b><span>Physical simulation, probabilistic analysis, and statistical learning</span></div>
-          <div class="step"><b>04 · EVALUATE</b><span>Uncertainty, scenarios, sensitivity, and resilience metrics</span></div>
-          <div class="step"><b>05 · INFORM</b><span>Risk maps, decision-support tools, and planning options</span></div>
-        </div>
-        <div class="grid" style="margin-top:18px">
-          <article class="card wide"><h3>Computational methods</h3><p>Hydrodynamic and hazard simulation; Bayesian and probabilistic approaches; spatial statistics; machine learning; physics-informed neural networks; data assimilation; and multi-criteria decision analysis.</p></article>
-          <article class="card wide"><h3>Validation principles</h3><p>Historical-event hindcasting, comparison with observations, sensitivity and uncertainty analysis, transparent assumptions, and expert-based evaluation.</p></article>
-        </div>
-      </div>
-    </section>
+<section class="mp-section" id="engineering"><div class="mp-section-head"><div><small>04 / ENGINEERING METHODS</small><h2>Engineering Calculations</h2><p>Transparent preliminary calculations with equations, units and explicit assumptions.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Hydrostatic pressure</h3><p>p = ρgh. Gauge pressure at depth depends on fluid density, gravitational acceleration and depth. Confirm units and boundary conditions.</p><div class="mp-chip-row"><span class="mp-chip">Hydraulics</span><span class="mp-chip">Fluid mechanics</span></div></article><article class="mp-panel"><h3>Manning open-channel flow</h3><p>Q = (1/n) A R<sup>2/3</sup> S<sup>1/2</sup>. Requires cross-sectional geometry, hydraulic radius, roughness coefficient and energy slope.</p><div class="mp-chip-row"><span class="mp-chip">HEC-RAS</span><span class="mp-chip">Open channel</span></div></article><article class="mp-panel"><h3>Protective coating</h3><p>Wet-film volume estimate: V = Area × DFT / Volume Solids. Add practical losses separately and verify manufacturer data and applicable inspection standards.</p><div class="mp-chip-row"><span class="mp-chip">DFT</span><span class="mp-chip">SSPC-PA 2</span><span class="mp-chip">ISO 19840</span></div></article><article class="mp-panel"><h3>Structural reliability</h3><p>Reliability assessment links limit-state functions, random variables, load and resistance models, fragility and uncertainty quantification.</p><div class="mp-chip-row"><span class="mp-chip">Fragility</span><span class="mp-chip">Reliability</span></div></article></div></section>
 
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">04 / Selected research work</div><h2>Projects &amp; academic work</h2></div>
-        <div class="project">
-          <h3>Flood Risk and Structural-Standard Assessment — Poldokhtar, Iran</h3>
-          <p>Master’s research concerning flood-resilient structural standards in the context of the 2019 (1398) flood events. The reported analytical workflow combined HEC-RAS hydraulic modelling with PROMETHEE and ELECTRE multi-criteria methods.</p>
-          <div class="taglist"><span class="tag">HEC-RAS</span><span class="tag">PROMETHEE</span><span class="tag">ELECTRE</span><span class="tag">Flood risk</span></div>
-        </div>
-        <div class="note" style="margin-top:24px">This portfolio distinguishes completed academic work from research directions currently under development. No journal publications or conference papers are listed here unless bibliographic details are verified and supplied.</div>
-      </div>
-    </section>
+<section class="mp-section" id="foresight"><div class="mp-section-head"><div><small>05 / FUTURES & ADAPTATION</small><h2>Foresight & Adaptation Pathways</h2><p>Explore plausible futures and decision pathways across a 5–10 year planning horizon.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Scenario development</h3><p>Combine climate, demographic, land-use, infrastructure and hazard trajectories. Distinguish scenario assumptions from forecasts and observed trends.</p></article><article class="mp-panel"><h3>Adaptive decision-making</h3><p>Identify thresholds, signposts, trigger points, no-regret actions and sequencing of risk-reduction investments.</p></article></div></section>
 
-    <section class="section" id="profile">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">05 / Academic profile</div><h2>Education &amp; professional focus</h2></div>
-        <div class="grid">
-          <article class="card wide"><h3>MSc in Natural Disasters Engineering</h3><p>University of Tehran · 2019–2022</p></article>
-          <article class="card wide"><h3>BSc in Civil Engineering</h3><p>Islamic Azad University</p></article>
-          <article class="card full"><h3>Research interests</h3><p>Disaster risk reduction · Multi-hazard risk assessment · Resilience engineering · Spatial and probabilistic modelling · Critical infrastructure · Physics-informed machine learning · Risk-informed development planning</p></article>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">Explore code &amp; research repositories ↗</a>
-        </div>
-      </div>
-    </section>
+<section class="mp-section" id="ai"><div class="mp-section-head"><div><small>06 / AI RESEARCH</small><h2>AI Research Gateway</h2><p>Research assistance should remain traceable, evidence-led and reproducible.</p></div><a class="mp-link" href="https://vercel.com/ai-gateway" target="_blank" rel="noopener">Vercel AI Gateway ↗</a></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Research copilot workflow</h3><ul><li>Literature discovery and evidence extraction.</li><li>Method comparison and critical appraisal.</li><li>Code assistance and reproducible analysis.</li><li>Drafting with source verification and citation checks.</li></ul></article><article class="mp-panel"><h3>Physics-informed learning</h3><p>Potential research directions include PINNs, data assimilation, sensor fusion and probabilistic forecasting. Model selection must follow the governing physics, data quality and validation design.</p><div class="mp-chip-row"><span class="mp-chip">PINNs</span><span class="mp-chip">Data assimilation</span><span class="mp-chip">ML</span><span class="mp-chip">Sensor fusion</span></div></article></div></section>
 
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">06 / Connect</div><h2>Research collaboration</h2><p class="section-intro">For research exchange, technical collaboration, and academic discussion, visit the GitHub profile and project repositories.</p></div>
-        <a class="btn" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener noreferrer">GitHub · m-amin-saleh-ahmadi ↗</a>
-      </div>
-    </section>
-  </main>
+<section class="mp-section" id="hazards"><div class="mp-section-head"><div><small>07 / HAZARD SYSTEMS</small><h2>Hazard Systems</h2><p>Hazard-specific process characterisation and evidence requirements.</p></div></div><div class="mp-card-grid">
+<article class="mp-module"><small>GEOPHYSICAL</small><h3>Earthquake & Tsunami</h3><p>Seismic source, ground motion, site response, tsunami generation and inundation.</p></article>
+<article class="mp-module"><small>HYDRO-METEOROLOGICAL</small><h3>Flood & Extreme Rainfall</h3><p>Rainfall-runoff, river hydraulics, flash floods, coastal flooding and drought.</p></article>
+<article class="mp-module"><small>GEOLOGICAL</small><h3>Landslide & Subsidence</h3><p>Slope stability, triggering conditions, susceptibility and ground deformation.</p></article>
+<article class="mp-module"><small>CLIMATE & ENVIRONMENT</small><h3>Heat, Wildfire & Wind</h3><p>Extreme heat, fire weather, burn severity, severe wind and compound climate hazards.</p></article>
+</div></section>
 
-  <footer>
-    <div class="wrap footrow">
-      <span>© 2026 M.A.S.A. · Multi-Hazard Risk &amp; Resilience Engineering</span>
-      <span>Research-led · Evidence-based · Reproducible</span>
-    </div>
-  </footer>
-  <script>
-    const toggle = document.getElementById('langToggle');
-    toggle.addEventListener('click', () => {
-      const isPersian = document.body.classList.toggle('persian');
-      document.documentElement.lang = isPersian ? 'fa' : 'en';
-      toggle.textContent = isPersian ? 'English' : 'فارسی';
-    });
-  </script>
-</body>
-</html>
+<section class="mp-section" id="cascades"><div class="mp-section-head"><div><small>08 / SYSTEMIC RISK</small><h2>Compound & Cascading Risk</h2><p>Represent dependencies, triggering, amplification and domino effects across interconnected systems.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Event interaction</h3><p>Compound events may arise from temporal coincidence, spatial dependence or shared drivers. Cascades propagate through physical, functional and organisational dependencies.</p></article><article class="mp-panel"><h3>Infrastructure interdependency</h3><p>Assess electricity, transport, water, communications and health services as interdependent networks, accounting for recovery and service substitution.</p></article></div></section>
+
+<section class="mp-section" id="probabilistic"><div class="mp-section-head"><div><small>09 / UNCERTAINTY QUANTIFICATION</small><h2>Probabilistic Modelling Lab</h2><p>Quantify event rates, joint extremes, dependence structures and uncertainty propagation.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Methods</h3><p>Monte Carlo simulation, Bayesian inference, extreme-value analysis, copulas where justified, reliability methods and probabilistic scenario sampling.</p></article><article class="mp-panel"><h3>Reporting</h3><p>Document priors, likelihoods, parameter uncertainty, aleatory variability, model limitations, sensitivity and validation evidence.</p></article></div></section>
+
+<section class="mp-section" id="monitoring"><div class="mp-section-head"><div><small>10 / OBSERVATIONS & EARLY WARNING</small><h2>Monitoring, Data Assimilation & EWS</h2><p>Connect observations to state estimation, forecast verification and decision thresholds.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Monitoring architecture</h3><p>Sensor networks, remote sensing, hydrometeorological observations, seismic data and infrastructure condition monitoring.</p></article><article class="mp-panel"><h3>Early-warning chain</h3><p>Detection → data quality control → state estimation → forecast → impact interpretation → communication → response. Evaluate lead time, false alarms and missed events.</p></article></div></section>
+
+<section class="mp-section" id="projects"><div class="mp-section-head"><div><small>11 / PROJECT STUDIO</small><h2>Study Design & Project Workspace</h2><p>Structure research studies with transparent assumptions and reproducible deliverables.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Study definition</h3><ul><li>Area of interest, spatial units and planning horizon.</li><li>Hazard scope, assets and exposed population.</li><li>Data inventory, provenance and quality.</li><li>Model assumptions, validation and uncertainty.</li></ul></article><article class="mp-panel"><h3>Research outputs</h3><p>Scientific framework, computational model, risk maps, decision-support prototype, technical report and reproducibility package.</p></article></div></section>
+
+<section class="mp-section" id="literature"><div class="mp-section-head"><div><small>12 / RESEARCH LIBRARY</small><h2>Multi-Hazard Research Library</h2><p>Entry points for peer-reviewed work in multi-hazard risk, vulnerability, systemic risk and resilience.</p></div></div><div class="mp-card-grid">
+<a href="https://scholar.google.com/scholar?q=Cees+van+Westen+multi-hazard+risk" target="_blank" rel="noopener"><article class="mp-module"><small>LANDSLIDE & MULTI-HAZARD</small><h3>Cees van Westen</h3><p>GIS-based hazard and risk assessment, vulnerability and multi-hazard methodologies.</p><strong>Find publications ↗</strong></article></a>
+<a href="https://scholar.google.com/scholar?q=Joel+Gill+disaster+risk" target="_blank" rel="noopener"><article class="mp-module"><small>DISASTER RISK</small><h3>Joel Gill</h3><p>Disaster risk, resilience, vulnerability and development policy.</p><strong>Find publications ↗</strong></article></a>
+<a href="https://scholar.google.com/scholar?q=Bruce+Malamud+hazard+interactions" target="_blank" rel="noopener"><article class="mp-module"><small>HAZARD INTERACTIONS</small><h3>Bruce Malamud</h3><p>Hazard interactions, cascading events and multi-hazard processes.</p><strong>Find publications ↗</strong></article></a>
+<a href="https://scholar.google.com/scholar?q=Alois+Tilloy+multi-hazard" target="_blank" rel="noopener"><article class="mp-module"><small>CASCADE & RISK</small><h3>Aloïs Tilloy</h3><p>Multi-hazard interactions, cascading effects and risk modelling.</p><strong>Find publications ↗</strong></article></a>
+<a href="https://scholar.google.com/scholar?q=Amir+AghaKouchak+hydroclimate+extremes" target="_blank" rel="noopener"><article class="mp-module"><small>HYDROCLIMATE EXTREMES</small><h3>Amir AghaKouchak</h3><p>Hydroclimate extremes, compound events, remote sensing and data-driven methods.</p><strong>Find publications ↗</strong></article></a>
+<a href="https://scholar.google.com/" target="_blank" rel="noopener"><article class="mp-module"><small>DISCOVERY</small><h3>Google Scholar</h3><p>Search scholarly publications and citation records.</p><strong>Open Scholar ↗</strong></article></a>
+</div></section>
+
+<section class="mp-section" id="references"><div class="mp-section-head"><div><small>13 / SCIENTIFIC METHODS & SOURCES</small><h2>Scientific Library & Data Standards</h2><p>Use traceable scientific sources, documented standards and explicit validation protocols.</p></div></div><div class="mp-card-grid">
+<a href="https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030" target="_blank" rel="noopener"><article class="mp-module"><small>GLOBAL FRAMEWORK</small><h3>Sendai Framework 2015–2030</h3><p>Global priorities for understanding risk, governance, investment and preparedness.</p><strong>UNDRR ↗</strong></article></a>
+<a href="https://www.ipcc.ch/" target="_blank" rel="noopener"><article class="mp-module"><small>CLIMATE SCIENCE</small><h3>IPCC Assessment Reports</h3><p>Climate science, impacts, adaptation and vulnerability assessments.</p><strong>IPCC ↗</strong></article></a>
+<a href="https://www.preventionweb.net/" target="_blank" rel="noopener"><article class="mp-module"><small>DRR KNOWLEDGE</small><h3>PreventionWeb</h3><p>Disaster risk reduction knowledge, reports, policy and practice.</p><strong>PreventionWeb ↗</strong></article></a>
+<a href="https://www.globalquakemodel.org/" target="_blank" rel="noopener"><article class="mp-module"><small>OPEN RISK SCIENCE</small><h3>Global Earthquake Model</h3><p>Open tools and data for seismic hazard and risk assessment.</p><strong>GEM ↗</strong></article></a>
+<a href="https://climada-python.readthedocs.io/" target="_blank" rel="noopener"><article class="mp-module"><small>IMPACT MODELLING</small><h3>CLIMADA</h3><p>Open-source climate risk and impact modelling framework.</p><strong>Documentation ↗</strong></article></a>
+<a href="https://www.sahanafoundation.org/" target="_blank" rel="noopener"><article class="mp-module"><small>EMERGENCY MANAGEMENT</small><h3>Sahana</h3><p>Open-source disaster management and humanitarian coordination software.</p><strong>Project ↗</strong></article></a>
+</div></section>
+
+<section class="mp-section" id="decision"><div class="mp-section-head"><div><small>14 / DECISION SCIENCE</small><h2>Decision Support & Optimization</h2><p>Multi-criteria and multi-objective methods for risk-informed planning and investment.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Multi-criteria decision analysis</h3><p>AHP consistency checks, PROMETHEE, ELECTRE and TOPSIS can structure preference-based comparisons. Criteria, weights, normalisation and sensitivity must be transparent.</p><div class="mp-chip-row"><span class="mp-chip">AHP</span><span class="mp-chip">TOPSIS</span><span class="mp-chip">PROMETHEE</span><span class="mp-chip">ELECTRE</span></div></article><article class="mp-panel"><h3>Optimization & trade-offs</h3><p>Explore Pareto-efficient portfolios, budget constraints, robustness and distributional impacts of risk-reduction investments.</p></article></div></section>
+
+<section class="mp-section" id="resilience"><div class="mp-section-head"><div><small>15 / RESILIENCE ENGINEERING</small><h2>Resilience Lab</h2><p>Assess system performance, robustness, redundancy, resourcefulness and recovery over time.</p></div></div><div class="mp-card-grid"><article class="mp-module"><small>ROBUSTNESS</small><h3>Resist disruption</h3><p>Maintain critical function under hazard loading and uncertainty.</p></article><article class="mp-module"><small>REDUNDANCY</small><h3>Alternative capacity</h3><p>Evaluate substitute routes, backup systems and reserve capacity.</p></article><article class="mp-module"><small>RESOURCEFULNESS & RAPIDITY</small><h3>Respond and recover</h3><p>Measure mobilisation, restoration trajectories and time to service recovery.</p></article></div></section>
+
+<section class="mp-section" id="social"><div class="mp-section-head"><div><small>16 / PEOPLE-CENTRED RISK</small><h2>Social Risk & Vulnerability</h2><p>Assess unequal exposure, sensitivity, coping capacity and expected impacts.</p></div></div><div class="mp-panel-grid"><article class="mp-panel"><h3>Social vulnerability</h3><p>Use context-appropriate indicators for age, health, income, housing, accessibility and service dependency. Document scale effects, data gaps and ethical limitations.</p></article><article class="mp-panel"><h3>Equity-aware decisions</h3><p>Disaggregate impacts where defensible, identify underserved groups and evaluate who benefits from risk-reduction investments.</p></article></div></section>
+
+<section class="mp-section" id="profile"><div class="mp-section-head"><div><small>ACADEMIC PROFILE</small><h2>Education & Research Background</h2><p>Academic and professional profile connected to the M.A.S.A. research workspace.</p></div><a class="mp-link" href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener">GitHub profile ↗</a></div><div class="mp-panel-grid"><article class="mp-panel"><h3>MSc in Natural Disasters Engineering</h3><p>University of Tehran · 2019–2022</p><p>Research focus: disaster risk reduction, multi-hazard assessment and resilience-oriented planning.</p></article><article class="mp-panel"><h3>BSc in Civil Engineering</h3><p>Islamic Azad University</p><p>Technical foundation in civil engineering and infrastructure systems.</p></article><article class="mp-panel"><h3>Master’s research</h3><p>Flood-resilient structural standards in Poldokhtar, Iran, in the context of the 2019 (1398) flood; HEC-RAS hydraulic modelling with PROMETHEE and ELECTRE multi-criteria analysis.</p></article><article class="mp-panel"><h3>Research interests</h3><p>Multi-hazard risk · cascading hazards · spatial and probabilistic modelling · PINNs · data assimilation · critical infrastructure · resilience engineering · decision support.</p></article></div></section>
+
+<section class="mp-section" id="contact"><div class="mp-section-head"><div><small>COLLABORATION</small><h2>Research & Technical Collaboration</h2><p>For academic exchange, research collaboration and technical discussion.</p></div></div><div class="mp-actions"><a href="https://github.com/m-amin-saleh-ahmadi" target="_blank" rel="noopener">GitHub profile ↗</a><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io" target="_blank" rel="noopener">Website source ↗</a></div></section>
+</div>
+<footer class="mp-footer"><span>© 2026 M.A.S.A. · MSc in Natural Disasters Engineering — University of Tehran</span><span>RESEARCH-LED · EVIDENCE-BASED · REPRODUCIBLE</span></footer>
+</main></div></div>
+<script>
+const sidebar=[...document.querySelectorAll('.mp-sidebar a')];
+const sections=[...document.querySelectorAll('[id]')].filter(x=>sidebar.some(a=>a.getAttribute('href')==='#'+x.id));
+const setActive=id=>sidebar.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActive(visible.target.id)},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.4]});
+sections.forEach(s=>observer.observe(s));
+sidebar.forEach(a=>a.addEventListener('click',()=>setActive(a.getAttribute('href').slice(1))));
+document.getElementById('langToggle').addEventListener('click',()=>{const btn=document.getElementById('langToggle');const isFa=document.documentElement.lang==='fa';document.documentElement.lang=isFa?'en':'fa';btn.textContent=isFa?'فارسی':'English';document.body.classList.toggle('rtl-mode',!isFa)});
+</script>
+</body></html>
