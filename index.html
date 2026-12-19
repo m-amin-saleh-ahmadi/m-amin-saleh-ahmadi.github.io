@@ -47,9 +47,11 @@
   <button class="secondary" id="hubClearLayers">Clear user layers</button>
   <label class="pill" for="hubGeoJSON" style="cursor:pointer">＋ Import GeoJSON<input id="hubGeoJSON" type="file" accept=".geojson,.json,application/geo+json,application/json" style="display:none"></label>
   <label class="pill" for="hubCSV" style="cursor:pointer">＋ Import CSV<input id="hubCSV" type="file" accept=".csv,text/csv" style="display:none"></label>
+  <label class="pill" for="hubShape" style="cursor:pointer">＋ Import Shapefile ZIP<input id="hubShape" type="file" accept=".zip,application/zip" style="display:none"></label>
+  <label class="pill" for="hubRaster" style="cursor:pointer">＋ Import GeoTIFF<input id="hubRaster" type="file" accept=".tif,.tiff,image/tiff" style="display:none"></label>
  </div>
  <div id="hubMap" style="height:490px;border-radius:10px;border:1px solid var(--line);z-index:1"></div>
- <div class="small" style="margin-top:8px;color:var(--muted)">Draw an AOI polygon using the map toolbar. Live feeds and NASA GIBS are visual/context layers; they are not automatically calibrated hazard probability surfaces. GeoJSON inputs are assumed EPSG:4326 unless verified otherwise.</div>
+ <div class="small" style="margin-top:8px;color:var(--muted)">Draw and edit multiple polygons, rectangles, lines, circles and markers. All AOI polygons are combined for spatial processing; other geometries remain annotations. GeoJSON inputs are assumed EPSG:4326 unless verified otherwise. Shapefile ZIP and GeoTIFF can be visualised when their browser libraries load successfully.</div>
 </div>
 <div class="grid2">
  <div class="card"><span class="kicker">01 · LAYER REGISTRY</span><h3>Map layer manager</h3><div id="hubLayerList" class="mini">No user layers loaded. Base maps and imagery are available in the map layer control.</div><div class="notice">Layer order and opacity are controlled through Leaflet's layer manager. Reprojection, raster resampling and large-file tiling require a GIS backend.</div></div>
@@ -92,6 +94,89 @@
 <a href="https://www.hydrosheds.org/" target="_blank" rel="noopener"><strong>HydroSHEDS</strong><span>Hydrography, river networks and watershed derivatives.</span></a>
 <a href="https://www.un-spider.org/" target="_blank" rel="noopener"><strong>UN-SPIDER</strong><span>Disaster management support, recommended practices and EO resources.</span></a>
 </div></div>
+</section>
+
+<section class="section" id="gee-workbench">
+<div class="section-head"><div><div class="section-tag">01C / GOOGLE EARTH ENGINE + REMOTE SENSING</div><h2>Google Earth Engine & site-investigation workbench</h2><p>Free academic/non-commercial access subject to Google Earth Engine eligibility, registration, quotas and dataset licences. Generate reproducible satellite composites and environmental indicators for a selected site.</p></div><span class="pill">GEE · SENTINEL · LANDSAT · CHIRPS · ERA5</span></div>
+<div class="grid2">
+ <div class="card"><span class="kicker">DIRECT WORKSPACES</span><h3>Launch Earth Engine tools</h3>
+ <div class="resource-grid">
+ <a href="https://code.earthengine.google.com/" target="_blank" rel="noopener"><strong>Earth Engine Code Editor ↗</strong><span>Run JavaScript geospatial workflows</span></a>
+ <a href="https://earthengine.google.com/noncommercial/" target="_blank" rel="noopener"><strong>Noncommercial access ↗</strong><span>Registration and eligibility</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets" target="_blank" rel="noopener"><strong>Earth Engine Data Catalog ↗</strong><span>Search satellite and environmental datasets</span></a>
+ <a href="https://developers.google.com/earth-engine/guides" target="_blank" rel="noopener"><strong>Developer guides ↗</strong><span>API, reducers, exports and best practices</span></a>
+ </div></div>
+ <div class="card"><span class="kicker">DATASET SHORTCUTS</span><h3>Open key collections</h3>
+ <div class="resource-grid">
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED" target="_blank" rel="noopener"><strong>Sentinel-2 SR Harmonized ↗</strong><span>10–20 m optical reflectance</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD" target="_blank" rel="noopener"><strong>Sentinel-1 GRD ↗</strong><span>SAR backscatter, flood and deformation context</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2" target="_blank" rel="noopener"><strong>Landsat 9 Collection 2 ↗</strong><span>Surface reflectance and temperature</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR" target="_blank" rel="noopener"><strong>ERA5-Land ↗</strong><span>Weather and land-surface variables</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY" target="_blank" rel="noopener"><strong>CHIRPS Daily ↗</strong><span>Precipitation time series</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater" target="_blank" rel="noopener"><strong>JRC Global Surface Water ↗</strong><span>Water occurrence and seasonality</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1" target="_blank" rel="noopener"><strong>Dynamic World ↗</strong><span>10 m land-cover probabilities</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200" target="_blank" rel="noopener"><strong>ESA WorldCover ↗</strong><span>Global land cover</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/NASA_NASADEM_HGT_001" target="_blank" rel="noopener"><strong>NASADEM ↗</strong><span>Elevation and terrain derivatives</span></a>
+ <a href="https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop" target="_blank" rel="noopener"><strong>WorldPop ↗</strong><span>Population distribution</span></a>
+ </div></div>
+</div>
+<div class="card" style="margin-top:13px"><div class="kicker">REPRODUCIBLE STARTER SCRIPT · COPY INTO GEE CODE EDITOR</div><p class="small">Replace the sample AOI coordinates with the WGS84 polygon coordinates of your site. The script creates Sentinel-2 median reflectance, NDVI, slope, CHIRPS rainfall and surface-water layers. It does not automatically export results until you configure an export task.</p>
+<textarea id="geeStarterCode" rows="18" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;background:#07111d;color:#d9edf5;border:1px solid var(--line);border-radius:9px;padding:12px">// M.A.S.A. site investigation starter — Google Earth Engine JavaScript
+// 1) Replace coordinates with your WGS84 study boundary.
+// 2) Review cloud mask, date range, scale and dataset metadata before analysis.
+var roi = ee.Geometry.Polygon([[[51.30,35.60],[51.50,35.60],[51.50,35.75],[51.30,35.75],[51.30,35.60]]]);
+var start = '2023-01-01';
+var end = '2024-12-31';
+Map.centerObject(roi, 11);
+Map.addLayer(roi, {color:'yellow'}, 'Study boundary');
+
+function maskS2(image) {
+  var qa = image.select('QA60');
+  var cloud = 1 << 10;
+  var cirrus = 1 << 11;
+  var mask = qa.bitwiseAnd(cloud).eq(0).and(qa.bitwiseAnd(cirrus).eq(0));
+  return image.updateMask(mask).divide(10000)
+    .copyProperties(image, ['system:time_start']);
+}
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(roi).filterDate(start, end)
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 30))
+  .map(maskS2);
+var composite = s2.median().clip(roi);
+var ndvi = composite.normalizedDifference(['B8','B4']).rename('NDVI');
+Map.addLayer(composite, {bands:['B4','B3','B2'], min:0.02, max:0.3}, 'Sentinel-2 median');
+Map.addLayer(ndvi, {min:-0.2,max:0.8,palette:['brown','beige','green']}, 'NDVI');
+
+// Terrain: inspect source projection/resolution before engineering use.
+var dem = ee.Image('NASA/NASADEM_HGT/001').select('elevation').clip(roi);
+var terrain = ee.Terrain.products(dem);
+Map.addLayer(dem, {min:0,max:3000}, 'NASADEM elevation', false);
+Map.addLayer(terrain.select('slope'), {min:0,max:45}, 'Slope degrees', false);
+
+// Rainfall and surface-water context.
+var rain = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY')
+  .filterBounds(roi).filterDate(start,end).select('precipitation')
+  .sum().clip(roi).rename('period_precipitation_mm');
+Map.addLayer(rain, {min:0,max:1500,palette:['white','cyan','blue','purple']}, 'CHIRPS cumulative precipitation', false);
+var water = ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence').clip(roi);
+Map.addLayer(water, {min:0,max:100,palette:['white','lightblue','navy']}, 'Water occurrence', false);
+
+// Example export: enable after checking scale, CRS, region and task quotas.
+// Export.image.toDrive({image:ndvi,description:'MASA_NDVI',folder:'MASA_GEE',region:roi,scale:10,maxPixels:1e10});
+print('Sentinel-2 scenes', s2.size());
+print('Study area (m2)', roi.area());
+print('NDVI image', ndvi);
+</textarea>
+<div class="actions"><button class="btn" id="geeCopy">Copy GEE script</button><a class="btn secondary" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">Open Code Editor ↗</a></div><div class="output" id="geeCopyStatus">This is a reusable starter template, not an authenticated connection to the user's Earth Engine account.</div></div>
+</section>
+
+<section class="section" id="gis-toolkit">
+<div class="section-head"><div><div class="section-tag">01D / ADVANCED GIS OPERATIONS</div><h2>Spatial analysis toolbox</h2><p>Additional geoprocessing operations for site screening, terrain context, exposure preparation and spatial data quality checks.</p></div><span class="pill">TURF.JS · GEOJSON · GEOREFERENCED RASTERS</span></div>
+<div class="card"><div class="grid3">
+ <div><h3>Geometry tools</h3><div class="actions"><button class="secondary" id="toolCentroid">Centroid</button><button class="secondary" id="toolHull">Convex hull</button><button class="secondary" id="toolBBox">Bounding box</button><button class="secondary" id="toolSimplify">Simplify</button><button class="secondary" id="toolArea">Area / length</button></div></div>
+ <div><h3>Spatial relations</h3><div class="actions"><button class="secondary" id="toolPoints">Point count in AOI</button><button class="secondary" id="toolNearest">Nearest points</button><button class="secondary" id="toolIntersect">Intersect with AOI</button><button class="secondary" id="toolDissolve">Union / dissolve</button></div></div>
+ <div><h3>Site investigation</h3><div class="actions"><a class="pill" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OSM map ↗</a><a class="pill" href="https://apps.sentinel-hub.com/eo-browser/" target="_blank" rel="noopener">Sentinel Hub EO Browser ↗</a><a class="pill" href="https://opentopography.org/" target="_blank" rel="noopener">OpenTopography ↗</a><a class="pill" href="https://livingatlas.arcgis.com/landcover/" target="_blank" rel="noopener">Land-cover explorer ↗</a></div></div>
+</div><div class="output" id="toolOutput">Select a vector layer in the Geospatial Data Hub, then run a geometry or spatial relation tool. Area and length use Turf geodesic calculations; for engineering-grade measurements, reproject to a suitable local projected CRS.</div></div>
 </section>
 
 <section class="section" id="gis-analysis"><div class="section-head"><div><div class="section-tag">01A / SPATIAL ANALYSIS WORKBENCH</div><h2>GIS exposure & impact analysis</h2><p>Browser-side vector GIS workflow: validate GeoJSON, overlay hazard footprints with elements-at-risk, aggregate exposed attributes, inspect results and export impact features.</p></div><span class="pill">LOCAL PROCESSING · EPSG:4326</span></div>
