@@ -482,7 +482,10 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   $('hubStacResults').textContent='Searching selected STAC provider…';
   try{
    const body={provider,collection,geometry:aoi.geometry,start,end,limit};
-   const res=await fetch(API_BASE+'/stac',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   let endpoint=API_BASE+'/stac',payload=body;
+   if(provider==='earth_search')endpoint='https://earth-search.aws.element84.com/v1/search';
+   if(provider==='planetary_computer')endpoint='https://planetarycomputer.microsoft.com/api/stac/v1/search';
+   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/geo+json'},body:JSON.stringify(provider==='copernicus'?payload:{collections:[collection],intersects:aoi.geometry,datetime:start+'/'+end,limit})});
    if(!res.ok)throw Error('STAC HTTP '+res.status);
    const data=await res.json(),fs=data.features||[];
    $('hubStacResults').innerHTML=fs.length?fs.map(f=>'<div style="padding:8px 0;border-bottom:1px solid #29465b"><b>'+esc(f.id)+'</b><div class="mini">'+esc(f.properties?.datetime||'')+' · cloud '+esc(f.properties?.['eo:cloud_cover']??'n/a')+'%</div><a class="pill" target="_blank" rel="noopener" href="'+esc(f.links?.find(x=>x.rel==='self')?.href||'https://browser.stac.dataspace.copernicus.eu/')+'">Item metadata ↗</a></div>').join(''):'No matching items returned for this AOI/date/collection.';
