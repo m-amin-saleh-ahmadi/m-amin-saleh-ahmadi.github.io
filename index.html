@@ -168,7 +168,7 @@ print('Sentinel-2 scenes', s2.size());
 print('Study area (m2)', roi.area());
 print('NDVI image', ndvi);
 </textarea>
-<div class="actions"><button class="btn" id="geeUseAOI">Use drawn AOI in script</button><button class="btn" id="geeCopy">Copy GEE script</button><a class="btn secondary" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">Open Code Editor ↗</a><a class="btn secondary" href="https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/gee/masa_site_investigation.js" target="_blank" rel="noopener">Open / copy JS file ↗</a></div><div class="output" id="geeCopyStatus">This is a reusable starter template, not an authenticated connection to the user's Earth Engine account.</div></div>
+<div class="actions"><button class="btn" id="geeUseAOI" onclick="return window.MASA_geeUseAOI && window.MASA_geeUseAOI()" type="button">Use drawn AOI in script</button><button class="btn" id="geeCopy" onclick="return window.MASA_geeCopy && window.MASA_geeCopy()" type="button">Copy GEE script</button><a class="btn secondary" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">Open Code Editor ↗</a><a class="btn secondary" href="https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/gee/masa_site_investigation.js" target="_blank" rel="noopener">Open / copy JS file ↗</a></div><div class="output" id="geeCopyStatus">This is a reusable starter template, not an authenticated connection to the user's Earth Engine account.</div></div>
 </section>
 
 <section class="section" id="gis-toolkit">
@@ -366,7 +366,7 @@ print('NDVI image', ndvi);
  <div class="field"><label>Environmental compatibility (0–100)</label><input id="siteEnvironment" type="number" min="0" max="100" value="75"></div>
  <div class="field"><label>Infrastructure access (0–100)</label><input id="siteAccess" type="number" min="0" max="100" value="70"></div>
  <div class="field"><label>Emergency access & evacuation (0–100)</label><input id="siteEmergency" type="number" min="0" max="100" value="65"></div>
- </div><button class="btn" id="siteScoreRun">Calculate site screening score</button><div class="output" id="siteScoreOutput">Screening score not calculated.</div></div>
+ </div><button class="btn" id="siteScoreRun" onclick="return window.MASA_siteScoreRun && window.MASA_siteScoreRun()" type="button">Calculate site screening score</button><div class="output" id="siteScoreOutput">Screening score not calculated.</div></div>
  <div class="card"><div class="kicker">B · FUTURE RISK & ADAPTATION SCENARIOS</div><h3>Risk pathway simulator</h3><p class="small">Illustrative multiplicative scenario model. Multipliers are assumptions supplied by the analyst, not climate projections or forecasts.</p>
  <div class="form-grid">
  <div class="field"><label>Baseline annual risk / loss (units)</label><input id="futureBase" type="number" min="0" value="1000000"></div>
@@ -375,7 +375,7 @@ print('NDVI image', ndvi);
  <div class="field"><label>Cascading / systemic multiplier</label><input id="futureCascade" type="number" min="0" max="10" step=".05" value="1.1"></div>
  <div class="field"><label>Intervention risk reduction (%)</label><input id="futureReduction" type="number" min="0" max="100" value="35"></div>
  <div class="field"><label>Planning horizon (years)</label><select id="futureHorizon"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></div>
- </div><button class="btn" id="futureRun">Compare baseline, future & adapted risk</button><div class="output" id="futureOutput">Scenario not calculated.</div></div>
+ </div><button class="btn" id="futureRun" onclick="return window.MASA_futureRun && window.MASA_futureRun()" type="button">Compare baseline, future & adapted risk</button><div class="output" id="futureOutput">Scenario not calculated.</div></div>
 </div>
 <div class="card" style="margin-top:13px"><div class="kicker">C · SITE STUDY CHECKLIST</div><h3>Evidence required before a development decision</h3><div class="grid3">
  <div><b>Terrain & ground</b><p class="small">DEM, slope, curvature, geology, soil, faults, liquefaction, erosion, groundwater and geotechnical field investigation.</p><a href="https://opentopography.org/" target="_blank" rel="noopener">OpenTopography ↗</a></div>
@@ -774,24 +774,38 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
 <script id="masa-site-tools">
 (()=>{
  const $=id=>document.getElementById(id);
+ window.MASA_siteScoreRun=()=>{
+  const ids=['siteFlood','siteSeismic','siteSlope','siteClimate','siteGround','siteEnvironment','siteAccess','siteEmergency'];
+  const labels=['Flood safety','Seismic safety','Landslide / slope safety','Wildfire / drought safety','Ground / geotechnical suitability','Environmental compatibility','Infrastructure access','Emergency access & evacuation'];
+  const weights=[.18,.18,.13,.10,.12,.10,.10,.09],vals=ids.map(id=>Number($(id)?.value));
+  if(vals.some(v=>!Number.isFinite(v)||v<0||v>100)){$('siteScoreOutput').textContent='Enter a valid score from 0 to 100 for every criterion.';return false;}
+  const total=vals.reduce((a,v,i)=>a+v*weights[i],0),cls=total>=80?'High screening suitability':total>=65?'Moderate-to-high screening suitability':total>=50?'Conditional — further investigation required':'Low screening suitability';
+  $('siteScoreOutput').innerHTML='<div class="big">'+total.toFixed(2)+'/100</div><b>'+cls+'</b><div class="mini" style="margin-top:8px">'+vals.map((v,i)=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>'+labels[i]+' · weight '+(weights[i]*100).toFixed(0)+'%</span><b>'+v.toFixed(0)+'</b></div>').join('')+'</div><p class="small">Weighted linear screening index. The displayed score is a screening aid, not a validated AHP model, hazard model or engineering approval.</p>';
+  return false;
+ };
+ window.MASA_futureRun=()=>{
+  const val=id=>Number($(id)?.value),base=val('futureBase'),c=val('futureClimate'),e=val('futureExposure'),d=val('futureCascade'),r=val('futureReduction'),h=val('futureHorizon');
+  if([base,c,e,d,r].some(v=>!Number.isFinite(v)||v<0)||r>100){$('futureOutput').textContent='Check inputs: multipliers and baseline must be non-negative; reduction must be 0–100%.';return false;}
+  const future=base*c*e*d,adapted=future*(1-r/100),delta=future-base,avoided=future-adapted;
+  $('futureOutput').innerHTML='<div class="grid3"><div><small>BASELINE</small><div class="big">'+base.toLocaleString()+'</div></div><div><small>FUTURE · '+h+' YEARS</small><div class="big">'+future.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div><div><small>ADAPTED FUTURE</small><div class="big">'+adapted.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div></div><p><b>Change vs baseline:</b> '+(delta>=0?'+':'')+delta.toLocaleString(undefined,{maximumFractionDigits:0})+' ('+(base?100*delta/base:0).toFixed(1)+'%)</p><p><b>Loss avoided by intervention:</b> '+avoided.toLocaleString(undefined,{maximumFractionDigits:0})+'</p><p class="small">Transparent multiplicative scenario arithmetic only, not a probabilistic forecast or climate projection. Horizon is a scenario label; the formula does not dynamically evolve each year.</p>';
+  return false;
+ };
+ window.MASA_geeCopy=async()=>{
+  const t=$('geeStarterCode'),o=$('geeCopyStatus');
+  try{await navigator.clipboard.writeText(t.value);o.textContent='GEE script copied. Paste it into the Earth Engine Code Editor.';}
+  catch(e){t.focus();t.select();o.textContent='Select and copy the script manually, then paste it into Earth Engine Code Editor.';}
+  return false;
+ };
+ window.MASA_geeUseAOI=()=>{
+  const f=window.MASA_AOI,o=$('geeCopyStatus');
+  if(!f){o.textContent='Draw one or more AOI polygons in the Geospatial Data Hub map first.';return false;}
+  const g=f.geometry,expr=g.type==='Polygon'?'ee.Geometry.Polygon('+JSON.stringify(g.coordinates)+')':'ee.Geometry.MultiPolygon('+JSON.stringify(g.coordinates)+')';
+  const t=$('geeStarterCode');t.value=t.value.replace(/var roi = ee\.Geometry\.(?:Polygon|MultiPolygon)\([\s\S]*?\);/,'var roi = '+expr+';');
+  o.textContent='Combined drawn AOI inserted into the GEE starter script.';return false;
+ };
  const bind=()=>{
-  const score=$('siteScoreRun'),future=$('futureRun');
-  if(score){score.type='button';score.onclick=()=>{
-   const ids=['siteFlood','siteSeismic','siteSlope','siteClimate','siteGround','siteEnvironment','siteAccess','siteEmergency'];
-   const labels=['Flood safety','Seismic safety','Landslide / slope safety','Wildfire / drought safety','Ground / geotechnical suitability','Environmental compatibility','Infrastructure access','Emergency access & evacuation'];
-   const weights=[.18,.18,.13,.10,.12,.10,.10,.09],vals=ids.map(id=>Number($(id)?.value));
-   if(vals.some(v=>!Number.isFinite(v)||v<0||v>100)){$('siteScoreOutput').textContent='Enter a valid score from 0 to 100 for every criterion.';return;}
-   const total=vals.reduce((a,v,i)=>a+v*weights[i],0),cls=total>=80?'High screening suitability':total>=65?'Moderate-to-high screening suitability':total>=50?'Conditional — further investigation required':'Low screening suitability';
-   $('siteScoreOutput').innerHTML='<div class="big">'+total.toFixed(2)+'/100</div><b>'+cls+'</b><div class="mini" style="margin-top:8px">'+vals.map((v,i)=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>'+labels[i]+' · weight '+(weights[i]*100).toFixed(0)+'%</span><b>'+v.toFixed(0)+'</b></div>').join('')+'</div><p class="small">Weighted linear screening index. The displayed score is a screening aid, not a validated AHP model, hazard model or engineering approval.</p>';
-  };}
-  if(future){future.type='button';future.onclick=()=>{
-   const val=id=>Number($(id)?.value),base=val('futureBase'),c=val('futureClimate'),e=val('futureExposure'),d=val('futureCascade'),r=val('futureReduction'),h=val('futureHorizon');
-   if([base,c,e,d,r].some(v=>!Number.isFinite(v)||v<0)||r>100){$('futureOutput').textContent='Check inputs: multipliers and baseline must be non-negative; reduction must be 0–100%.';return;}
-   const future=base*c*e*d,adapted=future*(1-r/100),delta=future-base,avoided=future-adapted;
-   $('futureOutput').innerHTML='<div class="grid3"><div><small>BASELINE</small><div class="big">'+base.toLocaleString()+'</div></div><div><small>FUTURE · '+h+' YEARS</small><div class="big">'+future.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div><div><small>ADAPTED FUTURE</small><div class="big">'+adapted.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div></div><p><b>Change vs baseline:</b> '+(delta>=0?'+':'')+delta.toLocaleString(undefined,{maximumFractionDigits:0})+' ('+(base?100*delta/base:0).toFixed(1)+'%)</p><p><b>Loss avoided by intervention:</b> '+avoided.toLocaleString(undefined,{maximumFractionDigits:0})+'</p><p class="small">Transparent multiplicative scenario arithmetic only, not a probabilistic forecast or climate projection. Horizon is a scenario label; the formula does not dynamically evolve each year.</p>';
-  };}
-  const copy=$('geeCopy');if(copy)copy.onclick=async()=>{const t=$('geeStarterCode'),o=$('geeCopyStatus');try{await navigator.clipboard.writeText(t.value);o.textContent='GEE script copied. Paste it into the Earth Engine Code Editor.';}catch(e){t.focus();t.select();o.textContent='Select and copy the script manually, then paste it into Earth Engine Code Editor.';}};
-  const use=$('geeUseAOI');if(use)use.onclick=()=>{const f=window.MASA_AOI;if(!f){$('geeCopyStatus').textContent='Draw one or more AOI polygons in the Geospatial Data Hub map first.';return;}const g=f.geometry,expr=g.type==='Polygon'?'ee.Geometry.Polygon('+JSON.stringify(g.coordinates)+')':'ee.Geometry.MultiPolygon('+JSON.stringify(g.coordinates)+')';const t=$('geeStarterCode');t.value=t.value.replace(/var roi = ee\.Geometry\.(?:Polygon|MultiPolygon)\([\s\S]*?\);/,'var roi = '+expr+';');$('geeCopyStatus').textContent='Combined drawn AOI inserted into the GEE starter script.';};
+  const pairs=[['siteScoreRun','MASA_siteScoreRun'],['futureRun','MASA_futureRun'],['geeCopy','MASA_geeCopy'],['geeUseAOI','MASA_geeUseAOI']];
+  pairs.forEach(([id,fn])=>{const el=$(id);if(el){el.type='button';el.onclick=e=>{e.preventDefault();return window[fn]();};}});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
