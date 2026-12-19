@@ -57,3 +57,51 @@ Sahana EDEN is the emergency and humanitarian information-management system (org
 ## Synthetic test inputs
 
 The files in data/examples are synthetic fixtures for checking the workflow. They are not observed hazard, census, asset or administrative datasets and must never be used for real decisions.
+
+
+## Expanded site-investigation workspace (December 2026)
+
+The public website now includes:
+- Multiple editable AOI polygons combined as a single Polygon/MultiPolygon for analysis; rectangle, polyline, circle and marker annotations remain available.
+- Additional browser import paths for zipped Shapefile and GeoTIFF visualisation (dependent on third-party browser libraries); CSV and GeoJSON imports remain available.
+- Spatial tools: centroid, convex hull, bounding box, simplify, geodesic area/length, point-in-AOI count, nearest point, AOI intersection and polygon union/dissolve.
+- Google Earth Engine workbench with direct Code Editor, noncommercial access and dataset catalogue links; the selected drawn AOI can be inserted into a starter JavaScript script.
+- Reproducible starter script at `gee/masa_site_investigation.js` for Sentinel-2 composite/NDVI, NASADEM terrain/slope, CHIRPS precipitation and JRC surface-water context.
+- Direct AI/research tooling links (Colab, AI Studio, Hugging Face, Kaggle, NotebookLM, Elicit, Consensus, SciSpace, ResearchRabbit, Connected Papers, Semantic Scholar, OpenAlex, CORE and Zotero).
+- Site suitability weighted screening and transparent future-risk/adaptation scenario arithmetic.
+
+## Important implementation boundaries
+
+- Google Earth Engine is linked as an external authenticated workspace. This site does not hold Earth Engine credentials, submit jobs to a user's account or automatically ingest/export GEE assets. Users must register, review access eligibility, run the script and export results themselves.
+- The site-suitability index is a user-entered weighted screening score, not a validated AHP/MCDA model or a replacement for geotechnical, environmental, seismic or hydraulic design.
+- The future-risk tool is a transparent multiplicative scenario calculator, not a climate projection or calibrated probabilistic forecast.
+- GeoTIFF import in the browser is for map visualisation only. Raster clipping, zonal statistics and reprojection must use the separate Raster API; the service is free-tier, may sleep, enforces upload/pixel limits and does not persist uploaded files.
+- Shapefile import expects a ZIP containing the required .shp/.shx/.dbf components. CRS is not inferred reliably; reproject to WGS84 before overlay unless the input pipeline explicitly handles projection.
+- Geometry operations based on Turf.js use geographic coordinates. For engineering-grade area/distance, use a suitable projected CRS and validated geodesy/GIS software.
+- AI provider links are free/freemium entry points, not guarantees of unlimited free usage. Verify current quotas, licensing, data retention and privacy terms.
+- Multi-polygon AOIs are unioned for analysis; overlapping polygons may be dissolved into a MultiPolygon. Drawn lines, circles and markers are annotations, not automatically part of the AOI.
+
+## Recommended study-site workflow
+
+1. Define study boundary and alternatives; record coordinate reference system and boundary source.
+2. Build a dated evidence inventory: DEM, slope, geology/soil, faults, rainfall, flood, seismicity, landslide, wildfire, drought/heat, land cover, population and critical facilities.
+3. Derive terrain/remote-sensing indicators in GEE or QGIS; document scale, cloud masking, resampling, temporal window and uncertainty.
+4. Create hazard-specific intensity/probability surfaces. Do not treat event points, satellite observations or generic basemaps as calibrated hazard probabilities.
+5. Prepare elements-at-risk with exposure attributes, replacement values, population and service criticality.
+6. Run spatial exposure, vulnerability/impact functions, loss and probabilistic risk; keep hazard-specific and joint-event assumptions explicit.
+7. Compare site alternatives and risk-reduction measures using life-cycle costs, avoided losses, equity, environmental safeguards and residual risk.
+8. Test future scenarios over 5–30 years; distinguish climate, exposure, vulnerability and cascading-system assumptions.
+9. Validate with field surveys, authoritative agencies, historical events, expert elicitation and sensitivity/uncertainty analysis.
+10. Archive inputs, code, provenance, licences, parameters, versions and reproducible outputs.
+
+## Quality assurance checklist
+
+- CRS and units validated; no silent axis-order or degree/metre confusion.
+- Data dates, resolution, scale, nodata, coverage and licences recorded.
+- Hazard intensity units and return periods checked.
+- Exposure geometry and asset-value fields validated; duplicates/topology inspected.
+- Vulnerability curves sourced, applicable to asset class/region and intensity range.
+- Correlation and cascading dependencies not double-counted.
+- Model endpoints, tail assumptions and uncertainty documented.
+- Results independently spot-checked against GIS software and known test cases.
+- Outputs marked screening, scenario, probabilistic or operational; never conflate these classes.
