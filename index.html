@@ -51,8 +51,8 @@
  <div class="card"><span class="kicker">01 · LAYER REGISTRY</span><h3>Map layer manager</h3><div id="hubLayerList" class="mini">No user layers loaded. Base maps and imagery are available in the map layer control.</div><div class="notice">Layer order and opacity are controlled through Leaflet's layer manager. Reprojection, raster resampling and large-file tiling require a GIS backend.</div></div>
  <div class="card"><span class="kicker">02 · VECTOR PREPROCESSING</span><h3>Clip, inspect and export</h3><div class="form-grid">
   <div class="field"><label>Input vector layer</label><select id="hubVectorSelect"><option value="">Import a GeoJSON layer</option></select></div>
-  <div class="field"><label>Numeric attribute for summary</label><select id="hubValueField"><option value="">Auto-detect numeric field</option></select></div>
- </div><div class="runrow"><button class="btn" id="hubClip">Clip to AOI</button><button class="btn secondary" id="hubSummarise">Summarise selected layer</button><button class="btn secondary" id="hubExport">Export result GeoJSON</button></div><div class="output" id="hubVectorOutput"><div class="sub">Import GeoJSON and draw an AOI to begin. Polygon features are geometrically intersected; points are spatially selected; line features are split and filtered by AOI.</div></div></div>
+  <div class="field"><label>Numeric attribute for summary</label><select id="hubValueField"><option value="">Auto-detect numeric field</option></select></div><div class="field"><label>Buffer distance (km)</label><input id="hubBufferDistance" type="number" min="0.01" max="100" step="0.1" value="1"></div>
+ </div><div class="runrow"><button class="btn" id="hubClip">Clip to AOI</button><button class="btn secondary" id="hubBuffer">Buffer layer</button><button class="btn secondary" id="hubDissolve">Dissolve polygons</button><button class="btn secondary" id="hubSummarise">Summarise selected layer</button><button class="btn secondary" id="hubExport">Export result GeoJSON</button></div><div class="output" id="hubVectorOutput"><div class="sub">Import GeoJSON and draw an AOI to begin. Polygon features are geometrically intersected; points are spatially selected; line features are split and filtered by AOI.</div></div></div>
 </div>
 <div class="grid2" style="margin-top:13px">
  <div class="card"><span class="kicker">03 · EARTH OBSERVATION CATALOGUE</span><h3>Copernicus Sentinel STAC search</h3><p>Search Sentinel-1 GRD and Sentinel-2 L2A items by AOI and time window. Results are catalogue records, not downloaded rasters.</p><div class="form-grid">
@@ -321,10 +321,14 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const bounds=()=>{const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];};
  const featureCollection=x=>x.type==='FeatureCollection'?x:x.type==='Feature' ? {type:'FeatureCollection',features:[x]} : {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:x}]};
  function renderRegistry(){
-  $('hubLayerList').innerHTML=layers.length?layers.map((l,i)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #263f52"><span>'+esc(l.name)+' <small>('+l.data.features.length+' features)</small></span><span><button data-zoom="'+i+'" class="secondary">Zoom</button> <button data-remove="'+i+'" class="secondary">×</button></span></div>').join(''):'No user layers loaded.';
+  $('hubLayerList').innerHTML=layers.length?layers.map((l,i)=>'<div style="padding:8px 0;border-bottom:1px solid #263f52"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><label><input type="checkbox" data-toggle="'+i+'" checked style="accent-color:#58bdc5"> '+esc(l.name)+' <small>('+l.data.features.length+')</small></label><span><button data-zoom="'+i+'" class="secondary">Zoom</button> <button data-up="'+i+'" class="secondary">↑</button> <button data-down="'+i+'" class="secondary">↓</button> <button data-remove="'+i+'" class="secondary">×</button></span></div><div class="mini">Opacity <input type="range" min="0" max="1" step=".05" value="'+(l.opacity??0.85)+'" data-opacity="'+i+'" style="width:130px;vertical-align:middle"></div></div>').join(''):'No user layers loaded.';
   $('hubVectorSelect').innerHTML='<option value="">Select a vector layer</option>'+layers.map((l,i)=>'<option value="'+i+'">'+esc(l.name)+'</option>').join('');
   $('hubLayerList').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const l=layers[+b.dataset.zoom].leaflet;if(l&&l.getBounds&&l.getBounds().isValid())map.fitBounds(l.getBounds());});
   $('hubLayerList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const i=+b.dataset.remove;map.removeLayer(layers[i].leaflet);layers.splice(i,1);renderRegistry();});
+  $('hubLayerList').querySelectorAll('[data-toggle]').forEach(b=>b.onchange=()=>{const l=layers[+b.dataset.toggle];if(b.checked)l.leaflet.addTo(map);else map.removeLayer(l.leaflet);});
+  $('hubLayerList').querySelectorAll('[data-opacity]').forEach(b=>b.oninput=()=>{const l=layers[+b.dataset.opacity];l.opacity=+b.value;if(l.leaflet.setStyle)l.leaflet.setStyle({opacity:l.opacity,fillOpacity:l.opacity*.22});});
+  $('hubLayerList').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i<layers.length-1){[layers[i],layers[i+1]]=[layers[i+1],layers[i]];layers[i+1].leaflet.eachLayer(x=>x.bringToFront&&x.bringToFront());renderRegistry();}});
+  $('hubLayerList').querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{const i=+b.dataset.down;if(i>0){[layers[i],layers[i-1]]=[layers[i-1],layers[i]];layers[i-1].leaflet.eachLayer(x=>x.bringToBack&&x.bringToBack());renderRegistry();}});
  }
  function loadGeoJSON(data,name){
   const fc=featureCollection(data);
@@ -354,18 +358,29 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
    return turf.booleanIntersects(f,poly)?f:null;
   }catch(e){return null;}
  }
- $('hubClip').onclick=()=>{
+ $('hubClip').onclick=async()=>{
   const idx=+$('hubVectorSelect').value,l=layers[idx];if(!l||!aoi){$('hubVectorOutput').innerHTML='<div class="sub">Select a layer and draw an AOI polygon first.</div>';return;}
-  const fs=[];for(const f of l.data.features){const x=clipFeature(f,aoi);if(Array.isArray(x))fs.push(...x);else if(x)fs.push(x);}
-  selectedResult={type:'FeatureCollection',features:fs};const out=L.geoJSON(selectedResult,{style:{color:'#ffbd67',weight:2,fillOpacity:.2},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#ffbd67'})}).addTo(map);
-  layers.push({name:'Clip: '+l.name,data:selectedResult,leaflet:out,source:'Turf.js AOI overlay',added:new Date().toISOString()});renderRegistry();
-  $('hubVectorOutput').innerHTML='<div class="big">'+fs.length+'</div><div class="sub">Features retained after AOI operation from '+l.data.features.length+' input features. Polygon intersections are clipped; points selected by inclusion; lines split and segments retained by midpoint. Empty/invalid geometries may be omitted.</div>';
+  $('hubVectorOutput').textContent='Running server-side vector clip…';let result,method='Vercel API / Turf.js';
+  try{const r=await fetch(API_BASE+'/vector',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({operation:'clip',geojson:l.data,aoi:aoi.geometry})});if(!r.ok)throw Error('API HTTP '+r.status);result=(await r.json()).result;}
+  catch(err){method='Browser fallback / Turf.js';const fs=[];for(const f of l.data.features){const x=clipFeature(f,aoi);if(Array.isArray(x))fs.push(...x);else if(x)fs.push(x);}result={type:'FeatureCollection',features:fs};}
+  const fs=result.features||[];selectedResult=result;const out=L.geoJSON(result,{style:{color:'#ffbd67',weight:2,fillOpacity:.2},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#ffbd67'})}).addTo(map);
+  layers.push({name:'Clip: '+l.name,data:result,leaflet:out,source:method,added:new Date().toISOString(),opacity:.85});renderRegistry();
+  $('hubVectorOutput').innerHTML='<div class="big">'+fs.length+'</div><div class="sub">Features retained from '+l.data.features.length+' input features. Polygon intersections clipped; points spatially selected; lines split and segments retained by midpoint. Processing: '+esc(method)+'.</div>';
  };
- $('hubSummarise').onclick=()=>{
+ $('hubSummarise').onclick=async()=>{
   const l=layers[+$('hubVectorSelect').value];if(!l){$('hubVectorOutput').textContent='Select a vector layer.';return;}
-  const key=$('hubValueField').value, vals=key?l.data.features.map(f=>Number(f.properties?.[key])).filter(Number.isFinite):[];
-  const sum=vals.reduce((a,b)=>a+b,0),mean=vals.length?sum/vals.length:null;
-  $('hubVectorOutput').innerHTML='<div class="big">'+l.data.features.length+'</div><div class="sub">Feature count'+(key?'<br>Field '+esc(key)+' · valid values '+vals.length+' · sum '+sum.toLocaleString(undefined,{maximumFractionDigits:3})+' · mean '+(mean===null?'—':mean.toFixed(3)):'')+'</div>';
+  const key=$('hubValueField').value;let d;
+  try{const r=await fetch(API_BASE+'/vector',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({operation:'stats',geojson:l.data,field:key})});if(!r.ok)throw Error('API HTTP '+r.status);d=(await r.json()).result;}
+  catch(e){const vals=key?l.data.features.map(f=>Number(f.properties?.[key])).filter(Number.isFinite):[];d={featureCount:l.data.features.length,validValues:vals.length,sum:vals.reduce((a,b)=>a+b,0),mean:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};}
+  $('hubVectorOutput').innerHTML='<div class="big">'+d.featureCount+'</div><div class="sub">Feature count · '+esc(JSON.stringify(d.geometryTypes||{}))+'<br>Field '+esc(key||'—')+' · valid values '+esc(d.validValues??0)+' · sum '+esc(Number(d.sum||0).toLocaleString(undefined,{maximumFractionDigits:3}))+' · mean '+esc(d.mean===null||d.mean===undefined?'—':Number(d.mean).toFixed(3))+'<br>Area '+esc(Number(d.totalAreaKm2||0).toFixed(3))+' km² · length '+esc(Number(d.totalLengthKm||0).toFixed(3))+' km</div>';
+ };
+ $('hubBuffer').onclick=async()=>{
+  const l=layers[+$('hubVectorSelect').value],distance=+$('hubBufferDistance').value;if(!l||!Number.isFinite(distance)||distance<=0||distance>100){$('hubVectorOutput').textContent='Select a layer and enter a buffer distance between 0 and 100 km.';return;}
+  try{const r=await fetch(API_BASE+'/vector',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({operation:'buffer',geojson:l.data,distance,units:'kilometers'})});if(!r.ok)throw Error('API HTTP '+r.status);const result=(await r.json()).result;selectedResult=result;const lyr=L.geoJSON(result,{style:{color:'#d99cff',weight:2,fillOpacity:.16}}).addTo(map);layers.push({name:'Buffer '+distance+' km: '+l.name,data:result,leaflet:lyr,source:'Server-side Turf.js buffer',added:new Date().toISOString(),opacity:.85});renderRegistry();$('hubVectorOutput').innerHTML='<div class="big">'+result.features.length+'</div><div class="sub">Buffered features created at '+distance+' km. Check CRS/units and geometry validity for formal use.</div>';}catch(e){$('hubVectorOutput').textContent='Buffer failed: '+e.message;}
+ };
+ $('hubDissolve').onclick=async()=>{
+  const l=layers[+$('hubVectorSelect').value];if(!l){$('hubVectorOutput').textContent='Select a polygon layer.';return;}
+  try{const r=await fetch(API_BASE+'/vector',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({operation:'dissolve',geojson:l.data})});if(!r.ok)throw Error('API HTTP '+r.status);const result=(await r.json()).result;selectedResult=result;const lyr=L.geoJSON(result,{style:{color:'#8ed8a7',weight:2,fillOpacity:.2}}).addTo(map);layers.push({name:'Dissolve: '+l.name,data:result,leaflet:lyr,source:'Server-side Turf.js union',added:new Date().toISOString(),opacity:.85});renderRegistry();$('hubVectorOutput').innerHTML='<div class="big">'+result.features.length+'</div><div class="sub">Dissolved output. Input features: '+l.data.features.length+'. Turf union requires compatible polygon geometries.</div>';}catch(e){$('hubVectorOutput').textContent='Dissolve failed: '+e.message;}
  };
  $('hubExport').onclick=()=>{if(!selectedResult){alert('No analysis result available.');return;}const blob=new Blob([JSON.stringify(selectedResult,null,2)],{type:'application/geo+json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-geospatial-result.geojson';a.click();URL.revokeObjectURL(a.href);};
  $('hubZoomAOI').onclick=()=>{if(aoi){const b=L.geoJSON(aoi).getBounds();if(b.isValid())map.fitBounds(b);}else alert('Draw an AOI polygon first.');};
