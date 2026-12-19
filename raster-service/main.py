@@ -258,7 +258,7 @@ def risk_loss(body: LossRequest):
     return {"type":"FeatureCollection","features":out,"summary":{"asset_count":len(out),"total_loss":total,"mean_loss":total/len(out) if out else 0,"currency":"same as input asset_value","stage":"Loss"}}
 
 class RiskRequest(BaseModel):
-    loss_scenarios: list[dict]
+    loss_scenarios: list[float]
     return_periods: list[float]
     dependence: str="separate_hazards_additive"
     hazard_labels: list[str]=[]
