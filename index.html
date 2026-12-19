@@ -297,7 +297,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const $=id=>document.getElementById(id);
  const status=(msg,ok=true)=>{const e=$('hubStatus');if(e){e.textContent=msg;e.style.color=ok?'#83d8c8':'#efad82'}};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const API_BASE='https://masa-geospatial-engine-disaster-engineering.vercel.app/api';
+ const API_BASE='https://masa-geospatial-engine.vercel.app/api';
  fetch(API_BASE+'/health').then(r=>r.ok?r.json():Promise.reject()).then(()=>status('BACKEND API ONLINE')).catch(()=>status('BACKEND DEPLOYING / OFFLINE',false));
  const today=new Date(), iso=today.toISOString().slice(0,10);
  $('hubStacEnd').value=iso; $('hubStacStart').value=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
