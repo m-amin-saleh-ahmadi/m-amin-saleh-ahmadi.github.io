@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "name": "SYNTHETIC ELEMENTS AT RISK TEST DATA — NOT OBSERVED",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "B-001",
+        "asset_type": "residential",
+        "asset_value": 250000,
+        "population": 18,
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.402,
+          35.702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "B-002",
+        "asset_type": "residential",
+        "asset_value": 180000,
+        "population": 12,
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.418,
+          35.718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "H-001",
+        "asset_type": "hospital",
+        "asset_value": 2000000,
+        "population": 80,
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.41,
+          35.71
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "asset_id": "R-001",
+        "asset_type": "road",
+        "asset_value": 50000,
+        "population": 0,
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            51.39,
+            35.7
+          ],
+          [
+            51.43,
+            35.72
+          ]
+        ]
+      }
+    }
+  ]
+}
