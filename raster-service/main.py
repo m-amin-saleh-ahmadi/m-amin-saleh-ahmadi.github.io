@@ -267,9 +267,11 @@ def risk_aal(body: RiskRequest):
     order=np.argsort(rp);rp=rp[order];loss=loss[order]
     if len(np.unique(rp))!=len(rp): raise HTTPException(400,"Return periods must be unique.")
     p=1.0/rp
-    # Integrate with ascending exceedance probability; extrapolate a constant loss from the largest supplied return period down to zero probability.
-    aal=float(trapezoid(loss[::-1],p[::-1])+loss[-1]*p[-1])
-    return {"stage":"Risk","metric":"AAL","aal":aal,"currency":"same as supplied loss","return_periods":rp.tolist(),"annual_exceedance_probabilities":p.tolist(),"losses":loss.tolist(),"method":"Trapezoidal integration of loss against annual exceedance probability plus constant-loss tail from the maximum return period to zero probability.","tail_assumption":"Constant loss equal to the maximum-return-period loss beyond the largest supplied return period; perform sensitivity analysis or supply a justified tail model.","dependence":body.dependence,"multi_hazard_note":"Do not interpret an additive sum of hazard-specific AALs as a joint-event/cascading-risk model. Dependent and cascading hazards require explicit joint event sets or conditional probability models."}
+    # Integrate on ascending AEP with explicit boundary assumptions at p=0 and p=1.
+    p_curve=np.concatenate(([0.0],p[::-1],[1.0]))
+    l_curve=np.concatenate(([loss[-1]],loss[::-1],[0.0]))
+    aal=float(trapezoid(l_curve,p_curve))
+    return {"stage":"Risk","metric":"AAL","aal":aal,"currency":"same as supplied loss","return_periods":rp.tolist(),"annual_exceedance_probabilities":p.tolist(),"losses":loss.tolist(),"integration_probability_axis":p_curve.tolist(),"integration_loss_axis":l_curve.tolist(),"method":"Trapezoidal integration of L(P) across annual exceedance probability with explicit endpoint assumptions.","tail_assumption":"L(P=0) equals the loss at the largest supplied return period (constant tail to zero probability).","frequent_event_assumption":"L(P=1) is assumed zero. Replace this with a measured/modelled frequent-event loss if non-zero frequent losses are material.","dependence":body.dependence,"multi_hazard_note":"Do not interpret an additive sum of hazard-specific AALs as a joint-event/cascading-risk model. Dependent and cascading hazards require explicit joint event sets or conditional probability models."}
 
 class CBARequest(BaseModel):
     baseline_aal: float
@@ -388,8 +390,9 @@ def risk_multihazard(body:MultiHazardRequest):
         order=np.argsort(rp);rp=rp[order];ls=ls[order]
         if len(np.unique(rp))!=len(rp): raise HTTPException(400,"Return periods must be unique within each hazard.")
         p=1/rp
-        aal=float(trapezoid(ls[::-1],p[::-1])+ls[-1]*p[-1])
-        individual.append({"hazard":str(h.get("name","unnamed")),"aal":aal,"return_periods":rp.tolist(),"losses":ls.tolist(),"annual_exceedance_probability":p.tolist()})
+        pc=np.concatenate(([0.0],p[::-1],[1.0]));lc=np.concatenate(([ls[-1]],ls[::-1],[0.0]))
+        aal=float(trapezoid(lc,pc))
+        individual.append({"hazard":str(h.get("name","unnamed")),"aal":aal,"return_periods":rp.tolist(),"losses":ls.tolist(),"annual_exceedance_probability":p.tolist(),"integration_probability_axis":pc.tolist(),"integration_loss_axis":lc.tolist(),"endpoint_assumptions":{"P0":"largest-return-period loss held constant to zero probability","P1":"zero loss at annual exceedance probability 1"}})
     if body.joint_events:
         expected=0.0;events=[]
         for i,e in enumerate(body.joint_events):
