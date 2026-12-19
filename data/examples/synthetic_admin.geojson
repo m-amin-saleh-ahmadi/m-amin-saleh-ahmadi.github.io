@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "SYNTHETIC ADMINISTRATIVE AREA TEST DATA — NOT OFFICIAL",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "admin_id": "TEST-01",
+        "name": "Synthetic test district"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.385,
+              35.69
+            ],
+            [
+              51.435,
+              35.69
+            ],
+            [
+              51.435,
+              35.735
+            ],
+            [
+              51.385,
+              35.735
+            ],
+            [
+              51.385,
+              35.69
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
