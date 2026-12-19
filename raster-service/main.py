@@ -347,3 +347,112 @@ async def climada_impact(hazard:UploadFile=File(...),exposure:UploadFile=File(..
 def eden_status():
     url=os.getenv("SAHANA_EDEN_URL")
     return {"configured":bool(url),"base_url":url or None,"integration":"Sahana Eden REST resource connector","authentication_configured":bool(os.getenv("SAHANA_EDEN_TOKEN")),"note":"Configure SAHANA_EDEN_URL and SAHANA_EDEN_TOKEN only in the Render environment. Never paste tokens into the public website or source repository.","documentation":"https://sahana-eden.readthedocs.io/en/latest/"}
+
+
+class VulnerabilityLibraryRequest(BaseModel):
+    curves: list[dict[str,Any]]
+
+@app.post("/risk/vulnerability/validate")
+def validate_vulnerability_library(body:VulnerabilityLibraryRequest):
+    report=[];seen=set()
+    for i,row in enumerate(body.curves):
+        key=(row.get("hazard_type"),row.get("hazard_subtype"),row.get("intensity_unit"),row.get("asset_type"),row.get("region","global"))
+        curve=row.get("curve",[])
+        errors=[]
+        if not all(key[:4]): errors.append("hazard_type, hazard_subtype, intensity_unit and asset_type are required")
+        if key in seen: errors.append("duplicate vulnerability key")
+        seen.add(key)
+        try:
+            pts=sorted((float(p[0]),float(p[1])) for p in curve)
+            if len(pts)<2: errors.append("at least two intensity/damage-ratio pairs required")
+            if any(not np.isfinite(x) or not np.isfinite(y) or y<0 or y>1 for x,y in pts): errors.append("invalid/non-finite points or damage ratio outside [0,1]")
+            if any(pts[j][0]>=pts[j+1][0] for j in range(len(pts)-1)): errors.append("intensity values must be strictly increasing")
+            if any(pts[j][1]>pts[j+1][1] for j in range(len(pts)-1)): errors.append("damage ratio is non-monotonic; review physical plausibility")
+        except Exception: errors.append("curve must be numeric [intensity, damage_ratio] pairs")
+        if not row.get("source"): errors.append("source citation is missing")
+        report.append({"index":i,"key":list(key),"valid":not errors,"issues":errors})
+    return {"curve_count":len(report),"valid_count":sum(x["valid"] for x in report),"invalid_count":sum(not x["valid"] for x in report),"curves":report,"note":"Structural validation only. A valid curve is not scientifically validated; verify study region, hazard intensity units, building taxonomy, empirical calibration and source licence."}
+
+class MultiHazardRequest(BaseModel):
+    hazards: list[dict[str,Any]]
+    joint_events: list[dict[str,Any]]=[]
+    model: str="independent_additive"
+
+@app.post("/risk/multihazard")
+def risk_multihazard(body:MultiHazardRequest):
+    if not body.hazards: raise HTTPException(400,"At least one hazard loss-frequency curve is required.")
+    individual=[]
+    for h in body.hazards:
+        rp=np.asarray(h.get("return_periods",[]),dtype=float);ls=np.asarray(h.get("losses",[]),dtype=float)
+        if len(rp)<2 or len(rp)!=len(ls) or np.any(rp<=1) or np.any(ls<0) or not np.all(np.isfinite(rp)) or not np.all(np.isfinite(ls)): raise HTTPException(400,"Each hazard requires matching finite loss and return-period arrays (RP >1).")
+        order=np.argsort(rp);rp=rp[order];ls=ls[order]
+        if len(np.unique(rp))!=len(rp): raise HTTPException(400,"Return periods must be unique within each hazard.")
+        p=1/rp
+        aal=float(trapezoid(ls[::-1],p[::-1])+ls[-1]*p[-1])
+        individual.append({"hazard":str(h.get("name","unnamed")),"aal":aal,"return_periods":rp.tolist(),"losses":ls.tolist(),"annual_exceedance_probability":p.tolist()})
+    if body.joint_events:
+        expected=0.0;events=[]
+        for i,e in enumerate(body.joint_events):
+            freq=float(e.get("annual_frequency",0));interaction=float(e.get("interaction_loss",0));parts=e.get("losses",{})
+            if freq<0 or interaction<0 or not np.isfinite(freq+interaction) or not isinstance(parts,dict): raise HTTPException(400,"Joint event requires non-negative annual_frequency, interaction_loss and per-hazard losses.")
+            total=interaction+sum(float(v) for v in parts.values())
+            if not np.isfinite(total) or total<0: raise HTTPException(400,"Joint-event losses must be finite and non-negative.")
+            expected+=freq*total;events.append({"event_id":i,"annual_frequency":freq,"losses":parts,"interaction_loss":interaction,"total_loss":total,"expected_annual_contribution":freq*total})
+        return {"stage":"Multi-hazard risk","model":"explicit_joint_event_set","joint_expected_annual_loss":expected,"joint_events":events,"single_hazard_aal_diagnostics":individual,"note":"Joint event frequencies must represent mutually exclusive or otherwise correctly specified event rates. Include conditional triggering and interaction losses explicitly; avoid double-counting the same asset loss across event definitions."}
+    if body.model!="independent_additive": raise HTTPException(400,"For dependent/cascading hazards provide explicit joint_events; no dependence model is inferred.")
+    return {"stage":"Multi-hazard risk","model":"sum_of_hazard_specific_AALs","total_aal":sum(x["aal"] for x in individual),"hazards":individual,"note":"Linearity of expectation for additive hazard-specific losses; does not represent triggering, dependence, compound events, overlapping damage or recovery interactions. Use explicit joint_events for cascades."}
+
+class AggregateRequest(BaseModel):
+    results: dict
+    admin: dict
+    value_fields: list[str]=[]
+
+@app.post("/risk/aggregate")
+def risk_aggregate(body:AggregateRequest):
+    assets=_features(body.results,"Results");admins=_features(body.admin,"Administrative boundaries")
+    output=[]
+    for ag,ap,ai in admins:
+        sums={k:0.0 for k in body.value_fields};counts=0;selected=0
+        for geom,props,idx in assets:
+            if not geom.intersects(ag): continue
+            if geom.geom_type=="Point": fraction=1.0 if ag.covers(geom) else 0.0
+            elif geom.geom_type in ("Polygon","MultiPolygon"):
+                proj=Transformer.from_crs("EPSG:4326","EPSG:6933",always_xy=True)
+                aa=geom_transform(proj.transform,geom);ii=geom_transform(proj.transform,geom.intersection(ag))
+                fraction=min(1.0,ii.area/aa.area) if aa.area else 0.0
+            elif geom.geom_type in ("LineString","MultiLineString"):
+                geod=CRS.from_epsg(4326).get_geod();den=abs(geod.geometry_length(geom));num=abs(geod.geometry_length(geom.intersection(ag)))
+                fraction=min(1.0,num/den) if den else 0.0
+            else: fraction=1.0
+            if fraction<=0: continue
+            counts+=1
+            for k in body.value_fields:
+                try: sums[k]+=float(props.get(k,0) or 0)*fraction
+                except (TypeError,ValueError): pass
+        output.append({"type":"Feature","geometry":mapping(ag),"properties":{**ap,"admin_index":ai,"intersecting_assets":counts,**sums}})
+    return {"type":"FeatureCollection","features":output,"summary":{"admin_units":len(output),"input_features":len(assets),"aggregation":"point-in-polygon; geodesic line-length and equal-area polygon fraction weighting","value_fields":body.value_fields}}
+
+class UncertaintyRequest(BaseModel):
+    mean: float
+    standard_deviation: float
+    samples: int=10000
+    distribution: str="normal"
+    lower_bound: float|None=None
+    upper_bound: float|None=None
+    seed: int=42
+
+@app.post("/risk/uncertainty")
+def risk_uncertainty(body:UncertaintyRequest):
+    if body.samples<100 or body.samples>200000 or body.standard_deviation<0: raise HTTPException(400,"Samples must be 100–200,000 and standard deviation non-negative.")
+    rng=np.random.default_rng(body.seed)
+    if body.distribution=="normal": x=rng.normal(body.mean,body.standard_deviation,body.samples)
+    elif body.distribution=="lognormal":
+        if body.mean<=0: raise HTTPException(400,"Lognormal mean must be positive.")
+        sigma2=np.log(1+(body.standard_deviation/body.mean)**2);mu=np.log(body.mean)-sigma2/2;x=rng.lognormal(mu,np.sqrt(sigma2),body.samples)
+    elif body.distribution=="uniform":
+        if body.lower_bound is None or body.upper_bound is None or body.lower_bound>=body.upper_bound: raise HTTPException(400,"Uniform distribution requires lower_bound < upper_bound.")
+        x=rng.uniform(body.lower_bound,body.upper_bound,body.samples)
+    else: raise HTTPException(400,"Supported distributions: normal, lognormal, uniform.")
+    if body.lower_bound is not None: x=np.maximum(x,body.lower_bound)
+    if body.upper_bound is not None: x=np.minimum(x,body.upper_bound)
+    return {"samples":body.samples,"distribution":body.distribution,"mean":float(x.mean()),"std":float(x.std(ddof=1)),"p05":float(np.quantile(x,.05)),"p50":float(np.quantile(x,.5)),"p95":float(np.quantile(x,.95)),"min":float(x.min()),"max":float(x.max()),"seed":body.seed,"note":"Uncertainty propagation for a single scalar input only; this is not a complete multivariate probabilistic risk model or a replacement for event-set uncertainty."}
