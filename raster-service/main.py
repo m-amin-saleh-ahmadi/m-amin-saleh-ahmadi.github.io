@@ -155,3 +155,184 @@ def vector_validate(body: dict):
             g=shape(f["geometry"]);report.append({"index":i,"geometry_type":g.geom_type,"valid":bool(g.is_valid),"empty":bool(g.is_empty),"reason":None if g.is_valid else "invalid topology","area_native_units":float(g.area) if g.geom_type in ("Polygon","MultiPolygon") else None,"length_native_units":float(g.length)})
         except Exception as e: report.append({"index":i,"valid":False,"reason":str(e)})
     return {"feature_count":len(feats),"valid_count":sum(1 for x in report if x.get("valid")),"invalid_count":sum(1 for x in report if not x.get("valid")),"features":report}
+
+
+# ---------------- M.A.S.A. RiskChanges-compatible analytical workflow ----------------
+from shapely.ops import unary_union
+from scipy.integrate import trapezoid
+
+def _features(obj, label):
+    if not isinstance(obj,dict): raise HTTPException(400,label+" must be a GeoJSON object.")
+    if obj.get("type")=="FeatureCollection": fs=obj.get("features",[])
+    elif obj.get("type")=="Feature": fs=[obj]
+    else: fs=[{"type":"Feature","geometry":obj,"properties":{}}]
+    if not fs or len(fs)>10000: raise HTTPException(400,label+" must contain 1–10,000 features.")
+    out=[]
+    for i,f in enumerate(fs):
+        try:
+            g=shape(f["geometry"])
+            if g.is_empty or not g.is_valid: raise ValueError("empty/invalid geometry")
+            out.append((g,dict(f.get("properties") or {}),i))
+        except Exception as e: raise HTTPException(422,label+" feature "+str(i)+": "+str(e))
+    return out
+
+def _curve_value(curve, intensity):
+    pts=sorted((float(x[0]),float(x[1])) for x in curve)
+    if not pts or any(not np.isfinite(x) or not np.isfinite(y) or y<0 or y>1 for x,y in pts):
+        raise HTTPException(400,"Vulnerability curve requires finite [intensity, damage_ratio 0..1] pairs.")
+    if intensity<=pts[0][0]: return pts[0][1]
+    if intensity>=pts[-1][0]: return pts[-1][1]
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        if x0<=intensity<=x1:
+            if x1==x0:return y1
+            return y0+(y1-y0)*(intensity-x0)/(x1-x0)
+    return 0.0
+
+class ExposureRequest(BaseModel):
+    hazard: dict
+    elements_at_risk: dict
+    intensity_field: str="intensity"
+    hazard_id_field: str="hazard_id"
+    admin: dict|None=None
+    admin_id_field: str="admin_id"
+
+@app.post("/risk/exposure")
+def risk_exposure(body: ExposureRequest):
+    hazards=_features(body.hazard,"Hazard"); assets=_features(body.elements_at_risk,"Elements-at-Risk")
+    hazard_union=unary_union([g for g,_,_ in hazards]); rows=[]; out=[]
+    for geom,props,idx in assets:
+        matches=[]
+        for hg,hp,hi in hazards:
+            if not geom.intersects(hg): continue
+            inter=geom.intersection(hg)
+            if inter.is_empty: continue
+            if geom.geom_type=="Point": frac=1.0 if hg.covers(geom) else 0.0
+            elif geom.geom_type in ("LineString","MultiLineString"): frac=min(1.0,inter.length/geom.length) if geom.length else 0.0
+            elif geom.geom_type in ("Polygon","MultiPolygon"): frac=min(1.0,inter.area/geom.area) if geom.area else 0.0
+            else: frac=1.0
+            if frac>0:
+                matches.append({"hazard_feature":hi,"fraction":frac,"intensity":hp.get(body.intensity_field),"hazard_id":hp.get(body.hazard_id_field)})
+        max_int=max([float(m["intensity"]) for m in matches if m["intensity"] is not None and str(m["intensity"]).replace(".","",1).replace("-","",1).isdigit()] or [0])
+        fraction=max([m["fraction"] for m in matches] or [0])
+        row={**props,"asset_index":idx,"exposed_fraction":fraction,"exposed":fraction>0,"max_intensity":max_int,"hazard_intersections":len(matches),"hazard_matches":matches}
+        rows.append(row);out.append({"type":"Feature","geometry":mapping(geom),"properties":row})
+    summary={"asset_count":len(assets),"exposed_assets":sum(x["exposed"] for x in rows),"unexposed_assets":sum(not x["exposed"] for x in rows),"exposed_fraction_mean":float(np.mean([x["exposed_fraction"] for x in rows])),"method":"Feature-level geometric overlay; line length and polygon area fractions are planar in input coordinate units. Reproject to a suitable local projected CRS for metric fractions. Raster hazards must use /raster/zonal or /raster/sample."}
+    if body.admin:
+        admins=_features(body.admin,"Administrative boundaries"); agg=[]
+        for ag,ap,ai in admins:
+            contained=[x for x in out if shape(x["geometry"]).intersects(ag)]
+            agg.append({"admin_index":ai,"admin_properties":ap,"asset_count":len(contained),"exposed_assets":sum(x["properties"]["exposed"] for x in contained)})
+        summary["administrative_aggregation"]=agg
+    return {"type":"FeatureCollection","features":out,"summary":summary,"stage":"Exposure"}
+
+class LossRequest(BaseModel):
+    exposure: dict
+    intensity_field: str="max_intensity"
+    value_field: str="asset_value"
+    vulnerability_curve: list[list[float]]
+    exposed_fraction_field: str="exposed_fraction"
+
+@app.post("/risk/loss")
+def risk_loss(body: LossRequest):
+    fs=_features(body.exposure,"Exposure");out=[];total=0.0
+    for g,p,i in fs:
+        intensity=float(p.get(body.intensity_field,0) or 0);value=float(p.get(body.value_field,0) or 0)
+        frac=max(0.0,min(1.0,float(p.get(body.exposed_fraction_field,1) or 0)))
+        dr=_curve_value(body.vulnerability_curve,intensity);loss=value*dr*frac;total+=loss
+        out.append({"type":"Feature","geometry":mapping(g),"properties":{**p,"damage_ratio":dr,"loss":loss,"loss_method":"asset_value × interpolated damage ratio × exposed fraction"}})
+    return {"type":"FeatureCollection","features":out,"summary":{"asset_count":len(out),"total_loss":total,"mean_loss":total/len(out) if out else 0,"currency":"same as input asset_value","stage":"Loss"}}
+
+class RiskRequest(BaseModel):
+    loss_scenarios: list[dict]
+    return_periods: list[float]
+    dependence: str="separate_hazards_additive"
+    hazard_labels: list[str]=[]
+
+@app.post("/risk/aal")
+def risk_aal(body: RiskRequest):
+    if len(body.loss_scenarios)<2 or len(body.loss_scenarios)!=len(body.return_periods): raise HTTPException(400,"Provide at least two loss values with matching return periods.")
+    rp=np.asarray(body.return_periods,dtype=float);loss=np.asarray(body.loss_scenarios,dtype=float)
+    if np.any(rp<=1) or np.any(loss<0) or not np.all(np.isfinite(rp)) or not np.all(np.isfinite(loss)): raise HTTPException(400,"Return periods must be >1 year and losses finite/non-negative.")
+    order=np.argsort(rp);rp=rp[order];loss=loss[order]
+    if len(np.unique(rp))!=len(rp): raise HTTPException(400,"Return periods must be unique.")
+    p=1.0/rp
+    # Trapezoidal integration over exceedance probability; tail beyond largest RP is held at the largest-RP loss only as a stated approximation.
+    aal=float(trapezoid(loss,p)+loss[-1]*p[-1])
+    return {"stage":"Risk","metric":"AAL","aal":aal,"currency":"same as supplied loss","return_periods":rp.tolist(),"annual_exceedance_probabilities":p.tolist(),"losses":loss.tolist(),"method":"Trapezoidal integration of loss against annual exceedance probability plus constant-loss tail from the maximum return period to zero probability.","tail_assumption":"Constant loss equal to the maximum-return-period loss beyond the largest supplied return period; perform sensitivity analysis or supply a justified tail model.","dependence":body.dependence,"multi_hazard_note":"Do not interpret an additive sum of hazard-specific AALs as a joint-event/cascading-risk model. Dependent and cascading hazards require explicit joint event sets or conditional probability models."}
+
+class CBARequest(BaseModel):
+    baseline_aal: float
+    alternative_aal: float
+    capex: float
+    annual_opex: float=0
+    discount_rate: float=0.05
+    years: int=30
+
+@app.post("/risk/cba")
+def risk_cba(body:CBARequest):
+    if min(body.baseline_aal,body.alternative_aal,body.capex,body.annual_opex)<0 or body.years<1 or body.years>100 or body.discount_rate<=-1: raise HTTPException(400,"Invalid CBA values.")
+    avoided=max(0,body.baseline_aal-body.alternative_aal);r=body.discount_rate
+    pv_b=sum(avoided/(1+r)**t for t in range(1,body.years+1))
+    pv_o=sum(body.annual_opex/(1+r)**t for t in range(1,body.years+1))
+    pv_cost=body.capex+pv_o;npv=pv_b-pv_cost
+    return {"stage":"CBA","avoided_annual_loss":avoided,"pv_avoided_losses":pv_b,"pv_costs":pv_cost,"npv":npv,"bcr":pv_b/pv_cost if pv_cost else None,"discount_rate":r,"years":body.years,"note":"Deterministic constant annual avoided loss; excludes residual value, inflation, risk aversion, uncertainty, and non-market co-benefits unless added separately."}
+
+class InaSAFERequest(BaseModel):
+    hazard: dict
+    exposure: dict
+    intensity_field: str="depth_m"
+    asset_type_field: str="asset_type"
+    curves: dict[str,list[list[float]]]
+    threshold: float=0.0
+
+@app.post("/inasafe/scenario")
+def inasafe_scenario(body:InaSAFERequest):
+    hazards=_features(body.hazard,"Hazard");assets=_features(body.exposure,"Exposure");out=[];totals={}
+    for geom,props,idx in assets:
+        relevant=[(hg,hp) for hg,hp,_ in hazards if geom.intersects(hg)]
+        intensity=max([float(hp.get(body.intensity_field,0) or 0) for _,hp in relevant] or [0])
+        atype=str(props.get(body.asset_type_field,"default"));curve=body.curves.get(atype) or body.curves.get("default")
+        if not curve: raise HTTPException(400,"Missing impact function for asset type: "+atype)
+        ratio=_curve_value(curve,intensity);affected=intensity>=body.threshold and ratio>0
+        key="affected_"+atype;totals[key]=totals.get(key,0)+int(affected)
+        out.append({"type":"Feature","geometry":mapping(geom),"properties":{**props,"scenario_intensity":intensity,"damage_ratio":ratio,"affected":affected,"impact_function":atype}})
+    return {"type":"FeatureCollection","features":out,"summary":{"exposure_features":len(out),"affected_features":sum(1 for f in out if f["properties"]["affected"]),"by_asset_type":totals},"compatibility":"InaSAFE-style scenario impact calculation. This is not the official InaSAFE QGIS plugin runtime; use official InaSAFE/QGIS for its complete impact-function library, keywords, reporting and validation.","stage":"Impact"}
+
+@app.get("/climada/status")
+def climada_status():
+    try:
+        import climada
+        return {"available":True,"version":getattr(climada,"__version__","installed"),"workflow":"Upload CLIMADA HDF5 Hazard, Exposures and ImpactFuncSet to /climada/impact."}
+    except Exception:
+        return {"available":False,"workflow":"Run the version-pinned CLIMADA notebook in free Google Colab or a Conda environment. CLIMADA is not installed in the lightweight Render raster service.","documentation":"https://climada-python.readthedocs.io/en/stable/"}
+
+@app.post("/climada/impact")
+async def climada_impact(hazard:UploadFile=File(...),exposure:UploadFile=File(...),impact_functions:UploadFile=File(...)):
+    try:
+        from climada.hazard import Hazard
+        from climada.entity import Exposures, ImpactFuncSet
+        from climada.engine import ImpactCalc
+    except Exception as e: raise HTTPException(501,"CLIMADA runtime is not installed in this free lightweight service. Use the linked Colab/Conda workflow. "+str(e))
+    paths=[]
+    try:
+        import tempfile
+        for f in (hazard,exposure,impact_functions):
+            data=await f.read()
+            if not data or len(data)>MAX_UPLOAD: raise HTTPException(413,"Each CLIMADA HDF5 input must be non-empty and <=100MB.")
+            tmp=tempfile.NamedTemporaryFile(suffix=".h5",delete=False);tmp.write(data);tmp.close();paths.append(tmp.name)
+        haz=Hazard.from_hdf5(paths[0]);exp=Exposures.from_hdf5(paths[1]);ifs=ImpactFuncSet.from_hdf5(paths[2])
+        haz.check();exp.check();ifs.check()
+        impact=ImpactCalc(exp,ifs,haz).impact(save_mat=False)
+        return {"engine":"CLIMADA","impact_events":int(len(impact.at_event)),"aai_agg":float(impact.aai_agg),"event_losses":np.asarray(impact.at_event).tolist(),"return_period_curve":impact.calc_freq_curve().to_dict() if hasattr(impact,"calc_freq_curve") else None,"note":"CLIMADA-native event-based impact result; verify hazard frequency units, exposure value units, impact-function IDs and HDF5 schema before interpretation."}
+    except HTTPException: raise
+    except Exception as e: raise HTTPException(422,"CLIMADA impact calculation failed: "+str(e))
+    finally:
+        import os
+        for path in paths:
+            try: os.unlink(path)
+            except OSError: pass
+
+@app.get("/integrations/eden/status")
+def eden_status():
+    url=os.getenv("SAHANA_EDEN_URL")
+    return {"configured":bool(url),"base_url":url or None,"integration":"Sahana Eden REST resource connector","authentication_configured":bool(os.getenv("SAHANA_EDEN_TOKEN")),"note":"Configure SAHANA_EDEN_URL and SAHANA_EDEN_TOKEN only in the Render environment. Never paste tokens into the public website or source repository.","documentation":"https://sahana-eden.readthedocs.io/en/latest/"}
