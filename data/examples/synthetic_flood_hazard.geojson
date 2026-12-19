@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "name": "SYNTHETIC FLOOD HAZARD TEST DATA — NOT OBSERVED",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hazard_id": "SYNTH-FL-01",
+        "hazard_type": "flood",
+        "scenario": "synthetic_training",
+        "return_period_years": 10,
+        "intensity": 0.5,
+        "depth_m": 0.5,
+        "intensity_unit": "m",
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.395,
+              35.695
+            ],
+            [
+              51.415,
+              35.695
+            ],
+            [
+              51.415,
+              35.715
+            ],
+            [
+              51.395,
+              35.715
+            ],
+            [
+              51.395,
+              35.695
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hazard_id": "SYNTH-FL-02",
+        "hazard_type": "flood",
+        "scenario": "synthetic_training",
+        "return_period_years": 100,
+        "intensity": 1.5,
+        "depth_m": 1.5,
+        "intensity_unit": "m",
+        "source": "M.A.S.A. synthetic demonstration only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.405,
+              35.705
+            ],
+            [
+              51.425,
+              35.705
+            ],
+            [
+              51.425,
+              35.725
+            ],
+            [
+              51.405,
+              35.725
+            ],
+            [
+              51.405,
+              35.705
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
