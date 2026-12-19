@@ -542,7 +542,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const drawn=L.featureGroup().addTo(map);
  if(L.Control.Draw){map.addControl(new L.Control.Draw({draw:{polygon:{allowIntersection:false,showArea:true,shapeOptions:{color:'#e7b65f'}},rectangle:{shapeOptions:{color:'#e7b65f'}},polyline:{shapeOptions:{color:'#59b9d1'}},circle:{shapeOptions:{color:'#d99cff'}},circlemarker:false,marker:true},edit:{featureGroup:drawn}}));}
  let aoi=null, layers=[], selectedResult=null, eventLayer=null, osmLayer=null, csvRows=[];
- const setAOI=()=>{const fs=drawn.toGeoJSON().features.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry?.type));aoi=fs.length?fs.reduce((acc,f)=>acc?turf.union(turf.featureCollection([acc,f])):f,null):null;$('hubQuality').textContent=fs.length+' AOI polygon(s) combined for analysis. Other drawn lines, circles and markers remain as map annotations.';};
+ const setAOI=()=>{const fs=drawn.toGeoJSON().features.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry?.type));aoi=fs.length?fs.reduce((acc,f)=>acc?turf.union(turf.featureCollection([acc,f])):f,null):null;window.MASA_AOI=aoi;$('hubQuality').textContent=fs.length+' AOI polygon(s) combined for analysis. Other drawn lines, circles and markers remain as map annotations.';};
  map.on('draw:created',e=>{drawn.addLayer(e.layer);setAOI();});
  map.on('draw:edited',setAOI);map.on('draw:deleted',setAOI);
  const bounds=()=>{const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];};
@@ -770,3 +770,30 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
 })();
 
 </script>
+
+<script id="masa-site-tools">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const bind=()=>{
+  const score=$('siteScoreRun'),future=$('futureRun');
+  if(score){score.type='button';score.onclick=()=>{
+   const ids=['siteFlood','siteSeismic','siteSlope','siteClimate','siteGround','siteEnvironment','siteAccess','siteEmergency'];
+   const labels=['Flood safety','Seismic safety','Landslide / slope safety','Wildfire / drought safety','Ground / geotechnical suitability','Environmental compatibility','Infrastructure access','Emergency access & evacuation'];
+   const weights=[.18,.18,.13,.10,.12,.10,.10,.09],vals=ids.map(id=>Number($(id)?.value));
+   if(vals.some(v=>!Number.isFinite(v)||v<0||v>100)){$('siteScoreOutput').textContent='Enter a valid score from 0 to 100 for every criterion.';return;}
+   const total=vals.reduce((a,v,i)=>a+v*weights[i],0),cls=total>=80?'High screening suitability':total>=65?'Moderate-to-high screening suitability':total>=50?'Conditional — further investigation required':'Low screening suitability';
+   $('siteScoreOutput').innerHTML='<div class="big">'+total.toFixed(2)+'/100</div><b>'+cls+'</b><div class="mini" style="margin-top:8px">'+vals.map((v,i)=>'<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>'+labels[i]+' · weight '+(weights[i]*100).toFixed(0)+'%</span><b>'+v.toFixed(0)+'</b></div>').join('')+'</div><p class="small">Weighted linear screening index. The displayed score is a screening aid, not a validated AHP model, hazard model or engineering approval.</p>';
+  };}
+  if(future){future.type='button';future.onclick=()=>{
+   const val=id=>Number($(id)?.value),base=val('futureBase'),c=val('futureClimate'),e=val('futureExposure'),d=val('futureCascade'),r=val('futureReduction'),h=val('futureHorizon');
+   if([base,c,e,d,r].some(v=>!Number.isFinite(v)||v<0)||r>100){$('futureOutput').textContent='Check inputs: multipliers and baseline must be non-negative; reduction must be 0–100%.';return;}
+   const future=base*c*e*d,adapted=future*(1-r/100),delta=future-base,avoided=future-adapted;
+   $('futureOutput').innerHTML='<div class="grid3"><div><small>BASELINE</small><div class="big">'+base.toLocaleString()+'</div></div><div><small>FUTURE · '+h+' YEARS</small><div class="big">'+future.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div><div><small>ADAPTED FUTURE</small><div class="big">'+adapted.toLocaleString(undefined,{maximumFractionDigits:0})+'</div></div></div><p><b>Change vs baseline:</b> '+(delta>=0?'+':'')+delta.toLocaleString(undefined,{maximumFractionDigits:0})+' ('+(base?100*delta/base:0).toFixed(1)+'%)</p><p><b>Loss avoided by intervention:</b> '+avoided.toLocaleString(undefined,{maximumFractionDigits:0})+'</p><p class="small">Transparent multiplicative scenario arithmetic only, not a probabilistic forecast or climate projection. Horizon is a scenario label; the formula does not dynamically evolve each year.</p>';
+  };}
+  const copy=$('geeCopy');if(copy)copy.onclick=async()=>{const t=$('geeStarterCode'),o=$('geeCopyStatus');try{await navigator.clipboard.writeText(t.value);o.textContent='GEE script copied. Paste it into the Earth Engine Code Editor.';}catch(e){t.focus();t.select();o.textContent='Select and copy the script manually, then paste it into Earth Engine Code Editor.';}};
+  const use=$('geeUseAOI');if(use)use.onclick=()=>{const f=window.MASA_AOI;if(!f){$('geeCopyStatus').textContent='Draw one or more AOI polygons in the Geospatial Data Hub map first.';return;}const g=f.geometry,expr=g.type==='Polygon'?'ee.Geometry.Polygon('+JSON.stringify(g.coordinates)+')':'ee.Geometry.MultiPolygon('+JSON.stringify(g.coordinates)+')';const t=$('geeStarterCode');t.value=t.value.replace(/var roi = ee\.Geometry\.(?:Polygon|MultiPolygon)\([\s\S]*?\);/,'var roi = '+expr+';');$('geeCopyStatus').textContent='Combined drawn AOI inserted into the GEE starter script.';};
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();
+</script>
+
