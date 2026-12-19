@@ -105,3 +105,16 @@ The public website now includes:
 - Model endpoints, tail assumptions and uncertainty documented.
 - Results independently spot-checked against GIS software and known test cases.
 - Outputs marked screening, scenario, probabilistic or operational; never conflate these classes.
+
+
+## December 2026 UI verification update
+
+The public browser application now exposes:
+- Four basemap choices: OpenStreetMap, Esri World Imagery, OpenTopoMap and USGS Topographic.
+- NASA GIBS overlays for MODIS Terra/Aqua true colour, thermal anomalies, VIIRS active fires, observed flood extent, land-surface temperature and NDVI, subject to provider layer availability and date coverage.
+- Custom HTTPS WMS and XYZ tile-template inputs. Verify service capabilities, CRS, CORS, attribution, legends, dates and terms before use.
+- Multi-AOI drawing and editing: multiple polygons are unioned for analysis; rectangles, polylines, circles and markers can also be retained as annotations.
+- Shapefile ZIP and GeoTIFF visual import paths. GeoTIFF visual rendering is not a substitute for raster analytics; Shapefile ZIP needs the associated sidecar files.
+- Guided six-step workflow and direct links to Google Earth Engine, dataset records, open AI/research tools and GIS utilities.
+
+A live browser smoke test confirmed that two AOI polygons remain simultaneously on the map. A separate live browser test confirmed the default site-screening result of 68.15/100 and the illustrative future-risk arithmetic: baseline 1,000,000; future 1,650,000; adapted future 1,072,500; nominal avoided loss 577,500. These are UI test values only, not a real site assessment or forecast.
