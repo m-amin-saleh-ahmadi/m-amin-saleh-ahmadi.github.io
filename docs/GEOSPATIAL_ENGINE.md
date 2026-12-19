@@ -1,0 +1,59 @@
+# M.A.S.A. Geospatial and Multi-Hazard Engine
+
+## Services
+
+- Static research website: https://m-amin-saleh-ahmadi.github.io/
+- Vercel serverless API: https://masa-geospatial-engine.vercel.app/api/health
+- Render raster/risk API (free tier; deployment may sleep): https://masa-geospatial-raster-risk-api.onrender.com/health
+- Machine-readable open-data catalogue: ../data/catalog.json
+- CLIMADA notebook: ../notebooks/CLIMADA_end_to_end_colab.ipynb
+
+## RiskChanges-compatible sequence
+
+1. Supply hazard GeoJSON with polygons and an intensity attribute.
+2. Supply elements-at-risk GeoJSON (points, lines, polygons) with asset values and asset classes.
+3. Call POST /risk/exposure with hazard, elements_at_risk and intensity_field.
+4. Call POST /risk/loss with the exposure result and a hazard/asset-specific vulnerability curve.
+5. Repeat for multiple return-period scenarios, then call POST /risk/aal with comparable loss and return-period arrays.
+6. Use POST /risk/aggregate for administrative aggregation and POST /risk/cba for baseline/alternative appraisal.
+7. Use POST /risk/multihazard for multiple hazard curves. For dependent/cascading events supply explicit joint_events with annual_frequency, per-hazard losses and interaction_loss.
+8. Use POST /risk/uncertainty for scalar uncertainty propagation. This is not a substitute for multivariate event-set uncertainty.
+
+## Raster and vector processing
+
+- POST /raster/metadata — GeoTIFF metadata.
+- POST /raster/clip — AOI clip, GeoTIFF response.
+- POST /raster/zonal — zone-level pixel statistics.
+- POST /raster/sample — point sampling.
+- POST /raster/reproject — raster reprojection.
+- POST /vector/validate and POST /vector/reproject — vector checks and reprojection.
+- POST /risk/aggregate — exposure/loss aggregation by administrative polygons.
+
+Raster endpoints accept multipart form data. AOI and zones are GeoJSON in EPSG:4326. Upload limits are 100 MB and 80 million pixels; uploads are in-memory and not persisted.
+
+## InaSAFE
+
+POST /inasafe/scenario performs an InaSAFE-compatible hazard–exposure–impact-function scenario calculation. It is not the official InaSAFE QGIS plugin. The official plugin has its own impact-function library, QGIS integration, layer keywords, reporting and validation. Use the official QGIS plugin for full InaSAFE production workflows.
+
+## CLIMADA
+
+CLIMADA is a separate scientific Python framework. The notebook uses native CLIMADA HDF5 Hazard, Exposures and ImpactFuncSet objects and the official ImpactCalc workflow. CLIMADA dependencies are Conda-based; they are deliberately not bundled into the small free Render service. Use a dedicated Conda/Mamba environment (or Colab runtime with micromamba) and validate input schemas, units, frequencies and impact-function IDs.
+
+## Sahana EDEN
+
+Sahana EDEN is the emergency and humanitarian information-management system (organizations, facilities, volunteers, requests, logistics, inventories and operational mapping). It is not a hazard probability or loss model. Configure SAHANA_EDEN_URL and SAHANA_EDEN_TOKEN as private Render environment variables only after an authorized EDEN instance exists. The current endpoint reports connector configuration; it does not create or host an EDEN instance.
+
+## Scientific and model governance
+
+- All uploaded GeoJSON is assumed WGS84 (EPSG:4326); coordinate ranges do not prove CRS correctness.
+- Polygon exposure fractions use equal-area EPSG:6933; line fractions use WGS84 geodesic length.
+- Hazard intensity fields must be physically meaningful and use consistent units.
+- Vulnerability curves must be specific to hazard type, intensity unit, region and asset taxonomy. Structural validation is not scientific validation.
+- AAL uses trapezoidal integration with explicit endpoint assumptions (largest-return-period loss held to P=0; zero loss at P=1). Report sensitivity to these assumptions.
+- Additive hazard-specific AAL does not represent dependent or cascading events. Use explicit joint event sets and avoid double-counting.
+- CBA is deterministic and assumes constant annual avoided losses; include uncertainty, inflation/price year, residual value and non-market benefits where relevant.
+- Free hosting has cold starts, small memory/CPU and no durable uploaded-file storage. Use managed persistent storage and a protected database only when required.
+
+## Synthetic test inputs
+
+The files in data/examples are synthetic fixtures for checking the workflow. They are not observed hazard, census, asset or administrative datasets and must never be used for real decisions.
