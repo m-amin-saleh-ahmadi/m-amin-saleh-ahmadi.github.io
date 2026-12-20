@@ -25,10 +25,11 @@ CREATE TABLE IF NOT EXISTS datasets (
  crs varchar(64) NOT NULL DEFAULT 'EPSG:4326', units varchar(100), resolution varchar(100),
  checksum varchar(128), version varchar(100) NOT NULL DEFAULT '1',
  uncertainty jsonb NOT NULL DEFAULT '{}'::jsonb, metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
- coverage_geojson jsonb, created_at timestamptz NOT NULL DEFAULT now(),
+ coverage_geojson jsonb, coverage_geom geometry(Geometry,4326), created_at timestamptz NOT NULL DEFAULT now(),
  CHECK (valid_time_end IS NULL OR valid_time_start IS NULL OR valid_time_end >= valid_time_start)
 );
 CREATE INDEX IF NOT EXISTS datasets_study_idx ON datasets(study_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS datasets_coverage_geom_idx ON datasets USING GIST(coverage_geom);
 CREATE TABLE IF NOT EXISTS hazard_scenarios (
  scenario_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
@@ -38,10 +39,11 @@ CREATE TABLE IF NOT EXISTS hazard_scenarios (
  annual_frequency double precision CHECK (annual_frequency >= 0),
  duration_hours double precision CHECK (duration_hours >= 0),
  pathway varchar(100), parameters jsonb NOT NULL DEFAULT '{}'::jsonb,
- source_dataset_ids uuid[] NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(),
+ source_dataset_ids uuid[] NOT NULL DEFAULT '{}', footprint_geojson jsonb, footprint_geom geometry(Geometry,4326), created_at timestamptz NOT NULL DEFAULT now(),
  CHECK (annual_probability IS NOT NULL OR annual_frequency IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS hazard_scenarios_study_idx ON hazard_scenarios(study_id, hazard_type);
+CREATE INDEX IF NOT EXISTS hazard_scenarios_footprint_idx ON hazard_scenarios USING GIST(footprint_geom);
 CREATE TABLE IF NOT EXISTS elements_at_risk (
  asset_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
@@ -71,6 +73,34 @@ CREATE TABLE IF NOT EXISTS interventions (
 );
 CREATE INDEX IF NOT EXISTS interventions_study_idx ON interventions(study_id);
 CREATE INDEX IF NOT EXISTS interventions_geom_idx ON interventions USING GIST(geom);
+CREATE TABLE IF NOT EXISTS vulnerability_functions (
+ vulnerability_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
+ hazard_type varchar(100) NOT NULL, hazard_subtype varchar(100) NOT NULL,
+ intensity_measure varchar(100) NOT NULL, intensity_unit varchar(80) NOT NULL,
+ asset_type varchar(100) NOT NULL, region varchar(120) NOT NULL DEFAULT 'global',
+ curve jsonb NOT NULL, source_citation text NOT NULL,
+ calibration_domain jsonb NOT NULL DEFAULT '{}'::jsonb,
+ version varchar(100) NOT NULL DEFAULT '1',
+ validation_status varchar(40) NOT NULL DEFAULT 'unvalidated',
+ created_at timestamptz NOT NULL DEFAULT now(),
+ UNIQUE(study_id,hazard_type,hazard_subtype,intensity_measure,intensity_unit,asset_type,region,version)
+);
+CREATE INDEX IF NOT EXISTS vulnerability_functions_study_idx ON vulnerability_functions(study_id, hazard_type, asset_type);
+CREATE TABLE IF NOT EXISTS decisions (
+ decision_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
+ decision_gate varchar(120) NOT NULL, question text NOT NULL,
+ alternatives jsonb NOT NULL DEFAULT '[]'::jsonb,
+ criteria jsonb NOT NULL DEFAULT '[]'::jsonb,
+ weights jsonb NOT NULL DEFAULT '{}'::jsonb,
+ scenario_set jsonb NOT NULL DEFAULT '[]'::jsonb,
+ outcome varchar(80) NOT NULL DEFAULT 'pending',
+ rationale text, residual_risk text, approver varchar(250),
+ approval_status varchar(40) NOT NULL DEFAULT 'not_approved',
+ review_date date, created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS decisions_study_idx ON decisions(study_id, created_at DESC);
 CREATE TABLE IF NOT EXISTS model_runs (
  model_run_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
