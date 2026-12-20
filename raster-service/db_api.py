@@ -29,12 +29,17 @@ def connect():
 def jsonb(value: Any):
     return Jsonb(value) if value is not None else None
 
-def geo(value: dict | None):
+def geometry_text(value: dict | None):
     if value is None:
         return None
-    if not isinstance(value, dict) or value.get("type") not in {"Point","MultiPoint","LineString","MultiLineString","Polygon","MultiPolygon","GeometryCollection","Feature","FeatureCollection"}:
-        raise HTTPException(422, "Geometry must be valid GeoJSON.")
-    return jsonb(value)
+    if not isinstance(value, dict):
+        raise HTTPException(422, "Geometry must be a GeoJSON object.")
+    if value.get("type") == "Feature":
+        value = value.get("geometry")
+    allowed = {"Point","MultiPoint","LineString","MultiLineString","Polygon","MultiPolygon","GeometryCollection"}
+    if not isinstance(value, dict) or value.get("type") not in allowed:
+        raise HTTPException(422, "Supply one GeoJSON geometry or Feature; split FeatureCollections into individual records.")
+    return json.dumps(value)
 
 class StudyIn(BaseModel):
     name: str = Field(min_length=2, max_length=250)
@@ -166,9 +171,9 @@ def database_status():
 @router.post("/studies", status_code=201, dependencies=[Depends(require_db_key)])
 def create_study(body: StudyIn):
     with connect() as conn:
-        row = conn.execute("""INSERT INTO studies (name, description, crs, start_date, end_date, scenario_horizon_years, decision_owner, aoi_geojson, metadata)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING study_id, name, crs, created_at""",
-        (body.name, body.description, body.crs, body.start_date, body.end_date, body.scenario_horizon_years, body.decision_owner, jsonb(body.aoi_geojson), jsonb(body.metadata))).fetchone()
+        row = conn.execute("""INSERT INTO studies (name, description, crs, start_date, end_date, scenario_horizon_years, decision_owner, aoi_geojson, aoi_geom, metadata)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s) RETURNING study_id, name, crs, created_at""",
+        (body.name, body.description, body.crs, body.start_date, body.end_date, body.scenario_horizon_years, body.decision_owner, jsonb(body.aoi_geojson), geometry_text(body.aoi_geojson), jsonb(body.metadata))).fetchone()
     return row
 
 @router.get("/studies", dependencies=[Depends(require_db_key)])
@@ -220,7 +225,7 @@ def register_asset(body: AssetIn):
         row=conn.execute("""INSERT INTO elements_at_risk (study_id,asset_type,name,geom,occupancy,asset_value,currency,service_type,owner,attributes)
         VALUES (%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s,%s,%s,%s,%s,%s)
         RETURNING asset_id,study_id,asset_type,name,created_at""",
-        (body.study_id,body.asset_type,body.name,json.dumps(body.geometry_geojson),body.occupancy,body.asset_value,body.currency,body.service_type,body.owner,jsonb(body.attributes))).fetchone()
+        (body.study_id,body.asset_type,body.name,geometry_text(body.geometry_geojson),body.occupancy,body.asset_value,body.currency,body.service_type,body.owner,jsonb(body.attributes))).fetchone()
     return row
 
 @router.get("/studies/{study_id}/assets", dependencies=[Depends(require_db_key)])
