@@ -82,6 +82,7 @@ class ScenarioIn(BaseModel):
     pathway: str | None = None
     parameters: dict = Field(default_factory=dict)
     source_dataset_ids: list[UUID] = Field(default_factory=list)
+    footprint_geojson: dict | None = None
 
 class AssetIn(BaseModel):
     study_id: UUID
@@ -109,6 +110,35 @@ class InterventionIn(BaseModel):
     dependencies: list[str] = Field(default_factory=list)
     status: str = "proposed"
     attributes: dict = Field(default_factory=dict)
+
+class VulnerabilityFunctionIn(BaseModel):
+    study_id: UUID
+    hazard_type: str
+    hazard_subtype: str
+    intensity_measure: str
+    intensity_unit: str
+    asset_type: str
+    region: str = "global"
+    curve: list[list[float]]
+    source_citation: str
+    calibration_domain: dict = Field(default_factory=dict)
+    version: str = "1"
+    validation_status: str = "unvalidated"
+
+class DecisionIn(BaseModel):
+    study_id: UUID
+    decision_gate: str
+    question: str
+    alternatives: list[dict] = Field(default_factory=list)
+    criteria: list[dict] = Field(default_factory=list)
+    weights: dict = Field(default_factory=dict)
+    scenario_set: list[str] = Field(default_factory=list)
+    outcome: str = "pending"
+    rationale: str | None = None
+    residual_risk: str | None = None
+    approver: str | None = None
+    approval_status: str = "not_approved"
+    review_date: str | None = None
 
 class ModelRunIn(BaseModel):
     study_id: UUID
@@ -192,9 +222,9 @@ def get_study(study_id: UUID):
 @router.post("/datasets", status_code=201, dependencies=[Depends(require_db_key)])
 def register_dataset(body: DatasetIn):
     with connect() as conn:
-        row = conn.execute("""INSERT INTO datasets (study_id,title,publisher,source_uri,licence,acquired_at,valid_time_start,valid_time_end,crs,units,resolution,checksum,version,uncertainty,metadata,coverage_geojson)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING dataset_id,study_id,title,version,created_at""",
-        (body.study_id,body.title,body.publisher,body.source_uri,body.licence,body.acquired_at,body.valid_time_start,body.valid_time_end,body.crs,body.units,body.resolution,body.checksum,body.version,jsonb(body.uncertainty),jsonb(body.metadata),jsonb(body.coverage_geojson))).fetchone()
+        row = conn.execute("""INSERT INTO datasets (study_id,title,publisher,source_uri,licence,acquired_at,valid_time_start,valid_time_end,crs,units,resolution,checksum,version,uncertainty,metadata,coverage_geojson,coverage_geom)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326)) RETURNING dataset_id,study_id,title,version,created_at""",
+        (body.study_id,body.title,body.publisher,body.source_uri,body.licence,body.acquired_at,body.valid_time_start,body.valid_time_end,body.crs,body.units,body.resolution,body.checksum,body.version,jsonb(body.uncertainty),jsonb(body.metadata),jsonb(body.coverage_geojson),geometry_text(body.coverage_geojson))).fetchone()
     return row
 
 @router.get("/studies/{study_id}/datasets", dependencies=[Depends(require_db_key)])
@@ -208,9 +238,9 @@ def register_scenario(body: ScenarioIn):
     if body.annual_probability is None and body.annual_frequency is None:
         raise HTTPException(422,"Provide annual_probability or annual_frequency; state the probability basis.")
     with connect() as conn:
-        row=conn.execute("""INSERT INTO hazard_scenarios (study_id,name,hazard_type,intensity_measure,probability_basis,annual_probability,annual_frequency,duration_hours,pathway,parameters,source_dataset_ids)
-        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING scenario_id,study_id,name,hazard_type,created_at""",
-        (body.study_id,body.name,body.hazard_type,body.intensity_measure,body.probability_basis,body.annual_probability,body.annual_frequency,body.duration_hours,body.pathway,jsonb(body.parameters),body.source_dataset_ids)).fetchone()
+        row=conn.execute("""INSERT INTO hazard_scenarios (study_id,name,hazard_type,intensity_measure,probability_basis,annual_probability,annual_frequency,duration_hours,pathway,parameters,source_dataset_ids,footprint_geojson,footprint_geom)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326)) RETURNING scenario_id,study_id,name,hazard_type,created_at""",
+        (body.study_id,body.name,body.hazard_type,body.intensity_measure,body.probability_basis,body.annual_probability,body.annual_frequency,body.duration_hours,body.pathway,jsonb(body.parameters),body.source_dataset_ids,jsonb(body.footprint_geojson),geometry_text(body.footprint_geojson))).fetchone()
     return row
 
 @router.get("/studies/{study_id}/scenarios", dependencies=[Depends(require_db_key)])
@@ -249,6 +279,42 @@ def list_interventions(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
         return {"items":conn.execute("SELECT intervention_id,study_id,name,measure_type,capex,annual_opex,design_life_years,expected_annual_benefit,owner,status,created_at FROM interventions WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
+
+@router.post("/vulnerability-functions", status_code=201, dependencies=[Depends(require_db_key)])
+def register_vulnerability_function(body: VulnerabilityFunctionIn):
+    try:
+        pts=sorted((float(p[0]),float(p[1])) for p in body.curve)
+        if len(pts)<2 or any(not (0 <= y <= 1) for _,y in pts) or any(pts[i][0] >= pts[i+1][0] or pts[i][1] > pts[i+1][1] for i in range(len(pts)-1)):
+            raise ValueError("curve must have increasing intensity and non-decreasing damage ratios in [0,1]")
+    except Exception as exc:
+        raise HTTPException(422, "Invalid vulnerability curve: "+str(exc)) from exc
+    with connect() as conn:
+        row=conn.execute("""INSERT INTO vulnerability_functions (study_id,hazard_type,hazard_subtype,intensity_measure,intensity_unit,asset_type,region,curve,source_citation,calibration_domain,version,validation_status)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        RETURNING vulnerability_id,study_id,hazard_type,asset_type,version,validation_status,created_at""",
+        (body.study_id,body.hazard_type,body.hazard_subtype,body.intensity_measure,body.intensity_unit,body.asset_type,body.region,jsonb(body.curve),body.source_citation,jsonb(body.calibration_domain),body.version,body.validation_status)).fetchone()
+    return row
+
+@router.get("/studies/{study_id}/vulnerability-functions", dependencies=[Depends(require_db_key)])
+def list_vulnerability_functions(study_id: UUID, limit: int = 500):
+    limit=max(1,min(limit,2000))
+    with connect() as conn:
+        return {"items":conn.execute("SELECT * FROM vulnerability_functions WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
+
+@router.post("/decisions", status_code=201, dependencies=[Depends(require_db_key)])
+def register_decision(body: DecisionIn):
+    with connect() as conn:
+        row=conn.execute("""INSERT INTO decisions (study_id,decision_gate,question,alternatives,criteria,weights,scenario_set,outcome,rationale,residual_risk,approver,approval_status,review_date)
+        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        RETURNING decision_id,study_id,decision_gate,outcome,approval_status,created_at""",
+        (body.study_id,body.decision_gate,body.question,jsonb(body.alternatives),jsonb(body.criteria),jsonb(body.weights),jsonb(body.scenario_set),body.outcome,body.rationale,body.residual_risk,body.approver,body.approval_status,body.review_date)).fetchone()
+    return row
+
+@router.get("/studies/{study_id}/decisions", dependencies=[Depends(require_db_key)])
+def list_decisions(study_id: UUID, limit: int = 500):
+    limit=max(1,min(limit,2000))
+    with connect() as conn:
+        return {"items":conn.execute("SELECT * FROM decisions WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
 @router.post("/model-runs", status_code=201, dependencies=[Depends(require_db_key)])
 def register_model_run(body: ModelRunIn):
