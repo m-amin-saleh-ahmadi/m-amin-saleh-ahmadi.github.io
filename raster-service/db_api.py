@@ -220,7 +220,7 @@ def register_asset(body: AssetIn):
         row=conn.execute("""INSERT INTO elements_at_risk (study_id,asset_type,name,geom,occupancy,asset_value,currency,service_type,owner,attributes)
         VALUES (%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s,%s,%s,%s,%s,%s)
         RETURNING asset_id,study_id,asset_type,name,created_at""",
-        (body.study_id,body.asset_type,body.name,__import__("json").dumps(body.geometry_geojson),body.occupancy,body.asset_value,body.currency,body.service_type,body.owner,jsonb(body.attributes))).fetchone()
+        (body.study_id,body.asset_type,body.name,json.dumps(body.geometry_geojson),body.occupancy,body.asset_value,body.currency,body.service_type,body.owner,jsonb(body.attributes))).fetchone()
     return row
 
 @router.get("/studies/{study_id}/assets", dependencies=[Depends(require_db_key)])
@@ -234,7 +234,7 @@ def list_assets(study_id: UUID, limit: int = 1000):
 def register_intervention(body: InterventionIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO interventions (study_id,name,measure_type,description,geom,capex,annual_opex,design_life_years,expected_annual_benefit,owner,dependencies,status,attributes)
-        VALUES (%s,%s,%s,%s,CASE WHEN %s IS NULL THEN NULL ELSE ST_SetSRID(ST_GeomFromGeoJSON(%s),4326) END,%s,%s,%s,%s,%s,%s,%s,%s)
+        VALUES (%s,%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s,%s,%s,%s,%s,%s,%s,%s)
         RETURNING intervention_id,study_id,name,measure_type,capex,status,created_at""",
         (body.study_id,body.name,body.measure_type,body.description, json.dumps(body.geometry_geojson) if body.geometry_geojson else None, body.capex,body.annual_opex,body.design_life_years,body.expected_annual_benefit,body.owner,jsonb(body.dependencies),body.status,jsonb(body.attributes))).fetchone()
     return row
