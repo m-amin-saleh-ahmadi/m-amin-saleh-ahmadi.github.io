@@ -1,0 +1,2 @@
+Validation_ID,Study_ID,Model_Run_ID,Validation_Type,Reference_Data,Holdout_Design,Metric,Observed_Value,Acceptance_Criterion,Result,Limitations,Reviewer,Review_Date,Evidence_Link,Approval_Status
+DEMO-VAL-001,DEMO-STUDY-001,DEMO-RUN-001,Independent_Spatial_Holdout,Replace with observed event data,Spatial and temporal holdout,RMSE,,,,Not_Run,No independent observations supplied,Not_Assigned,,replace-with-evidence-link,Not_Approved
