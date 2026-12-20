@@ -1,0 +1,32 @@
+name: Platform quality checks
+on:
+  push:
+    branches: [main]
+    paths: ['platform/**', 'docs/**', '.github/workflows/platform-quality.yml']
+  pull_request:
+    branches: [main]
+    paths: ['platform/**', 'docs/**', '.github/workflows/platform-quality.yml']
+jobs:
+  html-and-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check platform JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          s=open('platform/index.html',encoding='utf-8').read()
+          blocks=re.findall(r'<script>(.*?)</script>',s,re.S|re.I)
+          assert blocks, 'No inline application script found'
+          open('/tmp/platform.js','w',encoding='utf-8').write('\\n'.join(blocks))
+          PY
+          node --check /tmp/platform.js
+      - name: Check documentation
+        run: |
+          test -s docs/SYSTEMS_ENGINEERING_PROCESS.md
+          test -s docs/MODEL_INTEROPERABILITY.md
+          test -s docs/SHAREPOINT_IMPLEMENTATION.md
+          test -s docs/VERIFICATION_VALIDATION.md

@@ -1,0 +1,17 @@
+process_id,process_name,owner,required_evidence,gate_status
+P01,Decision charter,Study Lead,Approved charter and decision questions,Pending
+P02,Requirements baseline,Systems Engineer,Requirements traceability matrix,Pending
+P03,Data acquisition,Data Lead,Dataset records and licences,Pending
+P04,Data QA and lineage,Data Steward,QA report and provenance,Pending
+P05,Geospatial harmonisation,GIS Lead,CRS and topology report,Pending
+P06,Hazard characterisation,Hazard Modeller,Frequency intensity scenario evidence,Pending
+P07,Exposure inventory,Exposure Lead,Elements-at-risk inventory,Pending
+P08,Vulnerability and capacity,Vulnerability Lead,Fragility and capacity model evidence,Pending
+P09,Probabilistic risk,Risk Modeller,Loss exceedance and uncertainty report,Pending
+P10,Multi-hazard interaction,Multi-hazard Lead,Dependency and interaction model,Pending
+P11,Resilience and recovery,Infrastructure Lead,Service disruption and recovery model,Pending
+P12,Foresight scenarios,Planning Lead,Scenario assumptions and pathways,Pending
+P13,Alternatives design,Design Lead,Intervention options and assumptions,Pending
+P14,MCDA and MOO,Decision Analyst,Criteria weights Pareto and sensitivity,Pending
+P15,Portfolio and schedule,Programme Manager,Approved portfolio and delivery baseline,Pending
+P16,Monitor and adapt,Monitoring Lead,KPI dashboard and review triggers,Pending
