@@ -39,8 +39,10 @@ The migration creates PostGIS extension and the following tables:
 - studies
 - datasets
 - hazard_scenarios
-- elements_at_risk (PostGIS geometry, SRID 4326, GiST index)
+- elements_at_risk (PostGIS geometry, SRID 4326, GiST index); hazard footprints, dataset coverage and intervention geometry are spatially indexed
 - interventions
+- vulnerability_functions
+- decisions
 - model_runs
 - risk_results
 - work_packages
