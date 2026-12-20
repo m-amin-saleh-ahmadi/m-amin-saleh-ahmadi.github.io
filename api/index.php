@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
-$origin=$_SERVER['HTTP_ORIGIN'] ?? '';\n$allowed=['http://localhost:8000','http://127.0.0.1:8000','https://m-amin-saleh-ahmadi.github.io'];\nif (in_array($origin,$allowed,true)) { header('Access-Control-Allow-Origin: '.$origin); header('Vary: Origin'); }
+$origin=$_SERVER['HTTP_ORIGIN'] ?? '';
+$allowed=['http://localhost:8000','http://127.0.0.1:8000','https://m-amin-saleh-ahmadi.github.io'];
+if (in_array($origin,$allowed,true)) { header('Access-Control-Allow-Origin: '.$origin); header('Vary: Origin'); }
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
