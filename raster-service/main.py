@@ -17,7 +17,7 @@ app=FastAPI(title="M.A.S.A. Raster & Geospatial Processing API",version="1.0.0",
 cors_origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()]
 cors_origin_regex = os.getenv(
     "CORS_ORIGIN_REGEX",
-    r"https://([a-z0-9-]+\\.)*(github\\.io|vercel\\.app|pages\\.dev)",
+    r"https://([a-z0-9-]+\.)*(github\.io|vercel\.app|pages\.dev)",
 )
 app.add_middleware(
     CORSMiddleware,
