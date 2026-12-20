@@ -14,7 +14,18 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 app=FastAPI(title="M.A.S.A. Raster & Geospatial Processing API",version="1.0.0",description="In-memory GeoTIFF clipping, zonal statistics, sampling, reprojection and vector validation.")
-app.add_middleware(CORSMiddleware,allow_origin_regex=r"https://([a-z0-9-]+\.)*(github\.io|vercel\.app)",allow_methods=["GET","POST","OPTIONS"],allow_headers=["*"])
+cors_origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()]
+cors_origin_regex = os.getenv(
+    "CORS_ORIGIN_REGEX",
+    r"https://([a-z0-9-]+\\.)*(github\\.io|vercel\\.app|pages\\.dev)",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_origin_regex=cors_origin_regex,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-API-Key"],
+)
 MAX_UPLOAD=100*1024*1024
 MAX_PIXELS=80_000_000
 
