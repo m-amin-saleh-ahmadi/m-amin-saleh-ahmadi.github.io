@@ -39,6 +39,9 @@ jobs:
           missing = [item for item in required if item not in sql]
           assert not missing, f'Missing schema objects: {missing}'
           assert 'DATABASE_URL' in Path('raster-service/db_migrate.py').read_text()
+          assert 'ST_IsValid' in sql and 'footprint_geom' in sql and 'coverage_geom' in sql
+          api = Path('raster-service/db_api.py').read_text()
+          assert 'DATABASE_WRITE_API_KEY' in api and 'ST_AsGeoJSON' in api
           print('PostGIS migration contract: OK')
           PY
       - name: Check technical documentation
