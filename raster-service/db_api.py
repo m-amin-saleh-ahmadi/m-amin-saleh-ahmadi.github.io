@@ -215,7 +215,7 @@ def list_studies(limit: int = 100):
 @router.get("/studies/{study_id}", dependencies=[Depends(require_db_key)])
 def get_study(study_id: UUID):
     with connect() as conn:
-        row = conn.execute("SELECT * FROM studies WHERE study_id=%s", (study_id,)).fetchone()
+        row = conn.execute("SELECT study_id,name,description,crs,start_date,end_date,scenario_horizon_years,decision_owner,aoi_geojson,ST_AsGeoJSON(aoi_geom)::json AS aoi_geometry,metadata,created_at,updated_at FROM studies WHERE study_id=%s", (study_id,)).fetchone()
     if not row: raise HTTPException(404, "Study not found.")
     return row
 
@@ -247,7 +247,7 @@ def register_scenario(body: ScenarioIn):
 def list_scenarios(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
-        return {"items":conn.execute("SELECT * FROM hazard_scenarios WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
+        return {"items":conn.execute("SELECT scenario_id,study_id,name,hazard_type,intensity_measure,probability_basis,annual_probability,annual_frequency,duration_hours,pathway,parameters,source_dataset_ids,footprint_geojson,ST_AsGeoJSON(footprint_geom)::json AS footprint_geometry,created_at FROM hazard_scenarios WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
 @router.post("/assets", status_code=201, dependencies=[Depends(require_db_key)])
 def register_asset(body: AssetIn):
