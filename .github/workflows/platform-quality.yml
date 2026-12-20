@@ -50,6 +50,7 @@ jobs:
           test -s docs/END_TO_END_MULTI_HAZARD_DATABASE_MAPPING_DELIVERY.md
           test -s docs/POSTGIS_DEPLOYMENT.md
           test -s sharepoint/templates/README.md
+          test -s sharepoint/templates/index.html
           test -s sharepoint/templates/Hazard_Scenarios.csv
           test -s sharepoint/templates/Elements_At_Risk.csv
           test -s sharepoint/templates/Vulnerability_Functions.csv
