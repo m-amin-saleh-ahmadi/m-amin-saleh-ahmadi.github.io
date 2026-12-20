@@ -144,6 +144,7 @@ if(!out)throw Error('No output; check geometry types and overlap');if(gisOutput?
 $('gisDownload').onclick=()=>{if(!gisOutput)return msgGIS('Run an operation first');const u=URL.createObjectURL(new Blob([JSON.stringify(gisOutput.data,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download=gisOutput.name.replace(/[^\w-]/g,'_')+'.geojson';a.click();URL.revokeObjectURL(u);};
 $('gisClearOutput').onclick=()=>{if(gisOutput?.layer)map.removeLayer(gisOutput.layer);gisOutput=null;msgGIS('Output cleared');};
 $('gisExportAll').onclick=()=>{const d={type:'FeatureCollection',features:[...gisLayers.values()].flatMap(x=>x.data.features)};const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download='masa_all_layers.geojson';a.click();URL.revokeObjectURL(u);msgGIS('Combined layer export created');};
-\nstatus('mapStatus','Leaflet ready. Choose a basemap or load a GeoJSON overlay.');
+
+status('mapStatus','Leaflet ready. Choose a basemap or load a GeoJSON overlay.');
 })();
 </script></body></html>
