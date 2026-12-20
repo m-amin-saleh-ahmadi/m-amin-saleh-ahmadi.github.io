@@ -241,7 +241,7 @@ def register_intervention(body: InterventionIn):
         row=conn.execute("""INSERT INTO interventions (study_id,name,measure_type,description,geom,capex,annual_opex,design_life_years,expected_annual_benefit,owner,dependencies,status,attributes)
         VALUES (%s,%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s,%s,%s,%s,%s,%s,%s,%s)
         RETURNING intervention_id,study_id,name,measure_type,capex,status,created_at""",
-        (body.study_id,body.name,body.measure_type,body.description, json.dumps(body.geometry_geojson) if body.geometry_geojson else None, body.capex,body.annual_opex,body.design_life_years,body.expected_annual_benefit,body.owner,jsonb(body.dependencies),body.status,jsonb(body.attributes))).fetchone()
+        (body.study_id,body.name,body.measure_type,body.description, geometry_text(body.geometry_geojson), body.capex,body.annual_opex,body.design_life_years,body.expected_annual_benefit,body.owner,jsonb(body.dependencies),body.status,jsonb(body.attributes))).fetchone()
     return row
 
 @router.get("/studies/{study_id}/interventions", dependencies=[Depends(require_db_key)])
