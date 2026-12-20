@@ -11,7 +11,7 @@ This folder provides a no-subscription local PHP API and Python MCDA calculation
 From the repository root:
 
 ```bash
-php -S localhost:8000 -t .
+php -S localhost:8000 -t . router.php
 ```
 
 Open:
