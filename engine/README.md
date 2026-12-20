@@ -1,0 +1,2 @@
+# Python engine
+The starter uses only the Python standard library. Input is JSON on stdin; output is JSON on stdout. Supports TOPSIS and weighted-sum ranking with explicit benefit/cost criteria directions. This is a multi-criteria ranking engine, not structural analysis software.
