@@ -9,11 +9,13 @@ CREATE TABLE IF NOT EXISTS studies (
  scenario_horizon_years integer NOT NULL DEFAULT 10 CHECK (scenario_horizon_years BETWEEN 1 AND 100),
  decision_owner varchar(250),
  aoi_geojson jsonb,
+ aoi_geom geometry(Geometry,4326),
  metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
  created_at timestamptz NOT NULL DEFAULT now(),
  updated_at timestamptz NOT NULL DEFAULT now(),
  CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date)
 );
+CREATE INDEX IF NOT EXISTS studies_aoi_geom_idx ON studies USING GIST(aoi_geom);
 CREATE TABLE IF NOT EXISTS datasets (
  dataset_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
@@ -48,7 +50,8 @@ CREATE TABLE IF NOT EXISTS elements_at_risk (
  occupancy double precision CHECK (occupancy >= 0),
  asset_value double precision CHECK (asset_value >= 0),
  currency varchar(12), service_type varchar(120), owner varchar(250),
- attributes jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now()
+ attributes jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now(),
+ CHECK (ST_IsValid(geom))
 );
 CREATE INDEX IF NOT EXISTS elements_at_risk_study_idx ON elements_at_risk(study_id);
 CREATE INDEX IF NOT EXISTS elements_at_risk_geom_idx ON elements_at_risk USING GIST(geom);
@@ -63,9 +66,11 @@ CREATE TABLE IF NOT EXISTS interventions (
  expected_annual_benefit numeric(20,2) CHECK (expected_annual_benefit >= 0),
  owner varchar(250), dependencies jsonb NOT NULL DEFAULT '[]'::jsonb,
  status varchar(40) NOT NULL DEFAULT 'proposed',
- attributes jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now()
+ attributes jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now(),
+ CHECK (geom IS NULL OR ST_IsValid(geom))
 );
 CREATE INDEX IF NOT EXISTS interventions_study_idx ON interventions(study_id);
+CREATE INDEX IF NOT EXISTS interventions_geom_idx ON interventions USING GIST(geom);
 CREATE TABLE IF NOT EXISTS model_runs (
  model_run_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  study_id uuid NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
