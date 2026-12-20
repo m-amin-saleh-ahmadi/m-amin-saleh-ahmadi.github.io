@@ -1,5 +1,7 @@
--- Enable PostGIS first in Supabase Dashboard > Database > Extensions.
--- Supabase installs PostGIS in the extensions schema.
+-- Enable required PostgreSQL extensions before creating spatial tables.
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 SET search_path = public, extensions;
 CREATE TABLE IF NOT EXISTS studies (
  study_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
