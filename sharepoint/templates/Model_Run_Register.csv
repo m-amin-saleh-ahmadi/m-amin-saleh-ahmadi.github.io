@@ -1,0 +1,2 @@
+Model_Run_ID,Study_ID,Model_Name,Engine,Engine_Version,Run_Date,Input_Dataset_IDs,Scenario_IDs,Parameters_JSON,Random_Seed,Code_Commit,Output_Location,Output_Checksum,Runtime_Seconds,Run_Status,Verification_Status,Validation_Status,Limitations
+DEMO-RUN-001,DEMO-STUDY-001,Illustrative flood exposure overlay,Custom API,1.0,2026-12-20,DEMO-DATA-001,DEMO-SCEN-001,"{}",42,replace-with-git-commit,replace-with-output-location,replace-with-checksum,,Example,Not_Tested,Not_Validated,Synthetic example only
