@@ -2,9 +2,29 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M.A.S.A. | Multi-Hazard Geospatial & AI Hub</title>
 <meta name="description" content="Open geospatial mapping, multi-hazard data discovery, Earth observation and AI model catalogue for risk-informed planning.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
 <style>
 :root{color-scheme:dark;--bg:#071522;--panel:#102538;--panel2:#0b1d2d;--line:#29465c;--ink:#e8f1f7;--muted:#a7bac8;--cyan:#54c6d8;--green:#71d6a4;--gold:#e9c27c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,Arial,sans-serif}a{color:#76d6e5;text-decoration:none}a:hover{text-decoration:underline}.top{position:sticky;top:0;z-index:1000;background:#081827ed;border-bottom:1px solid var(--line);padding:13px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:800;letter-spacing:.08em}.wrap{max-width:1600px;margin:auto;padding:20px}.hero,.card{background:linear-gradient(145deg,#102a40,#0d2032);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:14px}.hero{background:linear-gradient(115deg,#123c55,#10283d 65%,#13434b)}h1{font-size:clamp(24px,3vw,38px);line-height:1.15;margin:8px 0}h2{font-size:20px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px;color:#c9e8f0}.muted{color:var(--muted);font-size:12px}.eyebrow{font:10px monospace;letter-spacing:.16em;color:var(--cyan)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}button,select,input{background:#081a29;color:var(--ink);border:1px solid #35566d;border-radius:7px;padding:9px;font:inherit;font-size:12px}button{background:#15516a;cursor:pointer}button.secondary{background:#102a40}button:hover{filter:brightness(1.15)}label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px}input[type=file]{max-width:100%}#map{height:570px;border-radius:9px;border:1px solid var(--line);background:#0b1d2b}.maptools{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.maptools select{min-width:190px}.pill{display:inline-block;border:1px solid #42647a;border-radius:20px;padding:3px 8px;font:10px monospace;color:#b7d9e5}.status{font-size:11px;color:var(--green);min-height:18px}.warn{background:#2c2519;border-left:3px solid var(--gold);padding:10px;color:#e8d5ad;font-size:11px;line-height:1.6}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:600px}td,th{padding:9px;border-bottom:1px solid #29465c;text-align:left;vertical-align:top}th{color:#9dc4d5;font:10px monospace}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mini{border:1px solid var(--line);border-radius:9px;padding:12px;background:#0b1e2d}.mini p{font-size:11px;color:var(--muted);margin:6px 0}.mini b{color:#d7f2f6}.tag{font:10px monospace;color:#9ce0c1}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.step{background:#0b1e2d;border:1px solid #34556b;border-radius:8px;padding:11px;font-size:11px}.step b{display:block;color:#8bd7e3;margin-bottom:4px}.accordion details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#0b1e2d}.accordion summary{cursor:pointer;padding:12px;color:#d9f2f5;font-weight:700}.accordion .inside{padding:0 14px 14px;color:#c0d0db;font-size:12px}.foot{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:10px;margin-top:20px}@media(max-width:850px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.cards{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}#map{height:450px}.wrap{padding:12px}}@media(max-width:520px){.cards,.flow{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+
+/* Leaflet CSS fallback: keep the map usable if the primary stylesheet CDN is unavailable. */
+#map.leaflet-container{position:relative;overflow:hidden;outline:0;isolation:isolate}
+#map .leaflet-pane{position:absolute;left:0;top:0;z-index:400}
+#map .leaflet-tile-pane{z-index:200}
+#map .leaflet-overlay-pane{z-index:400}
+#map .leaflet-shadow-pane{z-index:500}
+#map .leaflet-marker-pane{z-index:600}
+#map .leaflet-tooltip-pane{z-index:650}
+#map .leaflet-popup-pane{z-index:700}
+#map .leaflet-tile{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none!important;max-height:none!important;visibility:hidden}
+#map .leaflet-tile-loaded{visibility:inherit}
+#map .leaflet-pane>svg,#map .leaflet-pane>canvas{position:absolute;left:0;top:0}
+#map .leaflet-control-container{position:absolute;inset:0;z-index:800;pointer-events:none}
+#map .leaflet-top,#map .leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+#map .leaflet-top{top:0}#map .leaflet-bottom{bottom:0}#map .leaflet-left{left:0}#map .leaflet-right{right:0}
+#map .leaflet-control{position:relative;z-index:800;float:left;clear:both;pointer-events:auto}
+#map .leaflet-right .leaflet-control{float:right}
+#map .leaflet-control-attribution{background:rgba(255,255,255,.82);color:#333;padding:0 5px}
+#map .leaflet-control-attribution a{color:#17627a}
 </style></head><body>
 <header class="top"><div class="brand">M.A.S.A. · GEOAI / MULTI-HAZARD HUB</div><a href="index.html">← Platform home</a></header>
 <div class="wrap">
@@ -145,6 +165,8 @@ $('gisDownload').onclick=()=>{if(!gisOutput)return msgGIS('Run an operation firs
 $('gisClearOutput').onclick=()=>{if(gisOutput?.layer)map.removeLayer(gisOutput.layer);gisOutput=null;msgGIS('Output cleared');};
 $('gisExportAll').onclick=()=>{const d={type:'FeatureCollection',features:[...gisLayers.values()].flatMap(x=>x.data.features)};const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download='masa_all_layers.geojson';a.click();URL.revokeObjectURL(u);msgGIS('Combined layer export created');};
 
+requestAnimationFrame(()=>map.invalidateSize({pan:false}));
+window.addEventListener('resize',()=>requestAnimationFrame(()=>map.invalidateSize({pan:false})),{passive:true});
 status('mapStatus','Leaflet ready. Choose a basemap or load a GeoJSON overlay.');
 })();
 </script></body></html>
