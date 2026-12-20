@@ -1,0 +1,2 @@
+Asset_ID,Study_ID,Asset_Type,Asset_Subtype,Name,Geometry_Reference,CRS,Occupancy,Asset_Value,Currency,Service_Type,Owner,Construction_Year,Condition,Data_Source_ID,Positional_Accuracy_m,Completeness_Flag,Privacy_Class
+DEMO-ASSET-001,DEMO-STUDY-001,Building,Hospital,Illustrative Hospital,replace-with-geometry-or-feature-id,EPSG:4326,250,10000000,USD,Healthcare,Demo Asset Owner,,,DEMO-DATA-001,,Synthetic,Aggregated
