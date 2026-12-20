@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS studies (
  metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
  created_at timestamptz NOT NULL DEFAULT now(),
  updated_at timestamptz NOT NULL DEFAULT now(),
- CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date)
+ CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date),
+ CHECK (aoi_geom IS NULL OR ST_IsValid(aoi_geom))
 );
 CREATE INDEX IF NOT EXISTS studies_aoi_geom_idx ON studies USING GIST(aoi_geom);
 CREATE TABLE IF NOT EXISTS datasets (
@@ -26,7 +27,8 @@ CREATE TABLE IF NOT EXISTS datasets (
  checksum varchar(128), version varchar(100) NOT NULL DEFAULT '1',
  uncertainty jsonb NOT NULL DEFAULT '{}'::jsonb, metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
  coverage_geojson jsonb, coverage_geom geometry(Geometry,4326), created_at timestamptz NOT NULL DEFAULT now(),
- CHECK (valid_time_end IS NULL OR valid_time_start IS NULL OR valid_time_end >= valid_time_start)
+ CHECK (valid_time_end IS NULL OR valid_time_start IS NULL OR valid_time_end >= valid_time_start),
+ CHECK (coverage_geom IS NULL OR ST_IsValid(coverage_geom))
 );
 CREATE INDEX IF NOT EXISTS datasets_study_idx ON datasets(study_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS datasets_coverage_geom_idx ON datasets USING GIST(coverage_geom);
@@ -40,7 +42,8 @@ CREATE TABLE IF NOT EXISTS hazard_scenarios (
  duration_hours double precision CHECK (duration_hours >= 0),
  pathway varchar(100), parameters jsonb NOT NULL DEFAULT '{}'::jsonb,
  source_dataset_ids uuid[] NOT NULL DEFAULT '{}', footprint_geojson jsonb, footprint_geom geometry(Geometry,4326), created_at timestamptz NOT NULL DEFAULT now(),
- CHECK (annual_probability IS NOT NULL OR annual_frequency IS NOT NULL)
+ CHECK (annual_probability IS NOT NULL OR annual_frequency IS NOT NULL),
+ CHECK (footprint_geom IS NULL OR ST_IsValid(footprint_geom))
 );
 CREATE INDEX IF NOT EXISTS hazard_scenarios_study_idx ON hazard_scenarios(study_id, hazard_type);
 CREATE INDEX IF NOT EXISTS hazard_scenarios_footprint_idx ON hazard_scenarios USING GIST(footprint_geom);
