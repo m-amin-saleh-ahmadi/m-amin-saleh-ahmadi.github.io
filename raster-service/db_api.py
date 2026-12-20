@@ -22,7 +22,7 @@ def connect():
     if not dsn:
         raise HTTPException(503, "Persistent database is not configured. Set DATABASE_URL in the service environment after provisioning a dedicated PostGIS database.")
     try:
-        return psycopg.connect(dsn, connect_timeout=5, row_factory=dict_row)
+        return psycopg.connect(dsn, connect_timeout=5, row_factory=dict_row, options="-c search_path=public,extensions")
     except Exception as exc:
         raise HTTPException(503, "Database connection failed. Check DATABASE_URL, network access and database status.") from exc
 
