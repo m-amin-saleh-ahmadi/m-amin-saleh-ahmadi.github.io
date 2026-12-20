@@ -5,7 +5,7 @@ on:
     paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
-    paths: ['platform/**', 'docs/**', 'raster-service/**', '.github/workflows/platform-quality.yml']
+    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
 jobs:
   quality:
     runs-on: ubuntu-latest
