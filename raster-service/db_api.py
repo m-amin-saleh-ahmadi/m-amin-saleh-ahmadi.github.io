@@ -1,13 +1,21 @@
-import os
+import os, secrets, json
 from typing import Any
 from uuid import UUID
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Header, Depends
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/db", tags=["Persistent geospatial study database"])
+
+def require_db_key(x_api_key: str | None = Header(default=None)):
+    expected = os.getenv("DATABASE_WRITE_API_KEY")
+    if not expected:
+        raise HTTPException(503, "Database API access is disabled until DATABASE_WRITE_API_KEY is configured in the service environment.")
+    if not x_api_key or not secrets.compare_digest(x_api_key, expected):
+        raise HTTPException(401, "A valid X-API-Key header is required for database access.")
+    return True
 
 def connect():
     dsn = os.getenv("DATABASE_URL")
@@ -155,7 +163,7 @@ def database_status():
     except HTTPException as exc:
         return {"configured": True, "connected": False, "engine": "PostgreSQL/PostGIS", "message": exc.detail}
 
-@router.post("/studies", status_code=201)
+@router.post("/studies", status_code=201, dependencies=[Depends(require_db_key)])
 def create_study(body: StudyIn):
     with connect() as conn:
         row = conn.execute("""INSERT INTO studies (name, description, crs, start_date, end_date, scenario_horizon_years, decision_owner, aoi_geojson, metadata)
@@ -163,20 +171,20 @@ def create_study(body: StudyIn):
         (body.name, body.description, body.crs, body.start_date, body.end_date, body.scenario_horizon_years, body.decision_owner, jsonb(body.aoi_geojson), jsonb(body.metadata))).fetchone()
     return row
 
-@router.get("/studies")
+@router.get("/studies", dependencies=[Depends(require_db_key)])
 def list_studies(limit: int = 100):
     limit = max(1, min(limit, 500))
     with connect() as conn:
         return {"items": conn.execute("SELECT study_id, name, description, crs, scenario_horizon_years, created_at FROM studies ORDER BY created_at DESC LIMIT %s", (limit,)).fetchall()}
 
-@router.get("/studies/{study_id}")
+@router.get("/studies/{study_id}", dependencies=[Depends(require_db_key)])
 def get_study(study_id: UUID):
     with connect() as conn:
         row = conn.execute("SELECT * FROM studies WHERE study_id=%s", (study_id,)).fetchone()
     if not row: raise HTTPException(404, "Study not found.")
     return row
 
-@router.post("/datasets", status_code=201)
+@router.post("/datasets", status_code=201, dependencies=[Depends(require_db_key)])
 def register_dataset(body: DatasetIn):
     with connect() as conn:
         row = conn.execute("""INSERT INTO datasets (study_id,title,publisher,source_uri,licence,acquired_at,valid_time_start,valid_time_end,crs,units,resolution,checksum,version,uncertainty,metadata,coverage_geojson)
@@ -184,13 +192,13 @@ def register_dataset(body: DatasetIn):
         (body.study_id,body.title,body.publisher,body.source_uri,body.licence,body.acquired_at,body.valid_time_start,body.valid_time_end,body.crs,body.units,body.resolution,body.checksum,body.version,jsonb(body.uncertainty),jsonb(body.metadata),jsonb(body.coverage_geojson))).fetchone()
     return row
 
-@router.get("/studies/{study_id}/datasets")
+@router.get("/studies/{study_id}/datasets", dependencies=[Depends(require_db_key)])
 def list_datasets(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
         return {"items":conn.execute("SELECT dataset_id,study_id,title,publisher,source_uri,licence,crs,units,resolution,version,created_at FROM datasets WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/scenarios", status_code=201)
+@router.post("/scenarios", status_code=201, dependencies=[Depends(require_db_key)])
 def register_scenario(body: ScenarioIn):
     if body.annual_probability is None and body.annual_frequency is None:
         raise HTTPException(422,"Provide annual_probability or annual_frequency; state the probability basis.")
@@ -200,44 +208,44 @@ def register_scenario(body: ScenarioIn):
         (body.study_id,body.name,body.hazard_type,body.intensity_measure,body.probability_basis,body.annual_probability,body.annual_frequency,body.duration_hours,body.pathway,jsonb(body.parameters),body.source_dataset_ids)).fetchone()
     return row
 
-@router.get("/studies/{study_id}/scenarios")
+@router.get("/studies/{study_id}/scenarios", dependencies=[Depends(require_db_key)])
 def list_scenarios(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
         return {"items":conn.execute("SELECT * FROM hazard_scenarios WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/assets", status_code=201)
+@router.post("/assets", status_code=201, dependencies=[Depends(require_db_key)])
 def register_asset(body: AssetIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO elements_at_risk (study_id,asset_type,name,geom,occupancy,asset_value,currency,service_type,owner,attributes)
-        VALUES (%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s),4326),%s,%s,%s,%s,%s,%s)
+        VALUES (%s,%s,%s,ST_SetSRID(ST_GeomFromGeoJSON(%s::text),4326),%s,%s,%s,%s,%s,%s)
         RETURNING asset_id,study_id,asset_type,name,created_at""",
         (body.study_id,body.asset_type,body.name,__import__("json").dumps(body.geometry_geojson),body.occupancy,body.asset_value,body.currency,body.service_type,body.owner,jsonb(body.attributes))).fetchone()
     return row
 
-@router.get("/studies/{study_id}/assets")
+@router.get("/studies/{study_id}/assets", dependencies=[Depends(require_db_key)])
 def list_assets(study_id: UUID, limit: int = 1000):
     limit=max(1,min(limit,5000))
     with connect() as conn:
         return {"items":conn.execute("""SELECT asset_id,study_id,asset_type,name,ST_AsGeoJSON(geom)::json AS geometry,occupancy,asset_value,currency,service_type,owner,attributes,created_at
         FROM elements_at_risk WHERE study_id=%s ORDER BY created_at DESC LIMIT %s""",(study_id,limit)).fetchall()}
 
-@router.post("/interventions", status_code=201)
+@router.post("/interventions", status_code=201, dependencies=[Depends(require_db_key)])
 def register_intervention(body: InterventionIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO interventions (study_id,name,measure_type,description,geom,capex,annual_opex,design_life_years,expected_annual_benefit,owner,dependencies,status,attributes)
         VALUES (%s,%s,%s,%s,CASE WHEN %s IS NULL THEN NULL ELSE ST_SetSRID(ST_GeomFromGeoJSON(%s),4326) END,%s,%s,%s,%s,%s,%s,%s,%s)
         RETURNING intervention_id,study_id,name,measure_type,capex,status,created_at""",
-        (body.study_id,body.name,body.measure_type,body.description, __import__("json").dumps(body.geometry_geojson) if body.geometry_geojson else None, __import__("json").dumps(body.geometry_geojson) if body.geometry_geojson else None, body.capex,body.annual_opex,body.design_life_years,body.expected_annual_benefit,body.owner,jsonb(body.dependencies),body.status,jsonb(body.attributes))).fetchone()
+        (body.study_id,body.name,body.measure_type,body.description, json.dumps(body.geometry_geojson) if body.geometry_geojson else None, body.capex,body.annual_opex,body.design_life_years,body.expected_annual_benefit,body.owner,jsonb(body.dependencies),body.status,jsonb(body.attributes))).fetchone()
     return row
 
-@router.get("/studies/{study_id}/interventions")
+@router.get("/studies/{study_id}/interventions", dependencies=[Depends(require_db_key)])
 def list_interventions(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
         return {"items":conn.execute("SELECT intervention_id,study_id,name,measure_type,capex,annual_opex,design_life_years,expected_annual_benefit,owner,status,created_at FROM interventions WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/model-runs", status_code=201)
+@router.post("/model-runs", status_code=201, dependencies=[Depends(require_db_key)])
 def register_model_run(body: ModelRunIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO model_runs (study_id,engine,engine_version,model_name,input_dataset_ids,parameters,random_seed,output_manifest,status)
@@ -245,13 +253,13 @@ def register_model_run(body: ModelRunIn):
         (body.study_id,body.engine,body.engine_version,body.model_name,body.input_dataset_ids,jsonb(body.parameters),body.random_seed,jsonb(body.output_manifest),body.status)).fetchone()
     return row
 
-@router.get("/studies/{study_id}/model-runs")
+@router.get("/studies/{study_id}/model-runs", dependencies=[Depends(require_db_key)])
 def list_model_runs(study_id: UUID, limit: int = 500):
     limit=max(1,min(limit,2000))
     with connect() as conn:
         return {"items":conn.execute("SELECT * FROM model_runs WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/risk-results", status_code=201)
+@router.post("/risk-results", status_code=201, dependencies=[Depends(require_db_key)])
 def register_risk_result(body: RiskResultIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO risk_results (study_id,scenario_id,asset_id,model_run_id,metric,value,units,uncertainty,attributes)
@@ -259,13 +267,13 @@ def register_risk_result(body: RiskResultIn):
         (body.study_id,body.scenario_id,body.asset_id,body.model_run_id,body.metric,body.value,body.units,jsonb(body.uncertainty),jsonb(body.attributes))).fetchone()
     return row
 
-@router.get("/studies/{study_id}/risk-results")
+@router.get("/studies/{study_id}/risk-results", dependencies=[Depends(require_db_key)])
 def list_risk_results(study_id: UUID, limit: int = 1000):
     limit=max(1,min(limit,5000))
     with connect() as conn:
         return {"items":conn.execute("SELECT * FROM risk_results WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/work-packages", status_code=201)
+@router.post("/work-packages", status_code=201, dependencies=[Depends(require_db_key)])
 def register_work_package(body: WorkPackageIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO work_packages (study_id,intervention_id,wbs_code,name,duration_days,predecessors,owner,budget,planned_start,planned_finish,acceptance_criteria,status)
@@ -273,13 +281,13 @@ def register_work_package(body: WorkPackageIn):
         (body.study_id,body.intervention_id,body.wbs_code,body.name,body.duration_days,jsonb(body.predecessors),body.owner,body.budget,body.planned_start,body.planned_finish,jsonb(body.acceptance_criteria),body.status)).fetchone()
     return row
 
-@router.get("/studies/{study_id}/work-packages")
+@router.get("/studies/{study_id}/work-packages", dependencies=[Depends(require_db_key)])
 def list_work_packages(study_id: UUID, limit: int = 1000):
     limit=max(1,min(limit,3000))
     with connect() as conn:
         return {"items":conn.execute("SELECT * FROM work_packages WHERE study_id=%s ORDER BY created_at DESC LIMIT %s",(study_id,limit)).fetchall()}
 
-@router.post("/kpi-observations", status_code=201)
+@router.post("/kpi-observations", status_code=201, dependencies=[Depends(require_db_key)])
 def register_kpi_observation(body: KPIObservationIn):
     with connect() as conn:
         row=conn.execute("""INSERT INTO kpi_observations (study_id,kpi_code,observed_at,value,units,baseline,target,source,notes)
