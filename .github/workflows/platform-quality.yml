@@ -14,19 +14,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check platform JavaScript syntax
+      - name: Check inline JavaScript syntax in platform pages
         run: |
           python - <<'PY'
           import re
-          s=open('platform/index.html',encoding='utf-8').read()
-          blocks=re.findall(r'<script>(.*?)</script>',s,re.S|re.I)
-          assert blocks, 'No inline application script found'
-          open('/tmp/platform.js','w',encoding='utf-8').write('\\n'.join(blocks))
+          for path in ['platform/index.html', 'platform/methodology.html']:
+              source = open(path, encoding='utf-8').read()
+              blocks = re.findall(r'<script>(.*?)</script>', source, re.S | re.I)
+              assert blocks, f'No inline application script found in {path}'
+              target = '/tmp/' + path.rsplit('/', 1)[-1] + '.js'
+              open(target, 'w', encoding='utf-8').write('\\n'.join(blocks))
+              print(target)
           PY
-          node --check /tmp/platform.js
+          node --check /tmp/index.html.js
+          node --check /tmp/methodology.html.js
       - name: Check documentation
         run: |
           test -s docs/SYSTEMS_ENGINEERING_PROCESS.md
           test -s docs/MODEL_INTEROPERABILITY.md
           test -s docs/SHAREPOINT_IMPLEMENTATION.md
           test -s docs/VERIFICATION_VALIDATION.md
+          test -s docs/END_TO_END_MULTI_HAZARD_DATABASE_MAPPING_DELIVERY.md
