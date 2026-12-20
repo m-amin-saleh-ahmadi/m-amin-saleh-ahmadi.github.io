@@ -1,0 +1,137 @@
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+
+function json(data, status = 200, extra = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
+}
+
+function allowedOrigin(origin, env) {
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(x => x.trim()).filter(Boolean);
+  return !!origin && allowed.includes(origin);
+}
+
+function corsHeaders(origin, env) {
+  if (!allowedOrigin(origin, env)) return {};
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET,POST,OPTIONS",
+    "access-control-allow-headers": "content-type,authorization",
+    "access-control-max-age": "86400",
+    "vary": "Origin"
+  };
+}
+
+function authorized(request, env) {
+  const expected = env.API_TOKEN;
+  if (!expected) return false;
+  const supplied = request.headers.get("authorization") || "";
+  const token = supplied.startsWith("Bearer ") ? supplied.slice(7) : "";
+  if (!token || token.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < token.length; i++) diff |= token.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
+
+async function bodyJson(request) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > 256_000) throw new Error("Request body exceeds 256 KB.");
+  const body = await request.json();
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("JSON object required.");
+  return body;
+}
+
+function parseJsonColumns(row, fields) {
+  if (!row) return row;
+  const out = { ...row };
+  for (const field of fields) {
+    try { out[field.replace("_json", "")] = JSON.parse(out[field] || "{}"); } catch { out[field.replace("_json", "")] = null; }
+    delete out[field];
+  }
+  return out;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("origin");
+    const cors = corsHeaders(origin, env);
+
+    if (request.method === "OPTIONS") {
+      if (!allowedOrigin(origin, env)) return new Response(null, { status: 403 });
+      return new Response(null, { status: 204, headers: cors });
+    }
+    if (!env.DB) return json({ error: "D1 binding DB is not configured." }, 503, cors);
+    if (url.pathname === "/health" && request.method === "GET") {
+      try {
+        await env.DB.prepare("SELECT 1 AS ok").first();
+        return json({ service: "M.A.S.A. API", status: "ok", storage: "Cloudflare D1", environment: env.APP_ENV || "unknown" }, 200, cors);
+      } catch {
+        return json({ service: "M.A.S.A. API", status: "degraded", storage: "Cloudflare D1 unavailable" }, 503, cors);
+      }
+    }
+
+    if (!allowedOrigin(origin, env)) return json({ error: "Origin is not allowed." }, 403);
+    if (!authorized(request, env)) return json({ error: "Unauthorized. Configure a Worker secret named API_TOKEN and send Authorization: Bearer <token>." }, 401, cors);
+
+    try {
+      if (url.pathname === "/api/studies" && request.method === "GET") {
+        const limit = Math.max(1, Math.min(Number(url.searchParams.get("limit") || 100), 200));
+        const result = await env.DB.prepare(
+          "SELECT study_id,name,description,crs,start_date,end_date,scenario_horizon_years,decision_owner,metadata_json,created_at,updated_at FROM studies ORDER BY created_at DESC LIMIT ?"
+        ).bind(limit).all();
+        return json({ items: (result.results || []).map(r => parseJsonColumns(r, ["metadata_json"])) }, 200, cors);
+      }
+
+      if (url.pathname === "/api/studies" && request.method === "POST") {
+        const body = await bodyJson(request);
+        const name = String(body.name || "").trim();
+        if (name.length < 2 || name.length > 250) return json({ error: "name must contain 2–250 characters." }, 422, cors);
+        const horizon = Number(body.scenario_horizon_years ?? 10);
+        if (!Number.isInteger(horizon) || horizon < 1 || horizon > 100) return json({ error: "scenario_horizon_years must be an integer from 1 to 100." }, 422, cors);
+        const id = crypto.randomUUID();
+        const metadata = body.metadata && typeof body.metadata === "object" ? JSON.stringify(body.metadata) : "{}";
+        const aoi = body.aoi_geojson && typeof body.aoi_geojson === "object" ? JSON.stringify(body.aoi_geojson) : null;
+        await env.DB.prepare(
+          "INSERT INTO studies (study_id,name,description,crs,start_date,end_date,scenario_horizon_years,decision_owner,aoi_geojson,metadata_json) VALUES (?,?,?,?,?,?,?,?,?,?)"
+        ).bind(id, name, body.description || null, body.crs || "EPSG:4326", body.start_date || null, body.end_date || null, horizon, body.decision_owner || null, aoi, metadata).run();
+        return json({ study_id: id, name, crs: body.crs || "EPSG:4326", scenario_horizon_years: horizon, created: true }, 201, cors);
+      }
+
+      const studyMatch = url.pathname.match(/^\/api\/studies\/([0-9a-f-]{36})$/i);
+      if (studyMatch && request.method === "GET") {
+        const row = await env.DB.prepare(
+          "SELECT study_id,name,description,crs,start_date,end_date,scenario_horizon_years,decision_owner,aoi_geojson,metadata_json,created_at,updated_at FROM studies WHERE study_id=?"
+        ).bind(studyMatch[1]).first();
+        if (!row) return json({ error: "Study not found." }, 404, cors);
+        return json(parseJsonColumns(row, ["aoi_geojson", "metadata_json"]), 200, cors);
+      }
+
+      const datasetMatch = url.pathname.match(/^\/api\/studies\/([0-9a-f-]{36})\/datasets$/i);
+      if (datasetMatch && request.method === "GET") {
+        const result = await env.DB.prepare(
+          "SELECT dataset_id,study_id,title,publisher,source_uri,licence,crs,units,resolution,version,uncertainty_json,metadata_json,coverage_geojson,created_at FROM datasets WHERE study_id=? ORDER BY created_at DESC LIMIT 200"
+        ).bind(datasetMatch[1]).all();
+        return json({ items: (result.results || []).map(r => parseJsonColumns(r, ["uncertainty_json", "metadata_json", "coverage_geojson"])) }, 200, cors);
+      }
+
+      if (datasetMatch && request.method === "POST") {
+        const body = await bodyJson(request);
+        const title = String(body.title || "").trim();
+        if (title.length < 2 || title.length > 500) return json({ error: "title must contain 2–500 characters." }, 422, cors);
+        const parent = await env.DB.prepare("SELECT study_id FROM studies WHERE study_id=?").bind(datasetMatch[1]).first();
+        if (!parent) return json({ error: "Study not found." }, 404, cors);
+        const id = crypto.randomUUID();
+        const uncertainty = JSON.stringify(body.uncertainty && typeof body.uncertainty === "object" ? body.uncertainty : {});
+        const metadata = JSON.stringify(body.metadata && typeof body.metadata === "object" ? body.metadata : {});
+        const coverage = body.coverage_geojson && typeof body.coverage_geojson === "object" ? JSON.stringify(body.coverage_geojson) : null;
+        await env.DB.prepare(
+          "INSERT INTO datasets (dataset_id,study_id,title,publisher,source_uri,licence,acquired_at,valid_time_start,valid_time_end,crs,units,resolution,checksum,version,uncertainty_json,metadata_json,coverage_geojson) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+        ).bind(id, datasetMatch[1], title, body.publisher || null, body.source_uri || null, body.licence || null, body.acquired_at || null, body.valid_time_start || null, body.valid_time_end || null, body.crs || "EPSG:4326", body.units || null, body.resolution || null, body.checksum || null, body.version || "1", uncertainty, metadata, coverage).run();
+        return json({ dataset_id: id, study_id: datasetMatch[1], title, version: body.version || "1", created: true }, 201, cors);
+      }
+
+      return json({ error: "Route not found." }, 404, cors);
+    } catch (error) {
+      return json({ error: "Request failed.", detail: String(error.message || error) }, 400, cors);
+    }
+  }
+};
