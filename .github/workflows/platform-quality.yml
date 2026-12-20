@@ -1,13 +1,13 @@
-name: Platform quality checks
+name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['platform/**', 'docs/**', '.github/workflows/platform-quality.yml']
+    paths: ['platform/**', 'docs/**', 'raster-service/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
-    paths: ['platform/**', 'docs/**', '.github/workflows/platform-quality.yml']
+    paths: ['platform/**', 'docs/**', 'raster-service/**', '.github/workflows/platform-quality.yml']
 jobs:
-  html-and-js:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,20 +18,34 @@ jobs:
         run: |
           python - <<'PY'
           import re
-          for path in ['platform/index.html', 'platform/methodology.html']:
+          for path in ['platform/index.html', 'platform/methodology.html', 'platform/operations.html']:
               source = open(path, encoding='utf-8').read()
               blocks = re.findall(r'<script>(.*?)</script>', source, re.S | re.I)
               assert blocks, f'No inline application script found in {path}'
               target = '/tmp/' + path.rsplit('/', 1)[-1] + '.js'
               open(target, 'w', encoding='utf-8').write('\\n'.join(blocks))
-              print(target)
           PY
           node --check /tmp/index.html.js
           node --check /tmp/methodology.html.js
-      - name: Check documentation
+          node --check /tmp/operations.html.js
+      - name: Compile Python service modules
+        run: python -m compileall -q raster-service
+      - name: Check database migration contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          sql = Path('raster-service/sql/001_initial_schema.sql').read_text()
+          required = ['CREATE EXTENSION IF NOT EXISTS postgis', 'CREATE TABLE IF NOT EXISTS studies', 'CREATE TABLE IF NOT EXISTS datasets', 'CREATE TABLE IF NOT EXISTS hazard_scenarios', 'CREATE TABLE IF NOT EXISTS elements_at_risk', 'CREATE TABLE IF NOT EXISTS interventions', 'CREATE TABLE IF NOT EXISTS model_runs', 'CREATE TABLE IF NOT EXISTS risk_results', 'CREATE TABLE IF NOT EXISTS work_packages', 'CREATE TABLE IF NOT EXISTS kpi_observations']
+          missing = [item for item in required if item not in sql]
+          assert not missing, f'Missing schema objects: {missing}'
+          assert 'DATABASE_URL' in Path('raster-service/db_migrate.py').read_text()
+          print('PostGIS migration contract: OK')
+          PY
+      - name: Check technical documentation
         run: |
           test -s docs/SYSTEMS_ENGINEERING_PROCESS.md
           test -s docs/MODEL_INTEROPERABILITY.md
           test -s docs/SHAREPOINT_IMPLEMENTATION.md
           test -s docs/VERIFICATION_VALIDATION.md
           test -s docs/END_TO_END_MULTI_HAZARD_DATABASE_MAPPING_DELIVERY.md
+          test -s docs/POSTGIS_DEPLOYMENT.md
