@@ -35,7 +35,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           sql = Path('raster-service/sql/001_initial_schema.sql').read_text()
-          required = ['CREATE EXTENSION IF NOT EXISTS postgis', 'CREATE TABLE IF NOT EXISTS studies', 'CREATE TABLE IF NOT EXISTS datasets', 'CREATE TABLE IF NOT EXISTS hazard_scenarios', 'CREATE TABLE IF NOT EXISTS elements_at_risk', 'CREATE TABLE IF NOT EXISTS interventions', 'CREATE TABLE IF NOT EXISTS model_runs', 'CREATE TABLE IF NOT EXISTS risk_results', 'CREATE TABLE IF NOT EXISTS work_packages', 'CREATE TABLE IF NOT EXISTS kpi_observations']
+          required = ['CREATE EXTENSION IF NOT EXISTS postgis', 'CREATE TABLE IF NOT EXISTS studies', 'CREATE TABLE IF NOT EXISTS datasets', 'CREATE TABLE IF NOT EXISTS hazard_scenarios', 'CREATE TABLE IF NOT EXISTS elements_at_risk', 'CREATE TABLE IF NOT EXISTS interventions', 'CREATE TABLE IF NOT EXISTS vulnerability_functions', 'CREATE TABLE IF NOT EXISTS decisions', 'CREATE TABLE IF NOT EXISTS model_runs', 'CREATE TABLE IF NOT EXISTS risk_results', 'CREATE TABLE IF NOT EXISTS work_packages', 'CREATE TABLE IF NOT EXISTS kpi_observations']
           missing = [item for item in required if item not in sql]
           assert not missing, f'Missing schema objects: {missing}'
           assert 'DATABASE_URL' in Path('raster-service/db_migrate.py').read_text()
