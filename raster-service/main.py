@@ -463,3 +463,8 @@ def risk_uncertainty(body:UncertaintyRequest):
     if body.lower_bound is not None: x=np.maximum(x,body.lower_bound)
     if body.upper_bound is not None: x=np.minimum(x,body.upper_bound)
     return {"samples":body.samples,"distribution":body.distribution,"mean":float(x.mean()),"std":float(x.std(ddof=1)),"p05":float(np.quantile(x,.05)),"p50":float(np.quantile(x,.5)),"p95":float(np.quantile(x,.95)),"min":float(x.min()),"max":float(x.max()),"seed":body.seed,"note":"Uncertainty propagation for a single scalar input only; this is not a complete multivariate probabilistic risk model or a replacement for event-set uncertainty."}
+
+
+# Optional persistent PostGIS study registry; disabled until DATABASE_URL is configured.
+from db_api import router as db_router
+app.include_router(db_router)
