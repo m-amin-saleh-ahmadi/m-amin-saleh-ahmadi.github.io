@@ -1,0 +1,2 @@
+Observation_ID,Study_ID,KPI_Code,KPI_Name,Observed_At,Value,Units,Baseline,Target,Threshold,Source,Method,Responsible_Officer,Quality_Flag,Response_Action
+DEMO-KPI-001,DEMO-STUDY-001,WATER-FUNC,Water service functionality,2026-12-20,0.95,ratio,1.0,0.98,0.90,Illustrative monitoring record,Service volume divided by baseline volume,Demo Operator,Synthetic,Review if below threshold
