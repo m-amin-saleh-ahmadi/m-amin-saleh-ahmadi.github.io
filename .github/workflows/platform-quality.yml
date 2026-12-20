@@ -2,7 +2,7 @@ name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['platform/**', 'docs/**', 'raster-service/**', '.github/workflows/platform-quality.yml']
+    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
     paths: ['platform/**', 'docs/**', 'raster-service/**', '.github/workflows/platform-quality.yml']
@@ -49,3 +49,14 @@ jobs:
           test -s docs/VERIFICATION_VALIDATION.md
           test -s docs/END_TO_END_MULTI_HAZARD_DATABASE_MAPPING_DELIVERY.md
           test -s docs/POSTGIS_DEPLOYMENT.md
+          test -s sharepoint/templates/README.md
+          test -s sharepoint/templates/Hazard_Scenarios.csv
+          test -s sharepoint/templates/Elements_At_Risk.csv
+          test -s sharepoint/templates/Vulnerability_Functions.csv
+          test -s sharepoint/templates/Model_Run_Register.csv
+          test -s sharepoint/templates/Risk_Results.csv
+          test -s sharepoint/templates/Intervention_Register.csv
+          test -s sharepoint/templates/Work_Packages.csv
+          test -s sharepoint/templates/KPI_Observations.csv
+          test -s sharepoint/templates/Decision_Log.csv
+          test -s sharepoint/templates/Validation_Register.csv
