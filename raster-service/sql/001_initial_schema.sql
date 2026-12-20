@@ -1,4 +1,6 @@
-CREATE EXTENSION IF NOT EXISTS postgis;
+-- Enable PostGIS first in Supabase Dashboard > Database > Extensions.
+-- Supabase installs PostGIS in the extensions schema.
+SET search_path = public, extensions;
 CREATE TABLE IF NOT EXISTS studies (
  study_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  name varchar(250) NOT NULL,
