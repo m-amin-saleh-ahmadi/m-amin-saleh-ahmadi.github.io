@@ -9,9 +9,13 @@ assert.throws(()=>E.annualRisk([{rp:10,loss:200},{rp:100,loss:100}]),/non-decrea
 const input={hazards:[{name:"Flood",points:[{rp:10,loss:100},{rp:100,loss:500}]},{name:"Landslide",points:[{rp:10,loss:50},{rp:100,loss:250}]}],correlation:0.25,simulations:5000,seed:1234,lossCv:0};
 const a=E.simulateGaussianCopula(input),b=E.simulateGaussianCopula(input);
 assert.strictEqual(a.aal,b.aal,"seeded simulation is reproducible");
-assert(a.aal>0&&a.standardDeviation>0,"simulation returns positive mean and dispersion");
+assert(a.expectedAnnualMaximumLoss>0&&a.standardDeviation>0,"simulation returns positive expected annual-maximum loss and dispersion");
 assert(a.pml[100]>a.pml[10],"PML increases with return period");
 assert.strictEqual(a.simulations,5000,"iteration count retained");
 assert.throws(()=>E.simulateGaussianCopula({...input,correlation:1}),/less than 1/i,"reject invalid correlation");
 assert.throws(()=>E.simulateGaussianCopula({...input,simulations:999}),/1,000/i,"reject too few simulations");
+assert(a.tailReliabilityWarning===true,"warn when PML tail has fewer than 50 expected samples at N=5000");
+assert.equal(a.expectedTailSamples[500],10,"report effective empirical tail sample count");
+assert.throws(()=>E.simulateGaussianCopula({...input,hazards:[{name:"bad",points:[{rp:10,loss:100},{rp:100,loss:50}]},input.hazards[1]]}),/non-decreasing/i,"reject non-monotone loss curve");
+assert.throws(()=>E.simulateGaussianCopula({...input,hazards:[{name:"bad",points:[{rp:10,loss:""},{rp:100,loss:500}]},input.hazards[1]]}),/explicitly supplied/i,"reject empty loss values");
 console.log("Probabilistic Gaussian-copula engine tests passed.");
