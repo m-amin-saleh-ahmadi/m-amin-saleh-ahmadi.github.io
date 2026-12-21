@@ -18,15 +18,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Check JavaScript syntax
-        run: node --check riskchanges/app.js
+        run: |
+          node --check riskchanges/app.js
+          node --check riskchanges/engine.js
+          node --check riskchanges/probabilistic-ui.js
       - name: Run analytical regression tests
-        run: node riskchanges/tests/core.test.js
+        run: |
+          node riskchanges/tests/core.test.js
+          node riskchanges/tests/probabilistic.test.js
       - name: Validate page wiring and sample files
         run: |
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('riskchanges/index.html', 'utf8');
           const js = fs.readFileSync('riskchanges/app.js', 'utf8');
+          for (const script of ['riskchanges/engine.js','riskchanges/probabilistic-ui.js']) if (!html.includes(script.split('/').pop())) throw new Error('Missing script include: ' + script);
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(x => x[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
