@@ -22,10 +22,13 @@ jobs:
           node --check riskchanges/app.js
           node --check riskchanges/engine.js
           node --check riskchanges/probabilistic-ui.js
+          node --check riskchanges/risk-resilience-engine.js
+          node --check riskchanges/risk-resilience-ui.js
       - name: Run analytical regression tests
         run: |
           node riskchanges/tests/core.test.js
           node riskchanges/tests/probabilistic.test.js
+          node riskchanges/tests/risk-resilience.test.js
       - name: Validate page wiring and sample files
         run: |
           node <<'NODE'
