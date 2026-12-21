@@ -73,3 +73,19 @@ The upstream ComputeMultiHazardRisk.py source has a number of assumptions and le
 ## Attribution and license
 
 Adapted from RiskChanges by Ashok Dahal and Tek Kshetri. The upstream README states **Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported**. The upstream setup.py metadata separately declares CC BY 4.0, so the upstream repository contains a license inconsistency. This implementation retains attribution and does not claim ownership of the original project. Confirm licensing terms with the copyright holders before redistribution or commercial use.
+
+
+## Probabilistic multi-hazard engine (new)
+
+The separate `engine.js` module adds a seeded annual-maximum Gaussian-copula Monte Carlo model, exposed in the Multi-hazard module by `probabilistic-ui.js`.
+
+- Marginal input: per-asset, per-hazard loss curves assembled from the uploaded loss results and their return periods.
+- Dependence: user-entered equicorrelation of latent Gaussian variables; the engine checks positive definiteness.
+- Simulation: user-entered iteration count (1,000–500,000), integer seed and loss coefficient of variation (CV).
+- Loss uncertainty: optional mean-preserving lognormal multiplicative uncertainty with the entered CV.
+- Outputs: simulation mean annual aggregate loss, standard deviation, empirical 95% simulation interval, hazard-level mean contributions and empirical PML at 10, 20, 50, 100, 200 and 500 years.
+- Marginal interpolation: linear interpolation in annual exceedance-probability space between input return-period scenarios.
+- Tail: power-law extrapolation beyond the largest supplied return period, fitted from the last two positive loss points. The engine rejects a tail exponent greater than or equal to one because the implied mean loss is non-finite.
+- Validation: monotonic loss curves, duplicate return periods, positive-definite correlation, explicit parameter checks and deterministic seeded regression tests.
+
+**Interpretation and limitations:** this is a materially more explicit probabilistic calculation than the legacy heuristic interaction selector, but it is not a universal multi-hazard model. Equicorrelation is a strong simplifying assumption; latent Gaussian correlation is not the Pearson correlation of losses. It does not infer conditional triggering, event-tree sequences, spatially varying dependence, common-cause rates, time-varying climate distributions or hazard-specific copula families. The 95% interval describes simulation variability under the specified model and is not a complete epistemic uncertainty interval. Calibration against joint historical events and independent benchmark data is required before engineering use. The legacy interaction methods remain available and are not silently reinterpreted as probabilistic dependence models.
