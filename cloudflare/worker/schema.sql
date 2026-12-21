@@ -173,3 +173,41 @@ CREATE TABLE IF NOT EXISTS kpi_observations (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_kpi_study ON kpi_observations(study_id, kpi_code, observed_at DESC);
+
+
+-- Additional structured registries for multidomain indicators and aggregate exposure.
+CREATE TABLE IF NOT EXISTS domain_indicators (
+  indicator_id TEXT PRIMARY KEY,
+  study_id TEXT NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
+  domain TEXT NOT NULL CHECK(domain IN ('environmental','social','economic','political_governance','infrastructure')),
+  indicator_code TEXT NOT NULL,
+  indicator_name TEXT NOT NULL,
+  value REAL NOT NULL,
+  units TEXT NOT NULL,
+  scale_min REAL,
+  scale_max REAL,
+  direction TEXT NOT NULL DEFAULT 'higher_is_worse',
+  geometry_geojson TEXT,
+  source_dataset_id TEXT REFERENCES datasets(dataset_id) ON DELETE SET NULL,
+  uncertainty_json TEXT NOT NULL DEFAULT '{}',
+  attributes_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_domain_indicators_study ON domain_indicators(study_id, domain);
+
+CREATE TABLE IF NOT EXISTS exposure_summaries (
+  exposure_summary_id TEXT PRIMARY KEY,
+  study_id TEXT NOT NULL REFERENCES studies(study_id) ON DELETE CASCADE,
+  asset_class TEXT NOT NULL,
+  count_value REAL,
+  value_amount REAL,
+  value_units TEXT,
+  population_value REAL,
+  area_value REAL,
+  area_units TEXT,
+  source_dataset_id TEXT REFERENCES datasets(dataset_id) ON DELETE SET NULL,
+  geometry_geojson TEXT,
+  attributes_json TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_exposure_summaries_study ON exposure_summaries(study_id, asset_class);
