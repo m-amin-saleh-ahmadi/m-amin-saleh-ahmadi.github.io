@@ -94,7 +94,7 @@ function validateModel(m){
  if(!Array.isArray(m.hazards)||!m.hazards.length)throw Error('Add at least one hazard event scenario.');
  for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value and exposure fraction 0–1.');}
  for(const h of m.hazards){if(!h.id||(!Number.isFinite(+h.frequency)&&!Number.isFinite(+h.annualProbability))||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID, non-negative annual frequency and intensity.');damageRatio(h.curve,h.intensity);}
- for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||!Number.isFinite(+j.frequency)||j.frequency<0||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs, non-negative frequency and interaction 0–1.');}
+ for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||(!Number.isFinite(+j.frequency)&&!Number.isFinite(+j.annualProbability))||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs, non-negative frequency and interaction 0–1.');}
 }
 function calculate(m){
  validateModel(m);
