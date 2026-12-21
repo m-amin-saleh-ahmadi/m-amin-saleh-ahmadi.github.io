@@ -15,7 +15,6 @@ function record(type,payload,source) {
   else if(Object.prototype.hasOwnProperty.call(store,type)) store[type]=item;
   try { localStorage.setItem(KEY,JSON.stringify(store)); } catch(e) { console.warn("M.A.S.A. data contract persistence unavailable",e); }
   document.dispatchEvent(new CustomEvent("masa:system:data",{detail:item}));
-  if(window.MASA_RiskWorkflow?.ingest) window.MASA_RiskWorkflow.ingest(type,payload,source);
   renderStatus();
   return item;
 }
