@@ -28,7 +28,7 @@ section{scroll-margin-top:80px;margin:22px 0}.legend{display:flex;gap:8px;flex-w
 </section>
 <div id="status" class="status" role="status" aria-live="polite">Ready. Load the illustrative dataset or replace the JSON inputs.</div>
 <section id="data" class="panel"><div class="eyebrow">01 · EXPOSURE / ELEMENTS AT RISK / HAZARD SCENARIOS</div><h2>Project data and scenario register</h2>
-<p class="muted">Enter arrays as JSON. Exposure is the fraction of asset value, population or quantity located in the hazard footprint (0–1). Optional population and quantity fields are aggregated separately. Asset value must use a consistent currency and price base.</p>
+<p class="muted">Enter arrays as JSON. Exposure is the fraction of asset value, population or quantity located in the hazard footprint (0–1). Each asset must include the same ISO currency code and priceYear; optional population and quantity fields are aggregated separately.</p>
 <div class="grid">
 <div class="s4"><label for="assets">Elements at risk / assets JSON</label><textarea id="assets" spellcheck="false"></textarea><div class="formula">Exposed valueᵢ = Asset valueᵢ × Exposure fractionᵢ</div></div>
 <div class="s4"><label for="hazards">Hazard event scenarios JSON</label><textarea id="hazards" spellcheck="false"></textarea><div class="formula">Annualized lossⱼ = Event frequencyⱼ × Consequenceⱼ</div></div>
@@ -37,10 +37,10 @@ section{scroll-margin-top:80px;margin:22px 0}.legend{display:flex;gap:8px;flex-w
 <div class="row"><button id="loadExample">Load illustrative dataset</button><button class="primary" id="runRisk">Calculate exposure, loss & risk</button><button id="exportJson">Export complete project JSON</button><button id="exportCsv">Export scenario CSV</button></div>
 </section>
 <section id="risk" class="panel"><div class="eyebrow">02 · RISK COMPONENTS / FINANCIAL CONSEQUENCES</div><h2>Hazard → exposure → vulnerability → consequence → risk</h2>
-<div class="formula">Risk scenario = Annual frequency × Σᵢ[Asset valueᵢ × Exposure fractionᵢ × Damage ratioᵢ(intensity)]<br>Annual Average Loss (AAL) = Σⱼ[Scenario frequencyⱼ × Scenario event lossⱼ]</div>
-<div class="metrics"><div class="metriccard"><small>Annual average loss</small><b id="aal">—</b></div><div class="metriccard"><small>Total asset value</small><b id="assetValue">—</b></div><div class="metriccard"><small>Exposed asset value</small><b id="exposedValue">—</b></div><div class="metriccard"><small>Value exposure fraction</small><b id="exposureFrac">—</b></div><div class="metriccard"><small>Exposed population</small><b id="populationExposure">—</b></div></div>
+<div class="formula">Risk scenario = Annual frequency × Σᵢ[Asset valueᵢ × Exposure fractionᵢ × Damage ratioᵢ(intensity)]<br>Annual Average Loss (AAL) = Σⱼ[λⱼ × Scenario event lossⱼ]<br>Loss exceedance rate λ(L ≥ x) = Σⱼ λⱼ for scenarios with lossⱼ ≥ x; AEP = 1 − exp(−λ), return period = 1/λ</div>
+<div class="metrics"><div class="metriccard"><small>Annual average loss</small><b id="aal">—</b></div><div class="metriccard"><small>Total asset value</small><b id="assetValue">—</b></div><div class="metriccard"><small>Exposed asset value</small><b id="exposedValue">—</b></div><div class="metriccard"><small>Value exposure fraction</small><b id="exposureFrac">—</b></div><div class="metriccard"><small>Exposed population</small><b id="populationExposure">—</b></div><div class="metriccard"><small>Maximum scenario loss</small><b id="pml">—</b></div></div>
 <h3>Scenario loss and annualized contribution</h3><div id="scenarioTable"></div><canvas id="riskChart" aria-label="Annualized loss contribution chart"></canvas>
-<h3>Asset-level risk contribution</h3><div id="assetTable"></div>
+<h3>Asset-level risk contribution</h3><div id="assetTable"></div><h3>Loss exceedance / return-period curve</h3><div id="exceedanceTable"></div>
 <h3>Risk component ledger</h3><div id="componentsTable"></div>
 <div class="note">Scenario aggregation assumes each row represents a disjoint event-rate bin. Do not add a joint-event frequency to marginal hazard frequencies if the same events are already counted: define mutually exclusive event sets or use a formally specified joint-probability model. The interaction parameter is a transparent stress-test assumption, not a calibrated physical cascade model.</div>
 </section>
