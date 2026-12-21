@@ -1,4 +1,4 @@
-(function(root){
+const MASARiskEngine=(function(root){
 'use strict';
 const EPS=1e-12;
 const finite=(x,n)=>Number.isFinite(Number(x))?Number(x):n;
