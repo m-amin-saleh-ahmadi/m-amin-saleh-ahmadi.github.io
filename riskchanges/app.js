@@ -81,6 +81,9 @@ var hazardLoss={};S.loss.forEach(function(x){var k=x.hazard_type+" / "+x.hazard_
 var hl=Object.keys(hazardLoss);if(hl.length)putChart("Recorded loss by hazard type and subtype",hl,hl.map(function(k){return hazardLoss[k];}),"bar");
 var exposureByHazard={};S.exposure.forEach(function(x){var k=x.hazard_type+" / "+x.hazard_subtype;exposureByHazard[k]=exposureByHazard[k]||{s:0,n:0};exposureByHazard[k].s+=n(x.exposed);exposureByHazard[k].n++;});
 var eh=Object.keys(exposureByHazard);if(eh.length)putChart("Mean exposed fraction (%) by hazard",eh,eh.map(function(k){return exposureByHazard[k].s/exposureByHazard[k].n;}),"bar");
+var rpLoss={};riskCurveRows.forEach(function(x){rpLoss[x.return_period_years]=(rpLoss[x.return_period_years]||0)+n(x.aggregated_loss);});var rpLabels=Object.keys(rpLoss).map(Number).sort(function(a,b){return a-b;});if(rpLabels.length)putChart("Aggregate loss by return period",rpLabels.map(String),rpLabels.map(function(x){return rpLoss[x];}),"line");
+var aalByHazard={};S.risk.forEach(function(x){aalByHazard[x.hazard]=(aalByHazard[x.hazard]||0)+n(x.AAL);});var ah=Object.keys(aalByHazard);if(ah.length)putChart("Single-hazard AAL by hazard class",ah,ah.map(function(k){return aalByHazard[k];}),"bar");
+var multiByMethod={};S.multi.forEach(function(x){multiByMethod[x.interaction]=(multiByMethod[x.interaction]||0)+n(x.AAL);});var mm=Object.keys(multiByMethod);if(mm.length)putChart("Multi-hazard AAL by interaction model",mm,mm.map(function(k){return multiByMethod[k];}),"bar");
 if(S.cba)putChart("CBA indicators",["Baseline AAL","Avoided loss / year","Investment","NPV"],[S.cba.AAL,S.cba.annual_avoided_loss,S.cba.investment,S.cba.NPV],"bar");
 var method=wb.addWorksheet("15 Method & QA");[
 ["Calculation / QA item","Definition / exported traceability"],
