@@ -33,7 +33,7 @@ function runRisk(){
  const model={assets:readJSON('assets'),hazards:readJSON('hazards'),jointEvents:readJSON('joint')};
  lastRisk=E.calculate(model);
  $('aal').textContent=fmt(lastRisk.annualAverageLoss);$('assetValue').textContent=fmt(lastRisk.totalAssetValue);$('exposedValue').textContent=fmt(lastRisk.exposedAssetValue);$('exposureFrac').textContent=pct(lastRisk.exposureFraction);$('populationExposure').textContent=fmt(lastRisk.exposedPopulation,0);
- renderTable('scenarioTable',['Scenario','Annual frequency','Event loss','Annualized contribution'],lastRisk.scenarioDetails.map(x=>[esc(x.label),fmt(x.annualFrequency,6),fmt(x.eventLoss),fmt(x.annualizedContribution)]));
+ renderTable('scenarioTable',['Scenario','Annual rate (events/year)','Event loss','Annualized contribution'],lastRisk.scenarioDetails.map(x=>[esc(x.label),fmt(x.annualFrequency,6),fmt(x.eventLoss),fmt(x.annualizedContribution)]));
  renderTable('assetTable',['Asset','Exposed value','Exposed population','Exposed quantity','AAL contribution','AAL share'],lastRisk.assetRisk.map(x=>[esc(x.asset.name),fmt(x.asset.value*x.asset.exposure),fmt((x.asset.population||0)*x.asset.exposure),fmt((x.asset.quantity||0)*x.asset.exposure),fmt(x.aal),pct(x.shareOfAAL)]));
  renderTable('componentsTable',['Risk component','Value'],Object.entries(lastRisk.riskComponents).map(([k,v])=>[esc(k.replaceAll('_',' ')),typeof v==='number'?fmt(v,6):esc(v)]));
  chart('riskChart',lastRisk.scenarioDetails.map(x=>x.annualizedContribution),'Annualized loss contribution by scenario');
