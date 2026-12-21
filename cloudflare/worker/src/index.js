@@ -62,7 +62,7 @@ function parseJsonColumns(row, fields) {
   if (!row) return row;
   const out = { ...row };
   for (const field of fields) {
-    try { out[field.replace("_json", "")] = JSON.parse(out[field] || "{}"); } catch { out[field.replace("_json", "")] = null; }
+    try { out[field.replace(/_(json|geojson)$/, "")] = JSON.parse(out[field] || "{}"); } catch { out[field.replace("_json", "")] = null; }
     delete out[field];
   }
   return out;
