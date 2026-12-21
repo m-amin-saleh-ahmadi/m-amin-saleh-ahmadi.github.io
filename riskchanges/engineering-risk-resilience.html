@@ -51,9 +51,9 @@ section{scroll-margin-top:80px;margin:22px 0}.legend{display:flex;gap:8px;flex-w
 <div class="row"><div><label>Absorption score</label><input id="absorption" type="number" min="0" max="1" step=".01" value=".55"></div><div><label>Weight</label><input id="absorptionW" type="number" min="0" step=".1" value="1"></div></div>
 <div class="row"><div><label>Adaptation score</label><input id="adaptation" type="number" min="0" max="1" step=".01" value=".6"></div><div><label>Weight</label><input id="adaptationW" type="number" min="0" step=".1" value="1"></div></div>
 <div class="row"><div><label>Response score</label><input id="response" type="number" min="0" max="1" step=".01" value=".7"></div><div><label>Weight</label><input id="responseW" type="number" min="0" step=".1" value="1"></div></div>
-<div class="row"><div><label>Recovery capacity score</label><input id="recovery" type="number" min="0" max="1" step=".01" value=".5"></div><div><label>Weight</label><input id="recoveryW" type="number" min="0" step=".1" value="1"></div></div></div>
+<div class="row"><div><label>Recovery capacity score</label><input id="recoveryCapacity" type="number" min="0" max="1" step=".01" value=".5"></div><div><label>Weight</label><input id="recoveryW" type="number" min="0" step=".1" value="1"></div></div></div>
 <div class="s6"><h3>Service disruption and recovery</h3><label for="impact">Initial service loss / impact fraction (0–1)</label><input id="impact" type="number" min="0" max="1" step=".01" value=".4">
-<label for="recovery">Recovery duration (time units)</label><input id="recovery" type="number" min="0" step=".1" value="30">
+<label for="recovery">Recovery duration (time units)</label><input id="recoveryDuration" type="number" min="0" step=".1" value="30">
 <label for="horizon">Analysis horizon (same time units)</label><input id="horizon" type="number" min=".01" step=".1" value="365">
 <div class="formula">Linear recovery trajectory: Rₛ = 1 − (Impact × Recovery duration)/(2 × Analysis horizon)</div><button class="primary" id="runResilience">Calculate capacity & service resilience</button></div></div>
 <div class="metrics"><div class="metriccard"><small>Weighted capacity index</small><b id="capacityIndex">—</b></div><div class="metriccard"><small>Service resilience index</small><b id="serviceIndex">—</b></div></div>
