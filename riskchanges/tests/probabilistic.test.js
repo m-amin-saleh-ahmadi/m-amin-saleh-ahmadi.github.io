@@ -2,7 +2,7 @@ const fs=require("fs"),vm=require("vm"),assert=require("assert");
 const sandbox={window:{},console};vm.runInNewContext(fs.readFileSync("riskchanges/engine.js","utf8"),sandbox);
 const E=sandbox.window.MASARiskEngine;assert(E,"probabilistic engine exports API");
 const r=E.annualRisk([{rp:10,loss:100},{rp:100,loss:500}]);
-assert(Math.abs(r.observedCurveAAL-32)<1e-8,"observed trapezoidal AAL regression");
+assert(Math.abs(r.observedCurveAAL-72)<1e-8,"observed trapezoidal AAL regression (P=1 to first scenario)");
 assert(r.tailAAL>0&&r.tailExponent>0&&r.tailExponent<1,"finite power-law tail is included");
 assert.throws(()=>E.annualRisk([{rp:10,loss:100},{rp:100,loss:2000}]),/exponent is >= 1/i,"reject non-integrable tail");
 assert.throws(()=>E.annualRisk([{rp:10,loss:200},{rp:100,loss:100}]),/non-decreasing/i,"reject non-monotone loss curve");
