@@ -130,10 +130,56 @@ let top=sorted[0];$("#pathDiag").textContent="Highest leverage subsystem is "+to
 $("#loopDiag").textContent="Reinforcing loop strength = "+fmt(base.loopsR,2)+"; balancing loop strength = "+fmt(base.loopsB,2)+". Net feedback multiplier = "+fmt(base.loopFactor,2)+". Strengths are user-defined sensitivity parameters.";
 $("#resDiag").textContent="Weighted adaptive capacity is "+fmt(base.resilience,1)+"/100. "+(base.systemic*100>num("tolerance")?"Systemic risk exceeds the configured tolerance.":"Systemic risk is within the configured tolerance.")+" Strengthen high-criticality subsystems and reduce failure transmission.";
 latest={base,alt,avoided,bcr,npv:pvB-pvC,sorted,site,pb};return latest}
+
+async function exportExcel(){
+ if(!latest)run();
+ if(!window.ExcelJS){alert("Excel export library is not available. Check your connection and reload the page.");return}
+ const wb=new ExcelJS.Workbook();wb.creator="M.A.S.A. Engineering Intelligence";wb.subject="Systemic multi-hazard and performance-based structural screening";wb.title="M.A.S.A. Multi-Hazard Engineering Assessment";wb.created=new Date();
+ const navy="102438",cyan="66C7D2",pale="E8F4F6",white="FFFFFF",gold="E6BC75";
+ function styleSheet(ws,widths){ws.views=[{state:"frozen",ySplit:1}];ws.getRow(1).height=25;ws.getRow(1).font={bold:true,color:{argb:white},size:10};ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:navy}};ws.getRow(1).alignment={vertical:"middle",wrapText:true};widths.forEach((w,i)=>ws.getColumn(i+1).width=w);ws.eachRow((row,n)=>{if(n>1){row.alignment={vertical:"center",wrapText:true};if(n%2===0)row.eachCell(c=>c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"F1F6F8"}})}})}
+ function addTable(name,headers,rows,widths){const ws=wb.addWorksheet(name);ws.addRow(headers);rows.forEach(r=>ws.addRow(r));styleSheet(ws,widths||headers.map(()=>20));ws.autoFilter={from:{row:1,column:1},to:{row:Math.max(1,rows.length+1),column:headers.length}};return ws}
+ const b=latest.base,pb=latest.pb,s=latest.site;
+ const inputs=$("input,select").filter(x=>x.id||x.className).map(x=>[x.id||x.name||x.className,x.closest("label")?.childNodes?.[0]?.textContent?.trim()||x.id||x.className,x.value]);
+ addTable("Input Register",["Input ID / Class","Parameter","Entered value"],inputs,[32,46,24]);
+ addTable("Hazard Scenarios",["Hazard","Intensity (0-1)","AEP","Compound trigger","Climate trend / yr"],b.d.hazards.map(x=>[x.name,x.intensity,x.aep,x.compound,x.trend]),[28,20,16,22,22]);
+ addTable("Subsystem Inputs",["Subsystem","Value share","Exposure","Vulnerability","Criticality","Adaptive capacity","Growth / yr"],b.d.subs.map(x=>[x.name,x.share,x.exposure,x.vulnerability,x.criticality,x.capacity,x.growth]),[34,18,16,18,16,20,16]);
+ addTable("Dependency Matrix",["Receiver / driver",...["Built environment","Lifeline infrastructure","Population & livelihoods","Ecosystems & natural buffers","Governance & emergency response"]],b.d.dep.map((r,i)=>[b.d.subs[i].name,...r]),[34,20,20,24,24,30]);
+ addTable("System Results",["Subsystem","Direct risk (0-1)","Propagated risk (0-1)","Residual risk (0-1)","Criticality","Leverage score"],b.d.subs.map((x,i)=>[x.name,b.direct[i],b.propagated[i],latest.alt.propagated[i],x.criticality,latest.sorted.find(z=>z.name===x.name)?.score||0]),[34,20,22,20,16,20]);
+ addTable("System KPIs",["Metric","Value","Unit / interpretation"],[
+ ["Systemic risk index",b.systemic*100,"Normalized index, 0-100"],["Network propagated risk",(b.systemic-b.rawIndex)*100,"Risk index points"],["Resilience capacity",b.resilience,"Normalized index, 0-100"],["Risk reduction",latest.avoided,"Risk index points"],["Benefit-cost ratio",latest.bcr,"Dimensionless"],["Net present value",latest.npv,"Million USD"],["Risk tolerance",num("tolerance"),"Configured threshold"],["Horizon",num("horizon"),"Years"]
+ ],[34,22,38]);
+ addTable("Time Trajectory",["Year","System risk (%)"],b.trajectory.map(x=>[x.year,x.risk]),[18,24]);
+ addTable("Site Structural",["Parameter","Value","Unit / interpretation"],[
+ ["Vs30",s.vs,"m/s"],["Site class",s.className,"Preliminary screening bin"],["PGA",s.pga,"g"],["PGV",s.pgv,"cm/s"],["Groundwater depth",s.water,"m"],["Slope",s.slope,"degrees"],["Allowable bearing",s.bearing,"kPa"],["Settlement",s.settle,"mm"],["Site amplification",s.amp,"User-entered factor"],["Fundamental period",s.T,"s"],["Spectral acceleration",s.spectrum,"g"],["Spectral displacement",s.sd,"m"],["Global drift proxy",s.drift,"%"],["Yield drift",s.dy,"%"],["Ultimate drift",s.du,"%"],["Demand / ultimate drift",s.demandRatio,"Screening ratio"],["Screening status",s.status,"Not code compliance"]
+ ],[32,28,40]);
+ addTable("PB-MH Results",["Hazard","Annual event rate λ","Demand / capacity","Sequence multiplier","Adjusted demand ratio","P(IO exceed.)","P(LS exceed.)","P(CP exceed.)","Annual LS rate","Annual CP rate"],pb.hazards.map(x=>[x.name,x.rate,x.demand,x.sequence,x.ratio,x.p.IO,x.p.LS,x.p.CP,x.annualLS,x.annualCP]),[28,18,20,20,22,18,18,18,18,18]);
+ addTable("PB-MH Summary",["Metric","Value","Unit / interpretation"],[
+ ["Aggregated IO annual rate",pb.rates.IO,"Rate / year"],["Aggregated LS annual rate",pb.rates.LS,"Rate / year"],["Aggregated CP annual rate",pb.rates.CP,"Rate / year"],["Poisson annual IO probability",pb.annualProb.IO,"Probability"],["Poisson annual LS probability",pb.annualProb.LS,"Probability"],["Poisson annual CP probability",pb.annualProb.CP,"Probability"],["Target LS annual rate",pb.target,"User-defined threshold"],["Governing hazard",pb.governing.name,"Largest annual LS contribution"],["Retrofit present value",pb.pvCost,"Million USD"],["Fragility dispersion beta",pb.beta,"Lognormal dispersion"],["Strategy multiplier",pb.strategy,"Illustrative sensitivity factor"],["Median IO",pb.med.IO,"User-entered"],["Median LS",pb.med.LS,"User-entered"],["Median CP",pb.med.CP,"User-entered"]
+ ],[36,28,42]);
+ const assumptions=[
+ ["Systemic model","Deterministic normalized screening model; dependency propagation is iterated and bounded."],
+ ["Hazard inputs","Normalized intensities and AEP inputs require site-specific calibration."],
+ ["Annual rates","PB-MH rates are user-entered; Poisson aggregation assumes independent event occurrence."],
+ ["Fragility","Lognormal exceedance uses user-defined median ratios and beta; not typology-calibrated."],
+ ["Strategy factor","Selected solution multiplier is illustrative, not verified retrofit effectiveness."],
+ ["Cascading hazards","Sequence multipliers are user assumptions, not a joint probability or cascading event-tree model."],
+ ["Structural analysis","Spectrum and global drift are simplified screening proxies; no nonlinear pushover, IDA or response-history analysis."],
+ ["Geotechnical","No liquefaction triggering, bearing-capacity design, settlement analysis or soil-structure interaction solver."],
+ ["Decision use","Do not use as construction design, life-safety certification or code-compliance evidence."],
+ ["Validation","Calibrate against local hazard data, structural typologies, test evidence, applicable codes and independent review."]
+ ];
+ addTable("Assumptions & Limits",["Topic","Qualification"],assumptions,[28,110]);
+ const charts=wb.addWorksheet("Charts");charts.getColumn(1).width=22;charts.getColumn(2).width=22;charts.getCell("A1").value="MODEL CHARTS";charts.getCell("A1").font={bold:true,size:16,color:{argb:navy}};
+ const chartIds=["pbHazardChart","pbFragilityChart","spectrumChart","capacityChart","subChart","timeChart"];let positions=["A3","J3","A22","J22","A41","J41"];
+ chartIds.forEach((id,i)=>{const canvas=$("#"+id);if(canvas){const imageId=wb.addImage({base64:canvas.toDataURL("image/png"),extension:"png"});charts.addImage(imageId,positions[i]+":"+String.fromCharCode(positions[i].charCodeAt(0)+7)+(Number(positions[i].slice(1))+15));}});
+ const summary=wb.addWorksheet("Read Me");summary.addRows([["M.A.S.A. · MULTI-HAZARD ENGINEERING ASSESSMENT"],["Generated",new Date().toISOString()],["Purpose","Transparent screening workbook; review assumptions before engineering use."],["Workbook contents","Inputs, hazard scenarios, subsystem data, dependency matrix, results, site/structural screening, PB-MH fragility results and chart images."],["Important","This workbook reproduces the current browser model outputs; it is not a validated structural design package."],["Method","Review the Assumptions & Limits worksheet before interpreting outputs."]]);summary.getColumn(1).width=24;summary.getColumn(2).width=110;summary.getRow(1).font={bold:true,size:15,color:{argb:navy}};
+ const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="MASA_MultiHazard_PerformanceBased_Assessment.xlsx";a.click();URL.revokeObjectURL(url);
+}
+
 function exportCSV(){if(!latest)run();let rows=[["Subsystem","Share","Exposure","Vulnerability","Criticality","Adaptive capacity","Direct risk","Propagated risk","Intervention residual","Leverage score"],...latest.base.d.subs.map((s,i)=>[s.name,s.share,s.exposure,s.vulnerability,s.criticality,s.capacity,latest.base.direct[i],latest.base.propagated[i],latest.alt.propagated[i],latest.sorted.find(x=>x.name===s.name).score]),[],["Metric","Value"],["Systemic risk index",latest.base.systemic*100],["Network propagated risk", (latest.base.systemic-latest.base.rawIndex)*100],["Resilience capacity",latest.base.resilience],["Risk reduction points",latest.avoided],["BCR",latest.bcr],["NPV million USD",latest.npv]];
 let blob=new Blob([rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="masa-systemic-multihazard-assessment.csv";a.click();URL.revokeObjectURL(u)}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$$(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.pane))}));
 $("#runSystem").addEventListener("click",()=>{try{run();$("#results").scrollIntoView({behavior:"smooth"})}catch(e){alert("Simulation error: "+e.message)}});
-$("#loadDemo").addEventListener("click",()=>location.reload());$("#reset").addEventListener("click",()=>location.reload());$("#exportSystem").addEventListener("click",exportCSV);
+$("#loadDemo").addEventListener("click",()=>location.reload());$("#reset").addEventListener("click",()=>location.reload());$("#exportSystem").addEventListener("click",exportCSV);$("#exportExcel").addEventListener("click",()=>exportExcel().catch(e=>alert("Excel export failed: "+e.message)));$("#exportExcelBottom").addEventListener("click",()=>exportExcel().catch(e=>alert("Excel export failed: "+e.message)));
 window.addEventListener("resize",()=>{if(latest)run()});run();
 })();
