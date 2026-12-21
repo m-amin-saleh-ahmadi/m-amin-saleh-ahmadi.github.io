@@ -612,6 +612,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const bounds=()=>{const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];};
  const featureCollection=x=>x.type==='FeatureCollection'?x:x.type==='Feature' ? {type:'FeatureCollection',features:[x]} : {type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:x}]};
  function renderRegistry(){
+  window.MASA_GIS_LAYERS=layers.map(x=>({name:x.name,kind:x.kind||'vector',featureCount:x.data?.features?.length??null,source:x.source}));
+  document.dispatchEvent(new CustomEvent('masa:hub:registry',{detail:window.MASA_GIS_LAYERS}));
   $('hubLayerList').innerHTML=layers.length?layers.map((l,i)=>'<div style="padding:8px 0;border-bottom:1px solid #263f52"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><label><input type="checkbox" data-toggle="'+i+'" checked style="accent-color:#58bdc5"> '+esc(l.name)+' <small>('+(l.data?.features?.length??'raster')+')</small></label><span><button data-zoom="'+i+'" class="secondary">Zoom</button> <button data-up="'+i+'" class="secondary">↑</button> <button data-down="'+i+'" class="secondary">↓</button> <button data-remove="'+i+'" class="secondary">×</button></span></div><div class="mini">Opacity <input type="range" min="0" max="1" step=".05" value="'+(l.opacity??0.85)+'" data-opacity="'+i+'" style="width:130px;vertical-align:middle"></div></div>').join(''):'No user layers loaded.';
   $('hubVectorSelect').innerHTML='<option value="">Select a vector layer</option>'+layers.map((l,i)=>({l,i})).filter(x=>x.l.kind!=='raster').map(x=>'<option value="'+x.i+'">'+esc(x.l.name)+'</option>').join('');
   $('hubLayerList').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{const l=layers[+b.dataset.zoom].leaflet;if(l&&l.getBounds&&l.getBounds().isValid())map.fitBounds(l.getBounds());});
@@ -791,7 +793,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const show=(id,obj)=>{$(id).innerHTML='<pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(obj,null,2))+'</pre>';};
  const busy=(id,msg)=>{$(id).textContent=msg;};
  let hazard=null,assets=null,admin=null,exposure=null,loss=null,curves=null;
- async function loadInputs(){hazard=await readJSON('rcHazard');assets=await readJSON('rcAssets');admin=$('rcAdmin').files.length?await readJSON('rcAdmin'):null;return {hazard,assets,admin};}
+ async function loadInputs(){const shared=window.MASA_SYSTEM?.getSnapshot?.();hazard=$('rcHazard').files.length?await readJSON('rcHazard'):shared?.hazard?.payload?.geojson||null;assets=$('rcAssets').files.length?await readJSON('rcAssets'):shared?.exposure?.payload?.geojson||null;admin=$('rcAdmin').files.length?await readJSON('rcAdmin'):shared?.admin?.payload?.geojson||null;if(!hazard||!assets)throw Error('Import hazard and elements-at-risk GeoJSON in GIS Spatial Analysis or upload them here first.');return {hazard,assets,admin};}
  async function health(){
   $('riskApiStatus').innerHTML='<b>Execution:</b> local browser engine · <b>Hosting:</b> GitHub Pages · <b>External backend:</b> none. Supported vector risk and scenario calculations run locally; heavy raster processing and private integrations are not provided by static hosting.';
  }
