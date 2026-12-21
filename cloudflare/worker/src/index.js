@@ -62,7 +62,7 @@ function parseJsonColumns(row, fields) {
   if (!row) return row;
   const out = { ...row };
   for (const field of fields) {
-    try { out[field.replace(/_(json|geojson)$/, "")] = JSON.parse(out[field] || "{}"); } catch { out[field.replace("_json", "")] = null; }
+    try { out[field.replace(/_(json|geojson)$/, "")] = JSON.parse(out[field] || "{}"); } catch { out[field.replace(/_(json|geojson)$/, "")] = null; }
     delete out[field];
   }
   return out;
@@ -148,7 +148,7 @@ export default {
         return json({ dataset_id: id, study_id: datasetMatch[1], title, version: body.version || "1", created: true }, 201, cors);
       }
 
-      const resourceMatch = url.pathname.match(/^\\/api\\/studies\\/([0-9a-f-]{36})\\/([a-z-]+)$/i);
+      const resourceMatch = url.pathname.match(/^\/api\/studies\/([0-9a-f-]{36})\/([a-z-]+)$/i);
       if (resourceMatch && RESOURCE_CONFIG[resourceMatch[2]]) {
         const studyId = resourceMatch[1];
         const resource = resourceMatch[2];
