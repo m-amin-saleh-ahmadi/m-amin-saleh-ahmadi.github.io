@@ -62,3 +62,16 @@ button{transition:transform .15s,background .15s,border-color .15s;box-shadow:0 
 .stage-flowchart{display:block;width:100%;height:126px;margin:9px 0;border:1px solid #29485c;border-radius:8px;background:#091927}
 
 .input-review{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px 15px;border:1px solid #477587;border-radius:10px;background:#10283a;color:#cfe2e9;font-size:11px}.input-review label{display:flex;align-items:flex-start;gap:9px;max-width:820px}.input-review input{accent-color:#70d1c9;margin-top:2px}.input-review span{font:9px ui-monospace,monospace;letter-spacing:.08em;color:#82d8c8}.input-review span.invalid{color:#ffb48e}
+
+/* Prominent sequential stage controls: visible before long input tables and on mobile */
+.stage-step-actions{position:sticky;top:78px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:13px;border:1px solid #4b8192;border-radius:11px;background:linear-gradient(110deg,#15384bfa,#10283bf7);box-shadow:0 10px 28px #0005;backdrop-filter:blur(12px)}
+.stage-review-label{display:flex;align-items:center;gap:9px;color:#d4e5ec;font-size:11px;line-height:1.5;flex:1 1 260px}
+.stage-review-label input{width:18px;height:18px;accent-color:#73d8c1;flex:none}
+.stage-step-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stage-step-nav button{min-height:40px;padding:10px 14px}
+.stage-step-nav button:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.stage-step-nav .primary{background:linear-gradient(120deg,#1d6877,#245b78);border-color:#6bc8d4;color:#fff}
+.stage-step-nav .stage-next:not(:disabled){border-color:#5aa995;color:#9be2c8}
+.stage-done:after{content:" ✓";color:#82e0c1;font-weight:900}
+#runSystem:disabled,#exportExcel:disabled,#exportExcelBottom:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:680px){.stage-step-actions{top:66px;display:block;padding:10px}.stage-review-label{margin-bottom:10px;font-size:10px}.stage-step-nav{display:grid;grid-template-columns:1fr 1.5fr 1fr}.stage-step-nav button{padding:9px 5px;font-size:9px;min-width:0}}
