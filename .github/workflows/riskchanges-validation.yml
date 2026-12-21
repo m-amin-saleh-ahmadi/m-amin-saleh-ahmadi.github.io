@@ -59,5 +59,10 @@ jobs:
           const riskSelectors = [...riskUi.matchAll(/\$\('([^']+)'\)/g)].map(x => x[1]).filter(id => !['status'].includes(id) || riskIdSet.has(id));
           const riskMissing = [...new Set(riskSelectors.filter(id => !riskIdSet.has(id)))];
           if (riskMissing.length) throw new Error('Risk-engine references missing HTML IDs: ' + riskMissing.join(', '));
-          console.log('RiskChanges core and engineering risk/resilience HTML wiring and sample inputs validated.');
+          const riskUiSource = fs.readFileSync('riskchanges/risk-resilience-ui.js', 'utf8');
+          if (!riskUiSource.includes('function runMC(){\\n // Always calculate against the current editor state; never reuse a stale risk snapshot.\\n runRisk();')) throw new Error('Monte Carlo must refresh risk from current editor inputs.');
+          if (!riskUiSource.includes('function exportCSV(){runRisk();')) throw new Error('CSV export must recalculate current risk inputs.');
+          if (!riskUiSource.includes('function exportJSON(){\\n // Refresh deterministic indices from the current inputs.')) throw new Error('JSON export must refresh deterministic results.');
+          for (const id of ['assets','hazards','joint','distribution','anticipation','recoveryDuration']) if (!riskUiSource.includes("'" + id + "'")) throw new Error('Missing invalidation wiring for ' + id);
+          console.log('RiskChanges core and engineering risk/resilience wiring, freshness guards and sample inputs validated.');
           NODE
