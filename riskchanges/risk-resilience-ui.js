@@ -2,9 +2,9 @@
 const E=window.MASARiskEngine,$=id=>document.getElementById(id);
 const example={
  assets:[
-  {id:'A-01',name:'Residential block',value:12500000,exposure:0.85,population:420,quantity:95},
-  {id:'A-02',name:'Hospital',value:42000000,exposure:1,population:210,quantity:1},
-  {id:'A-03',name:'Water pumping station',value:8500000,exposure:0.65,population:12,quantity:1}
+  {id:'A-01',name:'Residential block',value:12500000,currency:'USD',priceYear:2026,exposure:0.85,population:420,quantity:95},
+  {id:'A-02',name:'Hospital',value:42000000,currency:'USD',priceYear:2026,exposure:1,population:210,quantity:1},
+  {id:'A-03',name:'Water pumping station',value:8500000,currency:'USD',priceYear:2026,exposure:0.65,population:12,quantity:1}
  ],
  hazards:[
   {id:'FLOOD-100',name:'Flood event · 1% AEP',frequency:0.01,intensity:2.0,curve:[[0,0],[0.5,0.05],[1,0.2],[2,0.55],[3,0.85],[4,1]]},
@@ -16,7 +16,7 @@ const example={
 const defaultUncertainty={type:'lognormal',params:{mu:0,sigma:0.25}};
 let lastRisk=null,lastMC=null,lastRes=null;
 const readJSON=id=>{try{return JSON.parse($(id).value);}catch(e){throw Error('Invalid JSON in '+id+': '+e.message);}};
-const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:d}):'—';
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:d}):'—';const money=(v,c)=>fmt(v)+' '+(c||'currency units');
 const pct=v=>(100*v).toFixed(2)+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setStatus(msg,ok=false){$('status').textContent=msg;$('status').className=ok?'status good':'status';}
@@ -32,9 +32,10 @@ function chart(id,values,label){
 function runRisk(){
  const model={assets:readJSON('assets'),hazards:readJSON('hazards'),jointEvents:readJSON('joint')};
  lastRisk=E.calculate(model);
- $('aal').textContent=fmt(lastRisk.annualAverageLoss);$('assetValue').textContent=fmt(lastRisk.totalAssetValue);$('exposedValue').textContent=fmt(lastRisk.exposedAssetValue);$('exposureFrac').textContent=pct(lastRisk.exposureFraction);$('populationExposure').textContent=fmt(lastRisk.exposedPopulation,0);
- renderTable('scenarioTable',['Scenario','Annual rate (events/year)','Event loss','Annualized contribution'],lastRisk.scenarioDetails.map(x=>[esc(x.label),fmt(x.annualFrequency,6),fmt(x.eventLoss),fmt(x.annualizedContribution)]));
- renderTable('assetTable',['Asset','Exposed value','Exposed population','Exposed quantity','AAL contribution','AAL share'],lastRisk.assetRisk.map(x=>[esc(x.asset.name),fmt(x.asset.value*x.asset.exposure),fmt((x.asset.population||0)*x.asset.exposure),fmt((x.asset.quantity||0)*x.asset.exposure),fmt(x.aal),pct(x.shareOfAAL)]));
+ $('aal').textContent=money(lastRisk.annualAverageLoss,lastRisk.currency);$('assetValue').textContent=money(lastRisk.totalAssetValue,lastRisk.currency);$('exposedValue').textContent=money(lastRisk.exposedAssetValue,lastRisk.currency);$('pml').textContent=money(lastRisk.probableMaximumScenarioLoss,lastRisk.currency);$('exposureFrac').textContent=pct(lastRisk.exposureFraction);$('populationExposure').textContent=fmt(lastRisk.exposedPopulation,0);
+ renderTable('scenarioTable',['Scenario','Annual rate (events/year)','Event loss','Annualized contribution'],lastRisk.scenarioDetails.map(x=>[esc(x.label),fmt(x.annualFrequency,6),money(x.eventLoss,lastRisk.currency),money(x.annualizedContribution,lastRisk.currency)]));
+ renderTable('assetTable',['Asset','Exposed value','Exposed population','Exposed quantity','AAL contribution','AAL share'],lastRisk.assetRisk.map(x=>[esc(x.asset.name),fmt(x.asset.value*x.asset.exposure),fmt((x.asset.population||0)*x.asset.exposure),fmt((x.asset.quantity||0)*x.asset.exposure),money(x.aal,lastRisk.currency),pct(x.shareOfAAL)]));
+ renderTable('exceedanceTable',['Loss threshold ('+lastRisk.currency+')','Annual exceedance rate','Annual exceedance probability','Return period (years)'],lastRisk.lossExceedance.map(x=>[money(x.lossThreshold,lastRisk.currency),fmt(x.annualExceedanceRate,6),pct(x.annualExceedanceProbability),fmt(x.returnPeriod,2)]));
  renderTable('componentsTable',['Risk component','Value'],Object.entries(lastRisk.riskComponents).map(([k,v])=>[esc(k.replaceAll('_',' ')),typeof v==='number'?fmt(v,6):esc(v)]));
  chart('riskChart',lastRisk.scenarioDetails.map(x=>x.annualizedContribution),'Annualized loss contribution by scenario');
  setStatus('Risk calculation complete. Check scenario exclusivity and event-rate basis before interpretation.',true);return model;
@@ -73,7 +74,7 @@ function exportJSON(){
  download('masa-risk-resilience-project.json',JSON.stringify(payload,null,2),'application/json');
 }
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
-function exportCSV(){if(!lastRisk)runRisk();const rows=[['scenario','annual_frequency','event_loss','annualized_contribution'],...lastRisk.scenarioDetails.map(x=>[x.id,x.annualFrequency,x.eventLoss,x.annualizedContribution])];download('masa-risk-scenarios.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');}
+function exportCSV(){if(!lastRisk)runRisk();const rows=[['scenario','annual_frequency','event_loss_'+lastRisk.currency,'annualized_contribution_'+lastRisk.currency],...lastRisk.scenarioDetails.map(x=>[x.id,x.annualFrequency,x.eventLoss,x.annualizedContribution])];download('masa-risk-scenarios.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');}
 function loadExample(){ $('assets').value=JSON.stringify(example.assets,null,2);$('hazards').value=JSON.stringify(example.hazards,null,2);$('joint').value=JSON.stringify(example.jointEvents,null,2);$('distribution').value=JSON.stringify(defaultUncertainty,null,2);setStatus('Illustrative dataset loaded. Replace it with verified project inputs before using results.');}
 function bind(){ $('runRisk').onclick=()=>{try{runRisk();}catch(e){setStatus(e.message);}};$('runResilience').onclick=()=>{try{runResilience();}catch(e){setStatus(e.message);}};$('runMC').onclick=()=>{try{runMC();}catch(e){setStatus(e.message);}};$('runPdf').onclick=()=>{try{drawPdf();}catch(e){setStatus(e.message);}};$('exportJson').onclick=()=>{try{exportJSON();}catch(e){setStatus(e.message);}};$('exportCsv').onclick=()=>{try{exportCSV();}catch(e){setStatus(e.message);}};$('loadExample').onclick=loadExample;
  $('distType').onchange=()=>{const examples={normal:{type:'normal',params:{mean:1,sd:.2}},lognormal:{type:'lognormal',params:{mu:0,sigma:.25}},uniform:{type:'uniform',params:{min:.5,max:1.5}},triangular:{type:'triangular',params:{min:.5,mode:1,max:1.5}},weibull:{type:'weibull',params:{shape:2,scale:1}},exponential:{type:'exponential',params:{scale:1}},beta:{type:'beta',params:{alpha:5,beta:2}}};$('distribution').value=JSON.stringify(examples[$('distType').value],null,2);};
