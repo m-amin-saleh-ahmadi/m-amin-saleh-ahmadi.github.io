@@ -80,6 +80,7 @@ function sample(d,rng){
  const x=rg(p.alpha),y=rg(p.beta);return x/(x+y);
 }
 function quantile(sorted,q){const n=sorted.length;if(!n)return NaN;const h=(n-1)*q,i=Math.floor(h),f=h-i;return sorted[i]*(1-f)+sorted[Math.min(i+1,n-1)]*f;}
+function eventRate(event){if(Number.isFinite(Number(event.frequency)))return Number(event.frequency);if(Number.isFinite(Number(event.annualProbability))){const p=Number(event.annualProbability);if(p<0||p>=1)throw Error('Annual probability must be in [0,1).');return -Math.log1p(-p);}throw Error('Scenario requires annual frequency or annualProbability.');}
 function damageRatio(curve,intensity){
  if(!Array.isArray(curve)||curve.length<2)throw Error('Each vulnerability curve needs at least two [intensity, damage ratio] points.');
  const pts=curve.map(p=>[Number(p[0]),Number(p[1])]).sort((a,b)=>a[0]-b[0]);
@@ -91,8 +92,8 @@ function damageRatio(curve,intensity){
 function validateModel(m){
  if(!Array.isArray(m.assets)||!m.assets.length)throw Error('Add at least one element at risk.');
  if(!Array.isArray(m.hazards)||!m.hazards.length)throw Error('Add at least one hazard event scenario.');
- for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1)throw Error('Asset requires ID, name, non-negative value and exposure fraction 0–1.');}
- for(const h of m.hazards){if(!h.id||!Number.isFinite(+h.frequency)||h.frequency<0||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID, non-negative annual frequency and intensity.');damageRatio(h.curve,h.intensity);}
+ for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value and exposure fraction 0–1.');}
+ for(const h of m.hazards){if(!h.id||(!Number.isFinite(+h.frequency)&&!Number.isFinite(+h.annualProbability))||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID, non-negative annual frequency and intensity.');damageRatio(h.curve,h.intensity);}
  for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||!Number.isFinite(+j.frequency)||j.frequency<0||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs, non-negative frequency and interaction 0–1.');}
 }
 function calculate(m){
@@ -104,15 +105,15 @@ function calculate(m){
   for(const a of m.assets){const dr=clamp(ratios(a),0,1),l=a.value*a.exposure*dr;loss+=l;byAsset.push({assetId:a.id,damageRatio:dr,exposedValue:a.value*a.exposure,loss:l});assetTotals.get(a.id).aal+=frequency*l;assetTotals.get(a.id).scenarioLosses.push({scenario:id,frequency,loss:l});}
   aal+=frequency*loss;details.push({id,label,annualFrequency:frequency,eventLoss:loss,annualizedContribution:frequency*loss,assets:byAsset});
  };
- for(const h of m.hazards)scenario(h.id,h.name,h.frequency,a=>damageRatio(h.curve,h.intensity));
+ for(const h of m.hazards)scenario(h.id,h.name,eventRate(h),a=>damageRatio(h.curve,h.intensity));
  for(const j of (m.jointEvents||[])){
   const hs=j.hazardIds.map(id=>m.hazards.find(h=>h.id===id));
-  scenario(j.id,j.name,j.frequency,a=>{let survival=1;for(const h of hs)survival*=1-damageRatio(h.curve,h.intensity);const independent=1-survival;return clamp(independent+j.interaction*(1-independent),0,1);});
+  scenario(j.id,j.name,eventRate(j),a=>{let survival=1;for(const h of hs)survival*=1-damageRatio(h.curve,h.intensity);const independent=1-survival;return clamp(independent+j.interaction*(1-independent),0,1);});
  }
- const totalValue=sum(m.assets.map(a=>a.value)),exposedValue=sum(m.assets.map(a=>a.value*a.exposure));
+ const totalValue=sum(m.assets.map(a=>a.value)),exposedValue=sum(m.assets.map(a=>a.value*a.exposure)),totalPopulation=sum(m.assets.map(a=>Number(a.population||0))),exposedPopulation=sum(m.assets.map(a=>Number(a.population||0)*a.exposure)),totalQuantity=sum(m.assets.map(a=>Number(a.quantity||0))),exposedQuantity=sum(m.assets.map(a=>Number(a.quantity||0)*a.exposure));
  const perAsset=[...assetTotals.values()].map(x=>({...x,shareOfAAL:aal?x.aal/aal:0})).sort((a,b)=>b.aal-a.aal);
- const riskComponents={hazard_scenarios:m.hazards.length,joint_scenarios:(m.jointEvents||[]).length,total_asset_value:totalValue,exposed_asset_value:exposedValue,exposure_value_fraction:totalValue?exposedValue/totalValue:0,annual_average_loss:aal};
- return {annualAverageLoss:aal,totalAssetValue:totalValue,exposedAssetValue:exposedValue,exposureFraction:totalValue?exposedValue/totalValue:0,scenarioDetails:details,assetRisk:perAsset,riskComponents};
+ const riskComponents={hazard_scenarios:m.hazards.length,joint_scenarios:(m.jointEvents||[]).length,total_asset_value:totalValue,exposed_asset_value:exposedValue,exposure_value_fraction:totalValue?exposedValue/totalValue:0,total_population:totalPopulation,exposed_population:exposedPopulation,total_quantity:totalQuantity,exposed_quantity:exposedQuantity,annual_average_loss:aal};
+ return {annualAverageLoss:aal,totalAssetValue:totalValue,exposedAssetValue:exposedValue,exposureFraction:totalValue?exposedValue/totalValue:0,totalPopulation,exposedPopulation,totalQuantity,exposedQuantity,scenarioDetails:details,assetRisk:perAsset,riskComponents};
 }
 function resilience(capacity,impact,recovery,horizon){
  const keys=['anticipation','absorption','adaptation','response','recovery'];let wsum=0,score=0;
@@ -136,7 +137,7 @@ function monteCarlo(m,uncertainty,n=10000,seed=12345){
  const skew=sd?sum(values.map(x=>Math.pow((x-mean)/sd,3)))/n:0;
  return {trials:n,seed,mean,sd,coefficientOfVariation:mean?sd/mean:0,skewness:skew,excessKurtosis:sd?sum(values.map(x=>Math.pow((x-mean)/sd,4)))/n-3:0,quantiles:{p05:quantile(values,.05),p50:quantile(values,.5),p75:quantile(values,.75),p90:quantile(values,.9),p95:quantile(values,.95),p99:quantile(values,.99)},min:values[0],max:values.at(-1),samples:values};
 }
-return {gamma,normalCdf,pdf,cdf,distributionStats,sample,damageRatio,calculate,resilience,monteCarlo,validateModel};
+return {gamma,normalCdf,pdf,cdf,distributionStats,sample,damageRatio,eventRate,calculate,resilience,monteCarlo,validateModel};
 })(typeof globalThis!=='undefined'?globalThis:this);
 if(typeof module!=='undefined'&&module.exports)module.exports=MASARiskEngine;
 if(typeof globalThis!=='undefined')globalThis.MASARiskEngine=MASARiskEngine;
