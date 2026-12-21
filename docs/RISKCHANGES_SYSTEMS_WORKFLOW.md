@@ -102,3 +102,43 @@ MCDA scores are screening scores, not validated AHP, PROMETHEE, ELECTRE or globa
 ## Decision-use disclaimer
 
 The current browser implementation is a guided screening and systems-planning tool. It does not run the RiskChanges backend, produce authoritative hazard maps, execute spatial exposure overlays, calibrate fragility functions, validate AAL estimates, or approve engineering and public investment decisions.
+
+
+## Shared M.A.S.A. systems data contract (v1)
+
+The static website now has a browser-side integration bus in \`assets/js/masa-system-integration.js\`. It is a typed-by-convention event contract, not a remote database.
+
+### Connected hand-offs
+
+- Geospatial Data Hub AOI drawing publishes \`aoi\`; the workflow records the geometry and boundary reference.
+- Geospatial Data Hub vector imports publish \`layer\`; the workflow adds the layer to its dataset register.
+- GIS Spatial Analysis hazard and exposure file inputs publish their GeoJSON payloads.
+- GIS Spatial Analysis overlay publishes feature totals and the affected-feature share; the workflow imports the share as a screening exposure fraction and explicitly records that it is a binary feature-count result.
+- RiskChanges Engine can use the shared hazard and exposure GeoJSON when its own file inputs are empty.
+- RiskChanges Engine exposure and loss outputs publish result events for the shared lineage and workflow.
+
+### Data flow
+
+\`\`\`mermaid
+flowchart TD
+ AOI[Geospatial Data Hub AOI] --> BUS[Shared browser data contract]
+ LAYERS[Hub vector layers] --> BUS
+ GIS[GIS hazard and exposure imports] --> BUS
+ BUS --> WF[10-stage sequential workflow]
+ BUS --> RISK[RiskChanges vector engine]
+ GIS --> OVERLAY[Spatial overlay]
+ OVERLAY --> BUS
+ RISK --> RESULTS[Exposure and loss results]
+ RESULTS --> BUS
+ BUS --> TRACE[Local lineage and audit snapshot]
+\`\`\`
+
+### State and boundaries
+
+- Browser state is stored under \`masa-system-data-contract-v1\`; workflow state remains under \`masa-riskchanges-workflow-v2\`.
+- Data hand-offs are local to the current browser profile. They do not synchronise between devices or users.
+- The integration bus does not upload data to a server and does not create database credentials.
+- GeoJSON is retained in browser storage only when browser quota and serialisation permit; large datasets should remain in files and be re-imported.
+- The GIS overlay's affected share is a feature-count share. It must not be interpreted as fractional building area, asset value, population, or calibrated risk.
+- Raster processing, hazard probability generation, vulnerability calibration, copula/conditional dependence, cascading-event simulation and production-grade RiskChanges equivalence are not provided by this static integration.
+- The existing API registry and its private token field remain separate. No Cloudflare, database, server, hosting or credential configuration was changed as part of this GitHub Pages integration.
