@@ -30,6 +30,9 @@ assert(source.includes('addImage({base64:data,extension:"png"})'), 'embedded cha
 assert(source.includes('recomputed_loss_formula'), 'Excel loss recalculation column');
 assert(source.includes('"Raster "+rasterNo'), 'raw raster export');
 assert(source.includes('present_value_benefits'), 'CBA present value calculation');
+assert(source.includes('Risk AAL formula audit'), 'single-hazard AAL formula audit sheet');
+assert(source.includes('Multi AAL formula audit'), 'multi-hazard AAL formula audit sheet');
+assert(source.includes('trapezoid_segment_area'), 'AAL trapezoidal integration trace');
 assert(source.includes('pvBenefits/Math.max(cap+pvMaintenance,1)'), 'conventional BCR denominator includes investment and maintenance PV');
 
 console.log('RiskChanges core regression tests passed.');
