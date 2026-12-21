@@ -27,9 +27,47 @@ let raw=propagate(direct,d.dep),rawIndex=raw.reduce((s,x,i)=>s+x*d.subs[i].share
 return {d,direct,propagated,raw,systemic,rawIndex,resilience,trajectory,baseHaz,hRisk,targets,loopsR,loopsB,loopFactor,dep}}
 function canvasBar(id,items,max){let c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||550,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);let p={l:165,r:35,t:20,b:20},pw=w-p.l-p.r,ph=h-p.t-p.b;ctx.font="10px system-ui";items.forEach((v,i)=>{let y=p.t+i*ph/items.length,bar=Math.max(0,v.value)/(max||1)*pw;ctx.fillStyle="#91a8b8";ctx.textAlign="right";ctx.fillText(v.label,p.l-10,y+13);ctx.fillStyle=["#63c4d1","#76d1b3","#e4bd79","#9c9de0","#d18fae"][i%5];ctx.fillRect(p.l,y+2,bar,13);ctx.textAlign="left";ctx.fillStyle="#dce8ee";ctx.fillText(fmt(v.value,1),p.l+bar+6,y+13)})}
 function canvasLine(id,points){let c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||550,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);let p={l:48,r:14,t:18,b:32},pw=w-p.l-p.r,ph=h-p.t-p.b,max=Math.max(10,...points.map(x=>x.risk));ctx.strokeStyle="#2a4357";ctx.fillStyle="#91a8b8";ctx.font="9px ui-monospace";for(let i=0;i<=4;i++){let y=p.t+i*ph/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(fmt(max*(1-i/4),0),3,y+3)}ctx.beginPath();points.forEach((q,i)=>{let x=p.l+i/Math.max(1,points.length-1)*pw,y=p.t+ph-q.risk/max*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#70d1c9";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#a9bfcc";ctx.fillText("Year →",p.l,h-8)}
-function run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100;
+
+function siteAssessment(){
+ const vs=num("vs30"),pga=num("sitePga"),pgv=num("sitePgv"),water=num("waterDepth"),slope=num("slopeAngle"),bearing=num("bearing"),settle=num("settlement"),amp=num("siteAmp"),t0=Math.max(.05,num("cornerT0")),ts=Math.max(t0,num("cornerTs")),H=Math.max(2,num("buildingHeight")),type=$("#structType").value;
+ const className=vs>=1500?"A · Hard rock":vs>=760?"B · Rock":vs>=360?"C · Very dense soil / soft rock":vs>=180?"D · Stiff soil":"E · Soft soil";
+ const coeff={rc:[.075,.75],steel:[.085,.75],braced:[.048,.75],wall:[.05,.75],masonry:[.05,.75],custom:[.075,.75]}[type];
+ const T=num("periodOverride")>0?num("periodOverride"):coeff[0]*Math.pow(H,coeff[1]);
+ const ag=Math.max(0,pga)*Math.max(.5,amp)*Math.max(.5,num("importance"));
+ const spectrum=T<=t0?ag*(.4+.6*T/t0):T<=ts?ag:ag*ts/Math.max(T,.001);
+ const sd=spectrum*9.80665*T*T/(4*Math.PI*Math.PI),drift=sd/H*100;
+ const dy=Math.max(.05,num("yieldDrift")),du=Math.max(dy+.01,num("ultimateDrift")),vy=Math.max(.01,num("yieldShear"));
+ const demandRatio=drift/du,siteFlags=[];
+ if(bearing>0&&bearing<100)siteFlags.push("low allowable bearing pressure");
+ if(settle>50)siteFlags.push("settlement above 50 mm");
+ if(water<=2)siteFlags.push("shallow groundwater; investigate liquefaction and construction effects");
+ if(slope>=15)siteFlags.push("steep slope; assess slope instability");
+ if(vs<180)siteFlags.push("very soft site conditions");
+ const status=demandRatio>=1?"Beyond entered ultimate-drift limit":drift>=dy?"Yield-drift threshold exceeded":"Below entered yield-drift threshold";
+ return {vs,pga,pgv,water,slope,bearing,settle,amp,t0,ts,H,type,T,ag,spectrum,sd,drift,dy,du,vy,demandRatio,status,className,siteFlags};
+}
+function drawSpectrum(id,s){
+ const c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||560,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);
+ const p={l:48,r:16,t:18,b:34},pw=w-p.l-p.r,ph=h-p.t-p.b,xmax=4,ymax=Math.max(.2,s.ag*1.35);
+ ctx.font="9px ui-monospace";ctx.fillStyle="#91a8b8";ctx.strokeStyle="#294257";
+ for(let k=0;k<=4;k++){let y=p.t+ph*k/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(fmt(ymax*(1-k/4),2),4,y+3)}
+ ctx.beginPath();for(let i=0;i<=80;i++){let T=xmax*i/80,sa=T<=s.t0?s.ag*(.4+.6*T/s.t0):T<=s.ts?s.ag:s.ag*s.ts/Math.max(T,.001),x=p.l+T/xmax*pw,y=p.t+ph-sa/ymax*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.strokeStyle="#70d1c9";ctx.lineWidth=2.4;ctx.stroke();
+ let x=p.l+s.T/xmax*pw,y=p.t+ph-s.spectrum/ymax*ph;ctx.fillStyle="#e6bc75";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#dce8ee";ctx.fillText("T (s) →",w/2,h-8);ctx.fillText("Sa (g)",p.l+5,p.t+10);
+}
+function drawCapacity(id,s){
+ const c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||560,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);
+ const p={l:50,r:18,t:18,b:36},pw=w-p.l-p.r,ph=h-p.t-p.b,xmax=Math.max(s.du*1.25,s.drift*1.2,.5),ymax=Math.max(s.vy*1.3,.2);
+ ctx.font="9px ui-monospace";ctx.fillStyle="#91a8b8";ctx.strokeStyle="#294257";
+ for(let k=0;k<=4;k++){let y=p.t+ph*k/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(fmt(ymax*(1-k/4),2),4,y+3)}
+ const X=d=>p.l+d/xmax*pw,Y=v=>p.t+ph-v/ymax*ph;
+ ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(s.dy),Y(s.vy));ctx.lineTo(X(s.du),Y(s.vy));ctx.strokeStyle="#70d1c9";ctx.lineWidth=2.5;ctx.stroke();
+ ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(s.drift),p.t);ctx.lineTo(X(s.drift),p.t+ph);ctx.strokeStyle="#e6bc75";ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle="#e6bc75";ctx.beginPath();ctx.arc(X(s.drift),Y(s.vy),4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#dce8ee";ctx.fillText("Drift demand (%) →",w/2,h-8);ctx.fillText("V/W",p.l+5,p.t+10);
+}
+\nfunction run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100,site=siteAssessment();
 $("#sysRisk").textContent=fmt(base.systemic*100,1);$("#propRisk").textContent=fmt((base.systemic-base.rawIndex)*100,1);$("#resilience").textContent=fmt(base.resilience,1);$("#yearsLabel").textContent=num("horizon")+" years";
-canvasBar("subChart",subs.map((s,i)=>({label:s.name,value:base.propagated[i]*100})),100);
+canvasBar("subChart",subs.map((s,i)=>({label:s.name,value:base.propagated[i]*100})),100);\ndrawSpectrum("spectrumChart",site);drawCapacity("capacityChart",site);\n$("#siteSummary").textContent="Vs30 "+fmt(site.vs,0)+" m/s · "+site.className+" · PGA "+fmt(site.pga,2)+" g · PGV "+fmt(site.pgv,0)+" cm/s · design-period proxy "+fmt(site.T,2)+" s · Sa(T) "+fmt(site.spectrum,3)+" g · spectral displacement "+fmt(site.sd*100,1)+" cm. "+(site.siteFlags.length?"Investigate: "+site.siteFlags.join("; "):"No threshold flags from entered screening values.");\n$("#structSummary").textContent=site.status+" · estimated global drift proxy "+fmt(site.drift,3)+"% · yield "+fmt(site.dy,2)+"% · ultimate "+fmt(site.du,2)+"% · demand/ultimate "+fmt(site.demandRatio,2)+" · structural system "+$("#structType").selectedOptions[0].textContent+".";
 canvasLine("timeChart",base.trajectory);
 let sorted=subs.map((s,i)=>({name:s.name,score:base.propagated[i]*s.criticality*(.5+base.d.dep[i].reduce((a,b)=>a+Math.max(0,b),0))})).sort((a,b)=>b.score-a.score);
 $("#leverageList").innerHTML=sorted.map((x,i)=>'<div class="rankrow"><span>'+x.name+'</span><span class="rankbar"><i style="width:'+Math.min(100,x.score/Math.max(.001,sorted[0].score)*100)+'%"></i></span><b>'+fmt(x.score*100,1)+'</b></div>').join("");
@@ -43,7 +81,7 @@ $("#boundaryDiag").textContent=$("#scale").value+" boundary over "+num("horizon"
 let top=sorted[0];$("#pathDiag").textContent="Highest leverage subsystem is "+top.name+" (network-weighted priority score "+fmt(top.score*100,1)+"). Inspect incoming dependencies and criticality before selecting an intervention.";
 $("#loopDiag").textContent="Reinforcing loop strength = "+fmt(base.loopsR,2)+"; balancing loop strength = "+fmt(base.loopsB,2)+". Net feedback multiplier = "+fmt(base.loopFactor,2)+". Strengths are user-defined sensitivity parameters.";
 $("#resDiag").textContent="Weighted adaptive capacity is "+fmt(base.resilience,1)+"/100. "+(base.systemic*100>num("tolerance")?"Systemic risk exceeds the configured tolerance.":"Systemic risk is within the configured tolerance.")+" Strengthen high-criticality subsystems and reduce failure transmission.";
-latest={base,alt,avoided,bcr,npv:pvB-pvC,sorted};return latest}
+latest={base,alt,avoided,bcr,npv:pvB-pvC,sorted,site};return latest}
 function exportCSV(){if(!latest)run();let rows=[["Subsystem","Share","Exposure","Vulnerability","Criticality","Adaptive capacity","Direct risk","Propagated risk","Intervention residual","Leverage score"],...latest.base.d.subs.map((s,i)=>[s.name,s.share,s.exposure,s.vulnerability,s.criticality,s.capacity,latest.base.direct[i],latest.base.propagated[i],latest.alt.propagated[i],latest.sorted.find(x=>x.name===s.name).score]),[],["Metric","Value"],["Systemic risk index",latest.base.systemic*100],["Network propagated risk", (latest.base.systemic-latest.base.rawIndex)*100],["Resilience capacity",latest.base.resilience],["Risk reduction points",latest.avoided],["BCR",latest.bcr],["NPV million USD",latest.npv]];
 let blob=new Blob([rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="masa-systemic-multihazard-assessment.csv";a.click();URL.revokeObjectURL(u)}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$$(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.pane))}));
