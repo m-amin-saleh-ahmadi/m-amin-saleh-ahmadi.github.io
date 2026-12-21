@@ -1,0 +1,17 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert");
+const sandbox={window:{},console};vm.runInNewContext(fs.readFileSync("riskchanges/engine.js","utf8"),sandbox);
+const E=sandbox.window.MASARiskEngine;assert(E,"probabilistic engine exports API");
+const r=E.annualRisk([{rp:10,loss:100},{rp:100,loss:500}]);
+assert(Math.abs(r.observedCurveAAL-32)<1e-8,"observed trapezoidal AAL regression");
+assert(r.tailAAL>0&&r.tailExponent>0&&r.tailExponent<1,"finite power-law tail is included");
+assert.throws(()=>E.annualRisk([{rp:10,loss:100},{rp:100,loss:2000}]),/exponent is >= 1/i,"reject non-integrable tail");
+assert.throws(()=>E.annualRisk([{rp:10,loss:200},{rp:100,loss:100}]),/non-decreasing/i,"reject non-monotone loss curve");
+const input={hazards:[{name:"Flood",points:[{rp:10,loss:100},{rp:100,loss:500}]},{name:"Landslide",points:[{rp:10,loss:50},{rp:100,loss:250}]}],correlation:0.25,simulations:5000,seed:1234,lossCv:0};
+const a=E.simulateGaussianCopula(input),b=E.simulateGaussianCopula(input);
+assert.strictEqual(a.aal,b.aal,"seeded simulation is reproducible");
+assert(a.aal>0&&a.standardDeviation>0,"simulation returns positive mean and dispersion");
+assert(a.pml[100]>a.pml[10],"PML increases with return period");
+assert.strictEqual(a.simulations,5000,"iteration count retained");
+assert.throws(()=>E.simulateGaussianCopula({...input,correlation:1}),/less than 1/i,"reject invalid correlation");
+assert.throws(()=>E.simulateGaussianCopula({...input,simulations:999}),/1,000/i,"reject too few simulations");
+console.log("Probabilistic Gaussian-copula engine tests passed.");
