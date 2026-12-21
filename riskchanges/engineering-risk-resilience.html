@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1725">
+<title>M.A.S.A. | Probabilistic Multi-Hazard Risk & Resilience Engineering</title>
+<meta name="description" content="Client-side engineering calculators for hazard scenarios, exposure, elements at risk, vulnerability, financial consequences, annual average loss, probability distributions, uncertainty, capacity and resilience.">
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#10243a;--line:#29465f;--text:#e8f1f8;--muted:#9bb0c2;--cyan:#62c7df;--green:#73d5a5;--gold:#e7bd72;--red:#ef8989;font-family:system-ui,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b4058,transparent 40%),var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--cyan);text-decoration:none}.top{position:sticky;top:0;z-index:5;background:#081321ed;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100% - 1500px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}
+main{max-width:1500px;margin:auto;padding:22px}.hero,.panel{background:linear-gradient(145deg,#10243a,#0d1e30);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:8px 0}.muted,small{color:var(--muted)}.eyebrow{font:11px monospace;letter-spacing:.16em;color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav a,.btn,button{background:#15334a;border:1px solid #38627c;color:#e8f1f8;border-radius:7px;padding:9px 12px;font-size:12px;cursor:pointer}button.primary,.btn.primary{background:#17617a;border-color:#429ab3}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}.formula{background:#091a29;border-left:3px solid var(--cyan);padding:11px;margin:10px 0;color:#d9edf5;font:13px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+label{display:block;font-size:11px;color:var(--muted);margin:9px 0 4px}input,select,textarea{width:100%;background:#071725;border:1px solid #35536a;border-radius:7px;color:var(--text);padding:9px;font:12px ui-monospace,monospace}textarea{min-height:220px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #398ba6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}.metriccard{background:#0a1b2a;border:1px solid #2c4961;border-radius:9px;padding:12px}.metriccard small{display:block}.metriccard b{display:block;font-size:21px;color:var(--cyan);overflow-wrap:anywhere}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}td,th{padding:8px;border-bottom:1px solid #29445b;text-align:left}th{color:#9fc4d7;font:10px monospace;text-transform:uppercase}
+canvas{width:100%;height:260px;background:#081a29;border:1px solid #2b465d;border-radius:8px}
+.note{border-left:3px solid var(--gold);background:#242117;color:#e6d7b7;padding:11px;font-size:12px;margin:10px 0}.status{padding:10px;border:1px solid #815f37;background:#282318;color:#f0d39a;border-radius:8px;font-size:12px}.status.good{border-color:#326b58;background:#10281f;color:#a6e5c1}
+section{scroll-margin-top:80px;margin:22px 0}.legend{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:10px;border:1px solid #37566e;border-radius:30px;padding:3px 8px;color:#bad4e3}
+@media(max-width:850px){.s8,.s6,.s4{grid-column:span 12}main{padding:12px}.top{position:relative;align-items:flex-start;flex-direction:column}textarea{min-height:180px}}
+</style></head>
+<body>
+<header class="top"><strong>M.A.S.A. · RISK & RESILIENCE ENGINEERING</strong><a href="../index.html">← Main website</a></header>
+<main>
+<section class="hero"><div class="eyebrow">RISKCHANGES · ENGINEERING CALCULATION SUITE</div><h1>Probabilistic Multi-Hazard Risk, Exposure & Resilience</h1><p class="muted">A browser-local calculation workspace linking hazard event sets, exposure, elements at risk, vulnerability, financial consequences, uncertainty, resilience capacity and decision evidence.</p>
+<div class="legend"><span class="tag">Client-side calculations</span><span class="tag">Manual data entry</span><span class="tag">JSON / CSV export</span><span class="tag">No API key</span></div>
+<nav><a href="#data">01 · Data & elements at risk</a><a href="#risk">02 · Risk & loss</a><a href="#resilience">03 · Capacity & resilience</a><a href="#uncertainty">04 · Probability & uncertainty</a><a href="#method">05 · Equations & limitations</a></nav>
+<div class="note">The preloaded dataset is illustrative only. Replace it with validated hazard frequencies, spatial exposure fractions, asset values, vulnerability functions, currency and price year. A numerical output is not a certified risk assessment.</div>
+</section>
+<div id="status" class="status" role="status" aria-live="polite">Ready. Load the illustrative dataset or replace the JSON inputs.</div>
+<section id="data" class="panel"><div class="eyebrow">01 · EXPOSURE / ELEMENTS AT RISK / HAZARD SCENARIOS</div><h2>Project data and scenario register</h2>
+<p class="muted">Enter arrays as JSON. Exposure is the fraction of asset value or quantity located in the hazard footprint (0–1). Asset value must use a consistent currency and price base.</p>
+<div class="grid">
+<div class="s4"><label for="assets">Elements at risk / assets JSON</label><textarea id="assets" spellcheck="false"></textarea><div class="formula">Exposed valueᵢ = Asset valueᵢ × Exposure fractionᵢ</div></div>
+<div class="s4"><label for="hazards">Hazard event scenarios JSON</label><textarea id="hazards" spellcheck="false"></textarea><div class="formula">Annualized lossⱼ = Event frequencyⱼ × Consequenceⱼ</div></div>
+<div class="s4"><label for="joint">Joint / cascading event scenarios JSON</label><textarea id="joint" spellcheck="false"></textarea><div class="formula">Combined damage = 1 − ∏(1 − DRₕ) + interaction × residual survival</div></div>
+</div>
+<div class="row"><button id="loadExample">Load illustrative dataset</button><button class="primary" id="runRisk">Calculate exposure, loss & risk</button><button id="exportJson">Export complete project JSON</button><button id="exportCsv">Export scenario CSV</button></div>
+</section>
+<section id="risk" class="panel"><div class="eyebrow">02 · RISK COMPONENTS / FINANCIAL CONSEQUENCES</div><h2>Hazard → exposure → vulnerability → consequence → risk</h2>
+<div class="formula">Risk scenario = Annual frequency × Σᵢ[Asset valueᵢ × Exposure fractionᵢ × Damage ratioᵢ(intensity)]<br>Annual Average Loss (AAL) = Σⱼ[Scenario frequencyⱼ × Scenario event lossⱼ]</div>
+<div class="metrics"><div class="metriccard"><small>Annual average loss</small><b id="aal">—</b></div><div class="metriccard"><small>Total asset value</small><b id="assetValue">—</b></div><div class="metriccard"><small>Exposed asset value</small><b id="exposedValue">—</b></div><div class="metriccard"><small>Value exposure fraction</small><b id="exposureFrac">—</b></div></div>
+<h3>Scenario loss and annualized contribution</h3><div id="scenarioTable"></div><canvas id="riskChart" aria-label="Annualized loss contribution chart"></canvas>
+<h3>Asset-level risk contribution</h3><div id="assetTable"></div>
+<h3>Risk component ledger</h3><div id="componentsTable"></div>
+<div class="note">Scenario aggregation assumes each row represents a disjoint event-rate bin. Do not add a joint-event frequency to marginal hazard frequencies if the same events are already counted: define mutually exclusive event sets or use a formally specified joint-probability model. The interaction parameter is a transparent stress-test assumption, not a calibrated physical cascade model.</div>
+</section>
+<section id="resilience" class="panel"><div class="eyebrow">03 · RESILIENCE CAPACITY / SERVICE CONTINUITY</div><h2>Capacity and resilience indices</h2>
+<p class="muted">Score each capacity dimension from 0 (absent/very weak) to 1 (target/strong). Weights must reflect an approved assessment framework.</p>
+<div class="grid">
+<div class="s6"><h3>Capacity dimensions</h3><div class="row"><div><label>Anticipation score</label><input id="anticipation" type="number" min="0" max="1" step=".01" value=".65"></div><div><label>Weight</label><input id="anticipationW" type="number" min="0" step=".1" value="1"></div></div>
+<div class="row"><div><label>Absorption score</label><input id="absorption" type="number" min="0" max="1" step=".01" value=".55"></div><div><label>Weight</label><input id="absorptionW" type="number" min="0" step=".1" value="1"></div></div>
+<div class="row"><div><label>Adaptation score</label><input id="adaptation" type="number" min="0" max="1" step=".01" value=".6"></div><div><label>Weight</label><input id="adaptationW" type="number" min="0" step=".1" value="1"></div></div>
+<div class="row"><div><label>Response score</label><input id="response" type="number" min="0" max="1" step=".01" value=".7"></div><div><label>Weight</label><input id="responseW" type="number" min="0" step=".1" value="1"></div></div>
+<div class="row"><div><label>Recovery capacity score</label><input id="recovery" type="number" min="0" max="1" step=".01" value=".5"></div><div><label>Weight</label><input id="recoveryW" type="number" min="0" step=".1" value="1"></div></div></div>
+<div class="s6"><h3>Service disruption and recovery</h3><label for="impact">Initial service loss / impact fraction (0–1)</label><input id="impact" type="number" min="0" max="1" step=".01" value=".4">
+<label for="recovery">Recovery duration (time units)</label><input id="recovery" type="number" min="0" step=".1" value="30">
+<label for="horizon">Analysis horizon (same time units)</label><input id="horizon" type="number" min=".01" step=".1" value="365">
+<div class="formula">Linear recovery trajectory: Rₛ = 1 − (Impact × Recovery duration)/(2 × Analysis horizon)</div><button class="primary" id="runResilience">Calculate capacity & service resilience</button></div></div>
+<div class="metrics"><div class="metriccard"><small>Weighted capacity index</small><b id="capacityIndex">—</b></div><div class="metriccard"><small>Service resilience index</small><b id="serviceIndex">—</b></div></div>
+<div id="capacityTable"></div><p class="muted" id="resilienceMethod"></p>
+<div class="note">These two indices are complementary, not interchangeable. The capacity index is a weighted normalized score; the service resilience index is an idealized linear-recovery integral. Use observed service curves and system interdependencies for operational resilience assessment.</div>
+</section>
+<section id="uncertainty" class="panel"><div class="eyebrow">04 · PROBABILITY DISTRIBUTIONS / UNCERTAINTY / MONTE CARLO</div><h2>Distribution diagnostics and probabilistic loss</h2>
+<div class="grid"><div class="s6"><h3>Uncertainty distribution</h3><label for="distType">Distribution family</label><select id="distType"><option value="lognormal">Lognormal multiplier</option><option value="normal">Normal</option><option value="uniform">Uniform</option><option value="triangular">Triangular</option><option value="weibull">Weibull</option><option value="exponential">Exponential</option><option value="beta">Beta (0–1)</option></select>
+<label for="distribution">Distribution JSON parameters</label><textarea id="distribution" spellcheck="false"></textarea><div class="formula">PDF f(x) = dF(x)/dx · Skewness γ₁ = E[(X−μ)³]/σ³ · Excess kurtosis γ₂ = E[(X−μ)⁴]/σ⁴ − 3</div><button id="runPdf">Calculate PDF and moments</button></div>
+<div class="s6"><h3>Monte Carlo controls</h3><div class="row"><div><label for="trials">Trials (100–200,000)</label><input id="trials" type="number" min="100" max="200000" step="100" value="10000"></div><div><label for="seed">Random seed</label><input id="seed" type="number" value="12345"></div></div><div class="formula">Lᴷ = L₀ × Mᴷ, where M follows the selected uncertainty distribution. The same multiplier is applied to all asset values in each trial.</div><button class="primary" id="runMC">Run Monte Carlo simulation</button><button id="runAll">Run all calculations</button></div></div>
+<div id="distStats" class="metrics"></div><canvas id="pdfChart" aria-label="Probability density function chart"></canvas>
+<div class="metrics"><div class="metriccard"><small>Monte Carlo mean AAL</small><b id="mcMean">—</b></div><div class="metriccard"><small>Standard deviation</small><b id="mcSd">—</b></div><div class="metriccard"><small>Skewness</small><b id="mcSkew">—</b></div><div class="metriccard"><small>Coefficient of variation</small><b id="mcCv">—</b></div></div>
+<div id="mcQuantiles"></div><canvas id="mcChart" aria-label="Monte Carlo loss histogram"></canvas>
+<div class="note">Monte Carlo currently propagates one common multiplicative asset-value uncertainty. It does not yet model spatially correlated hazard fields, epistemic/aleatory separation, dependence copulas, event-set sampling, fragility parameter uncertainty or Bayesian updating. Select a non-negative multiplier distribution for monetary uncertainty. Normal distributions can generate negative draws and will be rejected.</div>
+</section>
+<section id="method" class="panel"><div class="eyebrow">05 · MODEL GOVERNANCE / EQUATIONS / ASSUMPTIONS</div><h2>Calculation basis and limitations</h2>
+<div class="grid"><div class="s6"><h3>Risk chain</h3><ol><li>Hazard: event intensity, annual frequency and scenario identity.</li><li>Exposure: assets, population, infrastructure and exposed fractions.</li><li>Vulnerability: intensity-to-damage-ratio functions, bounded 0–1.</li><li>Consequence: direct financial loss = exposed value × damage ratio.</li><li>Risk: frequency-weighted scenario losses and asset contributions.</li></ol></div>
+<div class="s6"><h3>Additional engineering variables to register</h3><ul><li>Currency, price year, replacement cost, contents, downtime and indirect losses.</li><li>Spatial reference system, geometry quality, occupancy and temporal exposure.</li><li>Fragility curves, uncertainty bounds, threshold effects and recovery trajectories.</li><li>Hazard dependence, triggering probability, cascade pathways and interaction evidence.</li><li>Criticality, redundancy, service dependencies, adaptation options and residual risk.</li></ul></div></div>
+<p class="muted">This module is an auditable calculation prototype. It does not replace OpenQuake, CLIMADA, HEC-RAS, hydrodynamic, seismic, wildfire, landslide or other validated hazard engines. It does not perform GIS overlay from uploaded geometry; exposure fractions are manual inputs here. Confirm model validity, data provenance, standards and independent review before investment, safety or regulatory decisions.</p>
+</section>
+<footer class="muted">M.A.S.A. · RiskChanges · Browser-local engineering calculator · Schema 1.0</footer>
+</main>
+<script src="risk-resilience-engine.js"></script><script src="risk-resilience-ui.js"></script>
+</body></html>
