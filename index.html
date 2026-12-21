@@ -25,25 +25,31 @@
 .nav a{font-size:11px;padding:9px 10px}.nav a .ico{min-width:17px;color:#75b9ca}.side-foot{font-size:9px}.hero h1{max-width:820px}.hero p{max-width:820px}.section[id="quick-start"] .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.section[id="quick-start"] .card{min-height:145px}.section[id="quick-start"] .card h3{font-size:14px}.section[id="quick-start"] .card p{font-size:11px}.section[id="quick-start"] .card .pill{margin-top:5px}
 @media(max-width:980px){.nav{display:flex;flex-wrap:nowrap;overflow-x:auto}.nav a{flex:0 0 auto}}
 @media(max-width:650px){.section[id="quick-start"] .grid3{grid-template-columns:1fr}.section[id="quick-start"] .card{min-height:0}}
+
+/* M.A.S.A. single-map / single-workflow interface */
+#observatory,#riskchanges-suite,#platform-backend,#risk-mapping,#operational-tools,#aal-lab,#risk,#social,#resilience,#probabilistic,#engineering,#decision,#ai,#ai-lab,#site-planning,#library,#universities,#profile{display:none!important}
+#hazardMap,#gisMap,#rcMap{display:none!important}
+#gis-analysis #gisMap{display:none!important}
+#geo-data-hub #hubMap{height:min(68vh,620px);min-height:390px}
+#geo-data-hub .section-head h2{font-size:22px}
+#quick-start{display:none!important}
+#masa-riskchanges-system{margin-top:24px}
+@media(max-width:980px){.nav a{font-size:10px;padding:8px}.nav a .ico{display:inline-block}}
 </style>
 <script src="assets/js/masa-riskchanges-workflow.js" defer></script>
 </head>
 <body><div class="shell">
 <header class="topbar"><a class="brand" href="#home"><span class="brandmark">M.A.S.A.</span><span>M.A.S.A. <small>ENGINEERING INTELLIGENCE</small></span></a><div class="topright"><a href="https://github.com/m-amin-saleh-ahmadi">GitHub ↗</a><button id="themeInfo" type="button">Research workspace</button></div></header>
 <div class="layout">
-<aside class="sidebar"><div class="side-label">WORKSPACE NAVIGATION</div><nav class="nav" aria-label="Study workflow">
-<a class="active" href="#home"><span class="ico">◈</span>خانه و وضعیت مطالعه</a>
-<a href="#quick-start"><span class="ico">①</span>راهنمای مراحل</a>
-<a href="#geo-data-hub"><span class="ico">②</span>۱. محدوده و داده‌ها</a>
-<a href="#observatory"><span class="ico">③</span>۲. مخاطرات و سنجش‌ازدور</a>
-<a href="#gis-analysis"><span class="ico">④</span>۳. مواجهه و آسیب‌پذیری</a>
-<a href="#riskchanges-suite"><span class="ico">⑤</span>۴. محاسبه ریسک و خسارت</a>
-<a href="#decision"><span class="ico">⑥</span>۵. تصمیم و کاهش ریسک</a>
-<a href="#data"><span class="ico">منابع و داده‌های علمی</a>
-<a href="#profile"><span class="ico">پروفایل پژوهشی</a>
+<aside class="sidebar"><div class="side-label">WORKSPACE NAVIGATION</div><nav class="nav" aria-label="M.A.S.A. integrated workflow">
+<a class="active" href="#home"><span class="ico">01</span>شروع</a>
+<a href="#geo-data-hub"><span class="ico">02</span>نقشه مخاطرات چندگانه</a>
+<a href="#gis-toolkit"><span class="ico">03</span>ابزارهای GIS</a>
+<a href="#masa-riskchanges-system"><span class="ico">04</span>RiskChanges و تصمیم‌گیری</a>
+<a href="#data"><span class="ico">05</span>منابع داده</a>
 </nav><div class="side-foot">MODEL GOVERNANCE<br>Transparent assumptions · Reproducible calculations · Evidence traceability<br><span class="pill">SCREENING / RESEARCH</span></div></aside>
 <main class="main">
-<section class="hero" id="home"><div class="eyebrow">MULTI-HAZARD · RESILIENCE · GEOINTELLIGENCE</div><h1>One study. One workflow. From hazard data to risk-informed decisions.</h1><p>Define one study area, prepare its data once, assess hazards and exposed assets, estimate risk, then compare practical risk-reduction options. The tools below are grouped into five connected stages; use the same study boundary and verified datasets throughout.</p><div class="hero-actions"><a class="btn" href="#risk">Open Risk Analytics ↗</a><a class="btn secondary" href="#observatory">Explore Hazard Observatory</a><a class="btn secondary" href="#resilience">Resilience Modelling</a><a class="btn secondary" href="platform/">Open Integrated Platform ↗</a></div></section>
+<section class="hero" id="home"><div class="eyebrow">MULTI-HAZARD · RESILIENCE · GEOINTELLIGENCE</div><h1>One map. One GIS workspace. One RiskChanges decision model.</h1><p>Start with one study boundary on the multi-hazard map. Use the GIS tools to prepare spatial data, then pass the same study inputs into RiskChanges to estimate risk and compare multi-criteria, multi-objective alternatives.</p><div class="hero-actions"><a class="btn" href="#geo-data-hub">Open the single hazard map ↗</a><a class="btn secondary" href="#gis-toolkit">GIS toolbox</a><a class="btn secondary" href="#masa-riskchanges-system">Start RiskChanges model</a></div></section>
 <div class="metrics"><div class="metric"><small>RISK DOMAINS</small><strong>05</strong><span>Environmental · Social · Economic · Political · Infrastructure</span></div><div class="metric"><small>CORE COMPONENTS</small><strong>06</strong><span>Hazard · Exposure · Vulnerability · Capacity · Impact · Uncertainty</span></div><div class="metric"><small>RESILIENCE CAPACITIES</small><strong>04R</strong><span>Robustness · Redundancy · Resourcefulness · Rapidity</span></div><div class="metric"><small>COMPUTATIONAL MODULES</small><strong>10+</strong><span>Interactive screening and engineering tools</span></div></div>
 
 <section class="section" id="quick-start">
@@ -66,9 +72,9 @@
 
 
 <section class="section" id="geo-data-hub">
-<div class="section-head"><div><div class="section-tag">01B / OPEN GEOSPATIAL INFRASTRUCTURE</div><h2>Geospatial data hub & multi-hazard layers</h2><p>Live event feeds, satellite imagery services, open-data catalogues, AOI-based discovery, population queries and browser-side vector processing.</p></div><span class="pill" id="hubStatus">READY TO CONNECT</span></div>
+<div class="section-head"><div><div class="section-tag">01B / OPEN GEOSPATIAL INFRASTRUCTURE</div><h2>Single environmental multi-hazard map</h2><p>One map for the study boundary, hazard layers, satellite observations, population and critical infrastructure. All GIS tools use this shared map workspace.</p></div><span class="pill" id="hubStatus">READY TO CONNECT</span></div>
 <div class="card" style="margin-bottom:13px">
- <div class="kicker">LIVE MAP · BASEMAPS · REMOTE SENSING · HAZARD FEEDS</div>
+ <div class="kicker">ONE MAP · MULTI-HAZARD LAYERS · AOI · GIS DATA</div>
  <div class="actions" style="margin:10px 0;display:flex;gap:7px;flex-wrap:wrap">
   <button class="secondary" id="hubRefreshEvents">↻ Refresh USGS + GDACS</button>
   <button class="secondary" id="hubZoomAOI">Zoom to AOI</button>
@@ -80,7 +86,7 @@
  </div>
  <div id="hubMap" style="height:490px;border-radius:10px;border:1px solid var(--line);z-index:1"></div>
  <div class="form-grid" style="margin-top:10px"><div class="field"><label>Remote layer type</label><select id="hubRemoteType"><option value="wms">WMS / WMTS service (WMS mode)</option><option value="xyz">XYZ / tile template</option></select></div><div class="field"><label>Service URL / tile template</label><input id="hubRemoteUrl" placeholder="https://server.example/geoserver/wms or https://{s}.tile.../{z}/{x}/{y}.png"></div><div class="field"><label>WMS layer name (required for WMS)</label><input id="hubRemoteName" placeholder="workspace:layer_name"></div></div><p class="small">Only add trusted public services. WMS/XYZ availability, CORS, attribution, authentication, projection and terms are provider-dependent. Do not enter private tokens into this public page.</p>
- <div class="small" style="margin-top:8px;color:var(--muted)">Draw and edit multiple polygons, rectangles, lines, circles and markers. All AOI polygons are combined for spatial processing; other geometries remain annotations. GeoJSON inputs are assumed EPSG:4326 unless verified otherwise. Shapefile ZIP and GeoTIFF can be visualised when their browser libraries load successfully.</div>
+ <div class="small" style="margin-top:8px;color:var(--muted)">Draw and edit the study boundary and GIS features directly on this map. The selected AOI is the common spatial reference for the analysis workflow. GeoJSON inputs are assumed EPSG:4326 unless verified otherwise. Shapefile ZIP and GeoTIFF can be visualised when their browser libraries load successfully.</div>
 </div>
 <div class="grid2">
  <div class="card"><span class="kicker">01 · LAYER REGISTRY</span><h3>Map layer manager</h3><div id="hubLayerList" class="mini">No user layers loaded. Base maps and imagery are available in the map layer control.</div><div class="notice">Layer order and opacity are controlled through Leaflet's layer manager. Reprojection, raster resampling and large-file tiling require a GIS backend.</div></div>
