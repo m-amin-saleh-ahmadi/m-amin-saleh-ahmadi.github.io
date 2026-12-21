@@ -52,7 +52,8 @@ function runResilience(){
  $('resilienceMethod').textContent=lastRes.method;setStatus('Resilience indices calculated. Capacity scores are normalized expert/indicator inputs.',true);
 }
 function runMC(){
- if(!lastRisk)runRisk();
+ // Always calculate against the current editor state; never reuse a stale risk snapshot.
+ runRisk();
  const dist=readJSON('distribution'),n=Number($('trials').value),seed=Number($('seed').value);
  lastMC=E.monteCarlo({assets:readJSON('assets'),hazards:readJSON('hazards'),jointEvents:readJSON('joint')},dist,n,seed);
  $('mcMean').textContent=fmt(lastMC.mean);$('mcSd').textContent=fmt(lastMC.sd);$('mcSkew').textContent=fmt(lastMC.skewness,4);$('mcCv').textContent=pct(lastMC.coefficientOfVariation);
@@ -75,12 +76,14 @@ function drawPdf(){
  setStatus('Distribution density evaluated. PDF values are not probabilities; integrate over an interval to obtain probability.',true);
 }
 function exportJSON(){
+ // Refresh deterministic indices from the current inputs. Monte Carlo is included only if it is current.
+ runRisk();runResilience();
  const payload={schema:'MASA-Risk-Resilience-1.0',generatedAt:new Date().toISOString(),model:{assets:readJSON('assets'),hazards:readJSON('hazards'),jointEvents:readJSON('joint')},risk:lastRisk,resilience:lastRes,monteCarlo:lastMC,distribution:readJSON('distribution'),notes:['All example data are illustrative, not observed hazard or asset data.','Scenario frequencies must be mutually exclusive for additive AAL aggregation; do not double-count joint scenarios.','Exposure fractions and vulnerability curves require spatial/model validation.','Monetary values retain the currency and price year supplied by the user.']};
  download('masa-risk-resilience-project.json',JSON.stringify(payload,null,2),'application/json');
 }
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
-function exportCSV(){if(!lastRisk)runRisk();const rows=[['scenario','annual_frequency','event_loss_'+lastRisk.currency,'annualized_contribution_'+lastRisk.currency],...lastRisk.scenarioDetails.map(x=>[x.id,x.annualFrequency,x.eventLoss,x.annualizedContribution])];download('masa-risk-scenarios.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');}
-function loadExample(){ $('assets').value=JSON.stringify(example.assets,null,2);$('hazards').value=JSON.stringify(example.hazards,null,2);$('joint').value=JSON.stringify(example.jointEvents,null,2);$('distribution').value=JSON.stringify(defaultUncertainty,null,2);setStatus('Illustrative dataset loaded. Replace it with verified project inputs before using results.');}
+function exportCSV(){runRisk();const rows=[['scenario','annual_frequency','event_loss_'+lastRisk.currency,'annualized_contribution_'+lastRisk.currency],...lastRisk.scenarioDetails.map(x=>[x.id,x.annualFrequency,x.eventLoss,x.annualizedContribution])];download('masa-risk-scenarios.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');}
+function loadExample(){ $('assets').value=JSON.stringify(example.assets,null,2);$('hazards').value=JSON.stringify(example.hazards,null,2);$('joint').value=JSON.stringify(example.jointEvents,null,2);$('distribution').value=JSON.stringify(defaultUncertainty,null,2);lastRisk=null;lastMC=null;lastRes=null;setStatus('Illustrative dataset loaded. Previous calculations cleared; recalculate before export.');}
 async function readGeoFeatures(id){
  const file=$(id).files&&$(id).files[0];if(!file)throw Error('Select the '+id+' GeoJSON file.');
  const obj=JSON.parse(await file.text());const features=obj.type==='FeatureCollection'?obj.features:obj.type==='Feature'?[obj]:[];
@@ -119,11 +122,18 @@ async function runSpatialExposure(){
  if(!/^[A-Z]{3}$/.test(fallbackCurrency)||!Number.isInteger(fallbackYear)||fallbackYear<1900)throw Error('Fallback currency must be a 3-letter ISO code and price year a valid integer.');
  let missingValues=0;
  const rows=assets.map((f,i)=>{const p=f.properties||{},v=Number(p[valueKey]);if(!Number.isFinite(v)||v<0)missingValues++;const rawId=p.id??f.id??('asset-'+(i+1));return {id:String(rawId),name:String(p.name??p.asset_name??rawId),value:Number.isFinite(v)&&v>=0?v:null,currency:String(p[currencyKey]||fallbackCurrency).toUpperCase(),priceYear:Number.isInteger(Number(p[yearKey]))?Number(p[yearKey]):fallbackYear,exposure:spatialExposure(f,h),population:popKey&&Number.isFinite(Number(p[popKey]))?Math.max(0,Number(p[popKey])):0,quantity:qtyKey&&Number.isFinite(Number(p[qtyKey]))?Math.max(0,Number(p[qtyKey])):0};});
- $('assets').value=JSON.stringify(rows,null,2);
+ $('assets').value=JSON.stringify(rows,null,2);lastRisk=null;lastMC=null;
  $('geoStatus').textContent='Overlay complete: '+rows.length+' assets processed; '+rows.filter(x=>x.exposure>0).length+' exposed. '+missingValues+' missing / invalid asset values remain null; the risk engine will block calculation until they are completed. Area fractions use geodesic Turf area; line fractions use clipped line length.';
  setStatus('Spatial exposure calculated locally. Review generated asset values, currency and price year before running risk.',true);
 }
-function bind(){ $('runRisk').onclick=()=>{try{runRisk();}catch(e){setStatus(e.message);}};$('runResilience').onclick=()=>{try{runResilience();}catch(e){setStatus(e.message);}};$('runMC').onclick=()=>{try{runMC();}catch(e){setStatus(e.message);}};$('runPdf').onclick=()=>{try{drawPdf();}catch(e){setStatus(e.message);}};$('exportJson').onclick=()=>{try{exportJSON();}catch(e){setStatus(e.message);}};$('exportCsv').onclick=()=>{try{exportCSV();}catch(e){setStatus(e.message);}};$('loadExample').onclick=loadExample;$('computeExposure').onclick=async()=>{try{await runSpatialExposure();}catch(e){$('geoStatus').textContent=e.message;setStatus(e.message);}};
+function invalidateRisk(){lastRisk=null;lastMC=null;for(const id of ['aal','assetValue','exposedValue','pml','exposureFrac','populationExposure','mcMean','mcSd','mcSkew','mcCv'])if($(id))$(id).textContent='—';for(const id of ['scenarioTable','assetTable','exceedanceTable','componentsTable','mcQuantiles'])if($(id))$(id).innerHTML='';setStatus('Risk inputs changed. Recalculate risk before interpreting or exporting results.');}
+function invalidateResilience(){lastRes=null;if($('capacityIndex'))$('capacityIndex').textContent='—';if($('serviceIndex'))$('serviceIndex').textContent='—';if($('capacityTable'))$('capacityTable').innerHTML='';if($('resilienceMethod'))$('resilienceMethod').textContent='';}
+function invalidateUncertainty(){lastMC=null;if($('mcMean'))$('mcMean').textContent='—';if($('mcSd'))$('mcSd').textContent='—';if($('mcSkew'))$('mcSkew').textContent='—';if($('mcCv'))$('mcCv').textContent='—';if($('mcQuantiles'))$('mcQuantiles').innerHTML='';}
+function bind(){
+ ['assets','hazards','joint'].forEach(id=>$(id).addEventListener('input',invalidateRisk));
+ ['anticipation','anticipationW','absorption','absorptionW','adaptation','adaptationW','response','responseW','recoveryCapacity','recoveryW','impact','recoveryDuration','horizon'].forEach(id=>$(id).addEventListener('input',invalidateResilience));
+ ['distribution','trials','seed'].forEach(id=>$(id).addEventListener('input',invalidateUncertainty));
+ $('runRisk').onclick=()=>{try{runRisk();}catch(e){setStatus(e.message);}};$('runResilience').onclick=()=>{try{runResilience();}catch(e){setStatus(e.message);}};$('runMC').onclick=()=>{try{runMC();}catch(e){setStatus(e.message);}};$('runPdf').onclick=()=>{try{drawPdf();}catch(e){setStatus(e.message);}};$('exportJson').onclick=()=>{try{exportJSON();}catch(e){setStatus(e.message);}};$('exportCsv').onclick=()=>{try{exportCSV();}catch(e){setStatus(e.message);}};$('loadExample').onclick=loadExample;$('computeExposure').onclick=async()=>{try{await runSpatialExposure();}catch(e){$('geoStatus').textContent=e.message;setStatus(e.message);}};
  $('distType').onchange=()=>{const examples={normal:{type:'normal',params:{mean:1,sd:.2}},lognormal:{type:'lognormal',params:{mu:0,sigma:.25}},uniform:{type:'uniform',params:{min:.5,max:1.5}},triangular:{type:'triangular',params:{min:.5,mode:1,max:1.5}},weibull:{type:'weibull',params:{shape:2,scale:1}},exponential:{type:'exponential',params:{scale:1}},beta:{type:'beta',params:{alpha:5,beta:2}}};$('distribution').value=JSON.stringify(examples[$('distType').value],null,2);};
  $('runAll').onclick=()=>{try{runRisk();runResilience();runMC();drawPdf();}catch(e){setStatus(e.message);}};
  window.addEventListener('error',e=>setStatus('JavaScript error: '+e.message));
