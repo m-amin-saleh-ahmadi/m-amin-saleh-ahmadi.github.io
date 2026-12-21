@@ -7,9 +7,13 @@ const example={
   {id:'A-03',name:'Water pumping station',value:8500000,currency:'USD',priceYear:2026,exposure:0.65,population:12,quantity:1}
  ],
  hazards:[
-  {id:'FLOOD-100',name:'Flood event · 1% AEP',frequency:0.01,intensity:2.0,curve:[[0,0],[0.5,0.05],[1,0.2],[2,0.55],[3,0.85],[4,1]]},
-  {id:'QUAKE-475',name:'Earthquake event · illustrative 475-y rate',frequency:1/475,intensity:0.65,curve:[[0,0],[0.1,0.02],[0.3,0.18],[0.6,0.55],[1,0.9],[1.5,1]]},
-  {id:'HEAT-10',name:'Extreme heat event',frequency:0.1,intensity:38,curve:[[25,0],[30,0.02],[35,0.12],[40,0.35],[45,0.7],[50,1]]}
+  {id:'FLOOD-100',name:'Flood-only event rate · joint component excluded',frequency:0.0095,intensity:2.0,curve:[[0,0],[0.5,0.05],[1,0.2],[2,0.55],[3,0.85],[4,1]]},
+  {id:'QUAKE-475',name:'Earthquake-only event rate · joint component excluded',frequency:(1/475)-0.0005,intensity:0.65,curve:[[0,0],[0.1,0.02],[0.3,0.18],[0.6,0.55],[1,0.9],[1.5,1]]},
+  {id:'HEAT-10',name:'Extreme heat event',frequency:0.1,intensity:38,curve:[[25,0],[30,0.02],[35,0.12],[40,0.35],[45,0.7],[50,1]]},
+  {id:'WILDFIRE-20',name:'Wildfire intensity scenario',frequency:0.02,intensity:3,curve:[[0,0],[1,0.08],[2,0.3],[3,0.65],[4,0.9],[5,1]]},
+  {id:'LANDSLIDE-200',name:'Landslide intensity scenario',frequency:0.005,intensity:0.6,curve:[[0,0],[0.2,0.05],[0.4,0.2],[0.6,0.55],[0.8,0.85],[1,1]]},
+  {id:'DROUGHT-20',name:'Drought severity scenario',frequency:0.05,intensity:0.7,curve:[[0,0],[0.2,0.02],[0.4,0.1],[0.6,0.3],[0.8,0.65],[1,1]]},
+  {id:'WINDSTORM-30',name:'Severe windstorm scenario',frequency:0.03,intensity:45,curve:[[0,0],[20,0.03],[30,0.15],[40,0.4],[50,0.75],[60,1]]}
  ],
  jointEvents:[{id:'FLOOD-QUAKE',name:'Flood + earthquake cascade',hazardIds:['FLOOD-100','QUAKE-475'],frequency:0.0005,interaction:0.2}]
 };
