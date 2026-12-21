@@ -30,6 +30,20 @@ jobs:
           node --check /tmp/operations.html.js
       - name: Check integrated risk workflow JavaScript
         run: node --check assets/js/integrated-risk-system.js
+      - name: Check Cloudflare Worker JavaScript
+        run: node --check cloudflare/worker/src/index.js
+      - name: Check integrated API resource contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          sql = Path("cloudflare/worker/schema.sql").read_text()
+          worker = Path("cloudflare/worker/src/index.js").read_text()
+          for table in ["domain_indicators", "exposure_summaries", "hazard_scenarios", "elements_at_risk", "interventions", "decisions", "model_runs", "risk_results"]:
+              assert f"CREATE TABLE IF NOT EXISTS {table}" in sql, f"Missing D1 table: {table}"
+          for route in ["domain-indicators", "exposure-summaries", "hazard-scenarios", "assets", "interventions", "decisions", "model-runs", "risk-results"]:
+              assert f'"{route}"' in worker, f"Missing Worker resource: {route}"
+          print("Cloudflare D1 / Worker resource contract: OK")
+          PY
       - name: Compile Python service modules
         run: python -m compileall -q raster-service
       - name: Check database migration contract
