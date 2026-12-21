@@ -85,7 +85,12 @@ async function readGeoFeatures(id){
  const file=$(id).files&&$(id).files[0];if(!file)throw Error('Select the '+id+' GeoJSON file.');
  const obj=JSON.parse(await file.text());const features=obj.type==='FeatureCollection'?obj.features:obj.type==='Feature'?[obj]:[];
  if(!Array.isArray(features)||!features.length)throw Error('GeoJSON must be a Feature or non-empty FeatureCollection.');
- return features.filter(f=>f&&f.type==='Feature'&&f.geometry);
+ const valid=features.filter(f=>f&&f.type==='Feature'&&f.geometry);
+ if(!valid.length)throw Error('GeoJSON contains no usable feature geometries.');
+ const positions=[];const walk=x=>{if(!Array.isArray(x))return;if(x.length>=2&&typeof x[0]==='number'&&typeof x[1]==='number'){positions.push(x);return;}for(const y of x)walk(y);};
+ for(const f of valid){if(!window.turf.booleanValid(f))throw Error('Invalid GeoJSON geometry detected. Repair topology before overlay.');walk(f.geometry.coordinates);}
+ if(!positions.length||positions.some(p=>!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>90))throw Error('GeoJSON coordinates must be valid longitude/latitude in EPSG:4326. Reproject other CRSs before import.');
+ return valid;
 }
 function lineExposure(line,hazard){
  const total=window.turf.length(line,{units:'kilometers'});if(total<=0)return 0;
