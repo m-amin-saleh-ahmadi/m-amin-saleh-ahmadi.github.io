@@ -100,3 +100,23 @@ The current module provides sequential data hand-off, input validation, screenin
 ## Deployment and verification status
 
 A GitHub Actions quality run is triggered on changes to the integrated JavaScript and site pages. The latest run must complete successfully before the browser code is considered syntax-validated. The Cloudflare Worker/D1 deployment is a separate workflow and requires the repository secrets `CLOUDFLARE_API_TOKEN` and `MASA_API_TOKEN`; the secrets' values are never read or printed by the application. A successful static-site deployment does not imply that the API, D1 schema or PostGIS compute service is running.
+
+## Input validation and calculation controls
+
+The browser workflow rejects invalid values before it advances a stage:
+
+- Study frame: non-empty study name and region, positive planning horizon, and at least one registered source.
+- Exposure: population, buildings, asset value, critical facilities, ecosystem area and livelihoods must be non-negative.
+- Vulnerability and capacity: normalised indices must be in the interval 0–1; initial service functionality must be 0–100%.
+- Consequence screening: conditional damage ratio and uncertainty uplift must be in 0–1; the indirect-loss multiplier cannot be negative.
+- Intervention portfolio: risk-reduction fractions and functionality scores must be in 0–1; costs and relocation counts cannot be negative.
+- Future pathways: scenario multipliers must be positive; target functionality must be 0–100%; recovery duration cannot be negative.
+- Decision analysis: weights must be non-negative and have a positive total; they are normalised before the weighted-sum score is calculated.
+
+Changing any input clears downstream stage outputs so stale results cannot silently remain in the decision ranking. These checks are data-quality guards, not calibration or validation of the underlying hazard, fragility, loss or recovery models.
+
+## Reproducibility and interpretation
+
+Export the study JSON to preserve the input values, stage outputs and assumptions used in a screening run. Record dataset publisher, acquisition date, spatial resolution, coordinate reference system, licence, processing steps and uncertainty before using external data in a formal assessment. The current browser engine uses analyst-entered normalised inputs and simplified screening relationships; it does not infer local hazard probabilities, derive asset-level exposure from raster/vector geometry, or estimate structural fragility curves automatically.
+
+A non-dominated label in the decision table is a pairwise Pareto screening over the implemented criteria. The displayed ranking remains a normalised weighted-sum MCDA score. It is not an evolutionary or global multi-objective optimisation result, and should be tested against alternative weights and stakeholder groups before policy use.
