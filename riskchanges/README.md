@@ -17,12 +17,17 @@ This directory contains a browser-side adaptation of the analytical workflow fro
 5. **Multi-hazard risk** — implements the upstream interaction labels: independent, compounding, cascading, coupled and conditional. Current upstream functions use additive aggregation for independent/conditional, maximum loss for coupled, and a maximum-cost cap for compounding/cascading.
 6. **Multi-element risk** — combines element-level AAL values.
 7. **Administrative aggregation** — assigns asset representative points to administrative polygons and sums AAL.
-8. **Cost-benefit analysis** — discounted NPV and BCR using user-entered avoided-loss effectiveness, capital cost, maintenance, analysis period and discount rate.\n9. **Spatial visualization** — Leaflet map overlays for vector hazards, elements-at-risk, administrative boundaries and asset AAL values.
-9. **CSV outputs and JSON project export** — export intermediate and final result tables and a project-state JSON file.
+8. **Cost-benefit analysis** — discounted NPV and BCR using user-entered avoided-loss effectiveness, capital cost, maintenance, analysis period and discount rate.
+9. **Spatial visualization** — Leaflet map overlays for vector hazards, elements-at-risk, administrative boundaries and asset AAL values.
+10. **CSV outputs and JSON project export** — export intermediate and final result tables and a project-state JSON file.
 
 ## Input specifications
 
-### Hazard input (GeoJSON, zipped Shapefile or GeoTIFF)\n- Vector hazards: polygon or multipolygon geometry; intensity field named by the form setting.\n- Raster hazards: single-band GeoTIFF with georeferencing in WGS84 / EPSG:4326. Raster values are sampled at asset points, sampled along lines, or counted at raster cell centres within polygons.\n\n### Hazard GeoJSON
+### Hazard input (GeoJSON, zipped Shapefile or GeoTIFF)
+- Vector hazards: polygon or multipolygon geometry; intensity field named by the form setting.
+- Raster hazards: single-band GeoTIFF with georeferencing in WGS84 / EPSG:4326. Raster values are sampled at asset points, sampled along lines, or counted at raster cell centres within polygons.
+
+### Hazard GeoJSON
 - Feature geometry: polygon or multipolygon.
 - Feature property named by the Intensity attribute field in the form (default intensity); fallback property names intensity, class, or value.
 - Hazard type, subtype, intensity unit, return period, representation year and scenario are specified in the upload form.
