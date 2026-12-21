@@ -50,3 +50,11 @@ button{transition:transform .15s,background .15s,border-color .15s;box-shadow:0 
 #results .card{border-radius:12px}
 #results .tablewrap{box-shadow:0 8px 24px #0002}
 @media(max-width:680px){.export-panel{display:block}.export-panel button{margin-top:16px;width:100%;white-space:normal}.formgrid label{padding:8px}}
+
+/* Sequential calculation outputs embedded directly after each input stage */
+.stage-output{margin-top:22px;padding:17px;border:1px solid #477587;border-radius:12px;background:linear-gradient(145deg,#102b3d,#0a1c2a);box-shadow:0 12px 30px #0003}
+.stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.stage-head h4{margin:5px 0;color:#eaf7fa;font-size:15px}.stage-head p{margin:0;color:#9eb8c7;font-size:10px}.stage-status{flex:none;border:1px solid #387a79;border-radius:30px;padding:4px 9px;color:#8ce0c7;font:8px ui-monospace,monospace;letter-spacing:.08em}
+.stage-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0;padding:12px;border:1px dashed #3b6978;border-radius:8px;background:#0a1b29;color:#d9eef2;font:9px ui-monospace,monospace}.stage-flow span{padding:7px 10px;border:1px solid #3b7180;border-radius:6px;background:#143348}.stage-flow i{color:#e6bc75;font-style:normal;font-size:15px}
+.stage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.stage-metrics>div{padding:10px;border:1px solid #294c60;border-radius:8px;background:#0b1d2b}.stage-metrics small,.stage-metrics b{display:block}.stage-metrics small{font:8px ui-monospace,monospace;color:#8ba9b9;letter-spacing:.08em}.stage-metrics b{margin-top:5px;color:#7fd8d4;font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.stage-chart{border:1px solid #29485c;border-radius:8px;background:#091927;padding:8px}.stage-chart canvas{display:block;width:100%;height:190px;max-height:190px}.stage-note{margin-top:10px;color:#91a9b8;font-size:9px;line-height:1.75}
+@media(max-width:680px){.stage-output{padding:12px}.stage-head{display:block}.stage-status{display:inline-block;margin-top:8px}.stage-metrics{grid-template-columns:1fr 1fr}.stage-flow{gap:5px}.stage-flow span{padding:6px}}
