@@ -2,7 +2,7 @@ name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
     paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', '.github/workflows/platform-quality.yml']
@@ -28,6 +28,8 @@ jobs:
           node --check /tmp/index.html.js
           node --check /tmp/methodology.html.js
           node --check /tmp/operations.html.js
+      - name: Check integrated risk workflow JavaScript
+        run: node --check assets/js/integrated-risk-system.js
       - name: Compile Python service modules
         run: python -m compileall -q raster-service
       - name: Check database migration contract
