@@ -29,7 +29,8 @@ jobs:
           node --check /tmp/methodology.html.js
           node --check /tmp/operations.html.js
       - name: Check active RiskChanges systems workflow JavaScript
-        run: node --check assets/js/masa-riskchanges-workflow.js
+        run: |
+          node --check assets/js/masa-riskchanges-workflow.js
           node --check assets/js/masa-system-integration.js
       - name: Check Cloudflare Worker JavaScript
         run: node --check cloudflare/worker/src/index.js
