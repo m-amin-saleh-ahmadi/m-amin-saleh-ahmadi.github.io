@@ -37,3 +37,9 @@ The module reports hazard-specific limit-state exceedance, aggregated annual IO/
 - Life Safety (LS): controlled damage and low likelihood of life-threatening failure.
 - Collapse Prevention (CP): prevention of global collapse under the defined assessment scenario; significant damage may remain.
 - Candidate solution families include ductility and capacity design, member/connection strengthening, lateral-system upgrades, response control or isolation, robustness and redundancy, nonstructural restraint, flood resilience, fire protection, foundation/geotechnical mitigation and recovery planning. Each must be selected against the governing hazard and failure mechanism, then verified with hazard-appropriate analysis and standards.
+
+
+## Excel engineering deliverable
+The interface provides a browser-side Excel export using ExcelJS. The workbook contains an input register, hazard scenarios, subsystem inputs, signed dependency matrix, system results and KPIs, annual trajectory, site/structural screening, PB-MH hazard-level fragility results, a consolidated assumptions/limitations register, and a Charts worksheet containing snapshots of the six rendered model plots. The export reflects the latest successful browser simulation and entered values. Chart snapshots are images; the numerical source data are retained in the corresponding worksheets.
+
+The Excel export requires a network connection to load the ExcelJS browser library from jsDelivr. No user-entered assessment data are uploaded to a server by the export function; workbook generation occurs in the browser.
