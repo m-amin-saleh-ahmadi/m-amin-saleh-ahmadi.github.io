@@ -28,7 +28,7 @@ assert(html.includes('chart.js@4.4.7'), 'Chart.js chart rendering library');
 assert(source.includes('new ExcelJS.Workbook()'), 'full ExcelJS workbook exporter');
 assert(source.includes('addImage({base64:data,extension:"png"})'), 'embedded chart images');
 assert(source.includes('recomputed_loss_formula'), 'Excel loss recalculation column');
-assert(source.includes('"Raster "+rasterNo'), 'raw raster export');
+assert(source.includes('var rasterItems=S.hazards.filter'), 'lossless raster array export');
 assert(source.includes('present_value_benefits'), 'CBA present value calculation');
 assert(source.includes('Risk AAL formula audit'), 'single-hazard AAL formula audit sheet');
 assert(source.includes('Multi AAL formula audit'), 'multi-hazard AAL formula audit sheet');
