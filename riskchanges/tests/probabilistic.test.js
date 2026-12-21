@@ -8,7 +8,7 @@ assert.throws(()=>E.annualRisk([{rp:10,loss:100},{rp:100,loss:2000}]),/exponent 
 assert.throws(()=>E.annualRisk([{rp:10,loss:200},{rp:100,loss:100}]),/non-decreasing/i,"reject non-monotone loss curve");
 const input={hazards:[{name:"Flood",points:[{rp:10,loss:100},{rp:100,loss:500}]},{name:"Landslide",points:[{rp:10,loss:50},{rp:100,loss:250}]}],correlation:0.25,simulations:5000,seed:1234,lossCv:0};
 const a=E.simulateGaussianCopula(input),b=E.simulateGaussianCopula(input);
-assert.strictEqual(a.aal,b.aal,"seeded simulation is reproducible");
+assert.strictEqual(a.expectedAnnualMaximumLoss,b.expectedAnnualMaximumLoss,"seeded simulation is reproducible");
 assert(a.expectedAnnualMaximumLoss>0&&a.standardDeviation>0,"simulation returns positive expected annual-maximum loss and dispersion");
 assert(a.pml[100]>a.pml[10],"PML increases with return period");
 assert.strictEqual(a.simulations,5000,"iteration count retained");
