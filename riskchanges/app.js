@@ -87,6 +87,24 @@ var rpLoss={};riskCurveRows.forEach(function(x){rpLoss[x.return_period_years]=(r
 var aalByHazard={};S.risk.forEach(function(x){aalByHazard[x.hazard]=(aalByHazard[x.hazard]||0)+n(x.AAL);});var ah=Object.keys(aalByHazard);if(ah.length)putChart("Single-hazard AAL by hazard class",ah,ah.map(function(k){return aalByHazard[k];}),"bar");
 var multiByMethod={};S.multi.forEach(function(x){multiByMethod[x.interaction]=(multiByMethod[x.interaction]||0)+n(x.AAL);});var mm=Object.keys(multiByMethod);if(mm.length)putChart("Multi-hazard AAL by interaction model",mm,mm.map(function(k){return multiByMethod[k];}),"bar");
 if(S.cba)putChart("CBA indicators",["Baseline AAL","Avoided loss / year","Investment","NPV"],[S.cba.AAL,S.cba.annual_avoided_loss,S.cba.investment,S.cba.NPV],"bar");
+var duplicateIds={};S.assets.forEach(function(a){var k=String(a.id);duplicateIds[k]=(duplicateIds[k]||0)+1;});var duplicateAssetCount=Object.keys(duplicateIds).filter(function(k){return duplicateIds[k]>1;}).length;var riskRpGroups={};riskCurveRows.forEach(function(x){var k=x.asset_id+"|"+x.hazard_type+"|"+x.hazard_subtype;riskRpGroups[k]=(riskRpGroups[k]||0)+1;});var qaRows=[
+{severity:S.hazards.length?"INFO":"WARNING",check:"Hazard layers imported",count:S.hazards.length,interpretation:S.hazards.length?"Hazard metadata available":"No hazard layer loaded"},
+{severity:S.assets.length?"INFO":"WARNING",check:"Elements-at-Risk imported",count:S.assets.length,interpretation:S.assets.length?"Asset records available":"No asset features loaded"},
+{severity:duplicateAssetCount?"ERROR":"PASS",check:"Duplicate asset identifiers",count:duplicateAssetCount,interpretation:"Asset IDs should be unique for reliable grouping"},
+{severity:S.assets.filter(function(a){return !a.geometry;}).length?"ERROR":"PASS",check:"Assets without geometry",count:S.assets.filter(function(a){return !a.geometry;}).length,interpretation:"Every asset needs a valid geometry"},
+{severity:S.assets.filter(function(a){return prop(a,["cost","value","asset_value","replacement_cost"])===null;}).length?"WARNING":"PASS",check:"Assets without cost/value attributes",count:S.assets.filter(function(a){return prop(a,["cost","value","asset_value","replacement_cost"])===null;}).length,interpretation:"Required for monetary loss calculations"},
+{severity:S.assets.filter(function(a){return prop(a,["population","pop"])===null;}).length?"WARNING":"PASS",check:"Assets without population attributes",count:S.assets.filter(function(a){return prop(a,["population","pop"])===null;}).length,interpretation:"Required for population loss calculations"},
+{severity:S.hazards.filter(function(h){return !(h.rp>0);}).length?"ERROR":"PASS",check:"Hazard layers with invalid return period",count:S.hazards.filter(function(h){return !(h.rp>0);}).length,interpretation:"Return period must be positive"},
+{severity:S.hazards.filter(function(h){return h.format==="vector"&&!(h.features||[]).length;}).length?"WARNING":"PASS",check:"Vector hazard layers without features",count:S.hazards.filter(function(h){return h.format==="vector"&&!(h.features||[]).length;}).length,interpretation:"Check imported geometries and coordinate reference system"},
+{severity:S.vulnerability.length?"INFO":"WARNING",check:"Vulnerability curve records",count:S.vulnerability.length,interpretation:"Check curve coverage for every hazard and asset class"},
+{severity:S.exposure.length?"INFO":"WARNING",check:"Exposure records calculated",count:S.exposure.length,interpretation:"Exposure module output"},
+{severity:S.loss.length?"INFO":"WARNING",check:"Loss records calculated",count:S.loss.length,interpretation:"Loss module output; unmatched curves may reduce record count"},
+{severity:S.risk.length?"INFO":"WARNING",check:"Single-hazard AAL groups",count:S.risk.length,interpretation:"Groups with insufficient return periods are excluded"},
+{severity:S.multi.length?"INFO":"WARNING",check:"Multi-hazard AAL groups",count:S.multi.length,interpretation:"Groups with insufficient common return periods are excluded"},
+{severity:S.adminResults.length?"INFO":"WARNING",check:"Administrative aggregation outputs",count:S.adminResults.length,interpretation:"Representative-point allocation is simplified"},
+{severity:"WARNING",check:"CRS and unit verification",count:"MANUAL",interpretation:"Confirm all spatial inputs are EPSG:4326 and intensity, cost, population and geometry units are consistent"},
+{severity:"WARNING",check:"Scientific model parity",count:"MANUAL",interpretation:"Copula dependence, tail extrapolation, event trees and full GDAL/Rasterio parity are not implemented"}
+];addObjects("17 Data QA checks",qaRows);
 var method=wb.addWorksheet("15 Method & QA");[
 ["Calculation / QA item","Definition / exported traceability"],
 ["Exposure","Spatial overlap / sampling output; inspect geometry, CRS, resolution and overlapping hazard polygons."],
