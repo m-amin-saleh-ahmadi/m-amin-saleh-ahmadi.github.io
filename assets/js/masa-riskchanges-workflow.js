@@ -50,5 +50,23 @@ function render(){const done=Object.keys(state.outputs).length;$("rcProgress").s
 function runCurrent(){const i=state.current,err=$("rcError");try{for(let j=0;j<i;j++)if(!state.outputs[j])throw Error("Complete stage "+(j+1)+" first.");validate(i,state.data);state.outputs[i]=calculate(i,state.data,state.outputs);invalidate(i+1);save();if(i<stages.length-1)state.current++;render()}catch(e){err.className="rc-panel";err.textContent="Validation / calculation error: "+e.message}}
 $("rcExport").addEventListener("click",()=>{const payload={system:"M.A.S.A. RiskChanges-inspired Systems Workflow",schemaVersion:2,exportedAt:new Date().toISOString(),state};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="MASA_RiskChanges_Systems_Workflow.json";a.click();URL.revokeObjectURL(url)});
 $("rcReset").addEventListener("click",()=>{if(!confirm("Reset this local workflow? Export the study first if needed."))return;state={version:2,data:clone(defaults),outputs:{},current:0};save();render()});
+window.MASA_RiskWorkflow={
+version:3,
+ingest(type,payload,source){
+ const d=state.data;
+ if(type==="aoi"){d.aoiGeoJSON=payload;d.aoiRef="Shared AOI from "+(source||"GIS module");invalidate(0);}
+ else if(type==="hazard"){d.hazardGeoJSONRef=payload?.name||"Imported hazard GeoJSON";d.hazardFeatureCount=payload?.featureCount||0;d.hazardSource=source||"GIS module";invalidate(2);}
+ else if(type==="exposure"){d.exposureGeoJSONRef=payload?.name||"Imported elements-at-risk GeoJSON";d.exposureFeatureCount=payload?.featureCount||0;d.exposureSource=(source||"GIS module")+" · "+d.exposureGeoJSONRef;invalidate(3);}
+ else if(type==="overlay"){d.spatialOverlay=payload;d.exposedFraction=Math.max(0,Math.min(1,Number(payload?.affectedShare)||0));d.lossNotes="GIS overlay hand-off: "+(payload?.affectedFeatures??0)+" / "+(payload?.totalFeatures??0)+" features intersected. Binary feature count only; not fractional asset-value exposure.";invalidate(3);}
+ else if(type==="loss"){d.externalLossResult=payload;d.lossNotes="Imported feature-level loss result from RiskChanges Engine.";invalidate(5);}
+ else if(type==="aal"){d.externalAALResult=payload;invalidate(6);}
+ else if(type==="decision"){d.externalDecisionResult=payload;invalidate(8);}
+ else return false;
+ save();render();return true;
+},
+snapshot(){return clone(state);},
+invalidateFrom(stage){invalidate(Math.max(0,Math.min(9,Number(stage)||0)));save();render();}
+};
+document.addEventListener("masa:system:data",e=>{const x=e.detail;if(x&&window.MASA_RiskWorkflow)window.MASA_RiskWorkflow.ingest(x.type,x.payload,x.source);});
 render();
 })();
