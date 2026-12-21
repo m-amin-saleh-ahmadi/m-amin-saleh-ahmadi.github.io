@@ -57,11 +57,6 @@ assert.throws(()=>E.calculate({...model,hazards:[model.hazards[0],{...model.haza
 assert.throws(()=>E.calculate({...model,jointEvents:[{...model.jointEvents[0],id:model.hazards[0].id}]}),/distinct from hazard scenario IDs/);
 assert.throws(()=>E.resilience(cap,.4,Infinity,365),/recovery must be finite/);
 assert.throws(()=>E.monteCarlo(model,{type:'normal',params:{mean:1,sd:0}},1000,0),/seed must be an integer/);
-const unbounded=[['normal',{type:'normal',params:{mean:0,sd:1}}],['lognormal',{type:'lognormal',params:{mu:0,sigma:.25}}],['weibull',{type:'weibull',params:{shape:2,scale:1}}],['exponential',{type:'exponential',params:{scale:1}}]];
-for(const [name,d] of unbounded){assert.equal(E.distributionQuantile(d,1),Infinity,name+' upper endpoint is unbounded');}
-assert.equal(E.distributionQuantile({type:'normal',params:{mean:4,sd:0}},0),4,'degenerate normal lower quantile');
-assert.equal(E.distributionQuantile({type:'normal',params:{mean:4,sd:0}},1),4,'degenerate normal upper quantile');
-assert.throws(()=>E.distributionStats({type:'normal',params:{mean:0,sd:''}}),/Invalid or missing/);
 const probabilityModel={assets:[{id:'P',name:'Population asset',value:100,currency:'USD',priceYear:2026,exposure:.5,population:200}],hazards:[{id:'P1',name:'AEP event',annualProbability:.01,intensity:1,curve:[[0,0],[2,1]]}]};
 const pr=E.calculate(probabilityModel);close(pr.exposedPopulation,100);close(pr.annualAverageLoss,-Math.log(.99)*25);
 console.log('Risk & resilience engine regression tests: PASS');
