@@ -27,3 +27,26 @@
 #results #pbSolution .rankrow{padding:10px 0;border-bottom:1px solid #294257}
 #results #pbSolution .rankrow b{color:#8ed8d2}
 #results #pbSolution .hint{white-space:normal;line-height:1.6;margin-top:14px}
+
+/* Visual refinement: engineering dashboard hierarchy, responsive controls and export deliverable */
+:root{--bg:#07111e;--panel:#102338;--panel2:#17334a;--line:#31536a;--cyan:#73d8e1;--green:#82e0c1;--amber:#f0c77e}
+body{background:radial-gradient(ellipse at 12% 0%,#1b4960 0,transparent 34%),radial-gradient(ellipse at 95% 18%,#203d56 0,transparent 26%),linear-gradient(180deg,#07111e,#091827 52%,#07111e)}
+.top{box-shadow:0 10px 35px #0005;border-bottom-color:#36566b}
+.mark{box-shadow:0 0 24px #66c7d233;background:linear-gradient(145deg,#173e52,#0e2436)}
+.hero{position:relative;overflow:hidden;border-color:#427086;background:linear-gradient(120deg,#14364c 0%,#0d2134 52%,#16475a 100%);box-shadow:0 25px 80px #0005,inset 0 1px #ffffff18}
+.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #6ccbd022;border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 32px #6ccbd00a,0 0 0 72px #6ccbd008;pointer-events:none}
+.hero-panel,.workspace,.systemmap,#results{box-shadow:0 18px 48px #0003,inset 0 1px #ffffff08}
+.stats>div{transition:transform .2s,border-color .2s}.stats>div:hover,.card:hover{transform:translateY(-2px);border-color:#5b9bad}
+.tab{position:relative;transition:all .18s}.tab.active{box-shadow:inset 3px 0 var(--cyan),0 6px 18px #0003}
+button{transition:transform .15s,background .15s,border-color .15s;box-shadow:0 4px 14px #0002}button:active{transform:translateY(1px)}button.primary{background:linear-gradient(120deg,#1d6877,#245b78);border-color:#6bc8d4;box-shadow:0 6px 22px #1d687744}
+.section{scroll-margin-top:100px}.heading h2{color:#f1f8fb}.eyebrow{font-weight:800}
+.formgrid label{background:#10233677;border:1px solid #29475b;border-radius:8px;padding:10px}
+.formgrid input,.formgrid select,.table input{background:#071725;border-color:#3a5b70}
+.chartbox,.card{background:linear-gradient(145deg,#142c40,#0b1c2b)}
+.export-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:22px;padding:22px;border:1px solid #4a8292;border-radius:13px;background:linear-gradient(110deg,#14394b,#102338 65%,#173b4c);box-shadow:0 12px 35px #0003}
+.export-panel h3{margin:6px 0;color:#eaf7fa;font-size:18px}.export-panel p{max-width:760px;margin:0;color:#a9c2ce;font-size:11px;line-height:1.8}
+#exportExcel,#exportExcelBottom{white-space:nowrap;padding:12px 16px}
+#results .stats>div{border-radius:12px}
+#results .card{border-radius:12px}
+#results .tablewrap{box-shadow:0 8px 24px #0002}
+@media(max-width:680px){.export-panel{display:block}.export-panel button{margin-top:16px;width:100%;white-space:normal}.formgrid label{padding:8px}}
