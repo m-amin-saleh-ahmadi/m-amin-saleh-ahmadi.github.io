@@ -22,7 +22,8 @@ assert(Math.abs(core.annualAverageLoss([100,500],[0.1,0.01])-32)<1e-12, 'Dutch M
 assert(Math.abs(core.multiHazardAAL([100,500],[0.1,0.01])-37)<1e-12, 'upstream multi-hazard AAL axis regression');
 const html = fs.readFileSync('riskchanges/index.html','utf8');
 assert(html.includes('id="exportExcel"'), 'Excel export control');
-assert(html.includes('xlsx.full.min.js'), 'SheetJS library');
+assert(html.includes('exceljs@4.4.0'), 'ExcelJS workbook library');
+assert(html.includes('chart.js@4.4.7'), 'Chart.js chart rendering library');
 
 assert(source.includes('new ExcelJS.Workbook()'), 'full ExcelJS workbook exporter');
 assert(source.includes('addImage({base64:data,extension:"png"})'), 'embedded chart images');
