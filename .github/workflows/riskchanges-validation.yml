@@ -49,5 +49,15 @@ jobs:
             'riskchanges/examples/buildings.geojson',
             'riskchanges/examples/vulnerability.csv'
           ]) if (!fs.existsSync(file)) throw new Error('Missing sample input: ' + file);
-          console.log('RiskChanges HTML wiring and sample inputs validated.');
+          const riskPage = fs.readFileSync('riskchanges/engineering-risk-resilience.html', 'utf8');
+          const riskUi = fs.readFileSync('riskchanges/risk-resilience-ui.js', 'utf8');
+          const riskIds = [...riskPage.matchAll(/\\bid="([^"]+)"/g)].map(x => x[1]);
+          const riskDuplicates = riskIds.filter((id, i) => riskIds.indexOf(id) !== i);
+          if (riskDuplicates.length) throw new Error('Duplicate risk-engine HTML IDs: ' + [...new Set(riskDuplicates)].join(', '));
+          for (const script of ['risk-resilience-engine.js','risk-resilience-ui.js']) if (!riskPage.includes(script)) throw new Error('Missing risk-engine script include: ' + script);
+          const riskIdSet = new Set(riskIds);
+          const riskSelectors = [...riskUi.matchAll(/\\$\\('([^']+)'\\)/g)].map(x => x[1]).filter(id => !['status'].includes(id) || riskIdSet.has(id));
+          const riskMissing = [...new Set(riskSelectors.filter(id => !riskIdSet.has(id)))];
+          if (riskMissing.length) throw new Error('Risk-engine references missing HTML IDs: ' + riskMissing.join(', '));
+          console.log('RiskChanges core and engineering risk/resilience HTML wiring and sample inputs validated.');
           NODE
