@@ -15,14 +15,14 @@ Free quotas and product terms can change. D1 is SQLite-compatible and does not p
 
 ## Deploy through GitHub Actions (configured)
 
-The repository now includes `.github/workflows/deploy-masa-worker.yml`. It deploys the Worker source from this repository and reapplies the idempotent D1 schema. The D1 binding and database ID are already recorded in `wrangler.toml`.
+The repository includes `.github/workflows/deploy-masa-worker.yml`. It deploys automatically when Worker files change on `main`, or can be started manually from GitHub Actions. It reapplies the idempotent D1 schema before deploying the Worker. The D1 binding and database ID are recorded in `wrangler.toml`.
 
 Before running the workflow, add these two **GitHub Actions repository secrets** under Settings → Secrets and variables → Actions:
 
 - `CLOUDFLARE_API_TOKEN`: a Cloudflare API token scoped to this account with Workers Scripts:Edit, D1:Edit, and the account permissions Wrangler requires to deploy.
 - `MASA_API_TOKEN`: a long random bearer token used by the API itself. Keep it private; do not paste it into chat or commit it.
 
-Then open Actions → “Deploy M.A.S.A. Cloudflare Worker” → Run workflow. The workflow deploys the schema, sets the Worker secret, and deploys the Worker. If `MASA_API_TOKEN` is absent, the deployment can still complete, but protected API routes will return 401 until the secret is configured.
+Both secrets are mandatory. The workflow validates that they exist and that `MASA_API_TOKEN` has at least 32 characters; it stops before deployment if either is missing. Then open Actions → “Deploy M.A.S.A. Cloudflare Worker” → Run workflow. The workflow deploys the schema, sets the Worker secret, and deploys the Worker.
 
 The existing dashboard Worker was created earlier but its code is still the default Hello World template. This workflow is the intended replacement path. After a successful run, verify `GET https://masa-api.disaster-engineering-ir.workers.dev/health`; expected JSON includes `"status":"ok"`. Do not mark the API operational before this check succeeds.
 
