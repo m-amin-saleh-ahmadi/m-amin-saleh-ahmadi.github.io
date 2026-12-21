@@ -30,6 +30,8 @@ const mc=E.monteCarlo(model,{type:'normal',params:{mean:1,sd:0}},1000,42);
 close(mc.mean,79);close(mc.sd,0);close(mc.quantiles.p95,79);
 assert.throws(()=>E.monteCarlo(model,{type:'normal',params:{mean:0,sd:1}},1000,42),/negative/);
 assert.throws(()=>E.calculate({...model,assets:[]}),/at least one/);
+assert.throws(()=>E.calculate({...model,assets:[{...model.assets[0],value:null}]}),/non-negative value/);
+assert.throws(()=>E.calculate({...model,assets:[model.assets[0],{...model.assets[0],name:'Duplicate'}]}),/unique/);
 assert.throws(()=>E.eventRate({frequency:-.1}),/non-negative/);
 assert.throws(()=>E.eventRate({annualProbability:1}),/\[0,1\)/);
 const probabilityModel={assets:[{id:'P',name:'Population asset',value:100,currency:'USD',priceYear:2026,exposure:.5,population:200}],hazards:[{id:'P1',name:'AEP event',annualProbability:.01,intensity:1,curve:[[0,0],[2,1]]}]};
