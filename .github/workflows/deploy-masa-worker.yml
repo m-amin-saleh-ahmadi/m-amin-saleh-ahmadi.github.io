@@ -23,6 +23,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Worker JavaScript syntax
+        run: node --check cloudflare/worker/src/index.js
+
       - name: Validate deployment secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -31,11 +39,6 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret."; exit 1; }
           test -n "$MASA_API_TOKEN" || { echo "::error::Missing MASA_API_TOKEN repository secret."; exit 1; }
           test "${#MASA_API_TOKEN}" -ge 32 || { echo "::error::MASA_API_TOKEN must contain at least 32 characters."; exit 1; }
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
 
       - name: Deploy D1 schema (idempotent)
         env:
