@@ -1,24 +1,21 @@
-# M.A.S.A. Multi-Hazard Risk Engineering Calculator
+# M.A.S.A. Systemic Multi-Hazard Risk Assessment Lab
 
-English-language, browser-side numeric decision-support prototype hosted under the M.A.S.A. GitHub Pages site.
+English-language systems-engineering prototype hosted on GitHub Pages.
 
-## Methodological basis
-The workflow follows the conceptual sequence described in Cees J. van Westen's multi-hazard risk assessment work: hazard scenarios and probabilities; elements at risk and exposure; vulnerability relationships; loss estimation; risk aggregation and risk-informed mitigation. It is an independent simplified calculator, not the official RiskChanges software.
+## Model architecture
+1. Define system boundary, scale, objectives, assets and population.
+2. Enter multi-hazard drivers, annual exceedance probability, compound triggers and climate trends.
+3. Represent elements at risk as coupled subsystems: built environment, lifeline infrastructure, population/livelihoods, ecosystems and governance/emergency response.
+4. Quantify exposure, vulnerability, criticality and adaptive capacity for each subsystem.
+5. Define directed dependencies in a signed interdependency matrix. Positive links transmit risk; negative links represent protective or buffering effects.
+6. Define reinforcing (R) and balancing (B) feedback loops.
+7. Propagate direct risk through the network iteratively and evolve the risk state across annual time steps.
+8. Compare intervention portfolios, identify leverage points and calculate indicative BCR/NPV.
 
-## Included
-- Manual project, asset, population and exposure inputs
-- Multi-hazard scenario table with intensity, annual exceedance probability, spatial exposure and consequence weight
-- Generic bounded logistic vulnerability curve
-- Scenario loss and discrete loss-exceedance / AAL approximation
-- Baseline vs mitigation comparison, discounted BCR and NPV
-- Future sensitivity multipliers and explicitly separated interaction uplift
-- CSV export; no map/GIS required
+## Important scientific qualification
+This is a screening-level, transparent deterministic prototype. It is not a calibrated system dynamics model, probabilistic multi-hazard model, Bayesian network, copula model, event tree, agent-based model or validated fragility/loss engine. Normalized hazard intensities, vulnerability, dependencies and loop strengths require empirical calibration or structured expert elicitation. The annual trajectory is a simplified dynamic sensitivity model. BCR/NPV are indicative and depend on the assumed conversion of risk-index reduction into avoided economic loss.
 
-## Important limitations
-The aggregate exposure fraction is not a spatial overlay. The generic logistic vulnerability function is not a validated asset-specific fragility curve. Hazard AAL summation assumes independence for the baseline; interaction uplift is a sensitivity parameter, not a joint probability model. For engineering-grade analysis, use hazard-specific event sets, spatially explicit exposure, validated vulnerability functions, uncertainty distributions, conditional dependence and independent verification.
-
-## References
-- Van Westen et al., Multi-hazard risk assessment and decision making: https://research.utwente.nl/files/486332145/vanwesten_mul.pdf
-- RiskChanges documentation: https://sdss-documentation.readthedocs.io/en/latest/general_intro.html
-- RiskChanges Beginner's Guide: https://sdss-documentation.readthedocs.io/en/latest/beginners-guide.html
-- Van Westen et al. (2025), hazard interactions and cascading impacts: https://meetingorganizer.copernicus.org/EGU25/EGU25-16011.html
+## Conceptual basis
+- Cees J. van Westen et al., multi-hazard risk assessment and decision making.
+- RiskChanges: exposure, loss, risk, future scenarios and cost-benefit analysis.
+- Systems extension: interdependencies, cascading impacts, reinforcing/balancing feedback and adaptive capacity.
