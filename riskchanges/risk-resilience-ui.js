@@ -40,8 +40,8 @@ function runRisk(){
  setStatus('Risk calculation complete. Check scenario exclusivity and event-rate basis before interpretation.',true);return model;
 }
 function runResilience(){
- const capacity={};for(const k of ['anticipation','absorption','adaptation','response','recovery'])capacity[k]={value:Number($(k).value),weight:Number($(k+'W').value)};
- lastRes=E.resilience(capacity,Number($('impact').value),Number($('recovery').value),Number($('horizon').value));
+ const capacity={};for(const k of ['anticipation','absorption','adaptation','response','recovery'])capacity[k]={value:Number($(k==='recovery'?'recoveryCapacity':k).value),weight:Number($(k+'W').value)};
+ lastRes=E.resilience(capacity,Number($('impact').value),Number($('recoveryDuration').value),Number($('horizon').value));
  $('capacityIndex').textContent=pct(lastRes.capacityIndex);$('serviceIndex').textContent=pct(lastRes.serviceResilienceIndex);
  renderTable('capacityTable',['Capacity dimension','Score','Weight','Weighted contribution'],lastRes.capacityComponents.map(x=>[esc(x.name),pct(x.value),fmt(x.weight,3),pct(x.weighted)]));
  $('resilienceMethod').textContent=lastRes.method;setStatus('Resilience indices calculated. Capacity scores are normalized expert/indicator inputs.',true);
