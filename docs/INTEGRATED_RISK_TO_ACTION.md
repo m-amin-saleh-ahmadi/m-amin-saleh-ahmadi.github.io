@@ -71,6 +71,8 @@ Recommended production entities:
 
 - studies: scope, AOI reference, CRS, horizon, owner and lifecycle status.
 - datasets: publisher, licence, version, URI, date, resolution, CRS and provenance.
+- domain_indicators: normalised environmental, social, economic, political/governance and infrastructure indicators, with units, scale, direction, source and uncertainty.
+- exposure_summaries: aggregate counts and values for population, buildings, assets, critical infrastructure, ecosystems and livelihoods. These are explicitly marked as aggregate-only until individual asset geometries are supplied.
 - hazard_scenarios: hazard family, event set, probability, intensity and scenario metadata.
 - assets: geometry, asset class, value, population/service attributes and source.
 - interventions: option family, cost, effect, functionality and implementation constraints.
