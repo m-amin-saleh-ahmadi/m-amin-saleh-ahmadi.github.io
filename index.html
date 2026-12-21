@@ -468,11 +468,11 @@ print('NDVI image', ndvi);
 <div class="section-head"><div><div class="section-tag">12 / PLATFORM INFRASTRUCTURE</div><h2>Study Registry · Dataset Catalogue · API Status</h2><p>Connect the research workspace to the M.A.S.A. Cloudflare D1 registry. The public website never stores an API credential; the bearer token is held only in this page's memory until refresh.</p></div><span class="pill" id="masaBackendBadge">CHECKING API</span></div>
 <div class="grid2">
  <div class="card">
-  <span class="kicker">SERVICE HEALTH</span><h3>Cloudflare Worker API</h3>
-  <p id="masaBackendStatus">Checking the configured API endpoint…</p>
-  <div class="field"><label for="masaApiBase">API base URL</label><input id="masaApiBase" type="url" value="https://masa-api.disaster-engineering-ir.workers.dev" autocomplete="url"></div>
+  <span class="kicker">OPTIONAL REMOTE REGISTRY</span><h3>External API connection (manual only)</h3>
+  <p id="masaBackendStatus">Static GitHub Pages mode: local calculations are available. No external API is contacted automatically.</p>
+  <div class="field"><label for="masaApiBase">API base URL</label><input id="masaApiBase" type="url" value="" autocomplete="url"></div>
   <div class="runrow"><button class="btn" id="masaCheckApi" type="button">Check service</button><a class="btn secondary" href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/actions/workflows/deploy-masa-worker.yml" target="_blank" rel="noopener">Deployment workflow ↗</a></div>
-  <div class="notice">A reachable Worker is not proof that the M.A.S.A. API is deployed. The health response must identify <code>M.A.S.A. API</code> and return <code>status: ok</code>. D1 is a metadata registry, not a PostGIS spatial engine.</div>
+  <div class="notice">GitHub Pages is static hosting. Local calculations do not require an API. This optional connection is not called automatically; use it only if you intentionally configure a separate endpoint. No remote service is deployed or modified by this repository change.</div>
  </div>
  <div class="card">
   <span class="kicker">AUTHENTICATED REGISTRY ACCESS</span><h3>Private API token</h3>
@@ -939,7 +939,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   return data;
  };
  async function check(){
-  const badge=$('masaBackendBadge');badge.textContent='CHECKING…';
+  const badge=$('masaBackendBadge');if(!base()){badge.textContent='LOCAL MODE';badge.style.color='#67c99a';set('masaBackendStatus','No external API configured. Browser-local calculations remain available.');return;}badge.textContent='CHECKING…';
   set('masaBackendStatus','Requesting /health from '+base());
   try{
    const d=await request('/health',{headers:{}});
@@ -984,7 +984,6 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
    out.innerHTML='<b>Dataset registered.</b><p class="mini">ID: <code>'+esc(d.dataset_id)+'</code></p>';
   }catch(e){out.textContent='Dataset registration failed: '+e.message;}
  });
- check();
 })();
 </script>
 
