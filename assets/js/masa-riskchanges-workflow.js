@@ -55,8 +55,9 @@ version:3,
 ingest(type,payload,source){
  const d=state.data;
  if(type==="aoi"){d.aoiGeoJSON=payload;d.aoiRef="Shared AOI from "+(source||"GIS module");invalidate(0);}
- else if(type==="hazard"){d.hazardGeoJSONRef=payload?.name||"Imported hazard GeoJSON";d.hazardFeatureCount=payload?.featureCount||0;d.hazardSource=source||"GIS module";invalidate(2);}
- else if(type==="exposure"||type==="exposureResult"){d.exposureGeoJSONRef=payload?.name||d.exposureGeoJSONRef||"Imported elements-at-risk GeoJSON";d.exposureFeatureCount=payload?.featureCount||payload?.summary?.exposed_features||d.exposureFeatureCount||0;d.exposureSource=(source||"GIS module")+" · "+d.exposureGeoJSONRef;if(type==="exposure")invalidate(3);}
+ else if(type==="hazard"){d.hazardGeoJSON=payload?.geojson||null;d.hazardGeoJSONRef=payload?.name||"Imported hazard GeoJSON";d.hazardFeatureCount=payload?.featureCount||0;d.hazardSource=source||"GIS module";invalidate(2);}
+ else if(type==="exposure"||type==="exposureResult"){if(payload?.geojson)d.exposureGeoJSON=payload.geojson;d.exposureGeoJSONRef=payload?.name||d.exposureGeoJSONRef||"Imported elements-at-risk GeoJSON";d.exposureFeatureCount=payload?.featureCount||payload?.summary?.exposed_features||d.exposureFeatureCount||0;d.exposureSource=(source||"GIS module")+" · "+d.exposureGeoJSONRef;if(type==="exposure")invalidate(3);}
+ else if(type==="layer"){d.sources=[...new Set([...lines(d.sources),payload?.name||"GIS layer"])].join("\n");invalidate(1);}
  else if(type==="overlay"){d.spatialOverlay=payload;d.exposedFraction=Math.max(0,Math.min(1,Number(payload?.affectedShare)||0));d.lossNotes="GIS overlay hand-off: "+(payload?.affectedFeatures??0)+" / "+(payload?.totalFeatures??0)+" features intersected. Binary feature count only; not fractional asset-value exposure.";invalidate(3);}
  else if(type==="loss"){d.externalLossResult=payload;d.lossNotes="Imported feature-level loss result from RiskChanges Engine.";invalidate(5);}
  else if(type==="aal"){d.externalAALResult=payload;invalidate(6);}
