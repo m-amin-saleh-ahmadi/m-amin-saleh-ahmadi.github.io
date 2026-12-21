@@ -48,6 +48,6 @@ function exportCSV(){if(!latest)run();let rows=[["Subsystem","Share","Exposure",
 let blob=new Blob([rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="masa-systemic-multihazard-assessment.csv";a.click();URL.revokeObjectURL(u)}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$$(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.pane))}));
 $("#runSystem").addEventListener("click",()=>{try{run();$("#results").scrollIntoView({behavior:"smooth"})}catch(e){alert("Simulation error: "+e.message)}});
-$("#loadDemo").addEventListener("click",()=>location.reload());$("#exportSystem").addEventListener("click",exportCSV);
+$("#loadDemo").addEventListener("click",()=>location.reload());$("#reset").addEventListener("click",()=>location.reload());$("#exportSystem").addEventListener("click",exportCSV);
 window.addEventListener("resize",()=>{if(latest)run()});run();
 })();
