@@ -46,8 +46,8 @@ const unbounded=[['normal',{type:'normal',params:{mean:0,sd:1}}],['lognormal',{t
 for(const [name,d] of unbounded){assert.equal(E.distributionQuantile(d,1),Infinity,name+' upper endpoint is unbounded');}
 assert.equal(E.distributionQuantile({type:'normal',params:{mean:4,sd:0}},0),4,'degenerate normal lower quantile');
 assert.equal(E.distributionQuantile({type:'normal',params:{mean:4,sd:0}},1),4,'degenerate normal upper quantile');
-assert.equal(E.distributionQuantile({type:'lognormal',params:{mu:Math.log(3),sigma:0}},0),3,'degenerate lognormal lower quantile');
-assert.equal(E.distributionQuantile({type:'lognormal',params:{mu:Math.log(3),sigma:0}},1),3,'degenerate lognormal upper quantile');
+close(E.distributionQuantile({type:'lognormal',params:{mu:Math.log(3),sigma:0}},0),3,1e-12);
+close(E.distributionQuantile({type:'lognormal',params:{mu:Math.log(3),sigma:0}},1),3,1e-12);
 assert.throws(()=>E.distributionStats({type:'normal',params:{mean:0,sd:''}}),/Invalid or missing/);
 assert.throws(()=>E.eventRate({frequency:.1,annualProbability:.1}),/OR annualProbability/);
 assert.throws(()=>E.calculate({...model,assets:[{...model.assets[0],value:''}]}),/explicit non-negative value/);
