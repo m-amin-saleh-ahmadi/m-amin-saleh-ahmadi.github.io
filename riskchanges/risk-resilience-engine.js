@@ -80,7 +80,7 @@ function sample(d,rng){
  const x=rg(p.alpha),y=rg(p.beta);return x/(x+y);
 }
 function quantile(sorted,q){const n=sorted.length;if(!n)return NaN;const h=(n-1)*q,i=Math.floor(h),f=h-i;return sorted[i]*(1-f)+sorted[Math.min(i+1,n-1)]*f;}
-function eventRate(event){if(Number.isFinite(Number(event.frequency)))return Number(event.frequency);if(Number.isFinite(Number(event.annualProbability))){const p=Number(event.annualProbability);if(p<0||p>=1)throw Error('Annual probability must be in [0,1).');return -Math.log1p(-p);}throw Error('Scenario requires annual frequency or annualProbability.');}
+function eventRate(event){if(event.frequency!==undefined&&event.frequency!==null){const f=Number(event.frequency);if(!Number.isFinite(f)||f<0)throw Error('Annual event frequency must be finite and non-negative.');return f;}if(event.annualProbability!==undefined&&event.annualProbability!==null){const p=Number(event.annualProbability);if(!Number.isFinite(p)||p<0||p>=1)throw Error('Annual probability must be finite and in [0,1).');return -Math.log1p(-p);}throw Error('Scenario requires annual frequency or annualProbability.');}
 function damageRatio(curve,intensity){
  if(!Array.isArray(curve)||curve.length<2)throw Error('Each vulnerability curve needs at least two [intensity, damage ratio] points.');
  const pts=curve.map(p=>[Number(p[0]),Number(p[1])]).sort((a,b)=>a[0]-b[0]);
@@ -93,8 +93,8 @@ function validateModel(m){
  if(!Array.isArray(m.assets)||!m.assets.length)throw Error('Add at least one element at risk.');
  if(!Array.isArray(m.hazards)||!m.hazards.length)throw Error('Add at least one hazard event scenario.');
  for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value and exposure fraction 0–1.');}
- for(const h of m.hazards){if(!h.id||(!Number.isFinite(+h.frequency)&&!Number.isFinite(+h.annualProbability))||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID, non-negative annual frequency and intensity.');damageRatio(h.curve,h.intensity);}
- for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||(!Number.isFinite(+j.frequency)&&!Number.isFinite(+j.annualProbability))||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs, non-negative frequency and interaction 0–1.');}
+ for(const h of m.hazards){if(!h.id||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID and non-negative finite intensity.');eventRate(h);damageRatio(h.curve,h.intensity);}
+ for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs and interaction 0–1.');eventRate(j);}
 }
 function calculate(m){
  validateModel(m);
