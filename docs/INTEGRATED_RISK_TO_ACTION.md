@@ -86,3 +86,15 @@ Before decision use, each layer must pass CRS and coordinate validation; geometr
 ## Engineering boundary
 
 The current module provides sequential data hand-off, input validation, screening calculations, a ranked option table, a score chart and JSON export. It does not yet perform server-side GIS overlays, raster zonal statistics, calibrated hydraulic/seismic/geotechnical simulation, structural finite-element analysis, population-flow modelling or a formal multi-objective optimisation algorithm. Those capabilities require connected, versioned compute services and validated domain datasets.
+
+
+## Current browser integration update
+
+- The integrated workflow is loaded by the main page through `assets/js/integrated-risk-system.js`; the module is no longer an orphaned source file.
+- Stage 1 exposes **Use current GIS map AOI**. It reads the current `window.MASA_AOI` GeoJSON object from the Geospatial Data Hub and includes it in the study payload as `aoi_geojson` when a D1 study record is created. This requires the map module to have a valid saved AOI and the API to be deployed and authenticated.
+- The hazard screening probability now uses an independence-union baseline and a bounded dependence uplift. The dependence uplift remains a user-defined screening heuristic; it is not a fitted copula, conditional event tree or joint-tail probability model.
+- Final decision analysis retains the weighted-sum ranking and additionally flags Pareto non-dominated options across the six displayed criterion scores. This is a Pareto screening check, not a full multi-objective optimisation solver (e.g. NSGA-II), and it does not replace weight/sensitivity analysis.
+
+## Deployment and verification status
+
+A GitHub Actions quality run is triggered on changes to the integrated JavaScript and site pages. The latest run must complete successfully before the browser code is considered syntax-validated. The Cloudflare Worker/D1 deployment is a separate workflow and requires the repository secrets `CLOUDFLARE_API_TOKEN` and `MASA_API_TOKEN`; the secrets' values are never read or printed by the application. A successful static-site deployment does not imply that the API, D1 schema or PostGIS compute service is running.
