@@ -13,7 +13,7 @@ const r=E.calculate(model);
 close(r.totalAssetValue,1000);close(r.exposedAssetValue,500);close(r.exposureFraction,.5);
 close(r.scenarioDetails[0].eventLoss,250);close(r.scenarioDetails[0].annualizedContribution,25);
 close(r.scenarioDetails[2].eventLoss,400);close(r.scenarioDetails[2].annualizedContribution,4);
-close(r.annualAverageLoss,79);assert.equal(r.currency,'USD');assert.equal(r.priceYear,2026);close(r.lossExceedance[0].annualExceedanceRate,.01);close(r.lossExceedance[1].annualExceedanceRate,.31);close(r.probableMaximumScenarioLoss,400);
+close(r.annualAverageLoss,79);assert.equal(r.currency,'USD');assert.equal(r.priceYear,2026);close(r.lossExceedance[0].annualExceedanceRate,.01);close(r.lossExceedance[1].annualExceedanceRate,.31);close(r.maximumScenarioLoss,400);
 close(E.damageRatio([[0,0],[2,1]],1),.5);
 const normal=E.distributionStats({type:'normal',params:{mean:4,sd:2}});
 close(normal.mean,4);close(normal.sd,2);close(normal.skewness,0);close(E.distributionQuantile({type:'normal',params:{mean:4,sd:2}},.5),4,1e-6);
