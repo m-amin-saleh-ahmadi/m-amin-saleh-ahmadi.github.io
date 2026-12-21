@@ -120,3 +120,14 @@ Changing any input clears downstream stage outputs so stale results cannot silen
 Export the study JSON to preserve the input values, stage outputs and assumptions used in a screening run. Record dataset publisher, acquisition date, spatial resolution, coordinate reference system, licence, processing steps and uncertainty before using external data in a formal assessment. The current browser engine uses analyst-entered normalised inputs and simplified screening relationships; it does not infer local hazard probabilities, derive asset-level exposure from raster/vector geometry, or estimate structural fragility curves automatically.
 
 A non-dominated label in the decision table is a pairwise Pareto screening over the implemented criteria. The displayed ranking remains a normalised weighted-sum MCDA score. It is not an evolutionary or global multi-objective optimisation result, and should be tested against alternative weights and stakeholder groups before policy use.
+
+
+## Stage-level interpretation controls (December 2026)
+
+The browser interface now displays a method and interpretation note at every stage. These notes distinguish entered assumptions from observed data and calibrated model outputs, and explain the principal limitation of each transformation.
+
+The study-frame gate requires a non-empty study name, region, AOI reference, CRS, positive planning horizon and at least one source-register entry. An AOI reference can be a file name or feature identifier; it does not prove that valid geometry has been loaded. The GIS AOI import control is the preferred route when a geometry is available.
+
+The future-scenario gate requires strictly positive climate, exposure-growth and cascading multipliers. The consequence-screening gate requires the direct-plus-indirect loss multiplier to be at least 1. These constraints align the interactive validation rules with the calculation assumptions.
+
+The interface notes explicitly state that aggregate exposure is not a spatial overlay, that the uncertainty band is not a statistical confidence interval, that future multipliers are scenario assumptions, and that weighted-sum / Pareto screening is not a formal multi-objective optimiser. No new external service, server, API or hosting dependency is introduced by this interface update.
