@@ -27,7 +27,7 @@ assert(html.includes('xlsx.full.min.js'), 'SheetJS library');
 assert(source.includes('new ExcelJS.Workbook()'), 'full ExcelJS workbook exporter');
 assert(source.includes('addImage({base64:data,extension:"png"})'), 'embedded chart images');
 assert(source.includes('recomputed_loss_formula'), 'Excel loss recalculation column');
-assert(source.includes('Raster '+ 'rasterNo'), 'raw raster export');
+assert(source.includes('"Raster "+rasterNo'), 'raw raster export');
 assert(source.includes('present_value_benefits'), 'CBA present value calculation');
 assert(source.includes('pvBenefits/Math.max(cap+pvMaintenance,1)'), 'conventional BCR denominator includes investment and maintenance PV');
 
