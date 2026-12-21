@@ -1,0 +1,88 @@
+# M.A.S.A. Integrated Risk-to-Action System
+
+## Purpose
+The Integrated Risk-to-Action System is the platform's top-down systems workflow. It replaces isolated calculators with an explicit sequence of evidence transformations. Each stage consumes the previous stage's validated output; changing an upstream input invalidates downstream calculations.
+
+## End-to-end process
+
+\`\`\`mermaid
+flowchart TD
+  A[Study registry and database] --> B[AOI, CRS, source and provenance]
+  B --> C[Multidomain hazard layer catalogue]
+  C --> D[Exposure and elements-at-risk]
+  D --> E[Vulnerability, fragility and capacity]
+  E --> F[Scenario consequences and probabilistic risk]
+  F --> G[Intervention portfolio generation]
+  G --> H[Future scenarios and system functionality]
+  H --> I[Multi-criteria / multi-objective decision analysis]
+  I --> J[Ranked risk-reduction pathway and monitoring KPIs]
+  J --> K[Review, update data and rerun]
+  K --> C
+\`\`\`
+
+## Stage contracts
+
+| Stage | Required inputs | Generated output | Next-stage use |
+|---|---|---|---|
+| 1. Database and study frame | Study ID, region, horizon, AOI reference, CRS, sources | Study record and source manifest | Defines spatial and temporal scope |
+| 2. Multidomain hazard layers | Event probability, intensity, susceptibility and domain indicators | Environmental, social, economic, governance and infrastructure layer registry | Supplies hazard and stressor parameters |
+| 3. Exposure inventory | Population, buildings, assets, critical facilities, ecosystems, livelihoods | Elements-at-risk inventory | Supplies exposed values and counts |
+| 4. Vulnerability and capacity | Fragility, sensitivity, service dependency, coping capacity | Domain vulnerability profile | Supplies impact modifiers |
+| 5. Consequence and risk | Hazard, exposure, vulnerability, capacity, loss assumptions | Baseline risk, EAL screening, uncertainty range and domain indicators | Establishes reference risk |
+| 6. Intervention portfolios | Baseline risk and option definitions | Structural, nature-based, hybrid, migration and no-change options | Defines alternatives to test |
+| 7. Future pathways | Climate, exposure growth, cascading multipliers, service targets | Future residual risk and functionality gaps | Supplies future performance measures |
+| 8. Decision analysis | Criteria, weights, alternatives and future outputs | Ranked portfolio and trade-off table | Supports risk-reduction programming |
+
+## Multidomain risk model
+
+The screening implementation uses transparent, replaceable arithmetic:
+
+- Hazard-event screening contribution: \(q_h = p_h i_h\), where \(p_h\) is annual probability and \(i_h\) is a normalised intensity indicator.
+- Composite vulnerability: \(V = (V_b+V_s+V_e+V_n+V_i)/5\), where terms represent building, social, economic, ecosystem and infrastructure vulnerability.
+- Capacity modifier: \(C_m=1-C\).
+- Screening expected annual loss: \(EAL_s=A\,(\sum_h q_h)\,\min(1,V C_m d m)\), where \(A\) is exposed asset value, \(d\) is a conditional damage ratio and \(m\) is a direct/indirect loss multiplier.
+- Uncertainty interval: \(EAL_s(1-u)\) to \(EAL_s(1+u)\).
+
+These are screening equations only. The simple summation of hazard contributions does not represent a calibrated joint-event model. A dependence parameter is recorded as a study assumption but is not treated as a fitted copula. A production probabilistic engine should use event sets, conditional dependence, hazard-specific intensity fields, impact functions and explicit loss-exceedance calculations.
+
+## Intervention alternatives
+
+| Alternative | Core performance questions |
+|---|---|
+| Structural / engineered | Does the system meet load, strength, serviceability, redundancy and residual-risk requirements? |
+| Nature-based | What are the ecosystem, hydrological, cooling, erosion-control and co-benefit effects, including maintenance and land requirements? |
+| Hybrid | How do engineered and nature-based measures interact, and do they reduce failure modes without transferring risk? |
+| Managed migration / relocation | What population is moved, where, with what rights, livelihoods, services, affordability and receiving-area capacity? |
+| No-change / status quo | What is the reference trajectory if no additional intervention is implemented? |
+
+Functional performance should be evaluated at multiple system levels: component, structure, network, service and regional system. Relevant indicators include functionality immediately after an event, time to recovery, service coverage, redundancy, accessibility, failure probability and lifecycle maintenance.
+
+## Multi-criteria decision analysis
+
+The current browser implementation uses a transparent weighted-sum screening model. Criterion weights are normalised to sum to one. Scores cover risk reduction, cost efficiency, equity and social justice, ecosystem co-benefits, functional performance, and feasibility/deliverability.
+
+The ranking is not a full multi-objective optimiser. A formal implementation should compare Pareto-efficient alternatives, preserve non-dominated options, test weight sensitivity, include distributional effects and report objective-specific trade-offs rather than hiding them in one composite score.
+
+## Database and data lineage
+
+The local browser workflow stores its draft in browser local storage and can export a complete JSON snapshot. This does **not** mean that the Cloudflare D1 database has been synchronised. Server persistence must only be reported as active after the Worker API is deployed, authenticated requests succeed, and create/read/update tests pass.
+
+Recommended production entities:
+
+- studies: scope, AOI reference, CRS, horizon, owner and lifecycle status.
+- datasets: publisher, licence, version, URI, date, resolution, CRS and provenance.
+- hazard_scenarios: hazard family, event set, probability, intensity and scenario metadata.
+- assets: geometry, asset class, value, population/service attributes and source.
+- interventions: option family, cost, effect, functionality and implementation constraints.
+- model_runs: engine/version, parameter snapshot, execution status and timestamp.
+- risk_results: domain-specific risk, loss, uncertainty and aggregation level.
+- decisions: criteria, weights, alternatives, scores, Pareto status and approval.
+- work_packages and kpis: implementation schedule, owner, milestones and monitoring results.
+
+## Quality gates
+
+Before decision use, each layer must pass CRS and coordinate validation; geometry validity and topology checks; source authority, acquisition date, licence, scale, resolution and completeness review; units and value-year harmonisation; spatial alignment and no-data treatment; hazard-specific calibration and validation against observed events; vulnerability/fragility function validation and uncertainty documentation; dependency and cascading-event analysis; sensitivity analysis for weights, costs and future scenarios; and field verification and expert/stakeholder review.
+
+## Engineering boundary
+
+The current module provides sequential data hand-off, input validation, screening calculations, a ranked option table, a score chart and JSON export. It does not yet perform server-side GIS overlays, raster zonal statistics, calibrated hydraulic/seismic/geotechnical simulation, structural finite-element analysis, population-flow modelling or a formal multi-objective optimisation algorithm. Those capabilities require connected, versioned compute services and validated domain datasets.
