@@ -523,8 +523,13 @@ progress.innerHTML='<div style="display:flex;justify-content:space-between;gap:1
 $("#inputs .heading").after(progress);
 stageOrder.forEach((key,i)=>{
  const pane=$("#pane-"+key);if(!pane)return;
- const actions=document.createElement("div");actions.className="stage-step-actions";actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin:22px 0;padding-top:14px;border-top:1px solid #294354";
- const review=document.createElement("label");review.style.cssText="display:flex;align-items:center;gap:8px;margin-right:auto;color:#b8cad6;font-size:13px";const reviewBox=document.createElement("input");reviewBox.type="checkbox";reviewBox.className="stage-review-confirm";reviewBox.style.cssText="width:16px;height:16px";review.appendChild(reviewBox);review.appendChild(document.createTextNode("I reviewed this stage and replaced or accepted its illustrative values."));actions.appendChild(review);const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent=i===8?"VALIDATE FINAL STAGE ↗":"CHECK INPUTS & CONTINUE →";btn.addEventListener("click",()=>validateAndAdvance(key));actions.appendChild(btn);pane.appendChild(actions);
+ const actions=document.createElement("div");actions.className="stage-step-actions";
+ const review=document.createElement("label");review.className="stage-review-label";const reviewBox=document.createElement("input");reviewBox.type="checkbox";reviewBox.className="stage-review-confirm";review.appendChild(reviewBox);review.appendChild(document.createTextNode("I reviewed this stage and replaced or explicitly accepted its illustrative values."));actions.appendChild(review);
+ const nav=document.createElement("div");nav.className="stage-step-nav";
+ const prev=document.createElement("button");prev.type="button";prev.textContent="← PREVIOUS";prev.disabled=i===0;prev.addEventListener("click",()=>switchStage(stageOrder[Math.max(0,i-1)]));nav.appendChild(prev);
+ const check=document.createElement("button");check.type="button";check.className="primary";check.textContent=i===8?"CHECK FINAL STAGE":"CHECK INPUTS & CONTINUE →";check.addEventListener("click",()=>validateAndAdvance(key));nav.appendChild(check);
+ const next=document.createElement("button");next.type="button";next.textContent="NEXT →";next.disabled=true;next.className="stage-next";next.addEventListener("click",()=>{if(completedStages.has(key)&&i<8)switchStage(stageOrder[i+1]);else showStageMessage(key,["Validate this stage before moving forward."]);});nav.appendChild(next);
+ actions.appendChild(nav);pane.prepend(actions);
 });
 $(".tab").forEach(b=>b.addEventListener("click",()=>{
  const target=stageOrder.indexOf(b.dataset.pane),firstIncomplete=stageOrder.findIndex(k=>!completedStages.has(k));
