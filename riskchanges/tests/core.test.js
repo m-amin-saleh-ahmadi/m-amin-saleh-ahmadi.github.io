@@ -33,6 +33,8 @@ assert(source.includes('present_value_benefits'), 'CBA present value calculation
 assert(source.includes('Risk AAL formula audit'), 'single-hazard AAL formula audit sheet');
 assert(source.includes('Multi AAL formula audit'), 'multi-hazard AAL formula audit sheet');
 assert(source.includes('trapezoid_segment_area'), 'AAL trapezoidal integration trace');
+assert(source.includes('17 Data QA checks'), 'automated data quality audit sheet');
+assert(source.includes('values_json_part_'), 'raster values are preserved in chunked Excel columns');
 assert(source.includes('pvBenefits/Math.max(cap+pvMaintenance,1)'), 'conventional BCR denominator includes investment and maintenance PV');
 
 console.log('RiskChanges core regression tests passed.');
