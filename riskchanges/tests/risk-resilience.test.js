@@ -16,11 +16,11 @@ close(r.scenarioDetails[2].eventLoss,400);close(r.scenarioDetails[2].annualizedC
 close(r.annualAverageLoss,79);assert.equal(r.currency,'USD');assert.equal(r.priceYear,2026);close(r.lossExceedance[0].annualExceedanceRate,.01);close(r.probableMaximumScenarioLoss,400);
 close(E.damageRatio([[0,0],[2,1]],1),.5);
 const normal=E.distributionStats({type:'normal',params:{mean:4,sd:2}});
-close(normal.mean,4);close(normal.sd,2);close(normal.skewness,0);
+close(normal.mean,4);close(normal.sd,2);close(normal.skewness,0);close(E.distributionQuantile({type:'normal',params:{mean:4,sd:2}},.5),4,1e-6);
 const tri=E.distributionStats({type:'triangular',params:{min:0,mode:0,max:1}});
 close(tri.mean,1/3);close(tri.variance,1/18);
 const beta={type:'beta',params:{alpha:2,beta:2}};
-close(E.cdf(beta,.5),.5,1e-6);
+close(E.cdf(beta,.5),.5,1e-6);close(E.distributionQuantile(beta,.5),.5,1e-6);
 close(E.pdf({type:'uniform',params:{min:0,max:2}},1),.5);
 close(E.eventRate({annualProbability:.01}),-Math.log(.99));
 close(E.eventRate({frequency:.1}),.1);
