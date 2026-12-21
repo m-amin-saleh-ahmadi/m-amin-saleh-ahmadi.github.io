@@ -60,9 +60,14 @@ jobs:
           const riskMissing = [...new Set(riskSelectors.filter(id => !riskIdSet.has(id)))];
           if (riskMissing.length) throw new Error('Risk-engine references missing HTML IDs: ' + riskMissing.join(', '));
           const riskUiSource = fs.readFileSync('riskchanges/risk-resilience-ui.js', 'utf8');
-          if (!riskUiSource.includes('function runMC(){\\n // Always calculate against the current editor state; never reuse a stale risk snapshot.\\n runRisk();')) throw new Error('Monte Carlo must refresh risk from current editor inputs.');
+          const mcStart = riskUiSource.indexOf('function runMC(){');
+          const mcEnd = riskUiSource.indexOf('function drawPdf(){', mcStart);
+          if (mcStart < 0 || mcEnd < 0 || !riskUiSource.slice(mcStart, mcEnd).includes('runRisk();')) throw new Error('Monte Carlo must refresh risk from current editor inputs.');
           if (!riskUiSource.includes('function exportCSV(){runRisk();')) throw new Error('CSV export must recalculate current risk inputs.');
-          if (!riskUiSource.includes('function exportJSON(){\\n // Refresh deterministic indices from the current inputs.')) throw new Error('JSON export must refresh deterministic results.');
+          const jsonStart = riskUiSource.indexOf('function exportJSON(){');
+          const jsonEnd = riskUiSource.indexOf('function download(', jsonStart);
+          const jsonExport = riskUiSource.slice(jsonStart, jsonEnd);
+          if (jsonStart < 0 || jsonEnd < 0 || !jsonExport.includes('runRisk();') || !jsonExport.includes('runResilience();')) throw new Error('JSON export must refresh deterministic results.');
           for (const id of ['assets','hazards','joint','distribution','anticipation','recoveryDuration']) if (!riskUiSource.includes("'" + id + "'")) throw new Error('Missing invalidation wiring for ' + id);
           console.log('RiskChanges core and engineering risk/resilience wiring, freshness guards and sample inputs validated.');
           NODE
