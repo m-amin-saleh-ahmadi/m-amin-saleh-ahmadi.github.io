@@ -4,6 +4,7 @@ const EPS=1e-12;
 const finite=(x,n)=>Number.isFinite(Number(x))?Number(x):n;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sum=a=>a.reduce((s,x)=>s+x,0);
+const present=x=>x!==null&&x!==undefined&&!(typeof x==='string'&&x.trim()==='');
 function gamma(z){
  const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
  if(z<.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));
@@ -16,7 +17,7 @@ function validateDistribution(d){
  const t=d.type||'lognormal',p=d.params||{};
  const keys={normal:['mean','sd'],lognormal:['mu','sigma'],uniform:['min','max'],triangular:['min','mode','max'],weibull:['shape','scale'],exponential:['scale'],beta:['alpha','beta']};
  if(!keys[t])throw Error('Unsupported distribution: '+t);
- for(const k of keys[t])if(!Number.isFinite(Number(p[k])))throw Error('Invalid distribution parameter: '+k);
+ for(const k of keys[t])if(!present(p[k])||!Number.isFinite(Number(p[k])))throw Error('Invalid or missing distribution parameter: '+k);
  if(t==='normal'&&p.sd<0)throw Error('Normal standard deviation must be non-negative.');
  if(t==='lognormal'&&p.sigma<0)throw Error('Lognormal sigma must be non-negative.');
  if(t==='uniform'&&p.max<=p.min)throw Error('Uniform max must exceed min.');
@@ -77,7 +78,7 @@ function distributionQuantile(d,q){
  else if(t==='weibull'){lo=0;hi=p.scale*Math.pow(28,p.shape>0?1/p.shape:1);}
  else if(t==='exponential'){lo=0;hi=p.scale*40;}
  else {lo=0;hi=1;}
- if(q===0)return lo;if(q===1)return hi;
+ if(q===0){if(t==='normal')return p.sd===0?p.mean:-Infinity;return lo;}if(q===1){if(t==='normal')return p.sd===0?p.mean:Infinity;if(t==='lognormal'||t==='weibull'||t==='exponential')return Infinity;return hi;}
  for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(cdf(d,mid)<q)lo=mid;else hi=mid;}
  return (lo+hi)/2;
 }
@@ -94,23 +95,37 @@ function sample(d,rng){
  const x=rg(p.alpha),y=rg(p.beta);return x/(x+y);
 }
 function quantile(sorted,q){const n=sorted.length;if(!n)return NaN;const h=(n-1)*q,i=Math.floor(h),f=h-i;return sorted[i]*(1-f)+sorted[Math.min(i+1,n-1)]*f;}
-function eventRate(event){if(event.frequency!==undefined&&event.frequency!==null){const f=Number(event.frequency);if(!Number.isFinite(f)||f<0)throw Error('Annual event frequency must be finite and non-negative.');return f;}if(event.annualProbability!==undefined&&event.annualProbability!==null){const p=Number(event.annualProbability);if(!Number.isFinite(p)||p<0||p>=1)throw Error('Annual probability must be finite and in [0,1).');return -Math.log1p(-p);}throw Error('Scenario requires annual frequency or annualProbability.');}
+function eventRate(event){const hasF=present(event.frequency),hasP=present(event.annualProbability);if(hasF&&hasP)throw Error('Specify annual frequency OR annualProbability, not both; do not mix rate and probability fields.');if(hasF){const f=Number(event.frequency);if(!Number.isFinite(f)||f<0)throw Error('Annual event frequency must be finite and non-negative.');return f;}if(hasP){const p=Number(event.annualProbability);if(!Number.isFinite(p)||p<0||p>=1)throw Error('Annual probability must be finite and in [0,1).');return -Math.log1p(-p);}throw Error('Scenario requires annual frequency or annualProbability.');}
 function damageRatio(curve,intensity){
  if(!Array.isArray(curve)||curve.length<2)throw Error('Each vulnerability curve needs at least two [intensity, damage ratio] points.');
- const pts=curve.map(p=>[Number(p[0]),Number(p[1])]).sort((a,b)=>a[0]-b[0]);
+ const pts=curve.map(p=>{if(!Array.isArray(p)||p.length<2||!present(p[0])||!present(p[1]))throw Error('Vulnerability curve points must contain two non-empty numeric values.');return [Number(p[0]),Number(p[1])];}).sort((a,b)=>a[0]-b[0]);
  if(pts.some(p=>!p.every(Number.isFinite)||p[1]<0||p[1]>1)||new Set(pts.map(p=>p[0])).size!==pts.length)throw Error('Invalid vulnerability curve points.');
  if(intensity<=pts[0][0])return pts[0][1];if(intensity>=pts.at(-1)[0])return pts.at(-1)[1];
  for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];if(intensity>=x0&&intensity<=x1)return y0+(y1-y0)*(intensity-x0)/(x1-x0);}
  return 0;
 }
 function validateModel(m){
+ if(!m||typeof m!=='object')throw Error('Project model must be a JSON object.');
  if(!Array.isArray(m.assets)||!m.assets.length)throw Error('Add at least one element at risk.');
  if(!Array.isArray(m.hazards)||!m.hazards.length)throw Error('Add at least one hazard event scenario.');
- for(const a of m.assets){if(!a.id||!a.name||a.value===null||a.value===undefined||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||!/^[A-Z]{3}$/.test(String(a.currency||'').toUpperCase())||!Number.isInteger(+a.priceYear)||a.priceYear<1900||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value, exposure 0–1, ISO currency and integer priceYear.');}
+ if(m.jointEvents!==undefined&&!Array.isArray(m.jointEvents))throw Error('Joint events must be an array.');
+ for(const a of m.assets){
+  if(!a||!present(a.id)||!present(a.name)||!present(a.value)||!present(a.exposure)||!present(a.priceYear)||
+   !Number.isFinite(Number(a.value))||Number(a.value)<0||!Number.isFinite(Number(a.exposure))||Number(a.exposure)<0||Number(a.exposure)>1||
+   !/^[A-Z]{3}$/.test(String(a.currency||'').toUpperCase())||!Number.isInteger(Number(a.priceYear))||Number(a.priceYear)<1900||
+   (a.population!==undefined&&(!present(a.population)||!Number.isFinite(Number(a.population))||Number(a.population)<0))||
+   (a.quantity!==undefined&&(!present(a.quantity)||!Number.isFinite(Number(a.quantity))||Number(a.quantity)<0)))
+   throw Error('Asset requires ID, name, explicit non-negative value, explicit exposure 0–1, ISO currency and integer priceYear; optional population/quantity must be non-negative numbers.');
+ }
  if(new Set(m.assets.map(a=>String(a.id))).size!==m.assets.length)throw Error('Element-at-risk IDs must be unique.');
- const currencies=new Set(m.assets.map(a=>String(a.currency).toUpperCase())),years=new Set(m.assets.map(a=>Number(a.priceYear)));if(currencies.size!==1||years.size!==1)throw Error('All asset monetary values must use one currency and one price year.');
- for(const h of m.hazards){if(!h.id||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID and non-negative finite intensity.');eventRate(h);damageRatio(h.curve,h.intensity);}
- for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||new Set(j.hazardIds).size!==j.hazardIds.length||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs and interaction 0–1.');eventRate(j);}
+ const currencies=new Set(m.assets.map(a=>String(a.currency).toUpperCase())),years=new Set(m.assets.map(a=>Number(a.priceYear)));
+ if(currencies.size!==1||years.size!==1)throw Error('All asset monetary values must use one currency and one price year.');
+ const hazardIds=m.hazards.map(h=>String(h&&h.id||''));
+ if(hazardIds.some(id=>!id)||new Set(hazardIds).size!==hazardIds.length)throw Error('Hazard scenario IDs must be present and unique.');
+ for(const h of m.hazards){if(!present(h.name)||!present(h.intensity)||!Number.isFinite(Number(h.intensity))||Number(h.intensity)<0)throw Error('Hazard event requires a name and explicit non-negative finite intensity.');eventRate(h);damageRatio(h.curve,Number(h.intensity));}
+ const joint=m.jointEvents||[],jointIds=joint.map(j=>String(j&&j.id||''));
+ if(jointIds.some(id=>!id)||new Set(jointIds).size!==jointIds.length||jointIds.some(id=>hazardIds.includes(id)))throw Error('Joint scenario IDs must be present, unique and distinct from hazard scenario IDs.');
+ for(const j of joint){if(!present(j.name)||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||new Set(j.hazardIds).size!==j.hazardIds.length||j.hazardIds.some(id=>!hazardIds.includes(String(id)))||!present(j.interaction)||!Number.isFinite(Number(j.interaction))||Number(j.interaction)<0||Number(j.interaction)>1)throw Error('Joint event needs a name, at least two known unique hazard IDs and an explicit interaction value from 0 to 1.');eventRate(j);}
 }
 function calculate(m){
  validateModel(m);
@@ -137,17 +152,19 @@ function resilience(capacity,impact,recovery,horizon){
  const keys=['anticipation','absorption','adaptation','response','recovery'];let wsum=0,score=0;
  for(const k of keys){const v=Number(capacity[k].value),w=Number(capacity[k].weight);if(!Number.isFinite(v)||v<0||v>1||!Number.isFinite(w)||w<0)throw Error('Capacity values must be 0–1 and weights non-negative.');score+=v*w;wsum+=w;}
  if(wsum<=0)throw Error('Capacity weights must sum to a positive value.');
- if(!(impact>=0&&impact<=1&&recovery>=0&&horizon>0))throw Error('Service impact must be 0–1; recovery non-negative and horizon positive.');
+ if(!Number.isFinite(Number(impact))||Number(impact)<0||Number(impact)>1||!Number.isFinite(Number(recovery))||Number(recovery)<0||!Number.isFinite(Number(horizon))||Number(horizon)<=0)throw Error('Service impact must be finite and 0–1; recovery must be finite and non-negative; horizon must be finite and positive.');
+ impact=Number(impact);recovery=Number(recovery);horizon=Number(horizon);
  const recoveryRatio=clamp(recovery/horizon,0,1),serviceResilience=clamp(1-impact*recoveryRatio/2,0,1);
  return {capacityIndex:score/wsum,serviceResilienceIndex:serviceResilience,capacityComponents:keys.map(k=>({name:k,value:capacity[k].value,weight:capacity[k].weight,weighted:capacity[k].value*capacity[k].weight/wsum})),impactFraction:impact,recoveryTime:recovery,analysisHorizon:horizon,method:'Linear recovery trajectory; resilience = 1 − (impact × recovery duration)/(2 × analysis horizon).'};
 }
 function seeded(seed){let x=(Number(seed)||123456789)>>>0;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};}
 function monteCarlo(m,uncertainty,n=10000,seed=12345){
  if(!Number.isInteger(n)||n<100||n>200000)throw Error('Monte Carlo trials must be an integer from 100 to 200,000.');
- validateModel(m);const rng=seeded(seed),values=[];
+ if(!Number.isInteger(Number(seed))||Number(seed)<1||Number(seed)>4294967295)throw Error('Monte Carlo seed must be an integer from 1 to 4,294,967,295.');
+ validateDistribution(uncertainty);validateModel(m);const rng=seeded(seed),values=[];
  for(let i=0;i<n;i++){
   const factor=sample(uncertainty,rng);
-  if(factor<0)throw Error('Uncertainty multiplier distribution produced a negative value.');
+  if(!Number.isFinite(factor)||factor<0)throw Error('Uncertainty multiplier distribution must produce finite, non-negative values.');
   const trial={...m,assets:m.assets.map(a=>({...a,value:a.value*factor}))};
   values.push(calculate(trial).annualAverageLoss);
  }
