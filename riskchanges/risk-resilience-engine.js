@@ -67,6 +67,20 @@ function betaCdf(x,a,b){
  if(x<(a+1)/(a+b+2))return clamp(bt*cf(a,b,x)/a,0,1);
  return clamp(1-bt*cf(b,a,1-x)/b,0,1);
 }
+function distributionQuantile(d,q){
+ if(!Number.isFinite(q)||q<0||q>1)throw Error('Quantile probability must be in [0,1].');
+ const t=validateDistribution(d),p=d.params;let lo,hi;
+ if(t==='normal'){lo=p.mean-12*p.sd;hi=p.mean+12*p.sd;}
+ else if(t==='lognormal'){lo=0;hi=Math.exp(Math.min(700,p.mu+12*p.sigma));}
+ else if(t==='uniform'){lo=p.min;hi=p.max;}
+ else if(t==='triangular'){lo=p.min;hi=p.max;}
+ else if(t==='weibull'){lo=0;hi=p.scale*Math.pow(28,p.shape>0?1/p.shape:1);}
+ else if(t==='exponential'){lo=0;hi=p.scale*40;}
+ else {lo=0;hi=1;}
+ if(q===0)return lo;if(q===1)return hi;
+ for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(cdf(d,mid)<q)lo=mid;else hi=mid;}
+ return (lo+hi)/2;
+}
 function sample(d,rng){
  const t=validateDistribution(d),p=d.params,u=()=>rng();
  if(t==='normal'){const a=Math.max(EPS,u()),b=u();return p.mean+p.sd*Math.sqrt(-2*Math.log(a))*Math.cos(2*Math.PI*b);}
@@ -140,7 +154,7 @@ function monteCarlo(m,uncertainty,n=10000,seed=12345){
  const skew=sd?sum(values.map(x=>Math.pow((x-mean)/sd,3)))/n:0;
  return {trials:n,seed,mean,sd,coefficientOfVariation:mean?sd/mean:0,skewness:skew,excessKurtosis:sd?sum(values.map(x=>Math.pow((x-mean)/sd,4)))/n-3:0,quantiles:{p05:quantile(values,.05),p50:quantile(values,.5),p75:quantile(values,.75),p90:quantile(values,.9),p95:quantile(values,.95),p99:quantile(values,.99)},min:values[0],max:values.at(-1),samples:values};
 }
-return {gamma,normalCdf,pdf,cdf,distributionStats,sample,damageRatio,eventRate,calculate,resilience,monteCarlo,validateModel};
+return {gamma,normalCdf,pdf,cdf,distributionStats,distributionQuantile,sample,damageRatio,eventRate,calculate,resilience,monteCarlo,validateModel};
 })(typeof globalThis!=='undefined'?globalThis:this);
 if(typeof module!=='undefined'&&module.exports)module.exports=MASARiskEngine;
 if(typeof globalThis!=='undefined')globalThis.MASARiskEngine=MASARiskEngine;
