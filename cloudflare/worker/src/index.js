@@ -47,7 +47,9 @@ const RESOURCE_CONFIG = {
   "model-runs": { table: "model_runs", id: "model_run_id", fields: ["engine","engine_version","model_name","input_dataset_ids_json","parameters_json","random_seed","output_manifest_json","status"], json: ["input_dataset_ids_json","parameters_json","output_manifest_json"], required: ["engine","model_name"] },
   "risk-results": { table: "risk_results", id: "risk_result_id", fields: ["scenario_id","asset_id","model_run_id","metric","value","units","uncertainty_json","attributes_json"], json: ["uncertainty_json","attributes_json"], required: ["metric","value","units"] },
   "work-packages": { table: "work_packages", id: "work_package_id", fields: ["intervention_id","wbs_code","name","duration_days","predecessors_json","owner","budget","planned_start","planned_finish","acceptance_criteria_json","status"], json: ["predecessors_json","acceptance_criteria_json"], required: ["wbs_code","name","duration_days"] },
-  "kpis": { table: "kpi_observations", id: "observation_id", fields: ["kpi_code","observed_at","value","units","baseline","target","source","notes"], json: [], required: ["kpi_code","observed_at","value","units"] }
+  "kpis": { table: "kpi_observations", id: "observation_id", fields: ["kpi_code","observed_at","value","units","baseline","target","source","notes"], json: [], required: ["kpi_code","observed_at","value","units"] },
+  "domain-indicators": { table: "domain_indicators", id: "indicator_id", fields: ["domain","indicator_code","indicator_name","value","units","scale_min","scale_max","direction","geometry_geojson","source_dataset_id","uncertainty_json","attributes_json"], json: ["geometry_geojson","uncertainty_json","attributes_json"], required: ["domain","indicator_code","indicator_name","value","units"] },
+  "exposure-summaries": { table: "exposure_summaries", id: "exposure_summary_id", fields: ["asset_class","count_value","value_amount","value_units","population_value","area_value","area_units","source_dataset_id","geometry_geojson","attributes_json"], json: ["geometry_geojson","attributes_json"], required: ["asset_class"] }
 };
 
 function toDbValue(field, value) {
