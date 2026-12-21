@@ -1,0 +1,13 @@
+name = "masa-api"
+main = "src/index.js"
+compatibility_date = "2026-12-21"
+
+# Provisioned Cloudflare D1 database: masa-db.
+[[d1_databases]]
+binding = "DB"
+database_name = "masa-db"
+database_id = "9a2c8cce-51c0-4ddd-8f8e-8417b032c2ce"
+
+[vars]
+APP_ENV = "production"
+ALLOWED_ORIGINS = "https://masa-engineering-intelligence.pages.dev,https://m-amin-saleh-ahmadi.github.io"
