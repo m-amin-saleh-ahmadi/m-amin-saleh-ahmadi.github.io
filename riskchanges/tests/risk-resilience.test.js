@@ -30,6 +30,8 @@ const mc=E.monteCarlo(model,{type:'uniform',params:{min:1,max:1}},1000,42);
 close(mc.mean,29);close(mc.sd,0);close(mc.quantiles.p95,29);
 assert.throws(()=>E.monteCarlo(model,{type:'normal',params:{mean:0,sd:1}},1000,42),/negative/);
 assert.throws(()=>E.calculate({...model,assets:[]}),/at least one/);
+assert.throws(()=>E.eventRate({frequency:-.1}),/non-negative/);
+assert.throws(()=>E.eventRate({annualProbability:1}),/\[0,1\)/);
 const probabilityModel={assets:[{id:'P',name:'Population asset',value:100,exposure:.5,population:200}],hazards:[{id:'P1',name:'AEP event',annualProbability:.01,intensity:1,curve:[[0,0],[2,1]]}]};
 const pr=E.calculate(probabilityModel);close(pr.exposedPopulation,100);close(pr.annualAverageLoss,-Math.log(.99)*25);
 console.log('Risk & resilience engine regression tests: PASS');
