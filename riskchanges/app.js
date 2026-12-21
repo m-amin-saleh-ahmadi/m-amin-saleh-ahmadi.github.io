@@ -65,9 +65,13 @@ function drawCapacity(id,s){
  ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(s.drift),p.t);ctx.lineTo(X(s.drift),p.t+ph);ctx.strokeStyle="#e6bc75";ctx.stroke();ctx.setLineDash([]);
  ctx.fillStyle="#e6bc75";ctx.beginPath();ctx.arc(X(s.drift),Y(s.vy),4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#dce8ee";ctx.fillText("Drift demand (%) →",w/2,h-8);ctx.fillText("V/W",p.l+5,p.t+10);
 }
-\nfunction run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100,site=siteAssessment();
+
+function run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100,site=siteAssessment();
 $("#sysRisk").textContent=fmt(base.systemic*100,1);$("#propRisk").textContent=fmt((base.systemic-base.rawIndex)*100,1);$("#resilience").textContent=fmt(base.resilience,1);$("#yearsLabel").textContent=num("horizon")+" years";
-canvasBar("subChart",subs.map((s,i)=>({label:s.name,value:base.propagated[i]*100})),100);\ndrawSpectrum("spectrumChart",site);drawCapacity("capacityChart",site);\n$("#siteSummary").textContent="Vs30 "+fmt(site.vs,0)+" m/s · "+site.className+" · PGA "+fmt(site.pga,2)+" g · PGV "+fmt(site.pgv,0)+" cm/s · design-period proxy "+fmt(site.T,2)+" s · Sa(T) "+fmt(site.spectrum,3)+" g · spectral displacement "+fmt(site.sd*100,1)+" cm. "+(site.siteFlags.length?"Investigate: "+site.siteFlags.join("; "):"No threshold flags from entered screening values.");\n$("#structSummary").textContent=site.status+" · estimated global drift proxy "+fmt(site.drift,3)+"% · yield "+fmt(site.dy,2)+"% · ultimate "+fmt(site.du,2)+"% · demand/ultimate "+fmt(site.demandRatio,2)+" · structural system "+$("#structType").selectedOptions[0].textContent+".";
+canvasBar("subChart",subs.map((s,i)=>({label:s.name,value:base.propagated[i]*100})),100);
+drawSpectrum("spectrumChart",site);drawCapacity("capacityChart",site);
+$("#siteSummary").textContent="Vs30 "+fmt(site.vs,0)+" m/s · "+site.className+" · PGA "+fmt(site.pga,2)+" g · PGV "+fmt(site.pgv,0)+" cm/s · design-period proxy "+fmt(site.T,2)+" s · Sa(T) "+fmt(site.spectrum,3)+" g · spectral displacement "+fmt(site.sd*100,1)+" cm. "+(site.siteFlags.length?"Investigate: "+site.siteFlags.join("; "):"No threshold flags from entered screening values.");
+$("#structSummary").textContent=site.status+" · estimated global drift proxy "+fmt(site.drift,3)+"% · yield "+fmt(site.dy,2)+"% · ultimate "+fmt(site.du,2)+"% · demand/ultimate "+fmt(site.demandRatio,2)+" · structural system "+$("#structType").selectedOptions[0].textContent+".";
 canvasLine("timeChart",base.trajectory);
 let sorted=subs.map((s,i)=>({name:s.name,score:base.propagated[i]*s.criticality*(.5+base.d.dep[i].reduce((a,b)=>a+Math.max(0,b),0))})).sort((a,b)=>b.score-a.score);
 $("#leverageList").innerHTML=sorted.map((x,i)=>'<div class="rankrow"><span>'+x.name+'</span><span class="rankbar"><i style="width:'+Math.min(100,x.score/Math.max(.001,sorted[0].score)*100)+'%"></i></span><b>'+fmt(x.score*100,1)+'</b></div>').join("");
