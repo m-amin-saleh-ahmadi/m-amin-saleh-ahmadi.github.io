@@ -36,13 +36,16 @@ jobs:
           npx --yes wrangler@4 d1 execute masa-db --remote --file=cloudflare/worker/schema.sql --config=cloudflare/worker/wrangler.toml
 
       - name: Set API token secret
-        if: ${{ secrets.MASA_API_TOKEN != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
           MASA_API_TOKEN: ${{ secrets.MASA_API_TOKEN }}
         run: |
-          printf '%s' "$MASA_API_TOKEN" | npx --yes wrangler@4 secret put API_TOKEN --config=cloudflare/worker/wrangler.toml
+          if [ -n "$MASA_API_TOKEN" ]; then
+            printf '%s' "$MASA_API_TOKEN" | npx --yes wrangler@4 secret put API_TOKEN --config=cloudflare/worker/wrangler.toml
+          else
+            echo "MASA_API_TOKEN is not configured; protected API routes will remain unavailable."
+          fi
 
       - name: Deploy Worker
         env:
