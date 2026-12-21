@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const E=require('../risk-resilience-engine.js');
 const close=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 const model={
- assets:[{id:'A',name:'Test asset',value:1000,exposure:.5}],
+ assets:[{id:'A',name:'Test asset',value:1000,currency:'USD',priceYear:2026,exposure:.5}],
  hazards:[
   {id:'H1',name:'Hazard one',frequency:.1,intensity:1,curve:[[0,0],[2,1]]},
   {id:'H2',name:'Hazard two',frequency:.2,intensity:1,curve:[[0,0],[2,1]]}
@@ -13,7 +13,7 @@ const r=E.calculate(model);
 close(r.totalAssetValue,1000);close(r.exposedAssetValue,500);close(r.exposureFraction,.5);
 close(r.scenarioDetails[0].eventLoss,250);close(r.scenarioDetails[0].annualizedContribution,25);
 close(r.scenarioDetails[2].eventLoss,400);close(r.scenarioDetails[2].annualizedContribution,4);
-close(r.annualAverageLoss,79);
+close(r.annualAverageLoss,79);assert.equal(r.currency,'USD');assert.equal(r.priceYear,2026);close(r.lossExceedance[0].annualExceedanceRate,.2);close(r.probableMaximumScenarioLoss,400);
 close(E.damageRatio([[0,0],[2,1]],1),.5);
 const normal=E.distributionStats({type:'normal',params:{mean:4,sd:2}});
 close(normal.mean,4);close(normal.sd,2);close(normal.skewness,0);
@@ -32,6 +32,6 @@ assert.throws(()=>E.monteCarlo(model,{type:'normal',params:{mean:0,sd:1}},1000,4
 assert.throws(()=>E.calculate({...model,assets:[]}),/at least one/);
 assert.throws(()=>E.eventRate({frequency:-.1}),/non-negative/);
 assert.throws(()=>E.eventRate({annualProbability:1}),/\[0,1\)/);
-const probabilityModel={assets:[{id:'P',name:'Population asset',value:100,exposure:.5,population:200}],hazards:[{id:'P1',name:'AEP event',annualProbability:.01,intensity:1,curve:[[0,0],[2,1]]}]};
+const probabilityModel={assets:[{id:'P',name:'Population asset',value:100,currency:'USD',priceYear:2026,exposure:.5,population:200}],hazards:[{id:'P1',name:'AEP event',annualProbability:.01,intensity:1,curve:[[0,0],[2,1]]}]};
 const pr=E.calculate(probabilityModel);close(pr.exposedPopulation,100);close(pr.annualAverageLoss,-Math.log(.99)*25);
 console.log('Risk & resilience engine regression tests: PASS');
