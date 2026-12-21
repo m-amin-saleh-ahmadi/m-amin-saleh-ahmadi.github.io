@@ -39,6 +39,25 @@ async function bodyJson(request) {
   return body;
 }
 
+const RESOURCE_CONFIG = {
+  "hazard-scenarios": { table: "hazard_scenarios", id: "scenario_id", fields: ["name","hazard_type","intensity_measure","probability_basis","annual_probability","annual_frequency","duration_hours","pathway","parameters_json","footprint_geojson"], json: ["parameters_json","footprint_geojson"], required: ["name","hazard_type","intensity_measure","probability_basis"] },
+  "assets": { table: "elements_at_risk", id: "asset_id", fields: ["asset_type","name","geometry_geojson","occupancy","asset_value","currency","service_type","owner","attributes_json"], json: ["geometry_geojson","attributes_json"], required: ["asset_type","geometry_geojson"] },
+  "interventions": { table: "interventions", id: "intervention_id", fields: ["name","measure_type","description","geometry_geojson","capex","annual_opex","design_life_years","expected_annual_benefit","owner","dependencies_json","status","attributes_json"], json: ["geometry_geojson","dependencies_json","attributes_json"], required: ["name","measure_type","capex"] },
+  "decisions": { table: "decisions", id: "decision_id", fields: ["decision_gate","question","alternatives_json","criteria_json","weights_json","scenario_set_json","outcome","rationale","residual_risk","approver","approval_status","review_date"], json: ["alternatives_json","criteria_json","weights_json","scenario_set_json"], required: ["decision_gate","question"] },
+  "model-runs": { table: "model_runs", id: "model_run_id", fields: ["engine","engine_version","model_name","input_dataset_ids_json","parameters_json","random_seed","output_manifest_json","status"], json: ["input_dataset_ids_json","parameters_json","output_manifest_json"], required: ["engine","model_name"] },
+  "risk-results": { table: "risk_results", id: "risk_result_id", fields: ["scenario_id","asset_id","model_run_id","metric","value","units","uncertainty_json","attributes_json"], json: ["uncertainty_json","attributes_json"], required: ["metric","value","units"] },
+  "work-packages": { table: "work_packages", id: "work_package_id", fields: ["intervention_id","wbs_code","name","duration_days","predecessors_json","owner","budget","planned_start","planned_finish","acceptance_criteria_json","status"], json: ["predecessors_json","acceptance_criteria_json"], required: ["wbs_code","name","duration_days"] },
+  "kpis": { table: "kpi_observations", id: "observation_id", fields: ["kpi_code","observed_at","value","units","baseline","target","source","notes"], json: [], required: ["kpi_code","observed_at","value","units"] }
+};
+
+function toDbValue(field, value) {
+  if (field.endsWith("_json") || field.endsWith("_geojson")) {
+    if (typeof value === "string") return value;
+    return JSON.stringify(value);
+  }
+  return value;
+}
+
 function parseJsonColumns(row, fields) {
   if (!row) return row;
   const out = { ...row };
@@ -127,6 +146,40 @@ export default {
           "INSERT INTO datasets (dataset_id,study_id,title,publisher,source_uri,licence,acquired_at,valid_time_start,valid_time_end,crs,units,resolution,checksum,version,uncertainty_json,metadata_json,coverage_geojson) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
         ).bind(id, datasetMatch[1], title, body.publisher || null, body.source_uri || null, body.licence || null, body.acquired_at || null, body.valid_time_start || null, body.valid_time_end || null, body.crs || "EPSG:4326", body.units || null, body.resolution || null, body.checksum || null, body.version || "1", uncertainty, metadata, coverage).run();
         return json({ dataset_id: id, study_id: datasetMatch[1], title, version: body.version || "1", created: true }, 201, cors);
+      }
+
+      const resourceMatch = url.pathname.match(/^\\/api\\/studies\\/([0-9a-f-]{36})\\/([a-z-]+)$/i);
+      if (resourceMatch && RESOURCE_CONFIG[resourceMatch[2]]) {
+        const studyId = resourceMatch[1];
+        const resource = resourceMatch[2];
+        const config = RESOURCE_CONFIG[resource];
+        const parent = await env.DB.prepare("SELECT study_id FROM studies WHERE study_id=?").bind(studyId).first();
+        if (!parent) return json({ error: "Study not found." }, 404, cors);
+
+        if (request.method === "GET") {
+          const limit = Math.max(1, Math.min(Number(url.searchParams.get("limit") || 100), 200));
+          const result = await env.DB.prepare("SELECT * FROM " + config.table + " WHERE study_id=? ORDER BY created_at DESC LIMIT ?").bind(studyId, limit).all();
+          const jsonFields = config.fields.filter(field => field.endsWith("_json") || field.endsWith("_geojson"));
+          return json({ items: (result.results || []).map(row => parseJsonColumns(row, jsonFields)) }, 200, cors);
+        }
+
+        if (request.method === "POST") {
+          const body = await bodyJson(request);
+          const missing = config.required.filter(field => body[field] === undefined || body[field] === null || body[field] === "");
+          if (missing.length) return json({ error: "Missing required fields.", fields: missing }, 422, cors);
+          const id = crypto.randomUUID();
+          const columns = [config.id, "study_id"];
+          const values = [id, studyId];
+          for (const field of config.fields) {
+            if (body[field] !== undefined) {
+              columns.push(field);
+              values.push(toDbValue(field, body[field]));
+            }
+          }
+          const placeholders = columns.map(() => "?").join(",");
+          await env.DB.prepare("INSERT INTO " + config.table + " (" + columns.join(",") + ") VALUES (" + placeholders + ")").bind(...values).run();
+          return json({ [config.id]: id, study_id: studyId, resource, created: true }, 201, cors);
+        }
       }
 
       return json({ error: "Route not found." }, 404, cors);
