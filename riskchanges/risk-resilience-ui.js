@@ -58,7 +58,7 @@ function runMC(){
  setStatus('Monte Carlo completed with seeded random generator. Distribution applies a common multiplier to asset values.',true);
 }
 function drawPdf(){
- const d=readJSON('distribution'),stats=E.distributionStats(d),canvas=$('pdfChart'),ctx=canvas.getContext('2d');
+ const d=readJSON('distribution'),stats=E.distributionStats(d),qs={p05:E.distributionQuantile(d,.05),p50:E.distributionQuantile(d,.5),p95:E.distributionQuantile(d,.95)},canvas=$('pdfChart'),ctx=canvas.getContext('2d');
  const w=canvas.width=canvas.clientWidth*devicePixelRatio,h=260*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);const W=canvas.clientWidth,H=260,p=36;
  let lo,hi;const t=d.type,q=d.params;
  if(t==='normal'){lo=q.mean-4*q.sd;hi=q.mean+4*q.sd;}else if(t==='lognormal'){lo=0;hi=Math.exp(q.mu+4*q.sigma);}else if(t==='uniform'||t==='triangular'){lo=q.min;hi=q.max;}else if(t==='weibull'){lo=0;hi=q.scale*Math.pow(5,1/q.shape);}else if(t==='exponential'){lo=0;hi=q.scale*6;}else{lo=0;hi=1;}
@@ -66,7 +66,8 @@ function drawPdf(){
  ctx.clearRect(0,0,W,H);ctx.strokeStyle='#35506a';ctx.fillStyle='#a9bfd0';ctx.font='11px system-ui';
  for(let i=0;i<=4;i++){const y=p+(H-2*p)*i/4;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-12,y);ctx.stroke();}
  ctx.strokeStyle='#64c8d8';ctx.lineWidth=2;ctx.beginPath();pts.forEach((v,i)=>{const x=p+i*(W-2*p)/100,y=H-p-v[1]/max*(H-2*p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
- $('distStats').innerHTML=[['Mean',fmt(stats.mean,5)],['SD',fmt(stats.sd,5)],['Variance',fmt(stats.variance,5)],['Skewness',fmt(stats.skewness,5)],['Excess kurtosis',fmt(stats.excess_kurtosis,5)]].map(x=>'<div class="metriccard"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+ $('distStats').innerHTML=[['Mean',fmt(stats.mean,5)],['SD',fmt(stats.sd,5)],['Variance',fmt(stats.variance,5)],['Skewness',fmt(stats.skewness,5)],['Excess kurtosis',fmt(stats.excess_kurtosis,5)],['P05',fmt(qs.p05,5)],['Median / P50',fmt(qs.p50,5)],['P95',fmt(qs.p95,5)]].map(x=>'<div class="metriccard"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+ const cc=$('cdfChart'),cx=cc.getContext('2d');cc.width=cc.clientWidth*devicePixelRatio;cc.height=260*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);const CW=cc.clientWidth,CH=260,pad=36;cx.clearRect(0,0,CW,CH);cx.strokeStyle='#35506a';cx.fillStyle='#a9bfd0';cx.font='11px system-ui';for(let i=0;i<=4;i++){const y=pad+(CH-2*pad)*i/4;cx.beginPath();cx.moveTo(pad,y);cx.lineTo(CW-12,y);cx.stroke();}cx.strokeStyle='#73d5a5';cx.lineWidth=2;cx.beginPath();pts.forEach((v,i)=>{const x=pad+i*(CW-2*pad)/100,y=CH-pad-E.cdf(d,v[0])*(CH-2*pad);if(i)cx.lineTo(x,y);else cx.moveTo(x,y);});cx.stroke();
  setStatus('Distribution density evaluated. PDF values are not probabilities; integrate over an interval to obtain probability.',true);
 }
 function exportJSON(){
