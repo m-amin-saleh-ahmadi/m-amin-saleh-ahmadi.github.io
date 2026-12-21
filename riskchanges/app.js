@@ -452,7 +452,8 @@ function stageLabel(el){
 function stageIssues(key){
  const pane=$("#pane-"+key),issues=[];
  if(!pane)return ["Stage panel is missing."];
- const controls=[...pane.querySelectorAll("input,select,textarea")].filter(el=>!["button","submit","reset","hidden"].includes(el.type)&&!el.disabled);
+ if(!pane.querySelector(".stage-review-confirm")?.checked)issues.push("Confirm that you reviewed this stage and replaced or explicitly accepted its illustrative values.");
+ const controls=[...pane.querySelectorAll("input,select,textarea")].filter(el=>!["button","submit","reset","hidden"].includes(el.type)&&!el.disabled&&!el.classList.contains("stage-review-confirm"));
  controls.forEach(el=>{
   const name=stageLabel(el);
   if(el.value===null||String(el.value).trim()==="")issues.push(name+" is missing.");
@@ -511,8 +512,9 @@ function validateAndAdvance(key){
 }
 function invalidateStageProgress(event){
  const pane=event.target.closest(".pane");if(!pane)return;
+ if(event.target.classList.contains("stage-review-confirm")){syncStageProgress();return;}
  const key=pane.id.replace("pane-",""),idx=stageOrder.indexOf(key);if(idx<0)return;
- stageOrder.slice(idx).forEach(k=>{completedStages.delete(k);const box=$("#pane-"+k+" .stage-input-check");if(box)box.remove();});
+ stageOrder.slice(idx).forEach(k=>{completedStages.delete(k);const box=$("#pane-"+k+" .stage-input-check");if(box)box.remove();const review=$("#pane-"+k+" .stage-review-confirm");if(review)review.checked=false;});
  $("#inputReviewStatus").textContent="INPUT CHANGED · REVALIDATE THIS STAGE AND ALL FOLLOWING STAGES";
  syncStageProgress();
 }
@@ -522,7 +524,7 @@ $("#inputs .heading").after(progress);
 stageOrder.forEach((key,i)=>{
  const pane=$("#pane-"+key);if(!pane)return;
  const actions=document.createElement("div");actions.className="stage-step-actions";actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin:22px 0;padding-top:14px;border-top:1px solid #294354";
- const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent=i===8?"VALIDATE FINAL STAGE ↗":"CHECK INPUTS & CONTINUE →";btn.addEventListener("click",()=>validateAndAdvance(key));actions.appendChild(btn);pane.appendChild(actions);
+ const review=document.createElement("label");review.style.cssText="display:flex;align-items:center;gap:8px;margin-right:auto;color:#b8cad6;font-size:13px";const reviewBox=document.createElement("input");reviewBox.type="checkbox";reviewBox.className="stage-review-confirm";reviewBox.style.cssText="width:16px;height:16px";review.appendChild(reviewBox);review.appendChild(document.createTextNode("I reviewed this stage and replaced or accepted its illustrative values."));actions.appendChild(review);const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent=i===8?"VALIDATE FINAL STAGE ↗":"CHECK INPUTS & CONTINUE →";btn.addEventListener("click",()=>validateAndAdvance(key));actions.appendChild(btn);pane.appendChild(actions);
 });
 $(".tab").forEach(b=>b.addEventListener("click",()=>{
  const target=stageOrder.indexOf(b.dataset.pane),firstIncomplete=stageOrder.findIndex(k=>!completedStages.has(k));
