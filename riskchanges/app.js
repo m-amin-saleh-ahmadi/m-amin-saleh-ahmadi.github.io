@@ -500,7 +500,7 @@ function syncStageProgress(){
  $("#stageProgressFill").style.width=(done/9*100)+"%";
  $("#runSystem").disabled=done!==9||!$("#confirmInputs").checked;
  $("#runSystem").title=done!==9?"Validate all nine input stages first.":!$("#confirmInputs").checked?"Confirm the final project-wide input review.":"All inputs are ready to run.";
- stageOrder.forEach((k,i)=>{const tab=$('.tab[data-pane="'+k+'"]');if(tab){tab.dataset.validated=completedStages.has(k)?"true":"false";tab.classList.toggle("stage-done",completedStages.has(k));}});
+ stageOrder.forEach((k,i)=>{const tab=$('.tab[data-pane="'+k+'"]');if(tab){tab.dataset.validated=completedStages.has(k)?"true":"false";tab.classList.toggle("stage-done",completedStages.has(k));}const next=$("#pane-"+k+" .stage-next");if(next)next.disabled=!completedStages.has(k)||i===8;});
 }
 function validateAndAdvance(key){
  const issues=stageIssues(key);
