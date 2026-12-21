@@ -81,7 +81,44 @@ function exportJSON(){
 function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 function exportCSV(){if(!lastRisk)runRisk();const rows=[['scenario','annual_frequency','event_loss_'+lastRisk.currency,'annualized_contribution_'+lastRisk.currency],...lastRisk.scenarioDetails.map(x=>[x.id,x.annualFrequency,x.eventLoss,x.annualizedContribution])];download('masa-risk-scenarios.csv',rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');}
 function loadExample(){ $('assets').value=JSON.stringify(example.assets,null,2);$('hazards').value=JSON.stringify(example.hazards,null,2);$('joint').value=JSON.stringify(example.jointEvents,null,2);$('distribution').value=JSON.stringify(defaultUncertainty,null,2);setStatus('Illustrative dataset loaded. Replace it with verified project inputs before using results.');}
-function bind(){ $('runRisk').onclick=()=>{try{runRisk();}catch(e){setStatus(e.message);}};$('runResilience').onclick=()=>{try{runResilience();}catch(e){setStatus(e.message);}};$('runMC').onclick=()=>{try{runMC();}catch(e){setStatus(e.message);}};$('runPdf').onclick=()=>{try{drawPdf();}catch(e){setStatus(e.message);}};$('exportJson').onclick=()=>{try{exportJSON();}catch(e){setStatus(e.message);}};$('exportCsv').onclick=()=>{try{exportCSV();}catch(e){setStatus(e.message);}};$('loadExample').onclick=loadExample;
+async function readGeoFeatures(id){
+ const file=$(id).files&&$(id).files[0];if(!file)throw Error('Select the '+id+' GeoJSON file.');
+ const obj=JSON.parse(await file.text());const features=obj.type==='FeatureCollection'?obj.features:obj.type==='Feature'?[obj]:[];
+ if(!Array.isArray(features)||!features.length)throw Error('GeoJSON must be a Feature or non-empty FeatureCollection.');
+ return features.filter(f=>f&&f.type==='Feature'&&f.geometry);
+}
+function lineExposure(line,hazard){
+ const total=window.turf.length(line,{units:'kilometers'});if(total<=0)return 0;
+ const blade=window.turf.polygonToLine(hazard),split=window.turf.lineSplit(line,blade);let inside=0;
+ for(const seg of split.features){const len=window.turf.length(seg,{units:'kilometers'});if(len<=0)continue;const mid=window.turf.along(seg,len/2,{units:'kilometers'});if(window.turf.booleanPointInPolygon(mid,hazard))inside+=len;}
+ return Math.max(0,Math.min(1,inside/total));
+}
+function spatialExposure(feature,hazard){
+ const t=window.turf,g=feature.geometry.type;
+ if(g==='Point')return t.booleanPointInPolygon(feature,hazard)?1:0;
+ if(g==='MultiPoint')return feature.geometry.coordinates.reduce((n,c)=>n+(t.booleanPointInPolygon(t.point(c),hazard)?1:0),0)/feature.geometry.coordinates.length;
+ if(g==='Polygon'||g==='MultiPolygon'){const a=t.area(feature);if(a<=0)return 0;const x=t.intersect(t.featureCollection([feature,hazard]));return x?Math.max(0,Math.min(1,t.area(x)/a)):0;}
+ if(g==='LineString')return lineExposure(feature,hazard);
+ if(g==='MultiLineString'){const lengths=feature.geometry.coordinates.map(c=>t.length(t.lineString(c),{units:'kilometers'}));const total=lengths.reduce((a,b)=>a+b,0);if(total<=0)return 0;return feature.geometry.coordinates.reduce((a,c,i)=>a+lengths[i]*lineExposure(t.lineString(c),hazard),0)/total;}
+ throw Error('Unsupported asset geometry type: '+g);
+}
+async function runSpatialExposure(){
+ if(!window.turf)throw Error('Turf.js is unavailable. Check the network connection or use manual exposure fractions.');
+ const hazards=await readGeoFeatures('hazardGeoFile'),assets=await readGeoFeatures('assetGeoFile');
+ const polygons=hazards.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry.type));
+ if(!polygons.length||polygons.length!==hazards.length)throw Error('Hazard GeoJSON must contain only Polygon / MultiPolygon features.');
+ const h=polygons.length===1?polygons[0]:window.turf.union(window.turf.featureCollection(polygons));
+ if(!h)throw Error('Could not dissolve hazard polygons. Check geometry validity and overlaps.');
+ const field=id=>$(id).value.trim(),valueKey=field('valueField'),currencyKey=field('currencyField'),yearKey=field('yearField'),popKey=field('populationField'),qtyKey=field('quantityField');
+ const fallbackCurrency=field('currencyDefault').toUpperCase(),fallbackYear=Number($('yearDefault').value);
+ if(!/^[A-Z]{3}$/.test(fallbackCurrency)||!Number.isInteger(fallbackYear)||fallbackYear<1900)throw Error('Fallback currency must be a 3-letter ISO code and price year a valid integer.');
+ let missingValues=0;
+ const rows=assets.map((f,i)=>{const p=f.properties||{},v=Number(p[valueKey]);if(!Number.isFinite(v)||v<0)missingValues++;const rawId=p.id??f.id??('asset-'+(i+1));return {id:String(rawId),name:String(p.name??p.asset_name??rawId),value:Number.isFinite(v)&&v>=0?v:0,currency:String(p[currencyKey]||fallbackCurrency).toUpperCase(),priceYear:Number.isInteger(Number(p[yearKey]))?Number(p[yearKey]):fallbackYear,exposure:spatialExposure(f,h),population:popKey&&Number.isFinite(Number(p[popKey]))?Math.max(0,Number(p[popKey])):0,quantity:qtyKey&&Number.isFinite(Number(p[qtyKey]))?Math.max(0,Number(p[qtyKey])):0};});
+ $('assets').value=JSON.stringify(rows,null,2);
+ $('geoStatus').textContent='Overlay complete: '+rows.length+' assets processed; '+rows.filter(x=>x.exposure>0).length+' exposed. '+missingValues+' missing / invalid asset values were set to zero and must be completed before financial risk analysis. Area fractions use geodesic Turf area; line fractions use clipped line length.';
+ setStatus('Spatial exposure calculated locally. Review generated asset values, currency and price year before running risk.',true);
+}
+function bind(){ $('runRisk').onclick=()=>{try{runRisk();}catch(e){setStatus(e.message);}};$('runResilience').onclick=()=>{try{runResilience();}catch(e){setStatus(e.message);}};$('runMC').onclick=()=>{try{runMC();}catch(e){setStatus(e.message);}};$('runPdf').onclick=()=>{try{drawPdf();}catch(e){setStatus(e.message);}};$('exportJson').onclick=()=>{try{exportJSON();}catch(e){setStatus(e.message);}};$('exportCsv').onclick=()=>{try{exportCSV();}catch(e){setStatus(e.message);}};$('loadExample').onclick=loadExample;$('computeExposure').onclick=async()=>{try{await runSpatialExposure();}catch(e){$('geoStatus').textContent=e.message;setStatus(e.message);}};
  $('distType').onchange=()=>{const examples={normal:{type:'normal',params:{mean:1,sd:.2}},lognormal:{type:'lognormal',params:{mu:0,sigma:.25}},uniform:{type:'uniform',params:{min:.5,max:1.5}},triangular:{type:'triangular',params:{min:.5,mode:1,max:1.5}},weibull:{type:'weibull',params:{shape:2,scale:1}},exponential:{type:'exponential',params:{scale:1}},beta:{type:'beta',params:{alpha:5,beta:2}}};$('distribution').value=JSON.stringify(examples[$('distType').value],null,2);};
  $('runAll').onclick=()=>{try{runRisk();runResilience();runMC();drawPdf();}catch(e){setStatus(e.message);}};
  window.addEventListener('error',e=>setStatus('JavaScript error: '+e.message));
