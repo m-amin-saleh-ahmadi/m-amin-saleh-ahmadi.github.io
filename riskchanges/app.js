@@ -65,7 +65,7 @@ addObjects("09 Single hazard AAL",S.risk);
 addObjects("10 Multi hazard AAL",S.multi);
 addObjects("11 Multi element",S.combined);
 addObjects("12 Admin results",S.adminResults);
-if(S.cba)addObjects("13 CBA",[{baseline_AAL:S.cba.AAL,annual_avoided_loss:S.cba.annual_avoided_loss,initial_investment:S.cba.investment,annual_maintenance:S.cba.maintenance,analysis_years:S.cba.years,discount_rate:S.cba.discount_rate,NPV:S.cba.NPV,BCR:S.cba.BCR}]);
+if(S.cba)addObjects("13 CBA",[S.cba]);
 var rasterNo=0;
 S.hazards.forEach(function(h){if(!h.raster||!h.raster.values)return;var r=h.raster,chunk=900000,vals=r.values;for(var off=0;off<vals.length;off+=chunk){rasterNo++;var ws=wb.addWorksheet(("Raster "+rasterNo).slice(0,31));ws.addRow(["hazard_id","hazard_name","row","column","value","nodata","width","height","bbox_json","CRS"]);var stop=Math.min(vals.length,off+chunk);for(var ix=off;ix<stop;ix++)ws.addRow([h.id,h.name,Math.floor(ix/r.width)+1,(ix%r.width)+1,Number.isFinite(vals[ix])?vals[ix]:"",r.noData===null?"":r.noData,r.width,r.height,JSON.stringify(r.bbox),"EPSG:4326"]);styleSheet(ws,[18,26,12,12,18,14,12,12,34,14]);}});
 var chartSheet=wb.addWorksheet("14 Charts");chartSheet.addRow(["CHARTS — generated from this project's actual calculated records"]);chartSheet.getRow(1).font={bold:true,size:16,color:{argb:"FF"+navy}};
