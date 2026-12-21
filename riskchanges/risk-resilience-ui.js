@@ -2,9 +2,9 @@
 const E=window.MASARiskEngine,$=id=>document.getElementById(id);
 const example={
  assets:[
-  {id:'A-01',name:'Residential block',value:12500000,exposure:0.85},
-  {id:'A-02',name:'Hospital',value:42000000,exposure:1},
-  {id:'A-03',name:'Water pumping station',value:8500000,exposure:0.65}
+  {id:'A-01',name:'Residential block',value:12500000,exposure:0.85,population:420,quantity:95},
+  {id:'A-02',name:'Hospital',value:42000000,exposure:1,population:210,quantity:1},
+  {id:'A-03',name:'Water pumping station',value:8500000,exposure:0.65,population:12,quantity:1}
  ],
  hazards:[
   {id:'FLOOD-100',name:'Flood event · 1% AEP',frequency:0.01,intensity:2.0,curve:[[0,0],[0.5,0.05],[1,0.2],[2,0.55],[3,0.85],[4,1]]},
@@ -32,9 +32,9 @@ function chart(id,values,label){
 function runRisk(){
  const model={assets:readJSON('assets'),hazards:readJSON('hazards'),jointEvents:readJSON('joint')};
  lastRisk=E.calculate(model);
- $('aal').textContent=fmt(lastRisk.annualAverageLoss);$('assetValue').textContent=fmt(lastRisk.totalAssetValue);$('exposedValue').textContent=fmt(lastRisk.exposedAssetValue);$('exposureFrac').textContent=pct(lastRisk.exposureFraction);
+ $('aal').textContent=fmt(lastRisk.annualAverageLoss);$('assetValue').textContent=fmt(lastRisk.totalAssetValue);$('exposedValue').textContent=fmt(lastRisk.exposedAssetValue);$('exposureFrac').textContent=pct(lastRisk.exposureFraction);$('populationExposure').textContent=fmt(lastRisk.exposedPopulation,0);
  renderTable('scenarioTable',['Scenario','Annual frequency','Event loss','Annualized contribution'],lastRisk.scenarioDetails.map(x=>[esc(x.label),fmt(x.annualFrequency,6),fmt(x.eventLoss),fmt(x.annualizedContribution)]));
- renderTable('assetTable',['Asset','Exposed value','AAL contribution','AAL share'],lastRisk.assetRisk.map(x=>[esc(x.asset.name),fmt(x.asset.value*x.asset.exposure),fmt(x.aal),pct(x.shareOfAAL)]));
+ renderTable('assetTable',['Asset','Exposed value','Exposed population','Exposed quantity','AAL contribution','AAL share'],lastRisk.assetRisk.map(x=>[esc(x.asset.name),fmt(x.asset.value*x.asset.exposure),fmt((x.asset.population||0)*x.asset.exposure),fmt((x.asset.quantity||0)*x.asset.exposure),fmt(x.aal),pct(x.shareOfAAL)]));
  renderTable('componentsTable',['Risk component','Value'],Object.entries(lastRisk.riskComponents).map(([k,v])=>[esc(k.replaceAll('_',' ')),typeof v==='number'?fmt(v,6):esc(v)]));
  chart('riskChart',lastRisk.scenarioDetails.map(x=>x.annualizedContribution),'Annualized loss contribution by scenario');
  setStatus('Risk calculation complete. Check scenario exclusivity and event-rate basis before interpretation.',true);return model;
