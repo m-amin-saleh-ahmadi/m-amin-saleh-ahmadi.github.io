@@ -5,7 +5,7 @@
 "use strict";
 var S={hazards:[],assets:[],admins:[],vulnerability:[],exposure:[],loss:[],risk:[],multi:[],combined:[]};
 var $=function(s){return document.querySelector(s)},all=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var n=function(v,d){if(v===null||v===undefined||v==="")return d===undefined?0:d;var x=Number(v);return Number.isFinite(x)?x:(d===undefined?0:d)},fmt=function(v){return n(v).toLocaleString("en-US",{maximumFractionDigits:2)}};
+var n=function(v,d){if(v===null||v===undefined||v==="")return d===undefined?0:d;var x=Number(v);return Number.isFinite(x)?x:(d===undefined?0:d)},fmt=function(v){return n(v).toLocaleString("en-US",{maximumFractionDigits:2})};
 function msg(t,c){var e=$("#notice");e.textContent=t;e.className="notice "+(c||"");e.hidden=false;}
 function csv(text){var lines=text.trim().split(/\r?\n/),head=lines.shift().split(",").map(function(x){return x.trim().replace(/^"|"$/g,"")});return lines.map(function(line){var a=[],v="",q=false;for(var i=0;i<line.length;i++){var ch=line[i];if(ch==='"')q=!q;else if(ch===","&&!q){a.push(v);v="";}else v+=ch;}a.push(v);var o={};head.forEach(function(k,i){o[k]=(a[i]||"").replace(/^"|"$/g,"");});return o;});}
 function features(x){return x.type==="FeatureCollection"?x.features:x.type==="Feature"?[x]:[];}
