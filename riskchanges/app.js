@@ -111,6 +111,24 @@ function renderPBMH(pb){
 }
 
 
+
+function drawStageFlow(id,labels){
+ const c=$("#"+id);if(!c)return;
+ const w=c.clientWidth||600,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;
+ const ctx=c.getContext("2d");ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);
+ const n=labels.length,pad=14,gap=24,bw=(w-pad*2-gap*(n-1))/n,bh=52,y=(h-bh)/2;
+ ctx.font="10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+ labels.forEach((label,i)=>{
+  const x=pad+i*(bw+gap),grad=ctx.createLinearGradient(x,y,x+bw,y+bh);
+  grad.addColorStop(0,"#173e52");grad.addColorStop(1,"#102638");ctx.fillStyle=grad;ctx.strokeStyle=i===n-1?"#72cdbf":"#477d8d";ctx.lineWidth=1.2;
+  const r=7;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+bw-r,y);ctx.quadraticCurveTo(x+bw,y,x+bw,y+r);ctx.lineTo(x+bw,y+bh-r);ctx.quadraticCurveTo(x+bw,y+bh,x+bw-r,y+bh);ctx.lineTo(x+r,y+bh);ctx.quadraticCurveTo(x,y+bh,x,y+bh-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle="#e5f3f6";const words=label.split(" ");let lines=[""];
+  words.forEach(word=>{let last=lines.length-1,trial=(lines[last]+" "+word).trim();if(ctx.measureText(trial).width>bw-14)lines.push(word);else lines[last]=trial});
+  lines.slice(0,3).forEach((line,j)=>ctx.fillText(line,x+bw/2,y+bh/2+(j-(Math.min(lines.length,3)-1)/2)*13));
+  if(i<n-1){ctx.strokeStyle="#e6bc75";ctx.lineWidth=1.5;let sx=x+bw+4,ex=x+bw+gap-5,cy=y+bh/2;ctx.beginPath();ctx.moveTo(sx,cy);ctx.lineTo(ex,cy);ctx.stroke();ctx.beginPath();ctx.moveTo(ex-5,cy-4);ctx.lineTo(ex,cy);ctx.lineTo(ex-5,cy+4);ctx.stroke()}
+ });
+}
+
 function stageMetrics(id,items,note,status="CALCULATED"){
  const root=$("#"+id);if(!root)return;
  $("#"+id+"Status").textContent=status;
@@ -120,32 +138,41 @@ function stageMetrics(id,items,note,status="CALCULATED"){
 function renderStageOutputs(base,alt,site,pb,avoided,sorted,bcr,npv){
  const d=base.d,shareTotal=d.subs.reduce((a,x)=>a+x.share,0);
  $("#boundaryStageFlow").innerHTML="<span>Study boundary</span><i>→</i><span>"+$("#scale").value+"</span><i>→</i><span>"+num("horizon")+"-year objective</span>";
+ drawStageFlow("boundaryFlowchart",["System boundary","Scale & horizon","Decision objective"]);
  stageMetrics("boundaryStage",[["POPULATION",fmt(num("population"),0)],["ASSET VALUE",fmt(num("totalValue"),1)+" M USD"],["HORIZON",num("horizon")+" years"]],"Boundary inputs define the system-of-interest, planning horizon and economic/social context. Confirm exclusions and the intended decision users before interpreting risk outputs.");
  const hz=base.baseHaz.detail;
  canvasBar("hazardStageChart",hz.map(x=>({label:x.name,value:x.pressure})),Math.max(.01,...hz.map(x=>x.pressure))*1.15);
  $("#hazardStageFlow").innerHTML="<span>Hazard drivers</span><i>→</i><span>Intensity × √AEP</span><i>→</i><span>Compound pressure</span>";
+ drawStageFlow("hazardFlowchart",["Hazard inputs","Intensity / AEP","Compound pressure"]);
  stageMetrics("hazardStage",[["AGGREGATE PRESSURE",fmt(base.hRisk,3)],["HAZARD COUNT",hz.length],["CLIMATE SCENARIO",$("#climateScenario").selectedOptions[0].textContent]],"Hazard pressure is a normalized screening indicator. Physical intensity measures and annual occurrence models must be calibrated for the site and each hazard.");
  canvasBar("subsystemStageChart",d.subs.map((s,i)=>({label:s.name,value:base.direct[i]*100})),100);
  $("#subsystemStageFlow").innerHTML="<span>Hazard pressure</span><i>→</i><span>Exposure × vulnerability</span><i>→</i><span>Direct subsystem risk</span>";
+ drawStageFlow("subsystemFlowchart",["Exposure","Vulnerability","Adaptive capacity","Direct risk"]);
  stageMetrics("subsystemStage",[["SUBSYSTEMS",d.subs.length],["WEIGHT SUM",fmt(shareTotal*100,1)+"%"],["MAX DIRECT RISK",fmt(Math.max(...base.direct)*100,2)]],"Direct risk combines hazard pressure, exposure, vulnerability, adaptive capacity and criticality. The entered subsystem shares are normalized in the simulation.");
  const depStrength=d.dep.map((r,i)=>({label:d.subs[i].name,value:r.reduce((a,x)=>a+Math.abs(x),0)}));
  canvasBar("dependencyStageChart",depStrength,Math.max(1,...depStrength.map(x=>x.value))*1.1);
  $("#dependencyStageFlow").innerHTML="<span>Direct risk vector</span><i>→</i><span>Signed dependency matrix</span><i>→</i><span>40-step damped propagation</span>";
+ drawStageFlow("dependencyFlowchart",["Subsystem risks","Signed links","Iterative propagation","Network risk"]);
  stageMetrics("dependencyStage",[["NETWORK RISK",fmt(base.systemic*100,2)],["PROPAGATION GAP",(fmt((base.systemic-base.rawIndex)*100,2))+" pts"],["MAX ROW SUM",fmt(Math.max(...depStrength.map(x=>x.value)),2)]],"Rows are receiving subsystems and columns are upstream drivers. Negative links represent protective effects. The iterative linear propagation is a screening approximation, not a validated cascading-failure model.");
  canvasBar("feedbackStageChart",[{label:"Reinforcing loops",value:base.loopsR},{label:"Balancing loops",value:base.loopsB},{label:"Net feedback factor",value:base.loopFactor}],Math.max(1,base.loopsR,base.loopsB,base.loopFactor)*1.15);
  $("#feedbackStageFlow").innerHTML="<span>R loops</span><i>↔</i><span>System state</span><i>↔</i><span>B loops & adaptation</span>";
+ drawStageFlow("feedbackFlowchart",["Reinforcing loops","System state","Balancing loops","Adaptation"]);
  stageMetrics("feedbackStage",[["REINFORCING",fmt(base.loopsR,2)],["BALANCING",fmt(base.loopsB,2)],["MULTIPLIER",fmt(base.loopFactor,3)]],"Reinforcing loops can amplify deterioration; balancing loops can reduce it through response and adaptation. Loop strengths and coefficients are user-defined sensitivity parameters.");
  canvasLine("dynamicsStageChart",base.trajectory);
  $("#dynamicsStageFlow").innerHTML="<span>Initial systemic risk</span><i>→</i><span>Annual hazard & growth</span><i>→</i><span>Recovery / adaptation</span>";
+ drawStageFlow("dynamicsFlowchart",["Initial state","Hazard & growth","Recovery","Risk trajectory"]);
  stageMetrics("dynamicsStage",[["START RISK",fmt(base.trajectory[0]?.risk||0,2)+"%"],["FINAL RISK",fmt(base.trajectory.at(-1)?.risk||0,2)+"%"],["TIME STEPS",base.trajectory.length]],"The trajectory is a deterministic annual scenario path. It is not a forecast distribution or Monte Carlo confidence interval.");
  canvasBar("interventionStageChart",d.subs.map((s,i)=>({label:s.name,value:Math.max(0,base.propagated[i]-alt.propagated[i])*100})),Math.max(.01,...d.subs.map((s,i)=>Math.max(0,base.propagated[i]-alt.propagated[i])*100))*1.15);
  $("#interventionStageFlow").innerHTML="<span>Baseline risk</span><i>→</i><span>Portfolio effectiveness</span><i>→</i><span>Residual risk & economics</span>";
+ drawStageFlow("interventionFlowchart",["Baseline risk","Portfolio effects","Residual risk","BCR / NPV"]);
  stageMetrics("interventionStage",[["AVOIDED RISK",fmt(avoided,2)+" pts"],["BCR",fmt(bcr,2)],["NPV",fmt(npv,2)+" M USD"]],"Portfolio effects are modelled through user-entered effectiveness factors and subsystem targeting. Verify intervention effectiveness, cost, implementation delay and risk transfer before investment decisions.");
  drawSpectrum("siteStageChart",site);
  $("#siteStageFlow").innerHTML="<span>Vs30 / PGA / site data</span><i>→</i><span>Sa(T) & Sd</span><i>→</i><span>Drift proxy / capacity</span>";
+ drawStageFlow("siteFlowchart",["Site parameters","Response spectrum","Spectral displacement","Drift screen"]);
  stageMetrics("siteStage",[["SITE CLASS",site.className],["Sa(T)",fmt(site.spectrum,3)+" g"],["DRIFT PROXY",fmt(site.drift,3)+"%"]],site.status+". This stage is a preliminary site and global-drift screen, not geotechnical design, code spectrum verification or nonlinear structural analysis.");
  drawPBHazards("pbmhStageChart",pb);
  $("#pbmhStageFlow").innerHTML="<span>Hazard demand ratios</span><i>→</i><span>IO / LS / CP fragility</span><i>→</i><span>Annual exceedance & decision</span>";
+ drawStageFlow("pbmhFlowchart",["Hazard demand","Fragility IO / LS / CP","Annual exceedance","Design decision"]);
  stageMetrics("pbmhStage",[["ANNUAL LS PROB.",fmt(pb.annualProb.LS*100,3)+"%"],["TARGET RATE",fmt(pb.target,5)],["GOVERNING HAZARD",pb.governing.name]],"PB-MH fragility uses user-defined lognormal medians and dispersion. Annual-rate aggregation assumes independent Poisson occurrence; sequence multipliers do not represent joint/cascading event probability.");
 }
 
@@ -209,7 +236,7 @@ async function exportExcel(){
  ];
  addTable("Assumptions & Limits",["Topic","Qualification"],assumptions,[28,110]);
  const charts=wb.addWorksheet("Charts");charts.getColumn(1).width=22;charts.getColumn(2).width=22;charts.getCell("A1").value="MODEL CHARTS";charts.getCell("A1").font={bold:true,size:16,color:{argb:navy}};
- const chartIds=["pbHazardChart","pbFragilityChart","spectrumChart","capacityChart","subChart","timeChart","hazardStageChart","subsystemStageChart","dependencyStageChart","feedbackStageChart","dynamicsStageChart","interventionStageChart","siteStageChart","pbmhStageChart"];let positions=["A3","J3","A22","J22","A41","J41","A60","J60","A79","J79","A98","J98","A117","J117"];
+ const chartIds=["pbHazardChart","pbFragilityChart","spectrumChart","capacityChart","subChart","timeChart","boundaryFlowchart","hazardFlowchart","subsystemFlowchart","dependencyFlowchart","feedbackFlowchart","dynamicsFlowchart","interventionFlowchart","siteFlowchart","pbmhFlowchart","hazardStageChart","subsystemStageChart","dependencyStageChart","feedbackStageChart","dynamicsStageChart","interventionStageChart","siteStageChart","pbmhStageChart"];let positions=["A3","J3","A22","J22","A41","J41","A60","J60","A79","J79","A98","J98","A117","J117","A136","J136","A155","J155","A174","J174","A193","J193","A212"];
  chartIds.forEach((id,i)=>{const canvas=$("#"+id);if(canvas){const imageId=wb.addImage({base64:canvas.toDataURL("image/png"),extension:"png"});charts.addImage(imageId,positions[i]+":"+String.fromCharCode(positions[i].charCodeAt(0)+7)+(Number(positions[i].slice(1))+15));}});
  const summary=wb.addWorksheet("Read Me");summary.addRows([["M.A.S.A. · MULTI-HAZARD ENGINEERING ASSESSMENT"],["Generated",new Date().toISOString()],["Purpose","Transparent screening workbook; review assumptions before engineering use."],["Workbook contents","Inputs, hazard scenarios, subsystem data, dependency matrix, results, site/structural screening, PB-MH fragility results and chart images."],["Important","This workbook reproduces the current browser model outputs; it is not a validated structural design package."],["Method","Review the Assumptions & Limits worksheet before interpreting outputs."]]);summary.getColumn(1).width=24;summary.getColumn(2).width=110;summary.getRow(1).font={bold:true,size:15,color:{argb:navy}};
  const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="MASA_MultiHazard_PerformanceBased_Assessment.xlsx";a.click();URL.revokeObjectURL(url);
