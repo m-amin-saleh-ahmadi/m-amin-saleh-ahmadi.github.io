@@ -179,6 +179,7 @@ function renderStageOutputs(base,alt,site,pb,avoided,sorted,bcr,npv){
 
 function validateInputs(){
  const issues=[];
+ if(completedStages.size!==9)issues.push("Complete and validate all nine input stages in sequence before running the model. Current progress: "+completedStages.size+"/9.");
  if(!$("#confirmInputs")?.checked)issues.push("Confirm that you have reviewed all project inputs and replaced or accepted every illustrative default.");
  const controls=$("input,select,textarea").filter(el=>el.id!=="confirmInputs"&&el.type!=="button"&&el.type!=="submit");
  controls.forEach((el,i)=>{
@@ -438,8 +439,100 @@ async function exportExcel(){
 
 function exportCSV(){if(!latest)run();let rows=[["Subsystem","Share","Exposure","Vulnerability","Criticality","Adaptive capacity","Direct risk","Propagated risk","Intervention residual","Leverage score"],...latest.base.d.subs.map((s,i)=>[s.name,s.share,s.exposure,s.vulnerability,s.criticality,s.capacity,latest.base.direct[i],latest.base.propagated[i],latest.alt.propagated[i],latest.sorted.find(x=>x.name===s.name).score]),[],["Metric","Value"],["Systemic risk index",latest.base.systemic*100],["Network propagated risk", (latest.base.systemic-latest.base.rawIndex)*100],["Resilience capacity",latest.base.resilience],["Risk reduction points",latest.avoided],["BCR",latest.bcr],["NPV million USD",latest.npv]];
 let blob=new Blob([rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="masa-systemic-multihazard-assessment.csv";a.click();URL.revokeObjectURL(u)}
-$$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.pane));if(latest)run()}));
-$("#runSystem").addEventListener("click",()=>{try{run();$("#inputReviewStatus").textContent="INPUTS VALIDATED · FULL WORKFLOW COMPLETE";$("#inputReviewStatus").classList.remove("invalid");$("#results").scrollIntoView({behavior:"smooth"})}catch(e){alert(e.message);$("#inputReviewStatus").textContent="INPUT VALIDATION REQUIRED";$("#inputReviewStatus").classList.add("invalid")}});
+
+const stageOrder=["boundary","hazards","subsystems","dependencies","feedback","dynamics","interventions","site","pbmh"];
+const stageNames=["System boundary & objectives","Multi-hazard scenarios","Subsystem exposure & vulnerability","Interdependency network","Feedback loop analysis","Time dynamics & sensitivity","Intervention portfolio & economics","Site & structural screening","Performance-based multi-hazard design"];
+const completedStages=new Set();
+function activeStageIndex(){const active=$(".pane.active");return active?stageOrder.indexOf(active.id.replace("pane-","")):0}
+function stageLabel(el){
+ const label=el.closest("label");if(label){const clone=label.cloneNode(true);clone.querySelectorAll("input,select,textarea").forEach(x=>x.remove());return clone.textContent.trim().replace(/\s+/g," ")||el.id||el.className}
+ const row=el.closest("tr");if(row){const table=row.closest("table"),idx=[...el.closest("td").parentElement.children].indexOf(el.closest("td"));const head=table?.tHead?.rows?.[0]?.cells?.[idx]?.textContent?.trim();return [row.cells[0]?.textContent?.trim(),head].filter(Boolean).join(" — ")||el.id||el.className}
+ return el.id||el.name||el.className||"Unnamed input";
+}
+function stageIssues(key){
+ const pane=$("#pane-"+key),issues=[];
+ if(!pane)return ["Stage panel is missing."];
+ const controls=[...pane.querySelectorAll("input,select,textarea")].filter(el=>!["button","submit","reset","hidden"].includes(el.type)&&!el.disabled);
+ controls.forEach(el=>{
+  const name=stageLabel(el);
+  if(el.value===null||String(el.value).trim()==="")issues.push(name+" is missing.");
+  else if(el.type==="number"&&!el.validity.valid)issues.push(name+" is outside its permitted range or invalid.");
+  else if(el.tagName==="SELECT"&&el.selectedIndex<0)issues.push(name+" has no selection.");
+ });
+ if(key==="boundary"){
+  ["sysName","studyLocation","analystName","dataReference"].forEach(id=>{const el=$("#"+id);if(el&&!el.value.trim()&&!issues.some(x=>x.startsWith(stageLabel(el))))issues.push(stageLabel(el)+" is required.");});
+  if(num("horizon")<1||num("horizon")>100)issues.push("Planning horizon must be between 1 and 100 years.");
+ }
+ if(key==="hazards"&&pane.querySelectorAll("#hazardTable tbody tr").length<1)issues.push("Add at least one hazard scenario.");
+ if(key==="subsystems"){
+  const rows=pane.querySelectorAll("#subTable tbody tr");
+  if(rows.length!==5)issues.push("Exactly five defined subsystems are required by this model.");
+  if([...rows].reduce((s,row)=>s+(Number(row.querySelector(".sv")?.value)||0),0)<=0)issues.push("Subsystem value shares must sum to a positive value.");
+ }
+ if(key==="dependencies"){
+  const matrix=pane.querySelectorAll("#depTable tbody tr");
+  if(matrix.length!==5)issues.push("The dependency matrix must contain five receiver rows.");
+  matrix.forEach((row,i)=>{const cells=[...row.cells].slice(1);if(cells.length!==5)issues.push("Dependency row "+(i+1)+" must contain five driver values.");});
+ }
+ if(key==="pbmh"){
+  if(pane.querySelectorAll("#pbHazardTable tbody tr").length<1)issues.push("At least one PB-MH engineering demand scenario is required.");
+  const io=num("pbIO"),ls=num("pbLS"),cp=num("pbCP");
+  if(!(io>0&&ls>io&&cp>ls))issues.push("Fragility medians must satisfy 0 < IO < LS < CP.");
+  if(num("pbLife")<1||num("pbLife")>100)issues.push("PB-MH analysis life must be between 1 and 100 years.");
+ }
+ return [...new Set(issues)];
+}
+function showStageMessage(key,issues,success=false){
+ const pane=$("#pane-"+key);let box=pane.querySelector(".stage-input-check");
+ if(!box){box=document.createElement("section");box.className="stage-input-check";box.style.cssText="margin:18px 0;padding:16px;border:1px solid #36566a;border-radius:12px;background:#102334;color:#dceaf2";pane.appendChild(box);}
+ if(success){box.innerHTML='<strong style="color:#77d6b1">STAGE INPUTS COMPLETE</strong><p>All required inputs in this stage are present and valid. Continue to the next stage.</p>';}
+ else{box.innerHTML='<strong style="color:#f0b879">INPUTS REQUIRED — '+issues.length+' issue(s)</strong><p>Complete or correct the following before proceeding:</p><ul style="margin:8px 0 0;padding-left:22px">'+issues.map(x=>'<li>'+x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</li>').join("")+'</ul>';}
+}
+function switchStage(key){
+ $(".tab").forEach(x=>x.classList.toggle("active",x.dataset.pane===key));
+ $(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+key));
+ $("#pane-"+key)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function syncStageProgress(){
+ const done=stageOrder.filter(k=>completedStages.has(k)).length;
+ $("#stageProgressText").textContent=done+" / 9 stages validated";
+ $("#stageProgressFill").style.width=(done/9*100)+"%";
+ $("#runSystem").disabled=done!==9||!$("#confirmInputs").checked;
+ $("#runSystem").title=done!==9?"Validate all nine input stages first.":!$("#confirmInputs").checked?"Confirm the final project-wide input review.":"All inputs are ready to run.";
+ stageOrder.forEach((k,i)=>{const tab=$('.tab[data-pane="'+k+'"]');if(tab){tab.dataset.validated=completedStages.has(k)?"true":"false";tab.classList.toggle("stage-done",completedStages.has(k));}});
+}
+function validateAndAdvance(key){
+ const issues=stageIssues(key);
+ if(issues.length){completedStages.delete(key);showStageMessage(key,issues);syncStageProgress();return;}
+ completedStages.add(key);showStageMessage(key,[],true);syncStageProgress();
+ const idx=stageOrder.indexOf(key);
+ if(idx<stageOrder.length-1){switchStage(stageOrder[idx+1]);}
+ else{$("#inputReviewStatus").textContent="ALL NINE INPUT STAGES VALIDATED · FINAL REVIEW REQUIRED";$("#confirmInputs").scrollIntoView({behavior:"smooth",block:"center"});}
+}
+function invalidateStageProgress(event){
+ const pane=event.target.closest(".pane");if(!pane)return;
+ const key=pane.id.replace("pane-",""),idx=stageOrder.indexOf(key);if(idx<0)return;
+ stageOrder.slice(idx).forEach(k=>{completedStages.delete(k);const box=$("#pane-"+k+" .stage-input-check");if(box)box.remove();});
+ $("#inputReviewStatus").textContent="INPUT CHANGED · REVALIDATE THIS STAGE AND ALL FOLLOWING STAGES";
+ syncStageProgress();
+}
+const progress=document.createElement("section");progress.id="stageProgress";progress.style.cssText="margin:18px 0 22px;padding:16px 18px;border:1px solid #36566a;border-radius:12px;background:#102334;color:#dceaf2";
+progress.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>SEQUENTIAL INPUT VALIDATION</strong><span id="stageProgressText">0 / 9 stages validated</span></div><div style="height:7px;background:#243b4c;border-radius:8px;margin:12px 0;overflow:hidden"><div id="stageProgressFill" style="height:100%;width:0;background:#77d6b1;transition:width .2s"></div></div><p style="margin:0;color:#a9bfce">Complete each stage in order. Missing, blank or invalid values are listed in that stage; later stages remain locked until the current stage passes validation.</p>';
+$("#inputs .heading").after(progress);
+stageOrder.forEach((key,i)=>{
+ const pane=$("#pane-"+key);if(!pane)return;
+ const actions=document.createElement("div");actions.className="stage-step-actions";actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin:22px 0;padding-top:14px;border-top:1px solid #294354";
+ const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent=i===8?"VALIDATE FINAL STAGE ↗":"CHECK INPUTS & CONTINUE →";btn.addEventListener("click",()=>validateAndAdvance(key));actions.appendChild(btn);pane.appendChild(actions);
+});
+$(".tab").forEach(b=>b.addEventListener("click",()=>{
+ const target=stageOrder.indexOf(b.dataset.pane),firstIncomplete=stageOrder.findIndex(k=>!completedStages.has(k));
+ if(firstIncomplete>=0&&target>firstIncomplete){const key=stageOrder[firstIncomplete];showStageMessage(key,["Complete this stage before opening a later stage."]);switchStage(key);return;}
+ switchStage(b.dataset.pane);
+}));
+$(".pane input,.pane select,.pane textarea").forEach(el=>{el.addEventListener("input",invalidateStageProgress);el.addEventListener("change",invalidateStageProgress)});
+syncStageProgress();
+
+$("#runSystem").addEventListener("click",()=>{try{if(completedStages.size!==9)throw new Error("Complete all nine input stages in sequence before running the model.");if(!$("#confirmInputs").checked)throw new Error("Confirm the project-wide input review before running the model.");run();$("#inputReviewStatus").textContent="INPUTS VALIDATED · FULL WORKFLOW COMPLETE";$("#inputReviewStatus").classList.remove("invalid");$("#results").scrollIntoView({behavior:"smooth"})}catch(e){alert(e.message);$("#inputReviewStatus").textContent="INPUT VALIDATION REQUIRED";$("#inputReviewStatus").classList.add("invalid")}});
 $("#loadDemo").addEventListener("click",()=>location.reload());$("#reset").addEventListener("click",()=>location.reload());$("#exportSystem").addEventListener("click",exportCSV);$("#exportExcel").addEventListener("click",()=>exportExcel().catch(e=>alert("Excel export failed: "+e.message)));$("#exportExcelBottom").addEventListener("click",()=>exportExcel().catch(e=>alert("Excel export failed: "+e.message)));
-$("input,select,textarea").filter(el=>el.id!=="confirmInputs").forEach(el=>{el.addEventListener("input",invalidateResults);el.addEventListener("change",invalidateResults)});$("#confirmInputs").addEventListener("change",()=>{if($("#confirmInputs").checked){$("#inputReviewStatus").textContent="INPUTS REVIEWED · READY TO VALIDATE";$("#inputReviewStatus").classList.remove("invalid");$(".stage-status").forEach(x=>x.classList.remove("invalid"))}else{$("#inputReviewStatus").textContent="INPUT REVIEW REQUIRED";}});function invalidateResults(){latest=null;$("#confirmInputs").checked=false;$("#inputReviewStatus").textContent="INPUTS CHANGED · REVIEW AND RERUN";$("#inputReviewStatus").classList.add("invalid");$(".stage-status").forEach(x=>{x.textContent="STALE · RERUN REQUIRED";x.classList.add("invalid")});$("#modelWarnings").textContent="Inputs have changed. Previous outputs are stale; validate the updated inputs and rerun all stages before interpretation or Excel export.";$("#sysRisk").textContent="—";$("#propRisk").textContent="—";$("#resilience").textContent="—";$("#yearsLabel").textContent="—";}window.addEventListener("resize",()=>{if(latest){try{run()}catch(e){latest=null}}});$("#inputReviewStatus").textContent="AWAITING INPUT REVIEW";
+$("input,select,textarea").filter(el=>el.id!=="confirmInputs").forEach(el=>{el.addEventListener("input",invalidateResults);el.addEventListener("change",invalidateResults)});$("#confirmInputs").addEventListener("change",()=>{syncStageProgress();if($("#confirmInputs").checked){$("#inputReviewStatus").textContent="INPUTS REVIEWED · READY TO VALIDATE";$("#inputReviewStatus").classList.remove("invalid");$(".stage-status").forEach(x=>x.classList.remove("invalid"))}else{$("#inputReviewStatus").textContent="INPUT REVIEW REQUIRED";}});function invalidateResults(){latest=null;$("#confirmInputs").checked=false;$("#inputReviewStatus").textContent="INPUTS CHANGED · REVIEW AND RERUN";$("#inputReviewStatus").classList.add("invalid");$(".stage-status").forEach(x=>{x.textContent="STALE · RERUN REQUIRED";x.classList.add("invalid")});$("#modelWarnings").textContent="Inputs have changed. Previous outputs are stale; validate the updated inputs and rerun all stages before interpretation or Excel export.";$("#sysRisk").textContent="—";$("#propRisk").textContent="—";$("#resilience").textContent="—";$("#yearsLabel").textContent="—";}window.addEventListener("resize",()=>{if(latest){try{run()}catch(e){latest=null}}});$("#inputReviewStatus").textContent="AWAITING INPUT REVIEW";
 })();
