@@ -213,14 +213,7 @@ print('NDVI image', ndvi);
  <div><h3>Site investigation</h3><div class="actions"><a class="pill" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OSM map ↗</a><a class="pill" href="https://apps.sentinel-hub.com/eo-browser/" target="_blank" rel="noopener">Sentinel Hub EO Browser ↗</a><a class="pill" href="https://opentopography.org/" target="_blank" rel="noopener">OpenTopography ↗</a><a class="pill" href="https://livingatlas.arcgis.com/landcover/" target="_blank" rel="noopener">Land-cover explorer ↗</a></div></div>
 </div><div class="output" id="toolOutput">Select a vector layer in the Geospatial Data Hub, then run a geometry or spatial relation tool. Area and length use Turf geodesic calculations; for engineering-grade measurements, reproject to a suitable local projected CRS.</div></div>
 
-<div class="section" id="raster-gis-tools"><div class="section-head"><div><div class="section-tag">GIS TOOLBOX / RASTER</div><h2>Raster processing tools</h2><p>Inspect GeoTIFF metadata, clip by study boundary and calculate zonal statistics where supported.</p></div></div><div class="card">
-  <span class="kicker">04 · RASTER PROCESSING</span><h3>GeoTIFF clip, metadata and zonal statistics</h3>
-  <div class="field"><label>Input GeoTIFF</label><input id="rsRaster" type="file" accept=".tif,.tiff,image/tiff"></div>
-  <div class="field"><label>AOI / zones GeoJSON</label><input id="rsAOI" type="file" accept=".json,.geojson,application/geo+json"></div>
-  <div class="runrow"><button class="btn secondary" id="rsMetadata">Inspect raster</button><button class="btn" id="rsClip">Clip GeoTIFF to AOI</button><button class="btn secondary" id="rsZonal">Zonal statistics</button></div>
-  <div class="output" id="rsOutput"><div class="sub">Upload a georeferenced GeoTIFF and a valid WGS84 AOI GeoJSON.</div></div>
-  <div class="notice">GitHub Pages is a static host and does not provide server-side raster processing. GeoTIFF metadata/visualisation may work in-browser when the optional libraries load; clipping and zonal statistics require a desktop GIS (e.g., QGIS) or a separately operated compute environment.</div>
- </div></div>
+<div class="section" id="raster-gis-tools"><div class="section-head"><div><div class="section-tag">GIS TOOLBOX / RASTER</div><h2>Raster processing tools</h2><p>Inspect GeoTIFF metadata, clip by study boundary and calculate zonal statistics where supported.</p></div></div></div>
 </section>
 
 <section class="section" id="gis-analysis"><div class="section-head"><div><div class="section-tag">01A / SPATIAL ANALYSIS WORKBENCH</div><h2>GIS exposure & impact analysis</h2><p>Browser-side vector GIS workflow: validate GeoJSON, overlay hazard footprints with elements-at-risk, aggregate exposed attributes, inspect results and export impact features.</p></div><span class="pill">LOCAL PROCESSING · EPSG:4326</span></div>
