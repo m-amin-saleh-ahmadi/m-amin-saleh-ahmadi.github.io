@@ -886,3 +886,71 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
 </script>
+
+
+<script id="masa-cloudflare-registry">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);
+ if(!$('masaBackendStatus'))return;
+ const base=()=>String($('masaApiBase').value||'').trim().replace(/\/$/,'');
+ const token=()=>String($('masaApiToken').value||'').trim();
+ const set=(id,msg)=>{const el=$(id);if(el)el.textContent=msg;};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const request=async(path,options={})=>{
+  const headers={'Accept':'application/json',...(options.headers||{})};
+  if(token())headers.Authorization='Bearer '+token();
+  if(options.body)headers['Content-Type']='application/json';
+  const response=await fetch(base()+path,{...options,headers,mode:'cors',credentials:'omit'});
+  const data=await response.json().catch(()=>({error:'Non-JSON response'}));
+  if(!response.ok)throw new Error((data.error||('HTTP '+response.status))+(data.detail?': '+data.detail:''));
+  return data;
+ };
+ async function check(){
+  const badge=$('masaBackendBadge');badge.textContent='CHECKING…';
+  set('masaBackendStatus','Requesting /health from '+base());
+  try{
+   const d=await request('/health',{headers:{}});
+   if(d.service==='M.A.S.A. API'&&d.status==='ok'){
+    badge.textContent='API ONLINE';badge.style.color='#67c99a';
+    set('masaBackendStatus','M.A.S.A. API online · Storage: '+(d.storage||'reported')+' · Environment: '+(d.environment||'unknown'));
+   }else{
+    badge.textContent='WORKER NOT READY';badge.style.color='#e7b65f';
+    set('masaBackendStatus','Worker responded, but this is not the expected M.A.S.A. API health payload. Current response: '+JSON.stringify(d));
+   }
+  }catch(e){badge.textContent='API UNAVAILABLE';badge.style.color='#e77b7b';set('masaBackendStatus','API check failed: '+e.message+' · Worker may still serve its default template or may not yet be deployed.');}
+ }
+ async function loadStudies(){
+  if(!token())throw Error('Enter the private API token first.');
+  const d=await request('/api/studies?limit=100');
+  const items=Array.isArray(d.items)?d.items:[];
+  $('masaDatasetStudy').innerHTML='<option value="">Select a study</option>'+items.map(x=>'<option value="'+esc(x.study_id)+'">'+esc(x.name)+' · '+esc(x.study_id)+'</option>').join('');
+  $('masaStudiesList').innerHTML=items.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>Study</th><th>CRS</th><th>Horizon</th><th>ID</th></tr></thead><tbody>'+items.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.crs||'')+'</td><td>'+esc(x.scenario_horizon_years)+' y</td><td><code>'+esc(x.study_id)+'</code></td></tr>').join('')+'</tbody></table></div>':'No studies are registered yet.';
+  set('masaStudyCount',items.length+' studies');
+  set('masaAuthStatus','Authenticated registry request succeeded.');
+ }
+ $('masaCheckApi').addEventListener('click',check);
+ $('masaLoadStudies').addEventListener('click',async()=>{try{set('masaAuthStatus','Loading…');await loadStudies();}catch(e){set('masaAuthStatus','Request failed: '+e.message);}});
+ $('masaClearToken').addEventListener('click',()=>{$('masaApiToken').value='';set('masaAuthStatus','Token cleared from this page.');});
+ $('masaCreateStudy').addEventListener('click',async()=>{
+  const out=$('masaStudyCreateResult');out.textContent='Creating study…';
+  try{
+   if(!token())throw Error('Enter the private API token first.');
+   const body={name:$('masaStudyName').value.trim(),description:$('masaStudyDescription').value.trim(),crs:$('masaStudyCrs').value,scenario_horizon_years:Number($('masaStudyHorizon').value),metadata:{analysis_units:['city','region','critical_infrastructure'],risk_approach:['spatial','probabilistic'],hazards:['natural','climate','cascading']}};
+   const d=await request('/api/studies',{method:'POST',body:JSON.stringify(body)});
+   out.innerHTML='<b>Study created.</b><p class="mini">ID: <code>'+esc(d.study_id)+'</code></p>';
+   await loadStudies();
+  }catch(e){out.textContent='Study creation failed: '+e.message;}
+ });
+ $('masaRegisterDataset').addEventListener('click',async()=>{
+  const out=$('masaDatasetResult');out.textContent='Registering dataset…';
+  try{
+   if(!token())throw Error('Enter the private API token first.');
+   const id=$('masaDatasetStudy').value;if(!id)throw Error('Select a parent study first.');
+   const body={title:$('masaDatasetTitle').value.trim(),publisher:$('masaDatasetPublisher').value.trim()||null,crs:$('masaDatasetCrs').value.trim()||'EPSG:4326',source_uri:$('masaDatasetUrl').value.trim()||null,licence:$('masaDatasetLicence').value.trim()||null,version:$('masaDatasetVersion').value.trim()||'1'};
+   const d=await request('/api/studies/'+encodeURIComponent(id)+'/datasets',{method:'POST',body:JSON.stringify(body)});
+   out.innerHTML='<b>Dataset registered.</b><p class="mini">ID: <code>'+esc(d.dataset_id)+'</code></p>';
+  }catch(e){out.textContent='Dataset registration failed: '+e.message;}
+ });
+ check();
+})();
+</script>
