@@ -26,7 +26,7 @@ close(E.eventRate({annualProbability:.01}),-Math.log(.99));
 close(E.eventRate({frequency:.1}),.1);
 const cap={anticipation:{value:1,weight:1},absorption:{value:1,weight:1},adaptation:{value:1,weight:1},response:{value:1,weight:1},recovery:{value:1,weight:1}};
 const res=E.resilience(cap,.4,30,365);close(res.capacityIndex,1);close(res.serviceResilienceIndex,1-.4*30/(2*365));
-const mc=E.monteCarlo(model,{type:'uniform',params:{min:1,max:1}},1000,42);
+const mc=E.monteCarlo(model,{type:'normal',params:{mean:1,sd:0}},1000,42);
 close(mc.mean,79);close(mc.sd,0);close(mc.quantiles.p95,79);
 assert.throws(()=>E.monteCarlo(model,{type:'normal',params:{mean:0,sd:1}},1000,42),/negative/);
 assert.throws(()=>E.calculate({...model,assets:[]}),/at least one/);
