@@ -13,21 +13,20 @@ This deployment path deliberately uses Cloudflare Free services only. It does no
 
 Free quotas and product terms can change. D1 is SQLite-compatible and does not provide PostGIS geometry operations. Workers Free has CPU/runtime and request quotas; use it for authenticated metadata, study registry, dataset catalogue and workflow records, not raster processing, Monte Carlo campaigns, PINNs or long-running model execution. Large files should not be stored in D1; store metadata and source links/checksums only. Keep backups/exported SQL in the Git repository or another independent location.
 
-## Deploy using the Cloudflare dashboard
+## Deploy through GitHub Actions (configured)
 
-1. Open Workers & Pages in the Cloudflare dashboard and create a Worker named `masa-api`.
-2. Paste `cloudflare/worker/src/index.js` into the Worker editor and deploy.
-3. Open D1, create a database named `masa-db`, then open its Console and execute `cloudflare/worker/schema.sql`.
-4. In the Worker settings, add a D1 binding:
-   - Variable name: `DB`
-   - Database: `masa-db`
-5. Add a Worker secret named `API_TOKEN`. Generate a long random token locally; do not commit it or send it in chat.
-6. Add non-secret variables:
-   - `APP_ENV=production`
-   - `ALLOWED_ORIGINS=https://masa-engineering-intelligence.pages.dev,https://m-amin-saleh-ahmadi.github.io`
-7. Set the Worker route/domain to its default `workers.dev` address. Do not buy a domain or enable a paid plan.
-8. Test `GET https://masa-api.<workers-subdomain>.workers.dev/health`. It should return `status: ok`.
-9. Set the frontend's API base URL to the resulting Worker URL and provide the bearer token only to authenticated administrative clients. Never hard-code a secret in public `index.html`.
+The repository now includes `.github/workflows/deploy-masa-worker.yml`. It deploys the Worker source from this repository and reapplies the idempotent D1 schema. The D1 binding and database ID are already recorded in `wrangler.toml`.
+
+Before running the workflow, add these two **GitHub Actions repository secrets** under Settings → Secrets and variables → Actions:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token scoped to this account with Workers Scripts:Edit, D1:Edit, and the account permissions Wrangler requires to deploy.
+- `MASA_API_TOKEN`: a long random bearer token used by the API itself. Keep it private; do not paste it into chat or commit it.
+
+Then open Actions → “Deploy M.A.S.A. Cloudflare Worker” → Run workflow. The workflow deploys the schema, sets the Worker secret, and deploys the Worker. If `MASA_API_TOKEN` is absent, the deployment can still complete, but protected API routes will return 401 until the secret is configured.
+
+The existing dashboard Worker was created earlier but its code is still the default Hello World template. This workflow is the intended replacement path. After a successful run, verify `GET https://masa-api.disaster-engineering-ir.workers.dev/health`; expected JSON includes `"status":"ok"`. Do not mark the API operational before this check succeeds.
+
+The dashboard-created D1 binding is `DB` → `masa-db`; allowed origins are `https://masa-engineering-intelligence.pages.dev` and `https://m-amin-saleh-ahmadi.github.io`. Do not buy a domain or enable a paid plan. Never hard-code a secret in public `index.html`.
 
 ## API endpoints
 
