@@ -1,0 +1,30 @@
+/* UI integration for the probabilistic multi-hazard engine. */
+(function(){
+"use strict";
+function init(){
+var host=document.querySelector("#module-multi .card");
+if(!host||!window.MASARiskEngine||!window.RiskChangesBrowser)return;
+var card=document.createElement("article");card.className="card";card.id="probabilistic-engine";
+card.innerHTML='<h3>Probabilistic multi-hazard simulation</h3><p class="hint">Annual-maximum Gaussian copula simulation. Curves are built from the currently calculated loss records per asset and hazard subtype. This is a separate probabilistic model; it does not relabel the five legacy interaction heuristics as probability models.</p><div class="formgrid"><label>Gaussian copula equicorrelation (−1/(H−1), 1)<input id="mcCorrelation" type="number" step="0.05" min="-0.95" max="0.99" placeholder="Enter correlation" required></label><label>Monte Carlo iterations<input id="mcIterations" type="number" min="1000" max="500000" step="1000" placeholder="e.g. 20000" required></label><label>Random seed<input id="mcSeed" type="number" min="1" step="1" placeholder="Enter integer seed" required></label><label>Loss coefficient of variation<input id="mcCv" type="number" min="0" max="3" step="0.05" placeholder="Enter CV; 0 disables" required></label></div><p class="hint">The correlation is an equicorrelation applied to latent Gaussian variables. CV adds independent, mean-preserving lognormal loss uncertainty. Enter every parameter explicitly. AAL and PML are estimated from simulated annual aggregate losses.</p><button id="runProbabilistic" class="primary">RUN GAUSSIAN-COPULA MONTE CARLO</button><div id="probabilisticResults"></div><details><summary>Model assumptions and interpretation</summary><ul><li>Annual-maximum marginal model: annual exceedance probability is 1 / return period.</li><li>Gaussian copula links marginal annual-maximum loss distributions; the entered correlation is latent Gaussian correlation, not Pearson correlation of losses.</li><li>Marginal losses are linearly interpolated in exceedance-probability space between supplied scenarios.</li><li>Below the smallest supplied exceedance probability, a power-law tail is fitted from the last two positive loss points. A non-integrable tail is rejected.</li><li>The reported mean is simulation-based AAL; PML is the empirical quantile at the stated return period.</li><li>Common-cause event rates, event trees, spatially varying dependence, conditional hazard triggering, climate non-stationarity and hazard-specific copula calibration are not inferred.</li><li>Use sufficient return-period coverage and validate the copula parameter against observed joint events before engineering decisions.</li></ul></details>';
+host.parentNode.insertBefore(card,host.nextSibling);
+document.querySelector("#runProbabilistic").addEventListener("click",function(){
+var notice=document.querySelector("#probabilisticResults");notice.textContent="";
+try{
+var read=function(id,label){var el=document.querySelector("#"+id),s=el.value.trim(),v=Number(s);if(!s||!Number.isFinite(v))throw Error(label+" must be entered manually as a finite number.");return v;};
+var rho=read("mcCorrelation","Correlation"),iterations=read("mcIterations","Simulation count"),seed=read("mcSeed","Random seed"),cv=read("mcCv","Loss CV");
+var losses=window.RiskChangesBrowser.state.loss;if(!losses||!losses.length)throw Error("Calculate loss first.");
+var byAsset={};losses.forEach(function(x){var a=String(x.asset_id),h=String(x.hazard_type)+" / "+String(x.hazard_subtype);byAsset[a]=byAsset[a]||{};byAsset[a][h]=byAsset[a][h]||{};byAsset[a][h][Number(x.rp)]=(byAsset[a][h][Number(x.rp)]||0)+Number(x.loss||0);});
+var results=[],skipped=[];Object.keys(byAsset).forEach(function(asset){var hazards=Object.keys(byAsset[asset]).map(function(name){return {name:name,points:Object.keys(byAsset[asset][name]).map(Number).sort(function(a,b){return a-b;}).map(function(rp){return {rp:rp,loss:byAsset[asset][name][rp]};})};}).filter(function(h){return h.points.length>=2;});if(hazards.length<2){skipped.push(asset);return;}try{var r=window.MASARiskEngine.simulateGaussianCopula({hazards:hazards,correlation:rho,simulations:iterations,seed:seed+results.length,lossCv:cv});results.push({asset:asset,hazards:hazards.length,result:r});}catch(e){skipped.push(asset+" ("+e.message+")");}});
+if(!results.length)throw Error("No eligible assets. Each asset needs at least two hazard curves, with at least two return periods per curve. "+skipped.slice(0,5).join("; "));
+var html="<h4>Monte Carlo results by asset</h4><p class='hint'>"+results.length+" assets simulated; "+skipped.length+" skipped. Iterations: "+iterations+"; latent Gaussian correlation: "+rho+"; loss CV: "+cv+"; seed base: "+seed+".</p><div style='overflow-x:auto'><table><thead><tr><th>Asset ID</th><th>Hazards</th><th>Simulated AAL</th><th>SD</th><th>95% interval</th><th>PML 100y</th><th>PML 500y</th></tr></thead><tbody>";
+results.forEach(function(x){var r=x.result;html+="<tr><td>"+escapeHtml(x.asset)+"</td><td>"+r.hazardMeanLosses.length+"</td><td>"+r.aal.toFixed(3)+"</td><td>"+r.standardDeviation.toFixed(3)+"</td><td>"+r.confidence95[0].toFixed(3)+" – "+r.confidence95[1].toFixed(3)+"</td><td>"+r.pml[100].toFixed(3)+"</td><td>"+r.pml[500].toFixed(3)+"</td></tr>";});
+html+="</tbody></table></div><h4>Hazard-level mean loss contributions</h4>";
+results.forEach(function(x){html+="<p><b>"+escapeHtml(x.asset)+"</b>: "+x.result.hazardMeanLosses.map(function(h){return escapeHtml(h.hazard)+" = "+h.mean.toFixed(3);}).join(" · ")+"</p>";});
+html+="<p class='hint'>Monte Carlo standard deviation and empirical 95% interval describe simulation output variability under the specified model; they are not a complete epistemic confidence interval.</p>";
+notice.innerHTML=html;
+}catch(e){notice.textContent=e.message||String(e);notice.className="notice error";}
+});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+document.addEventListener("DOMContentLoaded",init);
+})();
