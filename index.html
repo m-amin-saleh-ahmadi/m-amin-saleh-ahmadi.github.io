@@ -523,6 +523,7 @@ const valid=(ids)=>ids.every(id=>$(id)&&$(id).value!==''&&Number.isFinite(Number
 const fmt=(v,d=2)=>Number(v).toLocaleString(undefined,{maximumFractionDigits:d});
 function output(id,html){$(id).innerHTML=html}
 function mapInit(){
+ if(document.getElementById('observatory')&&getComputedStyle(document.getElementById('observatory')).display==='none')return;
  const status=$('mapStatus'),badge=$('mapBadge');
  if(!window.L){status.textContent='Map library unavailable — check network/CDN access';badge.textContent='MAP LIBRARY ERROR';$('hazardMap').innerHTML='<div style="padding:28px;color:#b8cbd8">Leaflet could not load. Check network access to unpkg.com and reload this page. Other calculators remain available.</div>';return}
  const map=L.map('hazardMap',{worldCopyJump:true}).setView([25,15],2);
