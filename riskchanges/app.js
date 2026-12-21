@@ -66,10 +66,54 @@ function drawCapacity(id,s){
  ctx.fillStyle="#e6bc75";ctx.beginPath();ctx.arc(X(s.drift),Y(s.vy),4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#dce8ee";ctx.fillText("Drift demand (%) →",w/2,h-8);ctx.fillText("V/W",p.l+5,p.t+10);
 }
 
-function run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100,site=siteAssessment();
+
+function erfPB(x){const sign=x<0?-1:1,a=Math.abs(x),t=1/(1+.3275911*a),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a);return sign*y}
+function normPB(z){return .5*(1+erfPB(z/Math.sqrt(2)))}
+function performanceMultiHazard(){
+ const beta=Math.max(.1,num("pbBeta")),strategy=Math.max(.1,num("pbStrategy")),med={IO:num("pbIO"),LS:num("pbLS"),CP:num("pbCP")};
+ if(!(med.IO>0&&med.LS>med.IO&&med.CP>med.LS))throw new Error("Fragility medians must satisfy IO < LS < CP and be greater than zero.");
+ const hazards=$("#pbHazardTable tbody tr").map(r=>({name:r.dataset.hazard,rate:Math.max(0,Number(r.querySelector(".ph-rate").value)||0),demand:Math.max(.001,Number(r.querySelector(".ph-demand").value)||.001),sequence:Math.max(.5,Number(r.querySelector(".ph-seq").value)||1)}));
+ const results=hazards.map(h=>{let ratio=h.demand*h.sequence/strategy;let p={};Object.keys(med).forEach(k=>p[k]=normPB(Math.log(ratio/med[k])/beta));return {...h,ratio,p,annualLS:h.rate*p.LS,annualCP:h.rate*p.CP,annualIO:h.rate*p.IO}});
+ const rates={IO:results.reduce((a,h)=>a+h.annualIO,0),LS:results.reduce((a,h)=>a+h.annualLS,0),CP:results.reduce((a,h)=>a+h.annualCP,0)};
+ const annualProb=Object.fromEntries(Object.entries(rates).map(([k,v])=>[k,1-Math.exp(-v)]));
+ const target=Math.max(.00001,num("pbTarget")),life=Math.max(1,num("pbLife")),disc=num("pbDiscount")/100,capital=num("pbCost"),om=num("pbOM");
+ const pvOM=disc?om*(1-Math.pow(1+disc,-life))/disc:om*life,pvCost=capital+pvOM;
+ const governing=results.slice().sort((a,b)=>b.annualLS-a.annualLS)[0];
+ return {hazards:results,rates,annualProb,target,life,pvCost,governing,strategy,beta,med};
+}
+function drawPBHazards(id,pb){
+ const c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||560,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);
+ const p={l:48,r:16,t:18,b:42},pw=w-p.l-p.r,ph=h-p.t-p.b,max=Math.max(.0001,...pb.hazards.map(x=>x.annualLS))*1.2;
+ ctx.font="9px ui-monospace";ctx.fillStyle="#91a8b8";ctx.strokeStyle="#294257";
+ for(let k=0;k<=4;k++){let y=p.t+ph*k/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(fmt(max*(1-k/4),3),2,y+3)}
+ const bw=pw/pb.hazards.length*.52;pb.hazards.forEach((x,i)=>{let bh=x.annualLS/max*ph,xx=p.l+(i+.5)*pw/pb.hazards.length-bw/2,yy=p.t+ph-bh;ctx.fillStyle=["#70d1c9","#e6bc75","#9c9de0","#d18fae"][i%4];ctx.fillRect(xx,yy,bw,bh);ctx.fillStyle="#dce8ee";ctx.textAlign="center";ctx.fillText(x.name,xx+bw/2,h-20);ctx.fillText(fmt(x.annualLS,4),xx+bw/2,Math.max(12,yy-5))});
+}
+function drawPBFragility(id,pb){
+ const c=$("#"+id),ctx=c.getContext("2d"),w=c.clientWidth||560,h=c.height;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.clearRect(0,0,w,h);
+ const p={l:48,r:16,t:18,b:34},pw=w-p.l-p.r,ph=h-p.t-p.b,xmax=3.5;
+ ctx.font="9px ui-monospace";ctx.fillStyle="#91a8b8";ctx.strokeStyle="#294257";
+ for(let k=0;k<=4;k++){let y=p.t+ph*k/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText((1-k/4).toFixed(2),5,y+3)}
+ const colors=["#70d1c9","#e6bc75","#d18fae"],keys=["IO","LS","CP"];
+ keys.forEach((key,n)=>{ctx.beginPath();for(let i=0;i<=100;i++){let x=.05+i/100*xmax,z=Math.log(x/(pb.med[key]*pb.strategy))/pb.beta,y=normPB(z),xx=p.l+x/xmax*pw,yy=p.t+ph-y*ph;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.strokeStyle=colors[n];ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=colors[n];ctx.fillText(key,w-92,p.t+12+n*13)});
+ ctx.fillStyle="#dce8ee";ctx.fillText("Demand / adjusted capacity →",w/2,h-7);
+}
+function renderPBMH(pb){
+ drawPBHazards("pbHazardChart",pb);drawPBFragility("pbFragilityChart",pb);
+ $("#pbAnnualLS").textContent=fmt(pb.annualProb.LS*100,3)+"% / yr";
+ $("#pbAnnualCP").textContent=fmt(pb.annualProb.CP*100,3)+"% / yr";
+ $("#pbTargetStatus").textContent=pb.rates.LS<=pb.target?"WITHIN TARGET":"TARGET EXCEEDED";
+ $("#pbPVcost").textContent=fmt(pb.pvCost,3);
+ $("#pbHazardSummary").textContent="Aggregated annual LS exceedance rate: "+fmt(pb.rates.LS,5)+"; corresponding Poisson annual probability: "+fmt(pb.annualProb.LS*100,3)+"%. Governing contribution: "+pb.governing.name+".";
+ $("#pbFragilitySummary").textContent="Lognormal fragility: P(DS ≥ limit state | demand) = Φ[ln(Demand / median capacity) / β]. Median capacity is multiplied by the selected illustrative solution factor "+fmt(pb.strategy,2)+".";
+ $("#pbDecision").textContent=(pb.rates.LS<=pb.target?"The selected strategy meets the entered annual LS rate target under these scenario assumptions.":"The selected strategy does not meet the entered annual LS rate target. Increase verified capacity, reduce demand, or revise the design strategy and rerun.")+" This is a scenario screening decision, not a code-compliance finding.";
+ $("#pbSolution").innerHTML="<div class='rankrow'><span>Governing hazard</span><b>"+pb.governing.name+"</b></div><div class='rankrow'><span>Governing annual LS contribution</span><b>"+fmt(pb.governing.annualLS,5)+"</b></div><div class='rankrow'><span>Selected solution</span><b>"+$("#pbStrategy").selectedOptions[0].textContent+"</b></div><div class='rankrow'><span>Capital + discounted O&M</span><b>"+fmt(pb.pvCost,3)+" M USD</b></div><p class='hint'>Prioritize hazard-specific load paths, ductility, robustness, redundancy, connection detailing, nonstructural restraint, flood-proofing, fire protection and recovery provisions according to the governing failure mechanism. Validate each measure with applicable design standards and analysis.</p>";
+ $("#pbResults tbody").innerHTML=pb.hazards.map(x=>"<tr><td>"+x.name+"</td><td>"+fmt(x.ratio,2)+"</td><td>"+fmt(x.p.IO*100,1)+"%</td><td>"+fmt(x.p.LS*100,1)+"%</td><td>"+fmt(x.p.CP*100,1)+"%</td><td>"+fmt(x.annualLS,5)+"</td></tr>").join("");
+}
+
+function run(){let base=simulate(false),alt=simulate(true),subs=base.d.subs,unc=num("uncertainty")/100,avoided=Math.max(0,base.systemic-alt.systemic)*100,site=siteAssessment(),pb=performanceMultiHazard();
 $("#sysRisk").textContent=fmt(base.systemic*100,1);$("#propRisk").textContent=fmt((base.systemic-base.rawIndex)*100,1);$("#resilience").textContent=fmt(base.resilience,1);$("#yearsLabel").textContent=num("horizon")+" years";
 canvasBar("subChart",subs.map((s,i)=>({label:s.name,value:base.propagated[i]*100})),100);
-drawSpectrum("spectrumChart",site);drawCapacity("capacityChart",site);
+drawSpectrum("spectrumChart",site);drawCapacity("capacityChart",site);renderPBMH(pb);
 $("#siteSummary").textContent="Vs30 "+fmt(site.vs,0)+" m/s · "+site.className+" · PGA "+fmt(site.pga,2)+" g · PGV "+fmt(site.pgv,0)+" cm/s · design-period proxy "+fmt(site.T,2)+" s · Sa(T) "+fmt(site.spectrum,3)+" g · spectral displacement "+fmt(site.sd*100,1)+" cm. "+(site.siteFlags.length?"Investigate: "+site.siteFlags.join("; "):"No threshold flags from entered screening values.");
 $("#structSummary").textContent=site.status+" · estimated global drift proxy "+fmt(site.drift,3)+"% · yield "+fmt(site.dy,2)+"% · ultimate "+fmt(site.du,2)+"% · demand/ultimate "+fmt(site.demandRatio,2)+" · structural system "+$("#structType").selectedOptions[0].textContent+".";
 canvasLine("timeChart",base.trajectory);
@@ -85,7 +129,7 @@ $("#boundaryDiag").textContent=$("#scale").value+" boundary over "+num("horizon"
 let top=sorted[0];$("#pathDiag").textContent="Highest leverage subsystem is "+top.name+" (network-weighted priority score "+fmt(top.score*100,1)+"). Inspect incoming dependencies and criticality before selecting an intervention.";
 $("#loopDiag").textContent="Reinforcing loop strength = "+fmt(base.loopsR,2)+"; balancing loop strength = "+fmt(base.loopsB,2)+". Net feedback multiplier = "+fmt(base.loopFactor,2)+". Strengths are user-defined sensitivity parameters.";
 $("#resDiag").textContent="Weighted adaptive capacity is "+fmt(base.resilience,1)+"/100. "+(base.systemic*100>num("tolerance")?"Systemic risk exceeds the configured tolerance.":"Systemic risk is within the configured tolerance.")+" Strengthen high-criticality subsystems and reduce failure transmission.";
-latest={base,alt,avoided,bcr,npv:pvB-pvC,sorted,site};return latest}
+latest={base,alt,avoided,bcr,npv:pvB-pvC,sorted,site,pb};return latest}
 function exportCSV(){if(!latest)run();let rows=[["Subsystem","Share","Exposure","Vulnerability","Criticality","Adaptive capacity","Direct risk","Propagated risk","Intervention residual","Leverage score"],...latest.base.d.subs.map((s,i)=>[s.name,s.share,s.exposure,s.vulnerability,s.criticality,s.capacity,latest.base.direct[i],latest.base.propagated[i],latest.alt.propagated[i],latest.sorted.find(x=>x.name===s.name).score]),[],["Metric","Value"],["Systemic risk index",latest.base.systemic*100],["Network propagated risk", (latest.base.systemic-latest.base.rawIndex)*100],["Resilience capacity",latest.base.resilience],["Risk reduction points",latest.avoided],["BCR",latest.bcr],["NPV million USD",latest.npv]];
 let blob=new Blob([rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="masa-systemic-multihazard-assessment.csv";a.click();URL.revokeObjectURL(u)}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$$(".pane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.pane))}));
