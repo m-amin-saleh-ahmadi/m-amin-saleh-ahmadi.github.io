@@ -17,3 +17,13 @@
 #results .tablewrap{border-color:#36566b}
 #results .notice{background:#30281755;border-left-color:#e6bc75}
 @media(max-width:680px){#results{padding:13px}#results .stats strong{font-size:20px}#results .card canvas{height:230px}}
+
+/* Performance-based multi-hazard design module */
+#pane-pbmh .subhead{margin-top:24px}
+#pane-pbmh .table input{min-width:76px}
+#pane-pbmh .notice{margin-top:18px}
+#results #pbResults{margin-top:18px}
+#results #pbResults td,#results #pbResults th{white-space:nowrap}
+#results #pbSolution .rankrow{padding:10px 0;border-bottom:1px solid #294257}
+#results #pbSolution .rankrow b{color:#8ed8d2}
+#results #pbSolution .hint{white-space:normal;line-height:1.6;margin-top:14px}
