@@ -17,7 +17,7 @@ This directory contains a browser-side adaptation of the analytical workflow fro
 5. **Multi-hazard risk** — implements the upstream interaction labels: independent, compounding, cascading, coupled and conditional. Current upstream functions use additive aggregation for independent/conditional, maximum loss for coupled, and a maximum-cost cap for compounding/cascading.
 6. **Multi-element risk** — combines element-level AAL values.
 7. **Administrative aggregation** — assigns asset representative points to administrative polygons and sums AAL.
-8. **Cost-benefit analysis** — discounted NPV and BCR using user-entered avoided-loss effectiveness, capital cost, maintenance, analysis period and discount rate.
+8. **Cost-benefit analysis** — discounted NPV and BCR using user-entered avoided-loss effectiveness, capital cost, maintenance, analysis period and discount rate.\n9. **Spatial visualization** — Leaflet map overlays for vector hazards, elements-at-risk, administrative boundaries and asset AAL values.
 9. **CSV outputs and JSON project export** — export intermediate and final result tables and a project-state JSON file.
 
 ## Input specifications
