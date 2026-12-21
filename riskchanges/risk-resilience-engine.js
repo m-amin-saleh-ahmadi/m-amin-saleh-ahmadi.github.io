@@ -78,7 +78,7 @@ function distributionQuantile(d,q){
  else if(t==='weibull'){lo=0;hi=p.scale*Math.pow(28,p.shape>0?1/p.shape:1);}
  else if(t==='exponential'){lo=0;hi=p.scale*40;}
  else {lo=0;hi=1;}
- if(q===0){if(t==='normal')return p.sd===0?p.mean:-Infinity;return lo;}if(q===1){if(t==='normal')return p.sd===0?p.mean:Infinity;if(t==='lognormal'||t==='weibull'||t==='exponential')return Infinity;return hi;}
+ if(q===0){if(t==='normal')return p.sd===0?p.mean:-Infinity;if(t==='lognormal'&&p.sigma===0)return Math.exp(p.mu);return lo;}if(q===1){if(t==='normal')return p.sd===0?p.mean:Infinity;if(t==='lognormal'&&p.sigma===0)return Math.exp(p.mu);if(t==='lognormal'||t==='weibull'||t==='exponential')return Infinity;return hi;}
  for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(cdf(d,mid)<q)lo=mid;else hi=mid;}
  return (lo+hi)/2;
 }
