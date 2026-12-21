@@ -380,7 +380,7 @@ async function exportExcel(){
   ["Systemic causal architecture","systemmap"],["System risk / portfolio chart","subChart"],["System risk trajectory and sensitivity envelope","timeChart"],
   ["Hazard pressure by scenario","hazardStageChart"],["Direct subsystem risk","subsystemStageChart"],["Dependency network propagation","dependencyStageChart"],
   ["Feedback loop strengths","feedbackStageChart"],["Annual system dynamics","dynamicsStageChart"],["Intervention avoided-risk contribution","interventionStageChart"],
-  ["Site response spectrum","spectrumChart"],["Structural drift capacity proxy","capacityChart"],["PB-MH annual LS exceedance by hazard","pbHazardChart"],
+  ["Site response spectrum","spectrumChart"],["Structural drift capacity proxy","capacityChart"],["Site-stage spectrum output","siteStageChart"],["PB-MH annual LS exceedance by hazard","pbHazardChart"],["PB-MH stage hazard contribution output","pbmhStageChart"],
   ["PB-MH lognormal fragility curves","pbFragilityChart"],["Boundary stage flowchart","boundaryFlowchart"],["Hazard analysis flowchart","hazardFlowchart"],
   ["Subsystem analysis flowchart","subsystemFlowchart"],["Dependency propagation flowchart","dependencyFlowchart"],["Feedback analysis flowchart","feedbackFlowchart"],
   ["Time dynamics flowchart","dynamicsFlowchart"],["Intervention analysis flowchart","interventionFlowchart"],["Site & structural flowchart","siteFlowchart"],
