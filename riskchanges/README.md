@@ -10,7 +10,7 @@ This directory contains a browser-side adaptation of the analytical workflow fro
 
 ## Implemented browser workflow
 
-1. **Project data management** — import hazard GeoJSON, Elements-at-Risk GeoJSON, administrative boundary GeoJSON and vulnerability CSV.
+1. **Project data management** — import hazard GeoJSON, zipped Shapefile or single-band GeoTIFF, Elements-at-Risk GeoJSON or zipped Shapefile, administrative boundary GeoJSON or zipped Shapefile, and vulnerability CSV.
 2. **Exposure** — spatial overlap of hazard polygons with point, line and polygon assets. Polygon exposure uses intersection-area ratio; line exposure uses sampled in-polygon length fraction; point exposure uses point-in-polygon.
 3. **Loss estimation** — linear interpolation of vulnerability/damage-ratio curves and calculation of physical/economic, population, geometry or count losses.
 4. **Risk assessment** — Average Annual Loss using the Dutch Method and multiple return-period loss scenarios.
@@ -22,12 +22,12 @@ This directory contains a browser-side adaptation of the analytical workflow fro
 
 ## Input specifications
 
-### Hazard GeoJSON
+### Hazard input (GeoJSON, zipped Shapefile or GeoTIFF)\n- Vector hazards: polygon or multipolygon geometry; intensity field named by the form setting.\n- Raster hazards: single-band GeoTIFF with georeferencing in WGS84 / EPSG:4326. Raster values are sampled at asset points, sampled along lines, or counted at raster cell centres within polygons.\n\n### Hazard GeoJSON
 - Feature geometry: polygon or multipolygon.
 - Feature property named by the Intensity attribute field in the form (default intensity); fallback property names intensity, class, or value.
 - Hazard type, subtype, intensity unit, return period, representation year and scenario are specified in the upload form.
 
-### Elements-at-Risk GeoJSON
+### Elements-at-Risk GeoJSON or zipped Shapefile
 - Feature geometry: point, multipoint, line, multiline, polygon or multipolygon.
 - Stable identifier: id, ID, fid, FID, or OBJECTID (otherwise feature order is used).
 - Asset value fields: cost, value, asset_value, or replacement_cost.
@@ -51,7 +51,7 @@ Use * for a generic hazard or asset class. damage_ratio should be in the interva
 
 GitHub Pages serves static files. It does not execute PHP, Java, Python, PostgreSQL/PostGIS, GDAL or server-side code. This implementation therefore runs in the browser with JavaScript and the Turf.js spatial library.
 
-This is **not yet a complete one-to-one port of the entire RiskChanges SDSS**. The upstream platform includes database-backed data management, OGC services, raster workflows, GDAL/Rasterio processing, server persistence, authentication and other functionality that cannot be reproduced merely by publishing static files. This release currently supports GeoJSON and CSV; it does not yet support GeoTIFF or zipped Shapefile input, raster hazard extraction, OGC WFS/WCS, PostGIS, or full upstream spatial aggregation parity. All layers must use the same CRS. The browser overlay uses polygon hazard features; reproject and validate input layers before analysis.
+This is **not yet a complete one-to-one port of the entire RiskChanges SDSS**. The upstream platform includes database-backed data management, OGC services, raster workflows, GDAL/Rasterio processing, server persistence, authentication and other functionality that cannot be reproduced merely by publishing static files. This release supports GeoJSON, zipped Shapefile, single-band GeoTIFF hazard rasters and CSV vulnerability curves. Raster processing is browser-side sampling and is not a full GDAL/Rasterio equivalent; the current raster safety limits are two million cells per uploaded raster and 200,000 cells per asset window. Shapefile input is converted by shpjs to GeoJSON; GeoTIFF and vector coordinates must align in WGS84 (EPSG:4326). OGC WFS/WCS, PostGIS, full GDAL reprojection and exact upstream spatial aggregation parity are not available. Reproject and validate input layers before analysis.
 
 The upstream ComputeMultiHazardRisk.py source has a number of assumptions and legacy code paths. The browser implementation reproduces the visible combination rules, but it does not add probabilistic dependence modelling, event trees or copulas that are not in those functions. The current CBA is an indicative module and must be calibrated with project-specific economic assumptions.
 
