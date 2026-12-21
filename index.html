@@ -606,7 +606,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  const drawn=L.featureGroup().addTo(map);
  if(L.Control.Draw){map.addControl(new L.Control.Draw({draw:{polygon:{allowIntersection:false,showArea:true,shapeOptions:{color:'#e7b65f'}},rectangle:{shapeOptions:{color:'#e7b65f'}},polyline:{shapeOptions:{color:'#59b9d1'}},circle:{shapeOptions:{color:'#d99cff'}},circlemarker:false,marker:true},edit:{featureGroup:drawn}}));}
  let aoi=null, layers=[], selectedResult=null, eventLayer=null, osmLayer=null, csvRows=[];
- const setAOI=()=>{const fs=drawn.toGeoJSON().features.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry?.type));aoi=fs.length?fs.reduce((acc,f)=>acc?turf.union(turf.featureCollection([acc,f])):f,null):null;window.MASA_AOI=aoi;$('hubQuality').textContent=fs.length+' AOI polygon(s) combined for analysis. Other drawn lines, circles and markers remain as map annotations.';};
+ const setAOI=()=>{const fs=drawn.toGeoJSON().features.filter(f=>['Polygon','MultiPolygon'].includes(f.geometry?.type));aoi=fs.length?fs.reduce((acc,f)=>acc?turf.union(turf.featureCollection([acc,f])):f,null):null;window.MASA_AOI=aoi;document.dispatchEvent(new CustomEvent('masa:hub:aoi',{detail:aoi}));$('hubQuality').textContent=fs.length+' AOI polygon(s) combined for analysis. Other drawn lines, circles and markers remain as map annotations.';};
  map.on('draw:created',e=>{drawn.addLayer(e.layer);setAOI();});
  map.on('draw:edited',setAOI);map.on('draw:deleted',setAOI);
  const bounds=()=>{const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];};
@@ -629,7 +629,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   const out={type:'FeatureCollection',features:valid};
   const lyr=L.geoJSON(out,{style:()=>({color:'#4ed0c1',weight:2,fillOpacity:.16}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#4ed0c1',fillOpacity:.8})}).addTo(map);
   const rec={name,data:out,leaflet:lyr,source:'User upload',added:new Date().toISOString()};
-  layers.push(rec);selectedResult=out;renderRegistry();
+  layers.push(rec);window.MASA_GIS_LAYERS=layers.map(x=>({name:x.name,kind:x.kind||'vector',featureCount:x.data?.features?.length??null,source:x.source}));document.dispatchEvent(new CustomEvent('masa:hub:layer',{detail:{name:rec.name,geojson:rec.data,featureCount:rec.data.features.length,source:rec.source}}));selectedResult=out;renderRegistry();
   if(lyr.getBounds().isValid())map.fitBounds(lyr.getBounds(),{maxZoom:12});
   $('hubQuality').textContent=name+': '+valid.length+' features; '+valid.filter(f=>f.geometry.type.includes('Polygon')).length+' polygonal, '+valid.filter(f=>f.geometry.type.includes('Line')).length+' linear, '+valid.filter(f=>f.geometry.type.includes('Point')).length+' point geometries. Coordinate range checked; CRS identity not verified.';
   return rec;
@@ -795,8 +795,8 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  async function health(){
   $('riskApiStatus').innerHTML='<b>Execution:</b> local browser engine · <b>Hosting:</b> GitHub Pages · <b>External backend:</b> none. Supported vector risk and scenario calculations run locally; heavy raster processing and private integrations are not provided by static hosting.';
  }
- $('rcRunExposure').onclick=async()=>{try{busy('rcOutput','Calculating feature-level exposure…');await loadInputs();const d=await post('/risk?op=exposure',{hazard,elements_at_risk:assets,intensity_field:$('rcIntensityField').value,hazard_id_field:$('rcHazardIdField').value,admin});exposure=d;show('rcOutput',d.summary);}catch(e){busy('rcOutput','Exposure failed: '+e.message);}};
- $('rcRunLoss').onclick=async()=>{try{if(!exposure)throw Error('Run exposure first.');const curve=JSON.parse($('rcCurve').value);const d=await post('/risk?op=loss',{exposure,intensity_field:'max_intensity',value_field:$('rcValueField').value,vulnerability_curve:curve,exposed_fraction_field:'exposed_fraction'});loss=d;show('rcOutput',d.summary);}catch(e){busy('rcOutput','Loss failed: '+e.message);}};
+ $('rcRunExposure').onclick=async()=>{try{busy('rcOutput','Calculating feature-level exposure…');await loadInputs();const d=await post('/risk?op=exposure',{hazard,elements_at_risk:assets,intensity_field:$('rcIntensityField').value,hazard_id_field:$('rcHazardIdField').value,admin});exposure=d;window.MASA_SYSTEM?.publish('exposureResult',d,'RiskChanges Engine');show('rcOutput',d.summary);}catch(e){busy('rcOutput','Exposure failed: '+e.message);}};
+ $('rcRunLoss').onclick=async()=>{try{if(!exposure)throw Error('Run exposure first.');const curve=JSON.parse($('rcCurve').value);const d=await post('/risk?op=loss',{exposure,intensity_field:'max_intensity',value_field:$('rcValueField').value,vulnerability_curve:curve,exposed_fraction_field:'exposed_fraction'});loss=d;window.MASA_SYSTEM?.publish('loss',d,'RiskChanges Engine');show('rcOutput',d.summary);}catch(e){busy('rcOutput','Loss failed: '+e.message);}};
  $('rcRunAAL').onclick=async()=>{try{const rp=$('rcReturnPeriods').value.split(',').map(Number),ls=$('rcLosses').value.split(',').map(Number);const d=await post('/risk?op=aal',{return_periods:rp,loss_scenarios:ls,dependence:'separate_hazards_additive'});show('rcAALOutput',d);}catch(e){busy('rcAALOutput','AAL failed: '+e.message);}};
  $('rcRunCBA').onclick=async()=>{try{const d=await post('/risk?op=cba',{baseline_aal:+$('rcBaseAAL').value,alternative_aal:+$('rcAltAAL').value,capex:+$('rcCapex').value,annual_opex:+$('rcOpex').value,discount_rate:+$('rcDiscount').value,years:+$('rcYears').value});show('rcCBAOutput',d);}catch(e){busy('rcCBAOutput','CBA failed: '+e.message);}};
  $('inaRun').onclick=async()=>{try{busy('inaOutput','Running scenario impact…');await loadInputs();const d=await post('/risk?op=inasafe',{hazard,exposure:assets,intensity_field:$('inaIntensity').value,asset_type_field:$('inaAssetType').value,curves:JSON.parse($('inaCurves').value),threshold:+$('inaThreshold').value});show('inaOutput',d.summary);}catch(e){busy('inaOutput','InaSAFE-compatible impact failed: '+e.message);}};
@@ -955,3 +955,5 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  check();
 })();
 </script>
+
+<script src="assets/js/masa-system-integration.js"></script>
