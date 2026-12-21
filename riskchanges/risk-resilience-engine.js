@@ -61,8 +61,11 @@ function cdf(d,x){
 }
 function betaCdf(x,a,b){
  if(x<=0)return 0;if(x>=1)return 1;
- // Composite Simpson integration is stable for the bounded engineering parameter use here.
- const n=500,h=x/n;let s=0;for(let i=0;i<=n;i++){const q=i*h;const y=(q===0?(a<1?0: a===1?1:0):Math.pow(q,a-1))*(q===1?0:Math.pow(1-q,b-1));s+=(i===0||i===n?1:i%2?4:2)*y;}return clamp(s*h/3/(gamma(a)*gamma(b)/gamma(a+b)),0,1);
+ const logBeta=Math.log(gamma(a))+Math.log(gamma(b))-Math.log(gamma(a+b));
+ const bt=Math.exp(a*Math.log(x)+b*Math.log1p(-x)-logBeta);
+ const cf=(aa,bb,xx)=>{const qab=aa+bb,qap=aa+1,qam=aa-1;let c=1,d=1-qab*xx/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let z=m*(bb-m)*xx/((qam+m2)*(aa+m2));d=1+z*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+z/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;z=-(aa+m)*(qab+m)*xx/((aa+m2)*(qap+m2));d=1+z*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+z/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<3e-14)break;}return h;};
+ if(x<(a+1)/(a+b+2))return clamp(bt*cf(a,b,x)/a,0,1);
+ return clamp(1-bt*cf(b,a,1-x)/b,0,1);
 }
 function sample(d,rng){
  const t=validateDistribution(d),p=d.params,u=()=>rng();
