@@ -92,7 +92,8 @@ function damageRatio(curve,intensity){
 function validateModel(m){
  if(!Array.isArray(m.assets)||!m.assets.length)throw Error('Add at least one element at risk.');
  if(!Array.isArray(m.hazards)||!m.hazards.length)throw Error('Add at least one hazard event scenario.');
- for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value and exposure fraction 0–1.');}
+ for(const a of m.assets){if(!a.id||!a.name||!Number.isFinite(+a.value)||a.value<0||!Number.isFinite(+a.exposure)||a.exposure<0||a.exposure>1||!String(a.currency||'').trim()||!Number.isInteger(+a.priceYear)||a.priceYear<1900||(a.population!==undefined&&(!Number.isFinite(+a.population)||a.population<0))||(a.quantity!==undefined&&(!Number.isFinite(+a.quantity)||a.quantity<0)))throw Error('Asset requires ID, name, non-negative value, exposure 0–1, ISO currency and integer priceYear.');}
+ const currencies=new Set(m.assets.map(a=>String(a.currency).toUpperCase())),years=new Set(m.assets.map(a=>Number(a.priceYear)));if(currencies.size!==1||years.size!==1)throw Error('All asset monetary values must use one currency and one price year.');
  for(const h of m.hazards){if(!h.id||!Number.isFinite(+h.intensity)||h.intensity<0)throw Error('Hazard event requires ID and non-negative finite intensity.');eventRate(h);damageRatio(h.curve,h.intensity);}
  for(const j of (m.jointEvents||[])){if(!j.id||!Array.isArray(j.hazardIds)||j.hazardIds.length<2||j.hazardIds.some(id=>!m.hazards.some(h=>h.id===id))||!Number.isFinite(+j.interaction)||j.interaction<0||j.interaction>1)throw Error('Joint event needs at least two known hazard IDs and interaction 0–1.');eventRate(j);}
 }
@@ -112,8 +113,10 @@ function calculate(m){
  }
  const totalValue=sum(m.assets.map(a=>a.value)),exposedValue=sum(m.assets.map(a=>a.value*a.exposure)),totalPopulation=sum(m.assets.map(a=>Number(a.population||0))),exposedPopulation=sum(m.assets.map(a=>Number(a.population||0)*a.exposure)),totalQuantity=sum(m.assets.map(a=>Number(a.quantity||0))),exposedQuantity=sum(m.assets.map(a=>Number(a.quantity||0)*a.exposure));
  const perAsset=[...assetTotals.values()].map(x=>({...x,shareOfAAL:aal?x.aal/aal:0})).sort((a,b)=>b.aal-a.aal);
- const riskComponents={hazard_scenarios:m.hazards.length,joint_scenarios:(m.jointEvents||[]).length,total_asset_value:totalValue,exposed_asset_value:exposedValue,exposure_value_fraction:totalValue?exposedValue/totalValue:0,total_population:totalPopulation,exposed_population:exposedPopulation,total_quantity:totalQuantity,exposed_quantity:exposedQuantity,annual_average_loss:aal};
- return {annualAverageLoss:aal,totalAssetValue:totalValue,exposedAssetValue:exposedValue,exposureFraction:totalValue?exposedValue/totalValue:0,totalPopulation,exposedPopulation,totalQuantity,exposedQuantity,scenarioDetails:details,assetRisk:perAsset,riskComponents};
+ const currency=String(m.assets[0].currency).toUpperCase(),priceYear=Number(m.assets[0].priceYear);
+ const ordered=[...details].sort((a,b)=>b.eventLoss-a.eventLoss);let cumulativeRate=0;const lossExceedance=ordered.map(x=>{cumulativeRate+=x.annualFrequency;return {lossThreshold:x.eventLoss,annualExceedanceRate:cumulativeRate,annualExceedanceProbability:1-Math.exp(-cumulativeRate),returnPeriod:cumulativeRate>0?1/cumulativeRate:Infinity};});
+ const riskComponents={currency,price_year:priceYear,hazard_scenarios:m.hazards.length,joint_scenarios:(m.jointEvents||[]).length,total_asset_value:totalValue,exposed_asset_value:exposedValue,exposure_value_fraction:totalValue?exposedValue/totalValue:0,total_population:totalPopulation,exposed_population:exposedPopulation,total_quantity:totalQuantity,exposed_quantity:exposedQuantity,annual_average_loss:aal};
+ return {annualAverageLoss:aal,totalAssetValue:totalValue,exposedAssetValue:exposedValue,exposureFraction:totalValue?exposedValue/totalValue:0,totalPopulation,exposedPopulation,totalQuantity,exposedQuantity,currency,priceYear,probableMaximumScenarioLoss:Math.max(0,...details.map(x=>x.eventLoss)),lossExceedance,scenarioDetails:details,assetRisk:perAsset,riskComponents};
 }
 function resilience(capacity,impact,recovery,horizon){
  const keys=['anticipation','absorption','adaptation','response','recovery'];let wsum=0,score=0;
