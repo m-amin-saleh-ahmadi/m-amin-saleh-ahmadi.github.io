@@ -58,10 +58,114 @@
 <main class="main">
 <section class="hero" id="home"><div class="eyebrow">MULTI-HAZARD · RESILIENCE · GEOINTELLIGENCE</div><h1>Integrated multi-hazard risk, resilience & site-investigation workspace.</h1><p>Define the study boundary, validate hazard and exposure data, quantify risk components and losses, assess resilience and capacity, evaluate lifecycle costs and compare site or mitigation alternatives. Every result must retain units, assumptions, uncertainty and source traceability.</p><div class="hero-actions"><a class="btn" href="#risk-studio">Open risk & site calculators ↗</a><a class="btn secondary" href="#geo-data-hub">Multi-hazard map</a><a class="btn secondary" href="#gis-toolkit">GIS toolbox</a></div></section>
 <div class="metrics">
-<div class="metric"><small>MAP</small><strong>01</strong><span>Single environmental multi-hazard map</span></div>
-<div class="metric"><small>GIS</small><strong>01</strong><span>One connected spatial toolbox</span></div>
-<div class="metric"><small>DECISION MODEL</small><strong>01</strong><span>RiskChanges · MCDA · TOPSIS · Pareto</span></div>
+<div class="metric"><small>RISK ENGINE</small><strong>06</strong><span>Risk components · AAL · impact cost · CBA · capacity · resilience</span></div>
+<div class="metric"><small>SPATIAL WORKSPACE</small><strong>01</strong><span>One study boundary · GIS · site-investigation workflow</span></div>
+<div class="metric"><small>HAZARD SYSTEM</small><strong>Multi</strong><span>Natural, climate-related and cascading hazard scenarios</span></div>
+<div class="metric"><small>DECISION SUPPORT</small><strong>01</strong><span>RiskChanges · MCDA · TOPSIS · Pareto</span></div>
 </div>
+<section class="section" id="risk-studio">
+<div class="section-head"><div><div class="section-tag">02 / ENGINEERING RISK · RESILIENCE · SITE INVESTIGATION</div><h2>مرکز محاسبات ریسک مخاطرات چندگانه، تاب‌آوری و مطالعات ساختگاه</h2><p>محاسبات سمت مرورگر؛ ورودی‌های دستی و داده مکانی؛ ثبت فرض‌ها، واحدها و سال قیمت؛ خروجی JSON/CSV؛ پیوند به موتورهای تخصصی RiskChanges.</p></div><span class="pill">AUDITABLE · CLIENT-SIDE · EVIDENCE-LED</span></div>
+<div class="card rs-card">
+<div class="kicker">SYSTEM MODEL / SYSTEM BOUNDARY</div>
+<svg viewBox="0 0 1000 180" role="img" aria-label="Risk assessment system flow: hazard, exposure, vulnerability, capacity, consequences and decisions" style="width:100%;height:auto;display:block">
+<defs><marker id="rsArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#75c7d6"/></marker></defs>
+<g fill="#12344a" stroke="#4b91a8" stroke-width="1.5"><rect x="8" y="24" width="145" height="58" rx="9"/><rect x="178" y="24" width="145" height="58" rx="9"/><rect x="348" y="24" width="145" height="58" rx="9"/><rect x="518" y="24" width="145" height="58" rx="9"/><rect x="688" y="24" width="145" height="58" rx="9"/><rect x="858" y="24" width="134" height="58" rx="9"/></g>
+<g fill="#e8f4f8" font-size="15" text-anchor="middle" font-family="Arial"><text x="80" y="48">HAZARD</text><text x="80" y="67" font-size="11">P · intensity · duration</text><text x="250" y="48">EXPOSURE</text><text x="250" y="67" font-size="11">people · assets · systems</text><text x="420" y="48">VULNERABILITY</text><text x="420" y="67" font-size="11">fragility · susceptibility</text><text x="590" y="48">CAPACITY</text><text x="590" y="67" font-size="11">anticipate · respond · recover</text><text x="760" y="48">CONSEQUENCE</text><text x="760" y="67" font-size="11">damage · loss · downtime</text><text x="925" y="48">DECISION</text><text x="925" y="67" font-size="11">mitigate · adapt · invest</text></g>
+<g stroke="#75c7d6" stroke-width="2" marker-end="url(#rsArrow)"><path d="M153 53 H175"/><path d="M323 53 H345"/><path d="M493 53 H515"/><path d="M663 53 H685"/><path d="M833 53 H855"/></g>
+<path d="M80 95 V128 H925 V95" fill="none" stroke="#d4ae63" stroke-width="1.5" stroke-dasharray="5 4"/><text x="500" y="149" fill="#d8c18d" font-size="12" text-anchor="middle">SPATIAL CONTEXT · MULTI-HAZARD / CASCADING INTERACTIONS · UNCERTAINTY · TEMPORAL CHANGE · EVIDENCE</text>
+</svg>
+<div class="rs-flow"><div>1 · Define scope & site</div><div>2 · Validate hazard data</div><div>3 · Overlay exposure</div><div>4 · Apply fragility / vulnerability</div><div>5 · Calculate losses & risk</div><div>6 · Assess capacity & recovery</div><div>7 · Discount costs & benefits</div><div>8 · Rank options & document residual risk</div></div>
+<div class="notice">مقیاس‌های ریسک شاخصی، احتمالاتی و پولی از هم تفکیک شده‌اند. شاخص نرمال‌شده را با احتمال سالانه، خسارت پولی یا معیار طراحی سازه‌ای یکی نگیرید. نتایج تنها در محدوده داده و فرض‌های ثبت‌شده معتبرند.</div>
+</div>
+
+<div class="grid2">
+<div class="card rs-card"><span class="kicker">01 · RISK COMPONENTS / SCREENING INDEX</span><h3>ماشین محاسبه مؤلفه‌های ریسک</h3>
+<div class="formula">R* = (H × E × V) / C</div>
+<p class="muted">H شدت/احتمال نرمال‌شده مخاطره؛ E مواجهه؛ V آسیب‌پذیری؛ C ظرفیت مقابله/کاهش اثر. هر ورودی در بازه 0 تا 1 و C بزرگ‌تر از صفر. خروجی R* شاخص غربالگری بدون واحد است، نه احتمال یا زیان سالانه؛ آستانه‌های طبقه‌بندی عمومی ندارد و باید محلی کالیبره شود.</p>
+<div class="rs-fields"><label>H · Hazard <input id="rsHazard" type="number" min="0" max="1" step=".01" value=".7"></label><label>E · Exposure <input id="rsExposure" type="number" min="0" max="1" step=".01" value=".8"></label><label>V · Vulnerability <input id="rsVulnerability" type="number" min="0" max="1" step=".01" value=".6"></label><label>C · Capacity <input id="rsCapacity" type="number" min=".001" max="1" step=".01" value=".5"></label></div>
+<button class="btn" id="rsCalcComponents">محاسبه شاخص مؤلفه‌های ریسک</button>
+<div class="rs-result"><b id="rsRiskRaw">—</b><span id="rsRiskBand">در انتظار محاسبه</span><div class="rs-bar"><i id="rsRiskBar"></i></div><small id="rsRiskFormula">—</small></div>
+</div>
+
+<div class="card rs-card"><span class="kicker">02 · PROBABILISTIC LOSS / AAL</span><h3>ماشین محاسبه خسارت و ریسک سالانه</h3>
+<div class="formula">Lⱼ = Σᵢ(Vᵢ × Eᵢ × DRᵢ) &nbsp; | &nbsp; AAL = Σⱼ(λⱼ × Lⱼ)</div>
+<p class="muted">برای هر سناریو دقیقاً یکی از annualRate، annualProbability یا returnPeriodYears وارد شود. برای AEP، نرخ پواسون λ=−ln(1−p)؛ اگر T=1/AEP تعریف شود، λ=−ln(1−1/T) تحت فرض فرآیند پواسون ایستا. سناریوها باید نرخ‌های ناسازگار و هم‌پوشان نداشته باشند.</p>
+<label>سناریوها و دارایی‌ها · JSON (ارزش‌ها باید در یک ارز و سال قیمت باشند)</label>
+<textarea id="rsScenarioJson" rows="10" spellcheck="false">[
+ {"name":"River flood - illustrative","annualProbability":0.02,"assets":[{"value":1000000,"exposure":0.8,"damageRatio":0.25},{"value":500000,"exposure":0.4,"damageRatio":0.1}]},
+ {"name":"Earthquake - illustrative","returnPeriodYears":100,"assets":[{"value":1000000,"exposure":1,"damageRatio":0.35},{"value":500000,"exposure":1,"damageRatio":0.5}]}
+]</textarea>
+<button class="btn" id="rsCalcAAL">محاسبه خسارت سناریوها و AAL</button>
+<div class="rs-result"><b id="rsAAL">—</b><span>Expected annual loss · واحد پول ورودی / سال</span></div>
+<div class="tablewrap"><table><thead><tr><th>سناریو</th><th>λ / year</th><th>Event loss</th><th>Annualized</th></tr></thead><tbody id="rsAALRows"></tbody></table></div>
+<div class="row"><button class="btn secondary" id="rsExportCsv">خروجی CSV سناریوها</button><button class="btn secondary" id="rsExportJson">خروجی JSON مطالعه</button></div>
+</div>
+
+<div class="card rs-card"><span class="kicker">03 · COST–BENEFIT / LIFECYCLE</span><h3>ماشین تحلیل هزینه–فایده و NPV/BCR</h3>
+<div class="formula">PV(B)=Σₜ Bₜ/(1+r)ᵗ · PV(C)=C₀+Σₜ Oₜ/(1+r)ᵗ<br>NPV=PV(B)−PV(C) · BCR=PV(B)/PV(C)</div>
+<p class="muted">ثابت‌بودن منافع/هزینه‌های سالانه و وقوع در انتهای هر سال فرض شده است. کاهش AAL باید از مدل پایه و مدل پس از مداخله با ورودی‌های سازگار محاسبه شود.</p>
+<div class="rs-fields"><label>Annual avoided loss / منفعت سالانه <input id="rsAvoided" type="number" min="0" value="120000"></label><label>Capital cost C₀ <input id="rsCapex" type="number" min="0" value="400000"></label><label>Annual O&M cost <input id="rsMaint" type="number" min="0" value="12000"></label><label>Other annual benefits <input id="rsOtherBenefit" type="number" min="0" value="0"></label><label>Analysis period (years) <input id="rsYears" type="number" min="1" max="100" value="30"></label><label>Discount rate r (%) <input id="rsDiscount" type="number" min="-99" max="100" step=".1" value="5"></label></div>
+<button class="btn" id="rsCalcCBA">محاسبه NPV و BCR</button>
+<div class="rs-kpis"><div><small>NPV</small><b id="rsNPV">—</b></div><div><small>BCR</small><b id="rsBCR">—</b></div><div><small>PV benefits</small><b id="rsPVB">—</b></div><div><small>PV costs</small><b id="rsPVC">—</b></div></div><p id="rsCBAStatus" class="muted">در انتظار محاسبه</p>
+</div>
+
+<div class="card rs-card"><span class="kicker">04 · IMPACT COST / DIRECT + INDIRECT</span><h3>ماشین هزینه اثر و پیامد</h3>
+<div class="formula">CImpact = CDirect + CDowntime + CResponse + CRecovery + CEnvironmental + CSocial</div>
+<p class="muted">هزینه‌های مستقیم فیزیکی، توقف خدمت/تولید، پاسخ اضطراری، بازسازی و پیامدهای محیطی و اجتماعی را جداگانه ثبت کنید. هم‌پوشانی، انتقالات مالی و دوباره‌شماری باید حذف شوند. تلفات انسانی را بدون روش ارزش‌گذاری مصوب وارد هزینه پولی نکنید.</p>
+<div class="rs-fields"><label>Direct physical loss <input id="rsDirect" type="number" min="0" value="0"></label><label>Indirect / downtime loss <input id="rsDowntime" type="number" min="0" value="0"></label><label>Emergency response cost <input id="rsResponseCost" type="number" min="0" value="0"></label><label>Recovery / reconstruction <input id="rsRecoveryCost" type="number" min="0" value="0"></label><label>Environmental cost <input id="rsEnvironment" type="number" min="0" value="0"></label><label>Social / service cost <input id="rsSocial" type="number" min="0" value="0"></label></div>
+<button class="btn" id="rsCalcImpact">محاسبه هزینه کل پیامد</button>
+<div class="rs-kpis"><div><small>Total impact cost</small><b id="rsImpactTotal">—</b></div><div><small>Direct physical</small><b id="rsImpactDirect">—</b></div><div><small>Indirect + external</small><b id="rsImpactIndirect">—</b></div><div><small>Response + recovery</small><b id="rsImpactRecovery">—</b></div></div>
+</div>
+
+<div class="card rs-card"><span class="kicker">05 · CAPACITY / RESILIENCE / RECOVERY</span><h3>ماشین ظرفیت و تاب‌آوری خدمات</h3>
+<div class="formula">CI = Σ(wₖ × cₖ)/Σwₖ &nbsp; | &nbsp; Rₛ = 1 − I × min(Tᵣ/Tₕ,1)/2</div>
+<p class="muted">CI شاخص ظرفیت وزنی بر اساس امتیازهای 0–1؛ Rₛ مساحت نرمال‌شده زیر مسیر بازیابی خطی ساده‌شده. این دو سنجه مکمل‌اند و استاندارد جهانی واحد یا جایگزین منحنی واقعی بازیابی نیستند.</p>
+<div class="rs-fields rs-capacity">
+<label>Anticipation <input id="rsCap_anticipation" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_anticipation" type="number" min="0" step=".1" value="1"></label>
+<label>Absorption <input id="rsCap_absorption" type="number" min="0" max="1" step=".01" value=".6"></label><label>Weight <input id="rsW_absorption" type="number" min="0" step=".1" value="1"></label>
+<label>Adaptation <input id="rsCap_adaptation" type="number" min="0" max="1" step=".01" value=".6"></label><label>Weight <input id="rsW_adaptation" type="number" min="0" step=".1" value="1"></label>
+<label>Response <input id="rsCap_response" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_response" type="number" min="0" step=".1" value="1"></label>
+<label>Recovery <input id="rsCap_recovery" type="number" min="0" max="1" step=".01" value=".5"></label><label>Weight <input id="rsW_recovery" type="number" min="0" step=".1" value="1"></label>
+<label>Initial service impact I <input id="rsServiceImpact" type="number" min="0" max="1" step=".01" value=".4"></label><label>Recovery time Tᵣ <input id="rsRecoveryTime" type="number" min="0" value="30"></label><label>Horizon Tₕ <input id="rsHorizon" type="number" min=".01" value="365"></label></div>
+<button class="btn" id="rsCalcResilience">محاسبه ظرفیت و تاب‌آوری</button>
+<div class="rs-kpis"><div><small>Capacity index</small><b id="rsCapacityIndex">—</b></div><div><small>Service resilience</small><b id="rsServiceIndex">—</b></div><div><small>Recovery / horizon</small><b id="rsRecoveryRatio">—</b></div></div>
+</div>
+
+<div class="card rs-card"><span class="kicker">06 · SITE INVESTIGATION / SPATIAL DATA QA</span><h3>کنترل اولیه داده مکانی و مطالعات ساختگاه</h3>
+<p class="muted">مرز ساختگاه را به‌صورت GeoJSON بارگذاری کنید. این کنترل، ساختار، تعداد عوارض و دامنه مختصات را بررسی می‌کند؛ مساحت مهندسی، همپوشانی مخاطره یا ایمنی ساختگاه را بدون CRS مناسب، داده‌های مخاطره و بررسی میدانی تأیید نمی‌کند.</p>
+<label>Site boundary GeoJSON · WGS84 / EPSG:4326</label><input id="rsSiteGeo" type="file" accept=".geojson,.json,application/geo+json,application/json">
+<button class="btn" id="rsInspectGeo">اعتبارسنجی ساختار و مختصات GeoJSON</button>
+<div class="rs-kpis"><div><small>Features</small><b id="rsGeoFeatures">—</b></div><div><small>Coordinate positions</small><b id="rsGeoPositions">—</b></div><div><small>Bounding box</small><b id="rsGeoBBox">—</b></div><div><small>CRS expectation</small><b id="rsGeoCRS">—</b></div></div>
+<div class="rs-flow"><div>Boundary & land ownership</div><div>Topography / DEM / slope / aspect</div><div>Geology / faults / geomorphology</div><div>Geotechnical boreholes / groundwater</div><div>Flood / seismic / landslide / climate</div><div>Drainage / erosion / contamination</div><div>Access / utilities / lifelines</div><div>Constraints / alternatives / field verification</div></div>
+<div class="row"><a class="btn secondary" href="#geo-data-hub">بازکردن مرکز داده و نقشه</a><a class="btn secondary" href="#gis-analysis">تحلیل همپوشانی و مواجهه GIS</a><a class="btn secondary" href="/riskchanges/">موتور مکانی RiskChanges</a></div>
+<div class="notice">برای مطالعات ساختگاه ژئوتکنیکی: حفاری و نمونه‌برداری، SPT/CPT، آزمایش‌های آزمایشگاهی، سطح آب زیرزمینی، نشست/روانگرایی/گسیختگی شیب و پارامترهای طراحی باید توسط تیم صلاحیت‌دار و بر اساس استاندارد پروژه تفسیر شوند. این صفحه جایگزین گزارش ژئوتکنیک یا مطالعات لرزه‌خیزی ساختگاه نیست.</div>
+</div>
+</div>
+
+<div class="card rs-card"><span class="kicker">07 · SOLUTION METHOD / REPRODUCIBILITY</span><h3>روش حل، متغیرها، فرض‌ها و کنترل کیفیت</h3>
+<div class="rs-flow"><div>1. تعریف واحد تحلیل، دوره و سناریو</div><div>2. ثبت منبع، تاریخ، CRS و واحدها</div><div>3. برآورد احتمال/شدت مخاطره</div><div>4. محاسبه مواجهه مکانی</div><div>5. انتخاب منحنی آسیب‌پذیری معتبر</div><div>6. محاسبه پیامد و عدم‌قطعیت</div><div>7. تجمیع ریسک و سنجش تاب‌آوری</div><div>8. NPV/BCR و انتخاب گزینه</div></div>
+<div class="grid3">
+<div><b>Hazard</b><p class="muted">نوع، مکان، شدت، مدت، فراوانی، احتمال سالانه، دوره بازگشت، سناریو و وابستگی.</p></div>
+<div><b>Exposure</b><p class="muted">جمعیت، ساختمان، زیرساخت، کاربری زمین، ارزش دارایی، زمان حضور و سهم مواجهه.</p></div>
+<div><b>Vulnerability</b><p class="muted">منحنی شکنندگی/آسیب، نسبت خسارت، آستانه، آسیب‌پذیری فیزیکی، اجتماعی و محیطی.</p></div>
+<div><b>Capacity</b><p class="muted">پیش‌بینی، جذب، پاسخ، سازگاری، افزونگی، دسترسی و بازیابی.</p></div>
+<div><b>Consequences</b><p class="muted">تلفات/آسیب، خسارت مستقیم، توقف خدمت، هزینه پاسخ، بازسازی و اثرات ثانویه.</p></div>
+<div><b>Uncertainty</b><p class="muted">عدم‌قطعیت تصادفی/معرفتی، بازه اطمینان، کیفیت داده، حساسیت و سناریوهای جایگزین.</p></div>
+</div>
+<div class="formula">For each asset i and event j: Lᵢⱼ = Vᵢ × Eᵢⱼ × DRᵢⱼ; AAL = Σⱼ λⱼ Σᵢ Lᵢⱼ.<br>Net benefit = PV(avoided direct + indirect + co-benefits) − PV(capital + O&amp;M + residual impacts).</div>
+<p class="muted">برای مخاطرات وابسته یا زنجیره‌ای، ساختار رویداد مشترک/درخت رویداد/مدل شرطی یا مدل وابستگی کالیبره لازم است. جمع‌زدن AAL مخاطرات مستقل، فقط در صورت سازگاری تعریف رخدادها و جلوگیری از دوباره‌شماری قابل دفاع است. شاخص‌های وزنی MCDM باید وزن‌دهی، نرمال‌سازی و تحلیل حساسیت مستند داشته باشند.</p>
+<div class="resource-grid grid3">
+<a href="https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology" target="_blank" rel="noopener"><strong>UNDRR · Risk & Resilience Metrics</strong><span>Probabilistic loss, exposure, vulnerability and AAL methodology.</span></a>
+<a href="https://www.unisdr.org/files/52828_nationaldisasterriskassessmentpart1.pdf" target="_blank" rel="noopener"><strong>UNDRR / NDRA Guidelines</strong><span>Hazard, exposure, vulnerability, capacity and uncertainty analysis.</span></a>
+<a href="https://www.adb.org/sites/default/files/institutional-document/388451/drm-project-preparation-practicalguide.pdf" target="_blank" rel="noopener"><strong>ADB · Disaster Risk Assessment</strong><span>Project preparation, quantitative risk and economic appraisal.</span></a>
+<a href="https://www.oecd.org/en/publications/compendium-of-good-practices-on-quality-infrastructure-2024_54d26e88-en.html" target="_blank" rel="noopener"><strong>OECD · Infrastructure Resilience</strong><span>Infrastructure risk, resilience and decision support.</span></a>
+<a href="https://doi.org/10.1080/19475705.2025.2605119" target="_blank" rel="noopener"><strong>Multi-hazard screening framework (2025)</strong><span>Evidence-based multi-hazard exposure, vulnerability, criticality and capacity.</span></a>
+<a href="/riskchanges/engineering-risk-resilience.html"><strong>Advanced probabilistic engine</strong><span>Distribution diagnostics, Monte Carlo, loss exceedance and resilience.</span></a>
+</div>
+</div>
+<div id="rsStatus" class="rs-status" role="status" aria-live="polite">آماده محاسبه. مقادیر پیش‌فرض صرفاً نمونه آموزشی‌اند؛ پیش از تصمیم‌گیری آن‌ها را با داده‌های پروژه جایگزین کنید.</div>
+</section>
+
 <section class="section" id="quick-start">
 <div class="section-head"><div><div class="section-tag">START HERE / USER GUIDE</div><h2>Guided workflow for a multi-hazard site study</h2><p>Follow the sequence below. Each step opens the relevant tool or authoritative data gateway; keep the study boundary, data dates, CRS, units and source citations consistent.</p></div><a class="pill" href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/blob/main/docs/GEOSPATIAL_ENGINE.md" target="_blank" rel="noopener">Full technical user guide ↗</a></div>
 <div class="grid3">
@@ -232,108 +336,6 @@ print('NDVI image', ndvi);
 <div class="grid3" style="margin-top:12px"><div class="card"><span class="kicker">EXPOSURE FEATURES</span><h3 id="gisTotal">—</h3><p>Total valid exposure features.</p></div><div class="card"><span class="kicker">INTERSECTING FEATURES</span><h3 id="gisAffected">—</h3><p>Features intersecting the hazard footprint.</p></div><div class="card"><span class="kicker">AFFECTED SHARE</span><h3 id="gisShare">—</h3><p>Feature-count share, not area-weighted risk.</p></div></div>
 <div class="grid2" style="margin-top:12px"><div class="card"><span class="kicker">AGGREGATED EXPOSURE</span><div id="gisTotals" class="small">No analysis has been run.</div></div><div class="card"><span class="kicker">METHOD & LIMITATIONS</span><p class="small">Intersection is a binary footprint test using Turf.js. Point features are tested for spatial intersection; line and polygon features are counted when any part intersects. Attribute totals sum complete intersecting features, not clipped fractions. No hazard intensity sampling, depth-damage function, vulnerability model, population dasymetric redistribution, raster zonal statistics, CRS transformation or probabilistic loss is performed here. For decision-grade outputs use QGIS/InaSAFE, RiskChanges or CLIMADA with validated raster/vector inputs and documented impact functions.</p></div></div><div class="card" style="margin-top:12px"><span class="kicker">FEATURE-LEVEL IMPACT TABLE</span><div id="gisTable" class="small">Results will appear here.</div></div></section>
 
-<section class="section" id="risk-studio">
-<div class="section-head"><div><div class="section-tag">02 / ENGINEERING RISK · RESILIENCE · SITE INVESTIGATION</div><h2>مرکز محاسبات ریسک مخاطرات چندگانه، تاب‌آوری و مطالعات ساختگاه</h2><p>محاسبات سمت مرورگر؛ ورودی‌های دستی و داده مکانی؛ ثبت فرض‌ها، واحدها و سال قیمت؛ خروجی JSON/CSV؛ پیوند به موتورهای تخصصی RiskChanges.</p></div><span class="pill">AUDITABLE · CLIENT-SIDE · EVIDENCE-LED</span></div>
-<div class="card rs-card">
-<div class="kicker">SYSTEM MODEL / SYSTEM BOUNDARY</div>
-<svg viewBox="0 0 1000 180" role="img" aria-label="Risk assessment system flow: hazard, exposure, vulnerability, capacity, consequences and decisions" style="width:100%;height:auto;display:block">
-<defs><marker id="rsArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#75c7d6"/></marker></defs>
-<g fill="#12344a" stroke="#4b91a8" stroke-width="1.5"><rect x="8" y="24" width="145" height="58" rx="9"/><rect x="178" y="24" width="145" height="58" rx="9"/><rect x="348" y="24" width="145" height="58" rx="9"/><rect x="518" y="24" width="145" height="58" rx="9"/><rect x="688" y="24" width="145" height="58" rx="9"/><rect x="858" y="24" width="134" height="58" rx="9"/></g>
-<g fill="#e8f4f8" font-size="15" text-anchor="middle" font-family="Arial"><text x="80" y="48">HAZARD</text><text x="80" y="67" font-size="11">P · intensity · duration</text><text x="250" y="48">EXPOSURE</text><text x="250" y="67" font-size="11">people · assets · systems</text><text x="420" y="48">VULNERABILITY</text><text x="420" y="67" font-size="11">fragility · susceptibility</text><text x="590" y="48">CAPACITY</text><text x="590" y="67" font-size="11">anticipate · respond · recover</text><text x="760" y="48">CONSEQUENCE</text><text x="760" y="67" font-size="11">damage · loss · downtime</text><text x="925" y="48">DECISION</text><text x="925" y="67" font-size="11">mitigate · adapt · invest</text></g>
-<g stroke="#75c7d6" stroke-width="2" marker-end="url(#rsArrow)"><path d="M153 53 H175"/><path d="M323 53 H345"/><path d="M493 53 H515"/><path d="M663 53 H685"/><path d="M833 53 H855"/></g>
-<path d="M80 95 V128 H925 V95" fill="none" stroke="#d4ae63" stroke-width="1.5" stroke-dasharray="5 4"/><text x="500" y="149" fill="#d8c18d" font-size="12" text-anchor="middle">SPATIAL CONTEXT · MULTI-HAZARD / CASCADING INTERACTIONS · UNCERTAINTY · TEMPORAL CHANGE · EVIDENCE</text>
-</svg>
-<div class="rs-flow"><div>1 · Define scope & site</div><div>2 · Validate hazard data</div><div>3 · Overlay exposure</div><div>4 · Apply fragility / vulnerability</div><div>5 · Calculate losses & risk</div><div>6 · Assess capacity & recovery</div><div>7 · Discount costs & benefits</div><div>8 · Rank options & document residual risk</div></div>
-<div class="notice">مقیاس‌های ریسک شاخصی، احتمالاتی و پولی از هم تفکیک شده‌اند. شاخص نرمال‌شده را با احتمال سالانه، خسارت پولی یا معیار طراحی سازه‌ای یکی نگیرید. نتایج تنها در محدوده داده و فرض‌های ثبت‌شده معتبرند.</div>
-</div>
-
-<div class="grid2">
-<div class="card rs-card"><span class="kicker">01 · RISK COMPONENTS / SCREENING INDEX</span><h3>ماشین محاسبه مؤلفه‌های ریسک</h3>
-<div class="formula">R* = (H × E × V) / C</div>
-<p class="muted">H شدت/احتمال نرمال‌شده مخاطره؛ E مواجهه؛ V آسیب‌پذیری؛ C ظرفیت مقابله/کاهش اثر. هر ورودی در بازه 0 تا 1 و C بزرگ‌تر از صفر. خروجی R* شاخص غربالگری بدون واحد است، نه احتمال یا زیان سالانه؛ آستانه‌های طبقه‌بندی عمومی ندارد و باید محلی کالیبره شود.</p>
-<div class="rs-fields"><label>H · Hazard <input id="rsHazard" type="number" min="0" max="1" step=".01" value=".7"></label><label>E · Exposure <input id="rsExposure" type="number" min="0" max="1" step=".01" value=".8"></label><label>V · Vulnerability <input id="rsVulnerability" type="number" min="0" max="1" step=".01" value=".6"></label><label>C · Capacity <input id="rsCapacity" type="number" min=".001" max="1" step=".01" value=".5"></label></div>
-<button class="btn" id="rsCalcComponents">محاسبه شاخص مؤلفه‌های ریسک</button>
-<div class="rs-result"><b id="rsRiskRaw">—</b><span id="rsRiskBand">در انتظار محاسبه</span><div class="rs-bar"><i id="rsRiskBar"></i></div><small id="rsRiskFormula">—</small></div>
-</div>
-
-<div class="card rs-card"><span class="kicker">02 · PROBABILISTIC LOSS / AAL</span><h3>ماشین محاسبه خسارت و ریسک سالانه</h3>
-<div class="formula">Lⱼ = Σᵢ(Vᵢ × Eᵢ × DRᵢ) &nbsp; | &nbsp; AAL = Σⱼ(λⱼ × Lⱼ)</div>
-<p class="muted">برای هر سناریو دقیقاً یکی از annualRate، annualProbability یا returnPeriodYears وارد شود. برای AEP، نرخ پواسون λ=−ln(1−p)؛ اگر T=1/AEP تعریف شود، λ=−ln(1−1/T) تحت فرض فرآیند پواسون ایستا. سناریوها باید نرخ‌های ناسازگار و هم‌پوشان نداشته باشند.</p>
-<label>سناریوها و دارایی‌ها · JSON (ارزش‌ها باید در یک ارز و سال قیمت باشند)</label>
-<textarea id="rsScenarioJson" rows="10" spellcheck="false">[
- {"name":"River flood - illustrative","annualProbability":0.02,"assets":[{"value":1000000,"exposure":0.8,"damageRatio":0.25},{"value":500000,"exposure":0.4,"damageRatio":0.1}]},
- {"name":"Earthquake - illustrative","returnPeriodYears":100,"assets":[{"value":1000000,"exposure":1,"damageRatio":0.35},{"value":500000,"exposure":1,"damageRatio":0.5}]}
-]</textarea>
-<button class="btn" id="rsCalcAAL">محاسبه خسارت سناریوها و AAL</button>
-<div class="rs-result"><b id="rsAAL">—</b><span>Expected annual loss · واحد پول ورودی / سال</span></div>
-<div class="tablewrap"><table><thead><tr><th>سناریو</th><th>λ / year</th><th>Event loss</th><th>Annualized</th></tr></thead><tbody id="rsAALRows"></tbody></table></div>
-<div class="row"><button class="btn secondary" id="rsExportCsv">خروجی CSV سناریوها</button><button class="btn secondary" id="rsExportJson">خروجی JSON مطالعه</button></div>
-</div>
-
-<div class="card rs-card"><span class="kicker">03 · COST–BENEFIT / LIFECYCLE</span><h3>ماشین تحلیل هزینه–فایده و NPV/BCR</h3>
-<div class="formula">PV(B)=Σₜ Bₜ/(1+r)ᵗ · PV(C)=C₀+Σₜ Oₜ/(1+r)ᵗ<br>NPV=PV(B)−PV(C) · BCR=PV(B)/PV(C)</div>
-<p class="muted">ثابت‌بودن منافع/هزینه‌های سالانه و وقوع در انتهای هر سال فرض شده است. کاهش AAL باید از مدل پایه و مدل پس از مداخله با ورودی‌های سازگار محاسبه شود.</p>
-<div class="rs-fields"><label>Annual avoided loss / منفعت سالانه <input id="rsAvoided" type="number" min="0" value="120000"></label><label>Capital cost C₀ <input id="rsCapex" type="number" min="0" value="400000"></label><label>Annual O&M cost <input id="rsMaint" type="number" min="0" value="12000"></label><label>Other annual benefits <input id="rsOtherBenefit" type="number" min="0" value="0"></label><label>Analysis period (years) <input id="rsYears" type="number" min="1" max="100" value="30"></label><label>Discount rate r (%) <input id="rsDiscount" type="number" min="-99" max="100" step=".1" value="5"></label></div>
-<button class="btn" id="rsCalcCBA">محاسبه NPV و BCR</button>
-<div class="rs-kpis"><div><small>NPV</small><b id="rsNPV">—</b></div><div><small>BCR</small><b id="rsBCR">—</b></div><div><small>PV benefits</small><b id="rsPVB">—</b></div><div><small>PV costs</small><b id="rsPVC">—</b></div></div><p id="rsCBAStatus" class="muted">در انتظار محاسبه</p>
-</div>
-
-<div class="card rs-card"><span class="kicker">04 · IMPACT COST / DIRECT + INDIRECT</span><h3>ماشین هزینه اثر و پیامد</h3>
-<div class="formula">CImpact = CDirect + CDowntime + CResponse + CRecovery + CEnvironmental + CSocial</div>
-<p class="muted">هزینه‌های مستقیم فیزیکی، توقف خدمت/تولید، پاسخ اضطراری، بازسازی و پیامدهای محیطی و اجتماعی را جداگانه ثبت کنید. هم‌پوشانی، انتقالات مالی و دوباره‌شماری باید حذف شوند. تلفات انسانی را بدون روش ارزش‌گذاری مصوب وارد هزینه پولی نکنید.</p>
-<div class="rs-fields"><label>Direct physical loss <input id="rsDirect" type="number" min="0" value="0"></label><label>Indirect / downtime loss <input id="rsDowntime" type="number" min="0" value="0"></label><label>Emergency response cost <input id="rsResponseCost" type="number" min="0" value="0"></label><label>Recovery / reconstruction <input id="rsRecoveryCost" type="number" min="0" value="0"></label><label>Environmental cost <input id="rsEnvironment" type="number" min="0" value="0"></label><label>Social / service cost <input id="rsSocial" type="number" min="0" value="0"></label></div>
-<button class="btn" id="rsCalcImpact">محاسبه هزینه کل پیامد</button>
-<div class="rs-kpis"><div><small>Total impact cost</small><b id="rsImpactTotal">—</b></div><div><small>Direct physical</small><b id="rsImpactDirect">—</b></div><div><small>Indirect + external</small><b id="rsImpactIndirect">—</b></div><div><small>Response + recovery</small><b id="rsImpactRecovery">—</b></div></div>
-</div>
-
-<div class="card rs-card"><span class="kicker">05 · CAPACITY / RESILIENCE / RECOVERY</span><h3>ماشین ظرفیت و تاب‌آوری خدمات</h3>
-<div class="formula">CI = Σ(wₖ × cₖ)/Σwₖ &nbsp; | &nbsp; Rₛ = 1 − I × min(Tᵣ/Tₕ,1)/2</div>
-<p class="muted">CI شاخص ظرفیت وزنی بر اساس امتیازهای 0–1؛ Rₛ مساحت نرمال‌شده زیر مسیر بازیابی خطی ساده‌شده. این دو سنجه مکمل‌اند و استاندارد جهانی واحد یا جایگزین منحنی واقعی بازیابی نیستند.</p>
-<div class="rs-fields rs-capacity">
-<label>Anticipation <input id="rsCap_anticipation" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_anticipation" type="number" min="0" step=".1" value="1"></label>
-<label>Absorption <input id="rsCap_absorption" type="number" min="0" max="1" step=".01" value=".6"></label><label>Weight <input id="rsW_absorption" type="number" min="0" step=".1" value="1"></label>
-<label>Adaptation <input id="rsCap_adaptation" type="number" min="0" max="1" step=".01" value=".6"></label><label>Weight <input id="rsW_adaptation" type="number" min="0" step=".1" value="1"></label>
-<label>Response <input id="rsCap_response" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_response" type="number" min="0" step=".1" value="1"></label>
-<label>Recovery <input id="rsCap_recovery" type="number" min="0" max="1" step=".01" value=".5"></label><label>Weight <input id="rsW_recovery" type="number" min="0" step=".1" value="1"></label>
-<label>Initial service impact I <input id="rsServiceImpact" type="number" min="0" max="1" step=".01" value=".4"></label><label>Recovery time Tᵣ <input id="rsRecoveryTime" type="number" min="0" value="30"></label><label>Horizon Tₕ <input id="rsHorizon" type="number" min=".01" value="365"></label></div>
-<button class="btn" id="rsCalcResilience">محاسبه ظرفیت و تاب‌آوری</button>
-<div class="rs-kpis"><div><small>Capacity index</small><b id="rsCapacityIndex">—</b></div><div><small>Service resilience</small><b id="rsServiceIndex">—</b></div><div><small>Recovery / horizon</small><b id="rsRecoveryRatio">—</b></div></div>
-</div>
-
-<div class="card rs-card"><span class="kicker">06 · SITE INVESTIGATION / SPATIAL DATA QA</span><h3>کنترل اولیه داده مکانی و مطالعات ساختگاه</h3>
-<p class="muted">مرز ساختگاه را به‌صورت GeoJSON بارگذاری کنید. این کنترل، ساختار، تعداد عوارض و دامنه مختصات را بررسی می‌کند؛ مساحت مهندسی، همپوشانی مخاطره یا ایمنی ساختگاه را بدون CRS مناسب، داده‌های مخاطره و بررسی میدانی تأیید نمی‌کند.</p>
-<label>Site boundary GeoJSON · WGS84 / EPSG:4326</label><input id="rsSiteGeo" type="file" accept=".geojson,.json,application/geo+json,application/json">
-<button class="btn" id="rsInspectGeo">اعتبارسنجی ساختار و مختصات GeoJSON</button>
-<div class="rs-kpis"><div><small>Features</small><b id="rsGeoFeatures">—</b></div><div><small>Coordinate positions</small><b id="rsGeoPositions">—</b></div><div><small>Bounding box</small><b id="rsGeoBBox">—</b></div><div><small>CRS expectation</small><b id="rsGeoCRS">—</b></div></div>
-<div class="rs-flow"><div>Boundary & land ownership</div><div>Topography / DEM / slope / aspect</div><div>Geology / faults / geomorphology</div><div>Geotechnical boreholes / groundwater</div><div>Flood / seismic / landslide / climate</div><div>Drainage / erosion / contamination</div><div>Access / utilities / lifelines</div><div>Constraints / alternatives / field verification</div></div>
-<div class="row"><a class="btn secondary" href="#geo-data-hub">بازکردن مرکز داده و نقشه</a><a class="btn secondary" href="#gis-analysis">تحلیل همپوشانی و مواجهه GIS</a><a class="btn secondary" href="/riskchanges/">موتور مکانی RiskChanges</a></div>
-<div class="notice">برای مطالعات ساختگاه ژئوتکنیکی: حفاری و نمونه‌برداری، SPT/CPT، آزمایش‌های آزمایشگاهی، سطح آب زیرزمینی، نشست/روانگرایی/گسیختگی شیب و پارامترهای طراحی باید توسط تیم صلاحیت‌دار و بر اساس استاندارد پروژه تفسیر شوند. این صفحه جایگزین گزارش ژئوتکنیک یا مطالعات لرزه‌خیزی ساختگاه نیست.</div>
-</div>
-</div>
-
-<div class="card rs-card"><span class="kicker">07 · SOLUTION METHOD / REPRODUCIBILITY</span><h3>روش حل، متغیرها، فرض‌ها و کنترل کیفیت</h3>
-<div class="rs-flow"><div>1. تعریف واحد تحلیل، دوره و سناریو</div><div>2. ثبت منبع، تاریخ، CRS و واحدها</div><div>3. برآورد احتمال/شدت مخاطره</div><div>4. محاسبه مواجهه مکانی</div><div>5. انتخاب منحنی آسیب‌پذیری معتبر</div><div>6. محاسبه پیامد و عدم‌قطعیت</div><div>7. تجمیع ریسک و سنجش تاب‌آوری</div><div>8. NPV/BCR و انتخاب گزینه</div></div>
-<div class="grid3">
-<div><b>Hazard</b><p class="muted">نوع، مکان، شدت، مدت، فراوانی، احتمال سالانه، دوره بازگشت، سناریو و وابستگی.</p></div>
-<div><b>Exposure</b><p class="muted">جمعیت، ساختمان، زیرساخت، کاربری زمین، ارزش دارایی، زمان حضور و سهم مواجهه.</p></div>
-<div><b>Vulnerability</b><p class="muted">منحنی شکنندگی/آسیب، نسبت خسارت، آستانه، آسیب‌پذیری فیزیکی، اجتماعی و محیطی.</p></div>
-<div><b>Capacity</b><p class="muted">پیش‌بینی، جذب، پاسخ، سازگاری، افزونگی، دسترسی و بازیابی.</p></div>
-<div><b>Consequences</b><p class="muted">تلفات/آسیب، خسارت مستقیم، توقف خدمت، هزینه پاسخ، بازسازی و اثرات ثانویه.</p></div>
-<div><b>Uncertainty</b><p class="muted">عدم‌قطعیت تصادفی/معرفتی، بازه اطمینان، کیفیت داده، حساسیت و سناریوهای جایگزین.</p></div>
-</div>
-<div class="formula">For each asset i and event j: Lᵢⱼ = Vᵢ × Eᵢⱼ × DRᵢⱼ; AAL = Σⱼ λⱼ Σᵢ Lᵢⱼ.<br>Net benefit = PV(avoided direct + indirect + co-benefits) − PV(capital + O&amp;M + residual impacts).</div>
-<p class="muted">برای مخاطرات وابسته یا زنجیره‌ای، ساختار رویداد مشترک/درخت رویداد/مدل شرطی یا مدل وابستگی کالیبره لازم است. جمع‌زدن AAL مخاطرات مستقل، فقط در صورت سازگاری تعریف رخدادها و جلوگیری از دوباره‌شماری قابل دفاع است. شاخص‌های وزنی MCDM باید وزن‌دهی، نرمال‌سازی و تحلیل حساسیت مستند داشته باشند.</p>
-<div class="resource-grid grid3">
-<a href="https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology" target="_blank" rel="noopener"><strong>UNDRR · Risk & Resilience Metrics</strong><span>Probabilistic loss, exposure, vulnerability and AAL methodology.</span></a>
-<a href="https://www.unisdr.org/files/52828_nationaldisasterriskassessmentpart1.pdf" target="_blank" rel="noopener"><strong>UNDRR / NDRA Guidelines</strong><span>Hazard, exposure, vulnerability, capacity and uncertainty analysis.</span></a>
-<a href="https://www.adb.org/sites/default/files/institutional-document/388451/drm-project-preparation-practicalguide.pdf" target="_blank" rel="noopener"><strong>ADB · Disaster Risk Assessment</strong><span>Project preparation, quantitative risk and economic appraisal.</span></a>
-<a href="https://www.oecd.org/en/publications/compendium-of-good-practices-on-quality-infrastructure-2024_54d26e88-en.html" target="_blank" rel="noopener"><strong>OECD · Infrastructure Resilience</strong><span>Infrastructure risk, resilience and decision support.</span></a>
-<a href="https://doi.org/10.1080/19475705.2025.2605119" target="_blank" rel="noopener"><strong>Multi-hazard screening framework (2025)</strong><span>Evidence-based multi-hazard exposure, vulnerability, criticality and capacity.</span></a>
-<a href="/riskchanges/engineering-risk-resilience.html"><strong>Advanced probabilistic engine</strong><span>Distribution diagnostics, Monte Carlo, loss exceedance and resilience.</span></a>
-</div>
-</div>
-<div id="rsStatus" class="rs-status" role="status" aria-live="polite">آماده محاسبه. مقادیر پیش‌فرض صرفاً نمونه آموزشی‌اند؛ پیش از تصمیم‌گیری آن‌ها را با داده‌های پروژه جایگزین کنید.</div>
-</section>
 <section class="section" id="riskchanges-suite">
 <div class="section-head"><div><div class="section-tag">01C / INTEGRATED SCIENTIFIC ENGINES</div><h2>RiskChanges · InaSAFE · CLIMADA · Sahana EDEN</h2><p>End-to-end workflow: hazard and exposure ingestion → spatial exposure → vulnerability and loss → probabilistic risk → cost-benefit analysis. Separate scenario-impact and emergency-management workflows are provided.</p></div><span class="pill">OPEN-SOURCE / FREE TIER</span></div>
 <div class="card" style="margin-bottom:13px">
