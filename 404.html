@@ -6,6 +6,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#1b4b60,transparent 55%),#091522;color:#eaf3f8;font:16px/1.9 system-ui,sans-serif;text-align:center}.panel{width:min(620px,100%);padding:clamp(24px,5vw,46px);border:1px solid #31556b;border-radius:20px;background:#102438}.code{font:800 54px/1 ui-monospace,monospace;color:#85d8df}h1{font-size:25px}p{color:#b2c5d2}.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}a{padding:11px 17px;border:1px solid #5caec1;border-radius:10px;background:#17445a;color:#f1fbff;text-decoration:none;font-weight:700}.links a:last-child{background:transparent;border-color:#49677c}
 </style>
+<style id="masa-global-nav-style">
+#masa-global-nav{position:relative;z-index:10000;background:#0b1727;color:#eef5fb;border-bottom:1px solid #34516a;font:500 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#masa-global-nav *{box-sizing:border-box}#masa-global-nav .mgn-wrap{max-width:1440px;margin:auto;padding:10px clamp(12px,3vw,34px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#masa-global-nav .mgn-brand{font-weight:850;letter-spacing:.08em;color:#72d4dc;white-space:nowrap}
+#masa-global-nav .mgn-links{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;flex-wrap:wrap}
+#masa-global-nav a{color:#dce8f2;text-decoration:none;padding:7px 10px;border:1px solid transparent;border-radius:8px}
+#masa-global-nav a:hover,#masa-global-nav a[aria-current=page]{background:#183149;border-color:#41627c;color:#fff}
+#masa-global-nav button{background:#17384b;color:#fff;border:1px solid #4d8495;border-radius:8px;padding:7px 12px;font:700 12px system-ui;cursor:pointer;white-space:nowrap}
+#masa-global-nav-footer{background:#0b1727;color:#dce8f2;border-top:1px solid #34516a;padding:18px clamp(14px,3vw,34px);text-align:center;font:13px/1.7 system-ui}
+#masa-global-nav-footer a{color:#75d5dc;font-weight:800;text-decoration:none}
+@media(max-width:720px){#masa-global-nav .mgn-wrap{justify-content:center}#masa-global-nav .mgn-links{flex-basis:100%;order:3}#masa-global-nav .mgn-links a{font-size:12px;padding:6px 8px}#masa-global-nav button{margin-inline-start:auto}}
+</style>
 </head>
-<body><main class="panel"><div class="code">404</div><h1>این مسیر در سامانه پیدا نشد</h1><p>ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد. از درگاه رسمی M.A.S.A. یا صفحه اصلی استفاده کنید.</p><div class="links"><a href="/masa/">درگاه M.A.S.A.</a><a href="/">صفحه اصلی سامانه</a></div></main></body>
+<body><main class="panel"><div class="code">404</div><h1>این مسیر در سامانه پیدا نشد</h1><p>ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد. از درگاه رسمی M.A.S.A. یا صفحه اصلی استفاده کنید.</p><div class="links"><a href="/masa/">درگاه M.A.S.A.</a><a href="/">صفحه اصلی سامانه</a></div></main><script id="masa-global-nav-script">
+(()=>{const items=[["home","M.A.S.A. Main Website","وب‌سایت اصلی M.A.S.A.","https://m-amin-saleh-ahmadi.github.io/"],["academic","Academic & Research","وب‌سایت دانشگاهی و پژوهشی","https://m-amin-saleh-ahmadi.github.io/masa-academic-website/"],["risk","Physics-Informed RiskChanges","سامانه ریسک‌چنجز فیزیک‌مبنا","https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/"],["qc","Engineering QC","کنترل کیفیت مهندسی","https://m-amin-saleh-ahmadi.github.io/QC/"]];const path=location.pathname.replace(/\/$/,"");let lang="en";try{lang=localStorage.getItem("masa-site-language")||"en"}catch(e){}
+const nav=document.createElement("nav");nav.id="masa-global-nav";nav.setAttribute("aria-label","M.A.S.A. website navigation");
+const wrap=document.createElement("div");wrap.className="mgn-wrap";const brand=document.createElement("span");brand.className="mgn-brand";brand.textContent="M.A.S.A. NETWORK";wrap.appendChild(brand);
+const linksBox=document.createElement("div");linksBox.className="mgn-links";
+const anchors=items.map(([id,en,fa,url])=>{const a=document.createElement("a");a.href=url;a.dataset.en=en;a.dataset.fa=fa;if(location.href.replace(/\/$/,"")===url.replace(/\/$/,"")||((id==="home")&&(path===""||path==="/index.html")))a.setAttribute("aria-current","page");linksBox.appendChild(a);return a});
+const toggle=document.createElement("button");toggle.type="button";toggle.id="masa-language-toggle";toggle.addEventListener("click",()=>{lang=lang==="en"?"fa":"en";try{localStorage.setItem("masa-site-language",lang)}catch(e){}render()});
+wrap.appendChild(linksBox);wrap.appendChild(toggle);nav.appendChild(wrap);
+const footer=document.createElement("footer");footer.id="masa-global-nav-footer";const home=document.createElement("a");home.href=items[0][3];home.dataset.en="Back to the M.A.S.A. Main Website";home.dataset.fa="بازگشت به وب‌سایت اصلی M.A.S.A.";footer.appendChild(home);
+const note=document.createElement("span");note.dataset.en=" · Connected M.A.S.A. research and engineering websites";note.dataset.fa=" · شبکه یکپارچه وب‌سایت‌های پژوهشی و مهندسی M.A.S.A.";footer.appendChild(note);
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";anchors.forEach(a=>a.textContent=a.dataset[lang]);toggle.textContent=lang==="en"?"فارسی":"English";home.textContent=home.dataset[lang];note.textContent=note.dataset[lang];nav.dir=lang==="fa"?"rtl":"ltr";footer.dir=lang==="fa"?"rtl":"ltr"}
+render();const body=document.body;body.insertBefore(nav,body.firstChild);body.appendChild(footer);
+})();</script>
+</body>
 </html>
