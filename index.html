@@ -75,6 +75,17 @@
 <path d="M80 95 V128 H925 V95" fill="none" stroke="#d4ae63" stroke-width="1.5" stroke-dasharray="5 4"/><text x="500" y="149" fill="#d8c18d" font-size="12" text-anchor="middle">SPATIAL CONTEXT · MULTI-HAZARD / CASCADING INTERACTIONS · UNCERTAINTY · TEMPORAL CHANGE · EVIDENCE</text>
 </svg>
 <div class="rs-flow"><div>1 · Define scope & site</div><div>2 · Validate hazard data</div><div>3 · Overlay exposure</div><div>4 · Apply fragility / vulnerability</div><div>5 · Calculate losses & risk</div><div>6 · Assess capacity & recovery</div><div>7 · Discount costs & benefits</div><div>8 · Rank options & document residual risk</div></div>
+<div class="card rs-card" style="margin-top:12px"><span class="kicker">PROJECT REGISTER / DATA PROVENANCE</span><h3>شناسنامه مطالعه و قابلیت بازتولید</h3>
+<div class="rs-fields">
+<label>Project / Site name <input id="rsProjectName" type="text" value="Unspecified study"></label>
+<label>Analyst / Organization <input id="rsAnalyst" type="text" value=""></label>
+<label>Currency (ISO 4217) <input id="rsCurrency" type="text" value="USD" maxlength="3"></label>
+<label>Price year <input id="rsPriceYear" type="number" min="1900" max="2100" value="2026"></label>
+<label>Spatial CRS / EPSG <input id="rsCRS" type="text" value="EPSG:4326 (GeoJSON coordinates)"></label>
+<label>Analysis period / scenario horizon <input id="rsStudyHorizon" type="text" value="Define per study"></label>
+<label style="grid-column:1/-1">Data sources, publication dates, licences and citations <textarea id="rsDataSources" rows="3" placeholder="Enter dataset title, provider, URL/DOI, access date, version, spatial resolution, time coverage and licence."></textarea></label>
+<label style="grid-column:1/-1">Uncertainty, exclusions, calibration and validation notes <textarea id="rsUncertaintyNotes" rows="3" placeholder="Document aleatory/epistemic uncertainty, confidence bounds, assumptions, exclusions, validation data and independent review."></textarea></label>
+</div><p class="muted">این فیلدها در خروجی JSON ثبت می‌شوند. بارگذاری فایل به‌تنهایی منشأ معتبر، صحت CRS، مجوز استفاده یا اعتبار علمی داده را اثبات نمی‌کند.</p></div>
 <div class="notice">مقیاس‌های ریسک شاخصی، احتمالاتی و پولی از هم تفکیک شده‌اند. شاخص نرمال‌شده را با احتمال سالانه، خسارت پولی یا معیار طراحی سازه‌ای یکی نگیرید. نتایج تنها در محدوده داده و فرض‌های ثبت‌شده معتبرند.</div>
 </div>
 
