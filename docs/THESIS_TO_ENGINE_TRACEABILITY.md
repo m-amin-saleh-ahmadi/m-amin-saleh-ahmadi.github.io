@@ -116,3 +116,28 @@ These are transcribed from the thesis bibliography and should be checked against
 5. Add hazard-specific solvers or verified external model exchange for hydraulic, geotechnical, seismic and structural analysis.
 6. Validate GIS/BIM coordinate transforms, topology, vertical datum and element-level data lineage.
 7. Obtain independent review by qualified hydraulic, geotechnical and structural engineers before any design or safety decision.
+
+
+## 6. Research evidence visual atlas (2026-12-22)
+
+**Web module:** `platform/research-evidence-visual-atlas.html`
+
+| Evidence source | Atlas treatment | Scientific boundary |
+|---|---|---|
+| Thesis Figure 18, printed p. 113 | Original vector redraw of the research workflow | Redraw is a legible explanatory reconstruction, not the original scanned figure |
+| Thesis Table 21, printed pp. 114–116 | Data-layer inventory: DEM, land cover, building inventory, hydrology, soils, social/economic data | Original source, date, CRS, resolution and QA must be rechecked before reuse |
+| Thesis MCDM method section, printed pp. 117 onward | Links weighting, outranking and preference methods to decision-support modules | Original decision matrices, weights and thresholds must be recovered for exact replication |
+| Poldokhtar probabilistic flood-risk study (2023), DOI: 10.1016/j.ejrh.2023.101393 | Reference for HEC-RAS 2D, LS-SVM surrogate and Monte Carlo risk workflow | Published study is external evidence; its calibration and numerical outputs are not imported as this platform's results |
+| Sentinel-1 Pol-e-Dokhtar study (2021), DOI: 10.1007/s11069-020-04414-w | Remote-sensing and ground-displacement evidence | Event-specific observations must not be generalized without spatial/temporal checks |
+| Flood fragility/loss study (2020), DOI: 10.1016/j.ress.2020.106971 | Lognormal fragility formula and depth-duration discussion | Browser calculator is illustrative; median and dispersion require calibration |
+| Microscale flood damage review (2022), DOI: 10.3390/su142113817 | Evidence for building/component-level loss assessment | Review findings are not a substitute for local empirical damage data |
+| Bridge multi-hazard study (2021), DOI: 10.1016/j.ress.2021.107564 | Flood–earthquake and scour interaction reference | Bridge-specific models cannot be transferred directly to buildings |
+
+### Browser calculation components
+
+- Drag screening: (F_D=\frac12\rho C_D A v^2).
+- Scenario EAL: (EAL=\sum_i\lambda_i E[L\mid S_i]).
+- Illustrative lognormal fragility: (P(DS\ge k\mid IM)=\Phi(\ln(IM/\theta)/\beta)).
+- Monte Carlo drag interval: 10,000 seeded uniform draws for velocity and drag coefficient; this is a reproducible demonstration, not a calibrated uncertainty model.
+
+The atlas explicitly distinguishes (1) thesis-reported evidence, (2) published external research, (3) newly redrawn conceptual diagrams, and (4) illustrative browser calculations. It does not host the full thesis PDF publicly and does not claim to run HEC-RAS, FLOW-3D, CFD, FEM, scour solvers, or validated building fragility models in the browser.
