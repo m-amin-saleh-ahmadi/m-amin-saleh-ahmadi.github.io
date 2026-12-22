@@ -20,7 +20,7 @@ const values={
  rsBaselineAAL:'200000',rsResidualAAL:'80000',rsCapex:'400000',rsMaint:'12000',rsOtherBenefit:'0',rsYears:'30',rsDiscount:'5',
  rsDirect:'100',rsDowntime:'50',rsResponseCost:'20',rsRecoveryCost:'30',rsEnvironment:'10',rsSocial:'15',
  rsCap_anticipation:'.7',rsW_anticipation:'1',rsCap_absorption:'.6',rsW_absorption:'1',rsCap_adaptation:'.6',rsW_adaptation:'1',rsCap_response:'.7',rsW_response:'1',rsCap_recovery:'.5',rsW_recovery:'1',
- rsServiceImpact:'.4',rsRecoveryTime:'30',rsHorizon:'365',rsSiteHazard:'.7',rsSiteHazardW:'2',rsSiteGeo:'.7',rsSiteGeoW:'3',rsSiteTopo:'.8',rsSiteTopoW:'1',rsSiteAccess:'.6',rsSiteAccessW:'1',rsSiteEnv:'.8',rsSiteEnvW:'2'
+ rsServiceImpact:'.4',rsRecoveryTime:'30',rsHorizon:'365',rsSiteHazard:'.7',rsSiteHazardW:'2',rsSiteGeoScore:'.7',rsSiteGeoW:'3',rsSiteTopo:'.8',rsSiteTopoW:'1',rsSiteAccess:'.6',rsSiteAccessW:'1',rsSiteEnv:'.8',rsSiteEnvW:'2'
 };
 for(const [id,value] of Object.entries(values))document.getElementById(id).value=value;
 const context={document,console,Math,Number,JSON,Array,Map,Set,Promise,FileReader:function(){},Blob:function(){},URL:{createObjectURL(){return 'blob:';},revokeObjectURL(){}},Date};
