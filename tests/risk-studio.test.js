@@ -10,7 +10,7 @@ class FakeElement{
  click(){if(this.handlers.click)this.handlers.click();}
 }
 const els=new Map();
-const document={readyState:'complete',getElementById(id){if(!els.has(id))els.set(id,new FakeElement(id));return els.get(id);},addEventListener(){}};
+const document={readyState:'complete',getElementById(id){if(!els.has(id))els.set(id,new FakeElement(id));return els.get(id);},createElement(tag){return new FakeElement(tag);},addEventListener(){}};
 const values={
  rsHazard:'.7',rsExposure:'.8',rsVulnerability:'.6',rsCapacity:'.5',
  rsScenarioJson:JSON.stringify([
