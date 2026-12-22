@@ -20,6 +20,18 @@ Every study should record:
 
 The JSON export stores the current form values, study metadata and calculated result objects. Uploaded file bytes are not embedded in the JSON; preserve original source files separately and use stable filenames/hashes in the source register.
 
+### Hazard family and intensity-variable register
+
+For every hazard scenario, register the physical intensity measure, units, duration/time window, spatial support, annual probability/event rate, data source and matching vulnerability/fragility function. Examples include:
+- **Geophysical:** earthquake PGA (g), PGV (m/s), MMI; surface rupture displacement (m); liquefaction probability/settlement (m); volcanic ash loading (kg/m²), lava footprint; tsunami depth (m)/velocity (m/s); landslide probability, runout depth or volume; subsidence (mm/year); avalanche pressure/flow depth.
+- **Hydrological:** riverine/pluvial/flash/coastal flood depth (m), velocity (m/s), duration (h), discharge (m³/s), storm-surge level (m), dam-break hydrograph.
+- **Meteorological:** precipitation intensity (mm/h), wind/gust speed (m/s), hail size (mm), lightning density, snow/ice load (kN/m²), wave height (m).
+- **Climatological:** drought SPI/SPEI and soil-moisture deficit, heat/cold intensity (°C plus duration), wildfire fireline intensity/FRP/burn severity, sea-level change (m), coastal retreat (m/year).
+- **Environmental:** pollutant concentration and exposure duration, soil/water salinity, erosion rate, groundwater level, ecological condition indicators.
+- **Biological and cascading:** epidemic incidence/prevalence, pest pressure, and explicit conditional links such as earthquake→fire, rainfall→landslide, drought→wildfire, storm→power outage or natural hazard→technological accident (NaTech).
+
+This is a variable register, not a universal model catalogue. Intensity units must match the vulnerability function's independent variable. Do not combine unlike physical units in a curve or index without a documented transformation. Compound/cascading event probabilities and interactions require a consistent conditional or joint-event model; the calculator does not infer them from hazard names.
+
 ## 2. Risk components — normalized screening index
 
 The screening equation is:
