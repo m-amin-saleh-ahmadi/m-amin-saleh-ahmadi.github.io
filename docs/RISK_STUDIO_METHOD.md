@@ -137,7 +137,7 @@ Automated regression tests are in `tests/risk-studio.test.js`. Passing software 
 - UNDRR, [National Disaster Risk Assessment Guidelines](https://www.unisdr.org/files/52828_nationaldisasterriskassessmentpart1.pdf): hazard, exposure, vulnerability, capacity and uncertainty.
 - Asian Development Bank, [Disaster Risk Assessment for Project Preparation](https://www.adb.org/sites/default/files/institutional-document/388451/drm-project-preparation-practicalguide.pdf): project risk assessment and economic appraisal.
 - OECD, [Compendium of Good Practices on Quality Infrastructure 2024](https://www.oecd.org/en/publications/compendium-of-good-practices-on-quality-infrastructure-2024_54d26e88-en.html): infrastructure resilience and risk assessment.
-- De Angeli et al., [A multi-hazard framework](https://doi.org/10.1007/s11069-021-050 multi-hazard framework): conceptual distinctions and interaction of multiple hazards (verify the DOI and final bibliographic details before formal citation).
+- [A framework of evidence-based multi-hazard risk screening for disaster risk reduction and resilience planning (2025)](https://doi.org/10.1080/19475705.2025.2605119): multi-hazard exposure, vulnerability, criticality and coping-capacity screening.
 - [RiskChanges upstream project](https://github.com/RiskChanges/RiskChanges) and [SDSS documentation](https://sdss-documentation.readthedocs.io/en/latest/): upstream context; this M.A.S.A. browser implementation is not a complete reproduction of the upstream platform.
 
 ---
