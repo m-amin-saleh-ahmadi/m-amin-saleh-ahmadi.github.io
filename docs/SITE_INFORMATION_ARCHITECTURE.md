@@ -1,71 +1,100 @@
-# M.A.S.A. Website — Information Architecture & Domain Operations
+# M.A.S.A. — معماری اطلاعات، طبقه‌بندی محتوا و راهبری دامنه
 
-**Canonical Pages origin:** `https://m-amin-saleh-ahmadi.github.io`  
-**Repository:** `m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io`  
-**Publishing boundary:** GitHub Pages. This document does not authorize changes to external DNS, Cloudflare, Render, Vercel, servers or other hosting.
+**مخزن اصلی:** `m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io`  
+**مبدأ عمومی GitHub Pages:** `https://m-amin-saleh-ahmadi.github.io/`  
+**مرز تغییرات این سند:** مخزن GitHub و خروجی GitHub Pages. این سند مجوز تغییر DNS، Cloudflare، Render، Vercel، سرور یا سرویس میزبانی دیگر نیست.
 
-## 1. Top-level content taxonomy
+## 1. معماری کلان محتوا
 
-| Domain | Canonical route | Content responsibility |
+وب‌سایت بر اساس چرخه عمر مطالعه مهندسی و تصمیم‌سازی به هشت حوزه تقسیم می‌شود:
+
+1. **راهبری و مدیریت مطالعه:** تعریف مسئله، محدوده مکانی، ذی‌نفعان، نیازمندی‌ها، افق تحلیل و شناسنامه پروژه.
+2. **مهندسی داده و GIS:** گردآوری، ثبت منشأ، کنترل کیفیت، هم‌مرجع‌سازی، نقشه‌سازی، سنجش از دور و تحلیل مکانی.
+3. **مخاطرات و ریسک:** طبقه‌بندی مخاطرات، سناریو، احتمال، مواجهه، آسیب‌پذیری، پیامد و زیان.
+4. **تاب‌آوری و آینده‌نگری:** ظرفیت، وابستگی زیرساخت، اختلال خدمت، بازیابی، مخاطرات مرکب و آبشاری و سناریوهای آینده.
+5. **مهندسی و ساختگاه:** تناسب مکانی، مطالعات ساختگاه، زیرساخت و طراحی عملکردی سازه.
+6. **تصمیم و اقتصاد:** MCDA/MCDM، بهینه‌سازی چندهدفه، تحلیل هزینه ـ فایده، هزینه چرخه عمر و انتخاب سبد پروژه.
+7. **روش و تضمین کیفیت:** معادلات، استانداردها، منابع، آزمون، کالیبراسیون، اعتبارسنجی و ثبت محدودیت.
+8. **تحویل و عملیات:** برنامه اجرا، پایش، SharePoint، API، مستندات و آموزش.
+
+## 2. فهرست مسیرهای رسمی
+
+| حوزه | مسیر مرجع | نقش |
 |---|---|---|
-| Main research workspace | `/` | Main entry point, profile/research context, GIS, risk studio, study workflow |
-| Integrated risk-to-action platform | `/platform/` | Systems engineering lifecycle, requirements, evidence gates, data-to-decision architecture |
-| Methods and technical standards | `/platform/methodology.html`, `/platform/scientific-methods.html` | Equations, assumptions, workflow diagrams, references, data catalogues |
-| Geospatial and AI | `/platform/geospatial-ai-hub.html` | GIS, remote sensing, geospatial AI and data workflows |
-| Digital twin | `/platform/digital-twin.html` | 3D representation and digital-twin concepts |
-| Structural engineering | `/platform/structural-design.html` | Performance-based multi-hazard structural design |
-| Risk and resilience engine | `/riskchanges/engineering-risk-resilience.html` | Spatial exposure, probabilistic loss, AAL, uncertainty and resilience |
-| Decision support | Main Risk Studio + platform decision sections | MCDA/MCDM, multi-objective trade-offs, CBA, portfolio selection |
-| Collaboration and delivery | `/platform/sharepoint-workflow.html`, `/platform/learning-path.html` | SharePoint information architecture, workflow specification and training |
-| Operations and API reference | `/platform/operations.html` | API operations UI; external service dependency must be disclosed |
-| Legacy/reference implementation | `/platform/van-westen-integrated-risk-studio.html` | Reference/accordion modules; label as reference to avoid competing with the canonical workflow |
-| Engineering documentation | `/docs/` | System boundaries, data contracts, calculation methods, validation and deployment notes |
+| ورودی اصلی | `/` | محیط اصلی مطالعه، نقشه و مرکز محاسبات |
+| فهرست جامع | `/platform/catalog.html` | فهرست طبقه‌بندی‌شده صفحات و سامانه‌ها |
+| سامانه ریسک تا اقدام | `/platform/` | معماری سیستم، گردش‌کار و تصمیم‌سازی |
+| داده مکانی و هوش مصنوعی | `/platform/geospatial-ai-hub.html` | GIS، سنجش از دور و هوش مکانی |
+| دوقلوی دیجیتال | `/platform/digital-twin.html` | مدل و نمایش سه‌بعدی |
+| طراحی سازه | `/platform/structural-design.html` | طراحی عملکردی چندمخاطره‌ای |
+| موتور RiskChanges | `/riskchanges/engineering-risk-resilience.html` | محاسبات مواجهه، ریسک، زیان و تاب‌آوری |
+| محیط مکانی RiskChanges | `/riskchanges/` | گردش‌کار مکانی مستقل |
+| روش‌های علمی | `/platform/scientific-methods.html` | معادلات، روش‌ها و کاتالوگ داده |
+| روش‌شناسی | `/platform/methodology.html` | مراحل و فلوچارت‌های مطالعه |
+| همکاری سازمانی | `/platform/sharepoint-workflow.html` | گردش‌کار SharePoint |
+| آموزش | `/platform/learning-path.html` | مسیر راهنمای استفاده |
+| عملیات | `/platform/operations.html` | رابط عملیات و API؛ وابستگی سرویس بیرونی |
+| نسخه مرجع | `/platform/van-westen-integrated-risk-studio.html` | نمونه/نسخه مرجع؛ نه مرجع اصلی محاسبات |
 
-## 2. Recommended navigation hierarchy
+## 3. اصل مرجع یگانه و جلوگیری از تکرار
 
-1. **Start / Study setup** — study charter, AOI, scope, time horizon and data provenance.
-2. **Data & GIS** — data catalogue, CRS/units, QA, map layers, exposure and site investigations.
-3. **Hazards & scenarios** — hazard taxonomy, intensity measures, event frequencies, compound and cascading scenarios.
-4. **Risk analytics** — exposure, vulnerability/fragility, consequences, AAL, loss exceedance and uncertainty.
-5. **Resilience & foresight** — capacity, service dependencies, recovery, climate and socioeconomic pathways.
-6. **Engineering assessment** — structural performance, site suitability and infrastructure criticality.
-7. **Decision & economics** — MCDA/MCDM, Pareto analysis, CBA, NPV/BCR and residual risk.
-8. **Implementation & monitoring** — work packages, schedule, owners, KPIs and adaptive triggers.
-9. **Methods, evidence & validation** — formulas, units, citations, tests, calibration and limitations.
-10. **Platform / API / collaboration** — operational interfaces, data contracts and SharePoint specifications.
+- برای هر وظیفه، یک صفحه مرجع معرفی شود؛ صفحات مشابه به‌عنوان مکمل یا مرجع آرشیوی برچسب بخورند.
+- صفحه اصلی نقطه ورود باشد؛ `/platform/` محیط گردش‌کار جامع و `/platform/catalog.html` فهرست دسترسی باشد.
+- تعریف علمی فرمول‌ها در مستند روش‌شناسی نگهداری شود؛ رابط محاسبه‌گر فقط ورودی، اجرا، نتیجه و ارجاع به روش را ارائه کند.
+- قرارداد انتقال داده، مستندات API و اتصال ماژول‌ها از توضیح روش علمی جدا نگه داشته شود.
+- هر خروجی باید در صورت امکان شناسه مطالعه، منبع داده، CRS، واحد، دوره زمانی، نسخه مدل، پارامترها، بذر تصادفی، عدم‌قطعیت و وضعیت اعتبارسنجی را ثبت کند.
+- اعداد نمونه و داده‌های مصنوعی باید صریحاً آموزشی/نمایشی برچسب بخورند.
 
-## 3. Canonical source-of-truth rules
+## 4. واژگان استاندارد وضعیت قابلیت
 
-- Main study navigation should point to one canonical module per task. Older or duplicate implementations should be labelled **Reference / Legacy** and should not compete with the active workflow.
-- Keep calculation definitions in the method register and link the UI calculator to that register.
-- Keep data contracts and model adapters separate from scientific-method descriptions.
-- Every model result should carry study ID, source dataset IDs, CRS, units, time window, model/version, parameter set, random seed where relevant, uncertainty and validation status.
-- Distinguish `SPECIFIED`, `IMPLEMENTED`, `CONNECTED`, `INTEGRATION_TESTED` and `VALIDATED_FOR_USE`; do not use one generic “live/ready” status.
-- Distinguish locally executed browser calculations from remote API operations and from external scientific software that is only documented.
+| وضعیت | معنی |
+|---|---|
+| SPECIFIED / تعریف‌شده | نیازمندی یا قرارداد مستند شده است |
+| IMPLEMENTED / پیاده‌سازی‌شده | کد یا رابط در مخزن وجود دارد |
+| CONNECTED / متصل | تبادل داده یا فراخوانی واقعی برقرار است |
+| INTEGRATION_TESTED / آزمون یکپارچگی‌شده | آزمون مشخص اتصال موفق بوده است |
+| VALIDATED_FOR_USE / اعتبارسنجی‌شده | عملکرد برای کاربرد، داده و محدوده تعریف‌شده اعتبارسنجی شده است |
 
-## 4. Domain, SEO and crawler checklist
+از واژه «زنده»، «کامل» یا «اعتبارسنجی‌شده» بدون شواهد متناسب استفاده نشود.
 
-- `robots.txt` points crawlers to the XML sitemap.
-- `sitemap.xml` lists only verified public HTML routes on the GitHub Pages origin.
-- Use a consistent canonical origin and absolute internal links where required by crawler-facing metadata.
-- Each public HTML page should have a unique title, meta description, canonical URL, Open Graph title/description/URL and a meaningful language declaration.
-- Add structured data only where it accurately describes the page owner and content; do not add ratings, reviews, publications or credentials that cannot be substantiated.
-- Check mobile navigation, keyboard focus, heading order, descriptive link text, image alternative text and contrast.
-- Review third-party script/style dependencies, pin versions (avoid `@latest`), and document the effect of CDN failure.
-- Do not expose credentials, tokens, private personal data or database keys in public HTML, JavaScript, JSON or Git history.
-- Do not claim a custom domain is configured until a repository `CNAME` file and the external DNS/HTTPS configuration are independently verified.
+## 5. استاندارد داده و خروجی
 
-## 5. Important findings from the repository review
+هر مجموعه‌داده باید نام، مالک/ناشر، URL یا DOI، تاریخ دسترسی، نسخه، مجوز، پوشش زمانی، مقیاس/تفکیک مکانی، CRS، واحد، روش تبدیل و کیفیت را داشته باشد. برای هر تحلیل باید موارد زیر ثبت شود:
 
-- The main page contains several analytical domains and a Risk Studio, while the platform has a separate full systems-engineering workspace. Navigation should distinguish the main research landing page from the detailed platform workspace.
-- The repository includes an automated static site audit at `scripts/site-audit.js`; its configured HTML roots are `index.html`, `platform/`, `riskchanges/`, `QC/` and `sharepoint/templates/`. Keep this list aligned with any new public HTML area.
-- The platform operations page explicitly calls an external Render API and describes a separate persistent registry. GitHub Pages itself is static hosting; do not represent those services as GitHub-hosted or guaranteed available.
-- The workflow file includes syntax and contract checks for Cloudflare Worker and raster-service sources. This is repository CI validation, not proof that those services are deployed or connected.
-- The main-page CSS contains broad `display:none!important` rules for a number of section IDs. Before changing those rules, map the active navigation and JavaScript-controlled visibility states; removing them blindly could expose duplicate or legacy sections.
-- The shared study data bus is browser-local (IndexedDB + localStorage) and is scoped to the same browser profile and origin. It is not cross-device synchronization or a server-side database.
+- محدوده مکانی و دوره زمانی مطالعه؛
+- تعریف مخاطره و شاخص شدت؛
+- مبنای احتمال سالانه یا نرخ رخداد؛
+- دارایی‌ها و جمعیت در معرض؛
+- منحنی شکنندگی/آسیب‌پذیری و منبع آن؛
+- روش محاسبه پیامد و زیان؛
+- وابستگی رویدادها و خطر دوباره‌شماری؛
+- عدم‌قطعیت تصادفی و معرفتی؛
+- نسخه کد، پارامترها، آزمون‌ها و محدودیت‌ها.
 
-## 6. Scope and verification
+## 6. دامنه، DNS و انتشار
 
-This information architecture is a repository-grounded taxonomy, not a claim that every page has already been visually or manually tested. Before declaring a site-wide release complete, run `node scripts/site-audit.js`, all JS syntax checks and unit/contract tests, inspect every HTML route at desktop and mobile widths, verify all local links and anchors, and test key workflows with representative datasets.
+- دامنه عمومی مشاهده‌شده در تنظیمات مسیرهای این پروژه، مبدأ GitHub Pages است: `m-amin-saleh-ahmadi.github.io`.
+- وجود یا عدم وجود فایل `CNAME` در مخزن به‌تنهایی وضعیت DNS، مالکیت دامنه، رکوردهای A/AAAA/CNAME، گواهی TLS یا تنظیمات ثبت‌کننده دامنه را اثبات نمی‌کند.
+- تغییر DNS یا سرویس بیرونی در این بازآرایی انجام نمی‌شود.
+- `robots.txt` باید مسیر `sitemap.xml` را معرفی کند.
+- نقشه سایت فقط مسیرهای عمومی HTML تأییدشده را شامل شود؛ فایل‌های داده، API، مسیرهای خصوصی و نسخه‌های تکراری وارد نشوند.
+- برای هر صفحه عمومی: عنوان یکتا، توضیح متا، زبان درست، canonical، Open Graph و لینک‌های داخلی سازگار تعریف شود.
+- داده حساس، کلید API، توکن، رمز و اطلاعات محرمانه نباید در HTML، JavaScript یا تاریخچه Git قرار گیرد.
+- نسخه کتابخانه‌های CDN باید تا حد امکان pin شود؛ استفاده از `@latest` ریسک تغییر ناسازگار و بازتولیدناپذیری دارد.
 
-External DNS, registrar, nameserver, certificate and hosting-provider settings are outside this GitHub-only change set.
+## 7. مرز زیرساخت و یکپارچه‌سازی
+
+GitHub Pages میزبان فایل‌های ایستا است. هر API یا سرویس محاسباتی خارجی باید جداگانه معرفی شود و وضعیت دسترس‌پذیری آن مستقل از انتشار GitHub Pages بررسی گردد. Shared Study Data Bus از IndexedDB و localStorage همان مرورگر و همان مبدأ استفاده می‌کند؛ بنابراین همگام‌سازی بین دستگاه‌ها یا ذخیره‌سازی سمت سرور محسوب نمی‌شود. وجود کد Worker، notebook یا adapter در مخزن، به‌تنهایی اتصال یا استقرار سرویس را ثابت نمی‌کند.
+
+## 8. چک‌لیست انتشار و پذیرش
+
+1. اجرای اسکریپت ممیزی سایت و بررسی خروجی آن.
+2. بررسی نحو تمام فایل‌های JavaScript و اجرای تست‌های واحد و قرارداد.
+3. بررسی لینک‌های داخلی، anchorها، مسیرهای نسبی و مسیرهای 404.
+4. کنترل عنوان، توضیح متا، canonical و زبان هر صفحه عمومی.
+5. آزمون منو در اندازه موبایل و دسکتاپ و بررسی دسترس‌پذیری صفحه‌کلید.
+6. بررسی وابستگی CDN و رفتار در صورت قطع دسترسی.
+7. آزمون گردش‌کار با داده نمونه و سپس داده واقعی دارای منشأ و مجوز.
+8. ثبت commit، CI، انتشار Pages و نتیجه آزمون زنده؛ تفکیک آزمون ایستا از اعتبارسنجی علمی.
+
+**وضعیت فعلی:** طبقه‌بندی و لایه ناوبری در مخزن بازآرایی شده است. این تغییر به‌معنی بازنویسی علمی همه الگوریتم‌ها یا اعتبارسنجی تمام محاسبات نیست؛ هر موتور باید طبق روش و معیار پذیرش خودش ممیزی شود.
