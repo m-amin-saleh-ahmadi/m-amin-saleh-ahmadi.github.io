@@ -17,10 +17,10 @@ const values={
   {name:'Flood',annualProbability:.02,assets:[{value:1000000,exposure:.8,damageRatio:.25},{value:500000,exposure:.4,damageRatio:.1}]},
   {name:'Earthquake',returnPeriodYears:100,assets:[{value:1000000,exposure:1,damageRatio:.35},{value:500000,exposure:1,damageRatio:.5}]}
  ]),
- rsAvoided:'120000',rsCapex:'400000',rsMaint:'12000',rsOtherBenefit:'0',rsYears:'30',rsDiscount:'5',
+ rsBaselineAAL:'200000',rsResidualAAL:'80000',rsCapex:'400000',rsMaint:'12000',rsOtherBenefit:'0',rsYears:'30',rsDiscount:'5',
  rsDirect:'100',rsDowntime:'50',rsResponseCost:'20',rsRecoveryCost:'30',rsEnvironment:'10',rsSocial:'15',
  rsCap_anticipation:'.7',rsW_anticipation:'1',rsCap_absorption:'.6',rsW_absorption:'1',rsCap_adaptation:'.6',rsW_adaptation:'1',rsCap_response:'.7',rsW_response:'1',rsCap_recovery:'.5',rsW_recovery:'1',
- rsServiceImpact:'.4',rsRecoveryTime:'30',rsHorizon:'365'
+ rsServiceImpact:'.4',rsRecoveryTime:'30',rsHorizon:'365',rsSiteHazard:'.7',rsSiteHazardW:'2',rsSiteGeo:'.7',rsSiteGeoW:'3',rsSiteTopo:'.8',rsSiteTopoW:'1',rsSiteAccess:'.6',rsSiteAccessW:'1',rsSiteEnv:'.8',rsSiteEnvW:'2'
 };
 for(const [id,value] of Object.entries(values))document.getElementById(id).value=value;
 const context={document,console,Math,Number,JSON,Array,Map,Set,Promise,FileReader:function(){},Blob:function(){},URL:{createObjectURL(){return 'blob:';},revokeObjectURL(){}},Date};
@@ -40,7 +40,7 @@ click('rsCalcImpact');
 assert.equal(Number(document.getElementById('rsImpactTotal').textContent.replaceAll(',','')),225,'impact ledger');
 click('rsCalcResilience');
 assert.ok(Number(document.getElementById('rsCapacityIndex').textContent)>0,'capacity index');
-assert.ok(Number(document.getElementById('rsServiceIndex').textContent)<=1,'service resilience');
+assert.ok(Number(document.getElementById('rsServiceIndex').textContent)<=1,'service resilience');\nclick('rsCalcSite');\nassert.ok(Number(document.getElementById('rsSiteIndex').textContent)>0,'site suitability index');\ndocument.getElementById('rsGateGeo').checked=false;\nclick('rsCalcSite');\nassert.match(document.getElementById('rsSiteDecision').textContent,/EXCLUDED/,'hard constraint veto');
 document.getElementById('rsScenarioJson').value='[]';
 click('rsCalcAAL');
 assert.match(document.getElementById('rsStatus').textContent,/at least one scenario/i,'empty scenario validation');
