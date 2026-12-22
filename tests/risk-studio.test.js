@@ -23,6 +23,7 @@ const values={
  rsServiceImpact:'.4',rsRecoveryTime:'30',rsHorizon:'365',rsSiteHazard:'.7',rsSiteHazardW:'2',rsSiteGeoScore:'.7',rsSiteGeoW:'3',rsSiteTopo:'.8',rsSiteTopoW:'1',rsSiteAccess:'.6',rsSiteAccessW:'1',rsSiteEnv:'.8',rsSiteEnvW:'2'
 };
 for(const [id,value] of Object.entries(values))document.getElementById(id).value=value;
+for(const id of ['rsGateHazard','rsGateGeo','rsGateEnv'])document.getElementById(id).checked=true;
 const context={document,console,Math,Number,JSON,Array,Map,Set,Promise,FileReader:function(){},Blob:function(){},URL:{createObjectURL(){return 'blob:';},revokeObjectURL(){}},Date};
 vm.runInNewContext(fs.readFileSync('assets/js/masa-risk-studio.js','utf8'),context,{filename:'masa-risk-studio.js'});
 const click=id=>document.getElementById(id).click();
@@ -40,7 +41,12 @@ click('rsCalcImpact');
 assert.equal(Number(document.getElementById('rsImpactTotal').textContent.replaceAll(',','')),225,'impact ledger');
 click('rsCalcResilience');
 assert.ok(Number(document.getElementById('rsCapacityIndex').textContent)>0,'capacity index');
-assert.ok(Number(document.getElementById('rsServiceIndex').textContent)<=1,'service resilience');\nclick('rsCalcSite');\nassert.ok(Number(document.getElementById('rsSiteIndex').textContent)>0,'site suitability index');\ndocument.getElementById('rsGateGeo').checked=false;\nclick('rsCalcSite');\nassert.match(document.getElementById('rsSiteDecision').textContent,/EXCLUDED/,'hard constraint veto');
+assert.ok(Number(document.getElementById('rsServiceIndex').textContent)<=1,'service resilience');
+click('rsCalcSite');
+assert.ok(Number(document.getElementById('rsSiteIndex').textContent)>0,'site suitability index');
+document.getElementById('rsGateGeo').checked=false;
+click('rsCalcSite');
+assert.match(document.getElementById('rsSiteDecision').textContent,/EXCLUDED/,'hard constraint veto');
 document.getElementById('rsScenarioJson').value='[]';
 click('rsCalcAAL');
 assert.match(document.getElementById('rsStatus').textContent,/at least one scenario/i,'empty scenario validation');
