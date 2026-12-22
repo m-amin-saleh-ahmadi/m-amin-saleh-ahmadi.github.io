@@ -10,6 +10,18 @@
 <style>
 :root{color-scheme:dark;--bg:#081321;--panel:#10243a;--line:#29465f;--text:#e8f1f8;--muted:#9bb0c2;--cyan:#62c7df;--green:#73d5a5;font-family:Tahoma,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b4058,transparent 40%),var(--bg);color:var(--text);line-height:1.85}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.top{position:sticky;top:0;background:#081321ed;border-bottom:1px solid var(--line);padding:13px 4vw;display:flex;justify-content:space-between;gap:12px;z-index:5}.wrap{max-width:1250px;margin:auto;padding:26px 18px}.hero,.group,.principle{background:linear-gradient(145deg,#10243a,#0e1e31);border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:15px}.eyebrow{font:10px monospace;letter-spacing:.14em;color:var(--cyan)}h1{font-size:clamp(25px,4vw,40px);line-height:1.35;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:14px;margin:0 0 6px}.lead,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{border:1px solid #2b4b63;border-radius:9px;padding:13px;background:#0b1b2a;min-width:0}.item p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.7}.num{font:10px monospace;color:#7dcbd8}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.links a{border:1px solid #38627c;border-radius:7px;padding:8px 11px;background:#15334a;font-size:11px}.footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:10px;margin-top:25px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.top{position:relative;flex-direction:column}.wrap{padding:15px 12px}}
 </style>
+<style id="masa-global-nav-style">
+#masa-global-nav{position:relative;z-index:10000;background:#0b1727;color:#eef5fb;border-bottom:1px solid #34516a;font:500 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#masa-global-nav *{box-sizing:border-box}#masa-global-nav .mgn-wrap{max-width:1440px;margin:auto;padding:10px clamp(12px,3vw,34px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#masa-global-nav .mgn-brand{font-weight:850;letter-spacing:.08em;color:#72d4dc;white-space:nowrap}
+#masa-global-nav .mgn-links{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;flex-wrap:wrap}
+#masa-global-nav a{color:#dce8f2;text-decoration:none;padding:7px 10px;border:1px solid transparent;border-radius:8px}
+#masa-global-nav a:hover,#masa-global-nav a[aria-current=page]{background:#183149;border-color:#41627c;color:#fff}
+#masa-global-nav button{background:#17384b;color:#fff;border:1px solid #4d8495;border-radius:8px;padding:7px 12px;font:700 12px system-ui;cursor:pointer;white-space:nowrap}
+#masa-global-nav-footer{background:#0b1727;color:#dce8f2;border-top:1px solid #34516a;padding:18px clamp(14px,3vw,34px);text-align:center;font:13px/1.7 system-ui}
+#masa-global-nav-footer a{color:#75d5dc;font-weight:800;text-decoration:none}
+@media(max-width:720px){#masa-global-nav .mgn-wrap{justify-content:center}#masa-global-nav .mgn-links{flex-basis:100%;order:3}#masa-global-nav .mgn-links a{font-size:12px;padding:6px 8px}#masa-global-nav button{margin-inline-start:auto}}
+</style>
 </head><body>
 <header class="top"><strong>M.A.S.A. · فهرست جامع سامانه‌ها</strong><a href="../index.html">بازگشت به وب‌سایت اصلی ←</a></header>
 <main class="wrap">
@@ -56,4 +68,17 @@
 </div></section>
 <section class="principle"><h2>قواعد تفسیر وضعیت قابلیت‌ها</h2><p>وجود صفحه یا رابط کاربری به‌تنهایی به معنی اتصال سرویس یا اعتبار علمی مدل نیست. وضعیت هر قابلیت باید با یکی از این برچسب‌ها گزارش شود: <b>تعریف‌شده</b>، <b>پیاده‌سازی‌شده</b>، <b>متصل</b>، <b>آزمون یکپارچگی‌شده</b> و <b>اعتبارسنجی‌شده برای کاربرد مشخص</b>. مثال‌های مصنوعی، ورودی‌های پیش‌فرض و خروجی‌های آموزشی نباید به‌عنوان نتایج واقعی ساختگاه معرفی شوند.</p></section>
 <footer class="footer">M.A.S.A. · MASTER INFORMATION CATALOGUE · GitHub Pages · نسخه وب‌سایت باید همراه با مستندات و آزمون‌ها نگهداری شود.</footer>
-</main></body></html>
+</main><script id="masa-global-nav-script">
+(()=>{const items=[["home","M.A.S.A. Main Website","وب‌سایت اصلی M.A.S.A.","https://m-amin-saleh-ahmadi.github.io/"],["academic","Academic & Research","وب‌سایت دانشگاهی و پژوهشی","https://m-amin-saleh-ahmadi.github.io/masa-academic-website/"],["risk","Physics-Informed RiskChanges","سامانه ریسک‌چنجز فیزیک‌مبنا","https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/"],["qc","Engineering QC","کنترل کیفیت مهندسی","https://m-amin-saleh-ahmadi.github.io/QC/"]];const path=location.pathname.replace(/\/$/,"");let lang="en";try{lang=localStorage.getItem("masa-site-language")||"en"}catch(e){}
+const nav=document.createElement("nav");nav.id="masa-global-nav";nav.setAttribute("aria-label","M.A.S.A. website navigation");
+const wrap=document.createElement("div");wrap.className="mgn-wrap";const brand=document.createElement("span");brand.className="mgn-brand";brand.textContent="M.A.S.A. NETWORK";wrap.appendChild(brand);
+const linksBox=document.createElement("div");linksBox.className="mgn-links";
+const anchors=items.map(([id,en,fa,url])=>{const a=document.createElement("a");a.href=url;a.dataset.en=en;a.dataset.fa=fa;if(location.href.replace(/\/$/,"")===url.replace(/\/$/,"")||((id==="home")&&(path===""||path==="/index.html")))a.setAttribute("aria-current","page");linksBox.appendChild(a);return a});
+const toggle=document.createElement("button");toggle.type="button";toggle.id="masa-language-toggle";toggle.addEventListener("click",()=>{lang=lang==="en"?"fa":"en";try{localStorage.setItem("masa-site-language",lang)}catch(e){}render()});
+wrap.appendChild(linksBox);wrap.appendChild(toggle);nav.appendChild(wrap);
+const footer=document.createElement("footer");footer.id="masa-global-nav-footer";const home=document.createElement("a");home.href=items[0][3];home.dataset.en="Back to the M.A.S.A. Main Website";home.dataset.fa="بازگشت به وب‌سایت اصلی M.A.S.A.";footer.appendChild(home);
+const note=document.createElement("span");note.dataset.en=" · Connected M.A.S.A. research and engineering websites";note.dataset.fa=" · شبکه یکپارچه وب‌سایت‌های پژوهشی و مهندسی M.A.S.A.";footer.appendChild(note);
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";anchors.forEach(a=>a.textContent=a.dataset[lang]);toggle.textContent=lang==="en"?"فارسی":"English";home.textContent=home.dataset[lang];note.textContent=note.dataset[lang];nav.dir=lang==="fa"?"rtl":"ltr";footer.dir=lang==="fa"?"rtl":"ltr"}
+render();const body=document.body;body.insertBefore(nav,body.firstChild);body.appendChild(footer);
+})();</script>
+</body></html>
