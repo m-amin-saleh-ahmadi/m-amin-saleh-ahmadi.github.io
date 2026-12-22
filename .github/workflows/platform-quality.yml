@@ -34,6 +34,8 @@ jobs:
         run: |
           node --check assets/js/masa-riskchanges-workflow.js
           node --check assets/js/masa-system-integration.js
+          node --check assets/js/masa-risk-studio.js
+          node tests/risk-studio.test.js
       - name: Check Cloudflare Worker JavaScript
         run: node --check cloudflare/worker/src/index.js
       - name: Check integrated API resource contract
