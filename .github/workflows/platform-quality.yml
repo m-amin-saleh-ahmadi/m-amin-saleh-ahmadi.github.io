@@ -2,7 +2,7 @@ name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'assets/js/**', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'tests/risk-studio.test.js', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
     paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
