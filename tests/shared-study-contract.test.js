@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const bus=fs.readFileSync('assets/js/masa-system-integration.js','utf8');
+const home=fs.readFileSync('index.html','utf8');
+const studio=fs.readFileSync('assets/js/masa-risk-studio.js','utf8');
+const riskHtml=fs.readFileSync('riskchanges/engineering-risk-resilience.html','utf8');
+const riskUi=fs.readFileSync('riskchanges/risk-resilience-ui.js','utf8');
+for(const api of ['publishLayer','getLayer','getLatestLayer','getSnapshot','riskChangesRisk','riskChangesResilience','riskChangesUncertainty'])assert.ok(bus.includes(api),'shared bus API missing: '+api);
+assert.ok(bus.includes('indexedDB'),'geospatial layers must use IndexedDB');
+assert.ok(home.includes("publishLayer(kind==='hazard'")&&home.includes('GIS impacted exposure result'),'main GIS must publish hazard, exposure and overlay layers');
+assert.ok(studio.includes("publish('riskStudio'")&&studio.includes('importSharedRiskChanges'),'risk studio must publish and import RiskChanges results');
+assert.equal((riskHtml.match(/id="importSharedGIS"/g)||[]).length,1,'shared GIS import button must have a unique ID');
+assert.ok(riskHtml.includes('../assets/js/masa-system-integration.js'),'RiskChanges page must load the shared data bus');
+assert.ok(riskUi.includes('async function importSharedGIS')&&riskUi.includes('clipToAOI'),'RiskChanges must import shared layers and respect the study AOI');
+for(const type of ['riskChangesRisk','riskChangesResilience','riskChangesUncertainty','riskChangesExposure'])assert.ok(riskUi.includes("busPublish('"+type+"'"),'RiskChanges output hand-off missing: '+type);
+console.log('Shared study integration contract: OK');
