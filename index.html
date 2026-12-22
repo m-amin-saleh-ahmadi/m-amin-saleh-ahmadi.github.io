@@ -1178,3 +1178,5 @@ const note=document.createElement("span");note.dataset.en=" · Connected M.A.S.A
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";anchors.forEach(a=>a.textContent=a.dataset[lang]);toggle.textContent=lang==="en"?"فارسی":"English";home.textContent=home.dataset[lang];note.textContent=note.dataset[lang];nav.dir=lang==="fa"?"rtl":"ltr";footer.dir=lang==="fa"?"rtl":"ltr"}
 render();const body=document.body;body.insertBefore(nav,body.firstChild);body.appendChild(footer);
 })();</script>
+</body>
+</html>
