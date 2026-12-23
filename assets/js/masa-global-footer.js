@@ -10,6 +10,12 @@ const websites=[
  {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'کاتالوگ داده‌ها و APIهای عمومی مخاطرات و GIS.'}
 ];
 const tools=[
+ {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'محاسبات ریسک، فرمول‌ها و مثال‌های مهندسی.'},
+ {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'مدل بارش–رواناب، روش‌شناسی و کنترل واحدها.'},
+ {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'ارزیابی اقتصادی کاهش ریسک و سناریوها.'},
+ {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'مصرف رنگ، WFT/DFT و نقطه شبنم.'},
+ {title:'CEE Worked Examples',url:root+'CEE/worked-examples.html',icon:'▤',desc:'حل تیر، واکنش‌ها، لنگر و خیز.'},
+ {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'شاخص کاهش ریسک و مسیر دانش تا اثرگذاری.'},
  {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'تبدیل ارزیابی ریسک به اقدام.'},
  {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'محیط مکانی تحلیل تغییرات ریسک.'},
  {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'روش‌ها، معادلات و مثال‌های علمی.'},
