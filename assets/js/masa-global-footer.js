@@ -14,7 +14,7 @@ const groups=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function icon(kind,key){
  if(kind==='site')return '<span class="mf-icon mf-site-icon" aria-hidden="true">'+esc(key)+'</span>';
- const slug=key==='publons'?'clarivate':key==='academia'?'academia':key==='dri'?'link':key;
+ const slug=key==='publons'?'publons':key==='academia'?'academiaedu':key==='dri'?'link':key;
  return '<img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(slug)+'/dce9f2" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
 }
 function build(){
