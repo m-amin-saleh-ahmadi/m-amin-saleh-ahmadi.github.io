@@ -21,3 +21,19 @@ a{transition:color .18s ease,opacity .18s ease}button,.btn,[role=button]{transit
 .masa-footer a{color:#a9c5d6;text-decoration:none;border-bottom:1px solid transparent}.masa-footer a:hover{color:#65dfd0;border-color:#65dfd0}
 .masa-footer-bottom{max-width:1480px;margin:24px auto 0;padding-top:14px;border-top:1px solid #29465e;color:#7f99ad;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.masa-footer-inner{grid-template-columns:1fr;gap:20px}}
+
+/* Social profile links */
+.masa-footer-inner{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;align-items:start}
+.masa-social-links{gap:9px!important}
+.masa-social-link{display:flex!important;align-items:flex-start;gap:9px;line-height:1.45}
+.masa-social-link strong{display:block;font-weight:650}
+.masa-social-link small{display:block;max-width:34ch;margin-top:3px;opacity:.76;line-height:1.4}
+.masa-social-icon{display:inline-flex;flex:0 0 25px;width:25px;height:25px;align-items:center;justify-content:center;border-radius:7px;background:#253b55;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.4px}
+.masa-social-icon.masa-in{background:#0a66c2;font-family:Arial,sans-serif;font-size:15px}
+.masa-social-icon.masa-telegram{background:#229ed9;font-size:16px}
+.masa-social-icon.masa-instagram{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);font-size:21px;line-height:1}
+.masa-social-icon.masa-tiktok{background:#111;font-size:19px}
+.masa-social-icon.masa-youtube{background:#f00;font-size:13px}
+.masa-social-icon.masa-mastodon{background:#6364ff;font-size:15px}
+.masa-social-icon.masa-substack{background:#ff6719;font-family:Georgia,serif;font-size:17px}
+.masa-social-note{font-size:.78rem;opacity:.68;margin:.65rem 0 0}
