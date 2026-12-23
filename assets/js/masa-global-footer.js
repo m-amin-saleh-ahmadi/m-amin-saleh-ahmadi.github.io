@@ -10,7 +10,6 @@ const websites=[
  {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'کاتالوگ داده‌ها و APIهای عمومی مخاطرات و GIS.'}
 ];
 const tools=[
- {title:'Engineering Calculator Directory',url:root+'calculators.html',icon:'∑',desc:'فهرست جامع ماشین‌حساب‌های تخصصی و علمی · Engineering calculator index.'},
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'محاسبات ریسک، فرمول‌ها و مثال‌های مهندسی.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'مدل بارش–رواناب، روش‌شناسی و کنترل واحدها.'},
  {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'ارزیابی اقتصادی کاهش ریسک و سناریوها.'},
