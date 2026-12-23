@@ -7,6 +7,8 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Main portal: https://m-amin-saleh-ahmadi.github.io/
 - All websites: https://m-amin-saleh-ahmadi.github.io/sites.html
 - Open Data & API Hub: https://m-amin-saleh-ahmadi.github.io/data-hub.html
+- Scientific methods, diagrams, equations and worked examples: https://m-amin-saleh-ahmadi.github.io/data-hub-science.html
+- Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - Research & Development: https://m-amin-saleh-ahmadi.github.io/R-D/
 - Multi-hazard risk planning: https://m-amin-saleh-ahmadi.github.io/Risk/
 - Coating / industrial QC: https://m-amin-saleh-ahmadi.github.io/QC/
