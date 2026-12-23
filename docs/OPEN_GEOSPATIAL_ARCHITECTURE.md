@@ -1,47 +1,63 @@
-# M.A.S.A. Unified Open Geospatial Engine
+# M.A.S.A. Zero-Upload Geospatial Intelligence Architecture
 
-## Purpose
-A single browser workspace for interoperable 2D/3D map rendering, open geospatial formats and hand-off to the M.A.S.A. multi-hazard workflow. This is an additive integration; the existing Leaflet-based Data Hub and shared study bus remain available.
+## Product rule
+The normal user workflow must never require a file, dataset, map, shapefile, GeoTIFF, spreadsheet, or externally prepared geometry to be uploaded or imported. Users provide only numerical study parameters and explicit analytical choices (for example latitude, longitude, radius, hazard family and time window). The platform generates its AOI and retrieves supported public observations automatically.
 
-## Components and current integration status
+This is a zero-user-upload design, not a claim that geospatial science can operate without source data or that public data providers are no longer external dependencies.
 
-| Component | Role | Status in this repository |
-|---|---|---|
-| MapLibre GL JS | Primary 2D vector map renderer | Loaded by `platform/geospatial-engine.html`; shared GeoJSON source |
-| CesiumJS | 3D globe renderer | Loaded on demand when the 3D view is selected; ellipsoid terrain, no ion token |
-| Turf.js | Browser-side geodesic area, line length and buffer operations | Active |
-| shpjs | Shapefile ZIP to GeoJSON import | Active import path |
-| GeoTIFF.js | GeoTIFF metadata inspection | Active; raster rendering is not claimed |
-| PROJ / proj4 | Coordinate reference transformation ecosystem | Library loaded; explicit transformation UI is a future extension |
-| PMTiles | Cloud-optimized vector tile protocol | Library loaded; source-layer-specific rendering is not yet configured |
-| GeoLibre | Full open-source GIS companion workspace | Linked for GeoJSON hand-off; not embedded as an SDK |
-| deck.gl | Large-scale GPU overlays | Ecosystem reference; not yet mounted as a renderer plugin |
-| DuckDB-WASM Spatial | Analytical SQL over spatial data | Ecosystem reference; not yet initialised in the browser |
-| GDAL | Raster/vector conversion and processing | External processing ecosystem reference; not executed by GitHub Pages |
-| Rust `geo` + WebAssembly | Optional geometry kernel | Rust source crate added; WASM build/package not yet deployed |
+## Implemented zero-upload workflow
+1. User enters numeric latitude/longitude, radius, hazard family and time window.
+2. Turf.js generates a geodesic study-area polygon.
+3. USGS FDSN GeoJSON is queried for earthquakes in the study time window and bounding box; results are then filtered by radial distance.
+4. NASA EONET is queried for supported event categories (wildfire, volcano and severe storm); event geometries are reduced to representative points and filtered to the study radius.
+5. Open-Meteo historical archive is queried for precipitation indicators at the study coordinate when the flood/weather option is selected.
+6. Results are rendered in MapLibre 2D or Cesium 3D and automatically published to the existing M.A.S.A. browser study store when available.
+7. The study AOI and hazard observations can be handed to the other M.A.S.A. modules through the existing data bus.
 
-## Data contract
-- GeoJSON follows RFC 7946 longitude/latitude coordinates (WGS 84) unless the source is explicitly transformed.
-- The M.A.S.A. shared data bus stores published layer metadata in localStorage and feature payloads in IndexedDB on the same origin/browser profile.
-- GeoJSON can be imported, rendered in either map engine, exported and published to the shared study store.
-- Shapefile ZIP is converted to GeoJSON in-browser.
-- GeoTIFF import currently inspects raster dimensions, band count, declared CRS keys and bounding box; it does not claim to render or reproject the raster.
-- External tile services remain subject to provider availability, CORS, attribution and licence terms.
+## User inputs
+- Latitude and longitude (decimal degrees).
+- Study radius (1–500 km).
+- Hazard family (supported options only).
+- Time window (24 hours, 7 days, 30 days).
 
-## Rust/WASM build
-The crate in `rust/masa-geo` is source code only. To build locally with Rust and wasm-pack:
+No file picker or manual layer import is part of the standard geospatial engine interface.
 
-```bash
-rustup target add wasm32-unknown-unknown
-cargo install wasm-pack
-cd rust/masa-geo
-wasm-pack build --target web --out-dir ../../assets/wasm/masa-geo
-```
+## Data sources and limitations
+- USGS Earthquake Catalog: public event catalogue; the query uses a minimum magnitude threshold and a study bounding box, followed by radius filtering.
+- NASA EONET: public natural-event catalogue. Only supported event categories are included; not every event category is a hazard model.
+- Open-Meteo Archive: historical weather/precipitation indicators, not a flood inundation model or authoritative hydrological warning.
+- OpenFreeMap basemap and OpenStreetMap tiles: map visualization only; tile availability, attribution and provider policies apply.
 
-A production integration still needs a reviewed loader that imports the generated package, plus build and browser tests. Until then the UI correctly reports the Rust/WASM runtime as inactive.
+Source availability, rate limits, CORS, network access, geographic coverage and historical completeness can vary. Failed sources are reported individually; missing source data must never be silently represented as zero hazard.
 
-## Static hosting boundary
-GitHub Pages serves the browser frontend. It does not provide a persistent server-side GDAL/Rust process, private API credentials, scheduled ingestion or durable shared database. Heavy processing must run in a separately authorised backend; public pages must not contain secrets.
+## Important scientific boundaries
+- A geocoded point/radius AOI is an analytical convenience, not a cadastral or administrative boundary.
+- Earthquake catalogue counts and event magnitudes are not probabilistic seismic hazard analysis.
+- Precipitation totals are not flood depth, discharge, return period or inundation extent.
+- NASA EONET event points are screening locations, not exposure or loss footprints.
+- The current system is a research/screening workspace, not a certified operational early-warning system.
+- A model must distinguish observed, derived, simulated and unavailable values and preserve source, timestamp, units and method lineage.
 
-## Licences and attribution
-Pin and review the licence of each dependency at upgrade time. Preserve OpenStreetMap attribution and each basemap/data provider's terms. GeoLibre is a separate application and should be used through interoperable file formats rather than copied or represented as a drop-in JavaScript SDK.
+## Interoperability
+- MapLibre GL JS: 2D renderer.
+- CesiumJS: 3D globe renderer, currently ellipsoid terrain without a Cesium ion token.
+- Turf.js: geodesic AOI generation, spatial filtering and area/buffer calculations.
+- PROJ/proj4: coordinate transformation capability is available as a library; transformation workflows must explicitly declare source and target CRS before being enabled.
+- PMTiles: library loaded for a future configured tileset workflow.
+- GeoLibre: companion full GIS application; not embedded as a JavaScript SDK.
+- deck.gl, DuckDB-WASM Spatial, GDAL and Rust/WASM: documented extension targets, not represented as active engines until implemented, built and tested.
+
+## Storage and privacy
+The current browser data bus persists metadata in localStorage and feature payloads in IndexedDB for the same origin and browser profile. This is not a shared server database and does not synchronize between devices. The user can use the engine without uploading a file, but study results are not guaranteed to persist across browsers or devices.
+
+## GitHub Pages boundary
+GitHub Pages is static hosting. It cannot safely hold private credentials, run persistent server-side ingestion, guarantee scheduled collection or host a durable multi-user geospatial database. The current public API workflow is browser-to-provider. A future backend may be added for caching, scheduled ingestion, reproducible model execution and durable shared storage, but it must not make user file upload a prerequisite.
+
+## Acceptance criteria
+- No file input or upload/import control in the normal user interface.
+- Every study can be initiated from numeric parameters alone.
+- AOI generation works without a remote geometry file.
+- Source failures are surfaced and never silently replaced by zero values.
+- Source, time window, units and processing method are retained with each result.
+- 2D and 3D views use the same generated study geometry and observations.
+- Scientific outputs are labelled according to their evidence level.
