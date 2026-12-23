@@ -1,0 +1,15 @@
+/* M.A.S.A. shared design system — derived from Multi-Hazard Engine v0.2.0 */
+:root{--masa-bg:#071321;--masa-bg2:#0b1d30;--masa-panel:#10263b;--masa-panel2:#142f46;--masa-line:#29465e;--masa-text:#edf5fb;--masa-muted:#9db1c3;--masa-teal:#55d5c7;--masa-blue:#69aee0;--masa-amber:#efbd69;--masa-radius:18px;--masa-shadow:0 18px 48px rgba(0,0,0,.24)}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 12% 0%,rgba(36,116,137,.16),transparent 36%),linear-gradient(145deg,var(--masa-bg),var(--masa-bg2) 58%,#081522)!important;color:var(--masa-text)!important}
+a{transition:color .18s ease,opacity .18s ease}button,.btn,[role=button]{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}button:hover,.btn:hover,[role=button]:hover{transform:translateY(-1px)}
+:where(.card,.panel,.module,.tool-card,.feature-card,.stat-card,.metric-card,.workspace-card){border-color:var(--masa-line)!important;border-radius:var(--masa-radius)!important;box-shadow:var(--masa-shadow)}
+:where(input,select,textarea){border-color:var(--masa-line)!important;border-radius:10px!important}
+:where(button,.btn,.primary,.action){border-radius:11px}
+:where(h1,h2,h3){letter-spacing:-.025em}
+.masa-networkbar{position:relative;z-index:10020;background:rgba(5,16,29,.96);border-bottom:1px solid rgba(85,213,199,.24);backdrop-filter:blur(16px);color:#eaf4fb;font:500 12px/1.4 Inter,system-ui,sans-serif}
+.masa-networkbar *{box-sizing:border-box}.masa-networkbar-inner{max-width:1480px;margin:auto;padding:9px clamp(14px,3vw,34px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.masa-network-brand{font-weight:900;letter-spacing:.16em;color:var(--masa-teal);white-space:nowrap}.masa-network-caption{color:#8da7ba;font:10px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.masa-network-links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.masa-network-links a{padding:7px 11px;border:1px solid transparent;border-radius:9px;color:#c5d5e2;text-decoration:none!important}
+.masa-network-links a:hover,.masa-network-links a[aria-current=page]{color:#fff;background:#15334a;border-color:#2d6270}
+.masa-network-links .masa-active{color:#071b29;background:var(--masa-teal);font-weight:800}
+@media(max-width:620px){.masa-networkbar-inner{gap:7px}.masa-network-links{margin-left:0;width:100%}.masa-network-links a{padding:6px 9px}}
