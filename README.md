@@ -6,6 +6,7 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 
 - Main portal: https://m-amin-saleh-ahmadi.github.io/
 - All websites: https://m-amin-saleh-ahmadi.github.io/sites.html
+- Open Data & API Hub: https://m-amin-saleh-ahmadi.github.io/data-hub.html
 - Research & Development: https://m-amin-saleh-ahmadi.github.io/R-D/
 - Multi-hazard risk planning: https://m-amin-saleh-ahmadi.github.io/Risk/
 - Coating / industrial QC: https://m-amin-saleh-ahmadi.github.io/QC/
@@ -35,3 +36,10 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 ## Repository inventory
 
 The public site inventory and supporting repository classification are maintained in `sites.html`. Private automation and development repositories are not public websites and are listed separately there.
+
+
+## Open data and integration policy
+
+The public Data Hub catalogs authoritative disaster, climate, geospatial, population, humanitarian, research and engineering-standard sources. It includes browser-side live demonstrations for public no-key endpoints (USGS earthquake GeoJSON, NASA EONET, World Bank Indicators and Open-Meteo). A successful browser request is a connectivity check, not scientific validation or an operational early-warning service.
+
+Authenticated providers (for example Copernicus CDS, some NASA/NOAA products, EM-DAT and selected HDX services) require account credentials, tokens, license acceptance or dataset-specific approval. Never commit secrets to this public repository. GitHub Pages is static hosting; protected integrations, scheduled ingestion, durable databases, server-side processing and private credentials require an explicitly authorized backend or managed database. No external hosting or Cloudflare infrastructure is changed by this repository workflow.
