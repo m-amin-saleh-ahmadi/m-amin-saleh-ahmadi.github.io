@@ -21,3 +21,17 @@
 .masa-network-footer a:focus-visible{outline:2px solid #75d0d4;outline-offset:2px}
 @media(max-width:850px){.masa-network-footer .mf-site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.masa-network-footer .mf-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.masa-network-footer{margin-top:26px;padding:15px 11px 9px}.masa-network-footer .mf-site-grid,.masa-network-footer .mf-tool-grid,.masa-network-footer .mf-groups{grid-template-columns:1fr}.masa-network-footer .mf-section-head{align-items:flex-start;flex-direction:column}.masa-network-footer .mf-group{padding:9px}.masa-network-footer a.mf-chip{font-size:9px}}
+
+/* Refined identity system: crisp icon tiles, stronger hierarchy and bilingual support */
+.masa-network-footer{--mf-line:#31566b;background:radial-gradient(ellipse at 12% 0%,#12344a 0,transparent 42%),#071522}
+.masa-network-footer .mf-site-card{position:relative;overflow:hidden;border-radius:10px;background:linear-gradient(145deg,#15354b,#0d2132);box-shadow:0 4px 14px #0002}
+.masa-network-footer .mf-site-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#72d8ce,#8bbfe8);opacity:.7}
+.masa-network-footer .mf-site-symbol{flex-basis:32px;width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,#236578,#233e5d);border-color:#5c9ca5;color:#efffff;font-weight:900;box-shadow:0 3px 12px #0004}
+.masa-network-footer .mf-site-copy strong{font-size:10.5px;letter-spacing:.01em}
+.masa-network-footer .mf-site-copy small{font-size:8.5px}
+.masa-network-footer .mf-chip{transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.masa-network-footer .mf-chip:hover{transform:translateY(-2px)}
+.masa-network-footer .mf-brand-icon{filter:drop-shadow(0 1px 3px #0005)}
+.masa-network-footer .mf-brand-bluesky{filter:drop-shadow(0 0 4px #1688ff66)}
+.masa-network-footer .mf-group h3{text-transform:none;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.masa-network-footer *{transition:none!important}}
