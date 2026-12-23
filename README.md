@@ -14,7 +14,7 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Research & Development: https://m-amin-saleh-ahmadi.github.io/R-D/
 - Multi-hazard risk planning: https://m-amin-saleh-ahmadi.github.io/Risk/
 - Coating / industrial QC: https://m-amin-saleh-ahmadi.github.io/QC/
-- Civil Engineering Exam: https://m-amin-saleh-ahmadi.github.io/CEE/
+- Civil Engineering Exam: https://m-amin-saleh-ahmadi.github.io/CEE/\n- Multi-Hazard Risk Planning: https://m-amin-saleh-ahmadi.github.io/MHRP/\n- MHRP Scientific Library: https://m-amin-saleh-ahmadi.github.io/MHRP/library/
 - M.A.S.A. portal landing page: https://m-amin-saleh-ahmadi.github.io/masa/
 
 ## Repository boundaries
@@ -25,11 +25,11 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 | R-D | `R-D` | Research, multi-hazard science, resilience, GIS and computational research |
 | Risk | `Risk` | Physics-informed risk screening, cascading scenarios and decision support |
 | QC | `QC` | Coating, corrosion, surface preparation, inspection and engineering QC |
-| CEE | `CEE` | Civil engineering exam preparation and educational worked solutions |
+| CEE | `CEE` | Civil engineering exam preparation and educational worked solutions |\n| MHRP | `MHRP` | Global multi-hazard science, data, technologies, learning and impacts hub |
 
 ## Maintenance rules
 
-1. Keep the five public websites within their stated technical scopes.
+1. Keep the six public websites within their stated technical scopes.
 2. Use the central directory and consistent network navigation to connect them.
 3. Preserve existing repository slugs and public URLs unless a deliberate migration plan is approved.
 4. Do not mix coating QC content with disaster-risk research or civil-exam educational content.
