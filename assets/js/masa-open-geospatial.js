@@ -43,7 +43,25 @@ function renderRegistry(){
 }
 function fit(){if(!geojson)return;const b=fitBounds(geojson);if(!b)return;if(active==='2d'&&map)map.fitBounds(b,{padding:50,maxZoom:14});else if(viewer)viewer.camera.flyTo({destination:Cesium.Rectangle.fromDegrees(b[0][0],b[0][1],b[1][0],b[1][1])});}
 $('mode2d').addEventListener('click',()=>switchMode('2d'));$('mode3d').addEventListener('click',()=>switchMode('3d'));
-$('geoFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());geojson=asFC(parsed);activeName=f.name;draw();fit();status('mapStatus','Imported '+f.name+' · '+geojson.features.length+' features.');}catch(err){status('mapStatus','Import failed: '+err.message);}});
+$('geoFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{
+ const ext=f.name.toLowerCase().split('.').pop();
+ if(ext==='zip'){
+  if(!window.shp)throw Error('Shapefile reader did not load.');
+  const result=await window.shp(await f.arrayBuffer());
+  const first=result?.type?result:Object.values(result||{}).find(x=>x?.type);
+  if(!first)throw Error('No readable GeoJSON layer found in Shapefile ZIP.');
+  geojson=asFC(first);activeName=f.name;
+ }else if(ext==='tif'||ext==='tiff'){
+  if(!window.GeoTIFF)throw Error('GeoTIFF reader did not load.');
+  const tiff=await GeoTIFF.fromArrayBuffer(await f.arrayBuffer()),img=await tiff.getImage();
+  const box=img.getBoundingBox(),keys=img.getGeoKeys?.()||{};
+  status('mapStatus','GeoTIFF inspected · '+img.getWidth()+' × '+img.getHeight()+' px · '+img.getSamplesPerPixel()+' band(s) · EPSG '+(keys.ProjectedCSTypeGeoKey||keys.GeographicTypeGeoKey||'not declared')+' · bbox '+box.map(v=>Number(v).toFixed(5)).join(', ')+'. Raster is inspected, not yet rendered as a map layer.');
+  return;
+ }else{
+  const parsed=JSON.parse(await f.text());geojson=asFC(parsed);activeName=f.name;
+ }
+ draw();fit();status('mapStatus','Imported '+f.name+' · '+geojson.features.length+' features.');
+ }catch(err){status('mapStatus','Import failed: '+err.message);}});
 $('fitData').addEventListener('click',fit);
 $('exportData').addEventListener('click',()=>{if(!geojson){status('mapStatus','No active GeoJSON to export.');return;}const blob=new Blob([JSON.stringify(geojson,null,2)],{type:'application/geo+json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='masa-geospatial-layer.geojson';a.click();URL.revokeObjectURL(url);});
 $('publishData').addEventListener('click',async()=>{try{if(!geojson)throw Error('Import or load a GeoJSON layer first.');if(!window.MASA_SYSTEM?.publishLayer)throw Error('M.A.S.A. shared data service is unavailable.');const meta=await window.MASA_SYSTEM.publishLayer(activeName,'vector',geojson,'Unified Geospatial Engine');status('mapStatus','Published to shared study store · '+meta.id);const s=window.MASA_SYSTEM.getSnapshot();sharedLayers=Object.values(s.layers||{});renderRegistry();updateCount();}catch(e){status('mapStatus','Publish failed: '+e.message);}});
@@ -57,6 +75,6 @@ function connectShared(){
  const study=s.study?.payload?.project||s.study?.payload?.name||'No named study';status('studyStatus','Shared browser study: '+study+' · '+(s.events||[]).length+' recorded hand-offs.');
  document.addEventListener('masa:system:data',e=>{const snap=window.MASA_SYSTEM.getSnapshot();sharedLayers=Object.values(snap.layers||{});renderRegistry();updateCount();});
 }
-function runtime(){const checks=[['MapLibre GL JS',!!window.maplibregl],['CesiumJS',!!window.Cesium],['Turf.js',!!window.turf],['M.A.S.A. data bus',!!window.MASA_SYSTEM],['Rust/WASM module',!!window.MASA_RUST_GIS]];status('runtimeStatus',checks.map(([n,ok])=>(ok?'✓ ':'○ ')+n+(n==='Rust/WASM module'&&!ok?' · source bridge only, build pending':'')).join('  ·  '));}
+function runtime(){const checks=[['MapLibre GL JS',!!window.maplibregl],['CesiumJS',!!window.Cesium],['Turf.js',!!window.turf],['PROJ coordinate engine',!!window.proj4],['Shapefile reader',!!window.shp],['GeoTIFF reader',!!window.GeoTIFF],['PMTiles protocol library',!!window.pmtiles],['M.A.S.A. data bus',!!window.MASA_SYSTEM],['Rust/WASM module',!!window.MASA_RUST_GIS]];status('runtimeStatus',checks.map(([n,ok])=>(ok?'✓ ':'○ ')+n+(n==='Rust/WASM module'&&!ok?' · source bridge only, build pending':'')).join('  ·  '));}
 init2d();connectShared();runtime();
 })();
