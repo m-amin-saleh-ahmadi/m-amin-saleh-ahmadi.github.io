@@ -22,7 +22,7 @@ const tools=[
  {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'کتابخانهٔ منابع و روش‌های چندمخاطره‌ای.'}
 ];
 const groups=[
- {title:'Social channels',links:[
+ {title:'Social channels · شبکه‌های اجتماعی',links:[
   ['Telegram · Disaster Engineering','https://t.me/disaster_engineering','telegram'],
   ['Telegram · Rehabilitation','https://t.me/rehabillation','telegram'],
   ['Instagram · Disasters Engineering','https://www.instagram.com/disasters.engineering/','instagram'],
@@ -30,9 +30,10 @@ const groups=[
   ['TikTok · Disasters Engineering','https://www.tiktok.com/@Disasters_Engineering','tiktok'],
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
-  ['Substack','https://substack.com/profile/121726981','substack']
+  ['Substack','https://substack.com/profile/121726981','substack'],
+  ['Bluesky · platform','https://bsky.app/','bluesky']
  ]},
- {title:'Professional profiles',links:[
+ {title:'Professional profiles · پروفایل‌های حرفه‌ای',links:[
   ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
   ['LinkedIn','https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
   ['ResearchGate','https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','researchgate'],
@@ -48,8 +49,8 @@ const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf
 function build(){
  if(!document.body||document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
- const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles / شبکه وب‌سایت‌ها و پروفایل‌ها');
+ footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites · همه وب‌سایت‌ها ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms · وب‌سایت‌ها و سکوها</h3><span>One connected network · شبکه یکپارچه</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs · ابزارها و مراکز دانش</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
