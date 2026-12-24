@@ -9,7 +9,7 @@
 <title>Fractal | Systems Engineering & Planning Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/fractal.css">
+<link rel="stylesheet" href="assets/fractal.css"><link rel="stylesheet" href="assets/fractal-advanced.css">
 </head>
 <body>
 <header class="topbar">
@@ -24,8 +24,11 @@
   <a class="nav-link" href="#discipline-network"><b>03</b> Discipline network</a>
   <a class="nav-link" href="#workflow"><b>04</b> Methods & workflow</a>
   <a class="nav-link" href="#schedule"><b>05</b> Planning & schedule</a>
-  <a class="nav-link" href="#knowledge"><b>06</b> Knowledge exchange</a>
-  <a class="nav-link" href="#governance"><b>07</b> Governance & data</a>
+  <a class="nav-link" href="#cognition"><b>06</b> Cognitive architecture</a>
+  <a class="nav-link" href="#pinn"><b>07</b> Physics-informed learning</a>
+  <a class="nav-link" href="#decisions"><b>08</b> Decision intelligence</a>
+  <a class="nav-link" href="#knowledge"><b>09</b> Knowledge exchange</a>
+  <a class="nav-link" href="#governance"><b>10</b> Governance & data</a>
   <div class="side-note"><span class="side-kicker">DESIGN PRINCIPLE</span><p>Every branch must retain its parent, purpose, owner, evidence, dependencies and measurable output.</p><div class="mini-tags"><span>TRACEABLE</span><span>MODULAR</span><span>ITERATIVE</span></div></div>
   <div class="side-bottom"><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal" target="_blank" rel="noopener">Source repository ↗</a><small>Fractal workspace · v0.1</small></div>
 </aside>
@@ -115,6 +118,56 @@
  <div class="notice notice-warm">Collaboration boundary: this version provides a local prototype for capability mapping and content drafting. It does not create user accounts, transmit posts, authenticate specialists or provide real-time multi-user messaging. Those functions require a secure backend, identity management, moderation and privacy controls.</div>
 </section>
 
+
+<section class="section advanced-section" id="cognition">
+ <div class="section-heading"><div><div class="eyebrow">05 / COGNITIVE SYSTEMS & EXECUTIVE CONTROL</div><h2>A brain-inspired systems operating model</h2><p>Not a claim to reproduce a human brain: a functional architecture that coordinates attention, memory, causal reasoning, simulation, planning, execution monitoring and learning.</p></div><span class="section-index">F-05</span></div>
+ <div class="cognition-layout">
+  <div class="panel cognition-panel">
+   <div class="panel-head"><div><h3>Integrated cognition cycle</h3><p>Select a functional module to inspect its inputs, operations and outputs.</p></div><span class="micro-label">SENSE → REASON → ACT → LEARN</span></div>
+   <div class="cognition-map" id="cognitionMap" aria-label="Brain-inspired cognitive architecture"></div>
+  </div>
+  <div class="panel cognition-detail"><div class="eyebrow">FUNCTIONAL MODULE</div><span class="node-id" id="cognitionCode">C-01</span><h3 id="cognitionTitle">Perception & sensing</h3><p id="cognitionDescription"></p><div class="cog-field"><b>Inputs</b><span id="cognitionInputs"></span></div><div class="cog-field"><b>Operations</b><span id="cognitionOperations"></span></div><div class="cog-field"><b>Outputs</b><span id="cognitionOutputs"></span></div><div class="cog-field"><b>Control questions</b><span id="cognitionChecks"></span></div></div>
+ </div>
+ <div class="cognitive-loop"><span>Evidence intake</span><i>→</i><span>Attention & prioritisation</span><i>→</i><span>Working / long-term memory</span><i>→</i><span>Causal & predictive reasoning</span><i>→</i><span>Executive planning</span><i>→</i><span>Action & monitoring</span><i>↺</i><span>Learning / model update</span></div>
+</section>
+<section class="section advanced-section" id="pinn">
+ <div class="section-heading"><div><div class="eyebrow">06 / SCIENTIFIC MACHINE LEARNING & PHYSICS-INFORMED COMPUTING</div><h2>Physics-informed learning laboratory</h2><p>Define a physics-constrained learning problem, separate observational and governing-equation losses, and inspect the weighted objective before training in a dedicated compute environment.</p></div><span class="section-index">F-06</span></div>
+ <div class="pinn-layout">
+  <div class="panel pinn-panel">
+   <div class="panel-head"><div><h3>PINN objective explorer</h3><p>Enter normalised loss components and weights to inspect the composite objective.</p></div><span class="micro-label">DIAGNOSTIC CALCULATOR · NOT MODEL TRAINING</span></div>
+   <div class="pinn-equation">ℒ<sub>total</sub> = λ<sub>d</sub>ℒ<sub>data</sub> + λ<sub>f</sub>ℒ<sub>physics</sub> + λ<sub>b</sub>ℒ<sub>boundary</sub> + λ<sub>i</sub>ℒ<sub>initial</sub> + λ<sub>r</sub>ℒ<sub>regularisation</sub></div>
+   <div class="pinn-fields">
+    <label>Data loss ℒ<sub>data</sub><input id="pinnData" type="number" min="0" step="0.001" value="0.12"></label>
+    <label>Physics residual loss ℒ<sub>physics</sub><input id="pinnPhysics" type="number" min="0" step="0.001" value="0.08"></label>
+    <label>Boundary loss ℒ<sub>boundary</sub><input id="pinnBoundary" type="number" min="0" step="0.001" value="0.03"></label>
+    <label>Initial-condition loss ℒ<sub>initial</sub><input id="pinnInitial" type="number" min="0" step="0.001" value="0.02"></label>
+    <label>Regularisation loss ℒ<sub>regularisation</sub><input id="pinnRegularisation" type="number" min="0" step="0.001" value="0.01"></label>
+   </div>
+   <div class="pinn-weights">
+    <label>λ data <input id="weightData" type="number" min="0" step="0.1" value="1"></label>
+    <label>λ physics <input id="weightPhysics" type="number" min="0" step="0.1" value="1"></label>
+    <label>λ boundary <input id="weightBoundary" type="number" min="0" step="0.1" value="1"></label>
+    <label>λ initial <input id="weightInitial" type="number" min="0" step="0.1" value="1"></label>
+    <label>λ regularisation <input id="weightRegularisation" type="number" min="0" step="0.1" value="0.1"></label>
+   </div>
+   <div class="pinn-result"><div><small>WEIGHTED OBJECTIVE</small><strong id="pinnTotal">0.251</strong></div><div><small>PHYSICS CONTRIBUTION</small><strong id="pinnShare">31.9%</strong></div><div><small>WEIGHT SUM</small><strong id="pinnWeightSum">4.1</strong></div></div>
+   <p class="helper" id="pinnInterpretation">Loss values are user-entered diagnostics. A low aggregate loss alone does not establish physical validity or generalisation.</p>
+  </div>
+  <div class="panel pinn-architecture">
+   <h3>Reproducible PINN workflow</h3>
+   <ol class="pinn-steps"><li><b>Problem formulation</b><span>Governing PDE/ODE, domain, state variables, parameters and assumptions.</span></li><li><b>Data & boundary design</b><span>Observation provenance, units, initial/boundary conditions and sensor error.</span></li><li><b>Model architecture</b><span>Network, activation, nondimensionalisation, automatic differentiation.</span></li><li><b>Objective & optimisation</b><span>Loss balancing, sampling strategy, optimiser and convergence diagnostics.</span></li><li><b>Verification & validation</b><span>Residual maps, conservation checks, held-out observations and baselines.</span></li><li><b>Deployment & monitoring</b><span>Uncertainty, drift detection, data assimilation and retraining triggers.</span></li></ol>
+   <div class="notice notice-warm">Execution boundary: this browser module calculates the loss ledger only. It does not train a neural network, solve a PDE, assimilate live sensor data or certify a physical model. Those require a versioned backend compute service, datasets and independent validation.</div>
+  </div>
+ </div>
+</section>
+<section class="section advanced-section" id="decisions">
+ <div class="section-heading"><div><div class="eyebrow">07 / DECISION INTELLIGENCE & MULTI-CRITERIA ANALYSIS</div><h2>Turn evidence into transparent decisions</h2><p>Use explicit criteria, weights, scores and sensitivity checks. The starter example is illustrative; replace the scores and weights with documented stakeholder judgments and evidence.</p></div><span class="section-index">F-07</span></div>
+ <div class="decision-layout">
+  <div class="panel decision-panel"><div class="panel-head"><div><h3>Weighted decision matrix</h3><p>Change criterion weights and alternative scores; rankings update immediately.</p></div><button class="btn btn-small btn-outline" id="resetDecision">Reset example</button></div><div class="decision-table-wrap"><table class="decision-table"><thead><tr><th>Criterion</th><th>Weight</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody id="decisionRows"></tbody></table></div><div class="decision-results" id="decisionResults"></div><p class="helper">Method: weighted sum model with benefit criteria and min-max normalisation. This is not AHP or TOPSIS; it is a transparent screening calculation. Correlated criteria, uncertainty and rank reversal need separate analysis.</p></div>
+  <div class="panel decision-notes"><h3>Decision quality gates</h3><div class="gate"><b>01 · Traceability</b><span>Every score links to evidence, an assessor and a date.</span></div><div class="gate"><b>02 · Preference validity</b><span>Weights represent explicit priorities; test stakeholder disagreement.</span></div><div class="gate"><b>03 · Uncertainty</b><span>Run scenario, Monte Carlo and sensitivity analysis where warranted.</span></div><div class="gate"><b>04 · Governance</b><span>Record constraints, conflicts, approvals and reasons for selection.</span></div><div class="gate"><b>05 · Learning</b><span>Compare predicted outcomes with observed performance after implementation.</span></div></div>
+ </div>
+</section>
+
 <section class="section" id="governance">
  <div class="section-heading"><div><div class="eyebrow">06 / SYSTEM GOVERNANCE & INTEROPERABILITY</div><h2>Keep every branch auditable</h2><p>Fractal is intended to become a common structure for projects, methods, specialist profiles and connected engineering tools.</p></div><span class="section-index">F-06</span></div>
  <div class="governance-grid">
@@ -129,5 +182,5 @@
 </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/fractal.js" defer></script>
+<script src="assets/fractal.js" defer></script><script src="assets/fractal-cognition.js" defer></script>
 </body></html>
