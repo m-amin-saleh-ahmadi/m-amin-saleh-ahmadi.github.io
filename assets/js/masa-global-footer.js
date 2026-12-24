@@ -21,6 +21,7 @@ const tools=[
  {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},
  {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'Geospatial workspace for risk-change analysis.'},
  {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'Scientific methods, equations and worked examples.'},
+ {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html',icon:'⌗',desc:'Six reproducible public API integrations and research workflows.'},
  {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'}
 ];
 const groups=[
@@ -33,7 +34,7 @@ const groups=[
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
   ['Substack','https://substack.com/profile/121726981','substack'],
-  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters-engineer.bsky.social','bluesky']
+  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky']
  ]},
  {title:'Professional profiles',links:[
   ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
