@@ -35,3 +35,9 @@
 .masa-network-footer .mf-brand-bluesky{filter:drop-shadow(0 0 4px #1688ff66)}
 .masa-network-footer .mf-group h3{text-transform:none;letter-spacing:.02em}
 @media(prefers-reduced-motion:reduce){.masa-network-footer *{transition:none!important}}
+
+/* Resilient social-icon rendering and resource chips */
+.masa-network-footer .mf-icon-wrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 14px;width:14px;height:14px}
+.masa-network-footer .mf-icon-fallback,.masa-network-footer .mf-resource-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 14px;width:14px;height:14px;border:1px solid #477286;border-radius:4px;color:#8fe0df;font-size:10px;font-weight:800;line-height:1}
+.masa-network-footer .mf-resource-icon{border:0;font-size:12px;color:#75d0d4}
+.masa-network-footer .mf-chip span:last-child{overflow-wrap:anywhere}
