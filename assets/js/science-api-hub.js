@@ -71,7 +71,7 @@
       const rows = await Promise.all(topics.map(async title => {
         const encoded = encodeURIComponent(title);
         const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/${encoded}/daily/${startKey}/${endKey}`;
-        const data = await fetchJson(url);
+        const data = await fetchJson(url, 25000, { "Api-User-Agent": "MASA-Scientific-API/1.0 (https://m-amin-saleh-ahmadi.github.io/)" });
         const items = data.items || [];
         return { title, total: items.reduce((sum, item) => sum + (Number(item.views) || 0), 0), days: items.length };
       }));
