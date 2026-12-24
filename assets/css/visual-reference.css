@@ -19,6 +19,10 @@
     background-image:linear-gradient(90deg,rgba(11,18,32,.98) 0%,rgba(11,18,32,.90) 58%,rgba(11,18,32,.64) 100%),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85");
     background-size:cover;background-position:center 52%;box-shadow:0 24px 65px #0005
   }
+  body:has(.hero-meta):not(:has(.hero-panel)):not(:has(.system-card)) .hero{
+    background-image:linear-gradient(90deg,rgba(8,21,35,.97) 0%,rgba(8,21,35,.88) 58%,rgba(8,21,35,.55) 100%),url("https://www.copernicus.eu/system/files/styles/image_of_the_day/private/2026-03/image_day/20260313_Floods%20Australia.png?itok=2zFSuzFE");
+    background-size:cover;background-position:center 46%;border-radius:0 0 24px 24px
+  }
   body:has(.hero-visual) .hero:not(:has(.system-card)){
     background-image:linear-gradient(90deg,rgba(8,21,35,.97) 0%,rgba(8,21,35,.88) 58%,rgba(8,21,35,.55) 100%),url("https://www.copernicus.eu/system/files/styles/image_of_the_day/private/2026-03/image_day/20260313_Floods%20Australia.png?itok=2zFSuzFE");
     background-size:cover;background-position:center 46%;border-radius:0 0 24px 24px
