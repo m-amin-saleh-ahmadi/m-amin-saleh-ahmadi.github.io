@@ -1,28 +1,28 @@
 (()=>{'use strict';
 const root='https://m-amin-saleh-ahmadi.github.io/';
 const websites=[
- {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'درگاه مرکزی و شبکه وب‌سایت‌های مهندسی و پژوهشی.'},
- {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'پژوهش مخاطرات چندگانه، تاب‌آوری، GIS و مهندسی بلایا.'},
- {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'تحلیل فیزیک‌مبنا، ریسک آبشاری و پشتیبانی تصمیم.'},
- {title:'QC · Quality Control',url:root+'QC/',icon:'✓',desc:'بازرسی پوشش، خوردگی و کنترل کیفیت صنعتی.'},
- {title:'CEE · Civil Engineering Exam',url:root+'CEE/',icon:'▤',desc:'آموزش و شبیه‌سازی آزمون‌های مهندسی عمران.'},
- {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/',icon:'◎',desc:'دانش، فناوری، داده و اثرگذاری در کاهش ریسک چندمخاطره‌ای.'},
- {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'کاتالوگ داده‌ها و APIهای عمومی مخاطرات و GIS.'}
+ {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'Central gateway to the engineering and research website network.'},
+ {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
+ {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
+ {title:'QC · Quality Control',url:root+'QC/',icon:'✓',desc:'Coating inspection, corrosion and industrial quality control.'},
+ {title:'CEE · Civil Engineering Exam',url:root+'CEE/',icon:'▤',desc:'Civil engineering exam preparation and mock examinations.'},
+ {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/',icon:'◎',desc:'Knowledge, technology, data and impact for multi-hazard risk reduction.'},
+ {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
 ];
 const tools=[
- {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'محاسبات ریسک، فرمول‌ها و مثال‌های مهندسی.'},
- {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'مدل بارش–رواناب، روش‌شناسی و کنترل واحدها.'},
- {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'ارزیابی اقتصادی کاهش ریسک و سناریوها.'},
- {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'مصرف رنگ، WFT/DFT و نقطه شبنم.'},
- {title:'CEE Worked Examples',url:root+'CEE/worked-examples.html',icon:'▤',desc:'حل تیر، واکنش‌ها، لنگر و خیز.'},
- {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'شاخص کاهش ریسک و مسیر دانش تا اثرگذاری.'},
- {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'تبدیل ارزیابی ریسک به اقدام.'},
- {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'محیط مکانی تحلیل تغییرات ریسک.'},
- {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'روش‌ها، معادلات و مثال‌های علمی.'},
- {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'کتابخانهٔ منابع و روش‌های چندمخاطره‌ای.'}
+ {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
+ {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
+ {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'Economic appraisal of risk reduction and scenarios.'},
+ {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'Coating consumption, WFT/DFT and dew-point calculations.'},
+ {title:'CEE Worked Examples',url:root+'CEE/worked-examples.html',icon:'▤',desc:'Beam analysis, support reactions, bending moments and deflection.'},
+ {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'Risk-reduction indicators and the pathway from knowledge to impact.'},
+ {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'Turning risk assessment into action.'},
+ {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'Geospatial workspace for risk-change analysis.'},
+ {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'Scientific methods, equations and worked examples.'},
+ {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'}
 ];
 const groups=[
- {title:'Social channels · شبکه‌های اجتماعی',links:[
+ {title:'Social channels',links:[
   ['Telegram · Disaster Engineering','https://t.me/disaster_engineering','telegram'],
   ['Telegram · Rehabilitation','https://t.me/rehabillation','telegram'],
   ['Instagram · Disasters Engineering','https://www.instagram.com/disasters.engineering/','instagram'],
@@ -33,7 +33,7 @@ const groups=[
   ['Substack','https://substack.com/profile/121726981','substack'],
   ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters-engineer.bsky.social','bluesky']
  ]},
- {title:'Professional profiles · پروفایل‌های حرفه‌ای',links:[
+ {title:'Professional profiles',links:[
   ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
   ['LinkedIn','https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
   ['ResearchGate','https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','researchgate'],
@@ -44,7 +44,7 @@ const groups=[
  ]}
 ];
 const resourceGroups=[
- {title:'Scientific databases & authoritative data gateways · پایگاه‌های داده و داده‌های مرجع',links:[
+ {title:'Scientific databases & authoritative data gateways',links:[
   ['EM-DAT · Disaster database','https://public.emdat.be/'],['EM-DAT documentation & licensing','https://doc.emdat.be/docs/data-accessibility/'],
   ['Humanitarian Data Exchange (HDX)','https://data.humdata.org/'],['INFORM Risk Index','https://drmkc.jrc.ec.europa.eu/inform-index'],
   ['NASA Earthdata','https://www.earthdata.nasa.gov/'],['Copernicus Data Space','https://dataspace.copernicus.eu/'],
@@ -54,7 +54,7 @@ const resourceGroups=[
   ['OpenAlex scholarly index','https://openalex.org/'],['Crossref DOI metadata','https://search.crossref.org/'],
   ['DOAJ open-access journals','https://doaj.org/'],['Zenodo research repository','https://zenodo.org/']
  ]},
- {title:'Free specialist learning & credentials · آموزش تخصصی و گواهی‌نامه‌های رایگان',links:[
+ {title:'Free specialist learning & credentials',links:[
   ['FAO eLearning Academy · free courses; badge varies','https://elearning.fao.org/'],
   ['InforMEA · free courses & completion certificates','https://elearning.informea.org/'],
   ['UNU Learning Centre · Earth Observation course','https://lc.unu.edu/courses/course-v1:UNOOSA+OOSA-01+2026-T2/about'],
@@ -73,8 +73,8 @@ const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf
 function build(){
  if(!document.body||document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
- const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles / شبکه وب‌سایت‌ها و پروفایل‌ها');
- footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites · همه وب‌سایت‌ها ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms · وب‌سایت‌ها و سکوها</h3><span>One connected network · شبکه یکپارچه</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs · ابزارها و مراکز دانش</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
+ footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
