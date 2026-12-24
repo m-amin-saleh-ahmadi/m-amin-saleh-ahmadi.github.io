@@ -45,7 +45,7 @@ Fractal is a subdirectory of the root repository, not a separate GitHub reposito
 - [GitHub Platform Operating Model](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 - Repository security policy: `SECURITY.md`
 - Contribution and scientific review requirements: `CONTRIBUTING.md`
-- CodeQL security analysis: `.github/workflows/codeql.yml`
+- Shared CodeQL and dependency review: `.github/workflows/security.yml` + `.github/workflows/reusable-security.yml`
 - Dependency updates: `.github/dependabot.yml`
 - Main portal structural tests: `tests/validate_portal.py`
 
