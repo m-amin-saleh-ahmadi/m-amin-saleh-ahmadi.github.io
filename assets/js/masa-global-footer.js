@@ -31,7 +31,7 @@ const groups=[
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
   ['Substack','https://substack.com/profile/121726981','substack'],
-  ['Bluesky · platform','https://bsky.app/','bluesky']
+  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters-engineer.bsky.social','bluesky']
  ]},
  {title:'Professional profiles · پروفایل‌های حرفه‌ای',links:[
   ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
@@ -43,14 +43,38 @@ const groups=[
   ['DRI Connect','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link']
  ]}
 ];
+const resourceGroups=[
+ {title:'Scientific databases & authoritative data gateways · پایگاه‌های داده و داده‌های مرجع',links:[
+  ['EM-DAT · Disaster database','https://public.emdat.be/'],['EM-DAT documentation & licensing','https://doc.emdat.be/docs/data-accessibility/'],
+  ['Humanitarian Data Exchange (HDX)','https://data.humdata.org/'],['INFORM Risk Index','https://drmkc.jrc.ec.europa.eu/inform-index'],
+  ['NASA Earthdata','https://www.earthdata.nasa.gov/'],['Copernicus Data Space','https://dataspace.copernicus.eu/'],
+  ['Copernicus Climate Data Store','https://cds.climate.copernicus.eu/'],['NOAA NCEI Climate Data','https://www.ncei.noaa.gov/'],
+  ['USGS Earthquake Hazards','https://earthquake.usgs.gov/'],['WorldPop','https://www.worldpop.org/'],
+  ['NASA SEDAC','https://sedac.ciesin.columbia.edu/'],['World Bank Open Data','https://data.worldbank.org/'],
+  ['OpenAlex scholarly index','https://openalex.org/'],['Crossref DOI metadata','https://search.crossref.org/'],
+  ['DOAJ open-access journals','https://doaj.org/'],['Zenodo research repository','https://zenodo.org/']
+ ]},
+ {title:'Free specialist learning & credentials · آموزش تخصصی و گواهی‌نامه‌های رایگان',links:[
+  ['FAO eLearning Academy · free courses; badge varies','https://elearning.fao.org/'],
+  ['InforMEA · free courses & completion certificates','https://elearning.informea.org/'],
+  ['UNU Learning Centre · Earth Observation course','https://lc.unu.edu/courses/course-v1:UNOOSA+OOSA-01+2026-T2/about'],
+  ['UNITAR / UNDRR · DELTA Resilience','https://event.unitar.org/full-catalog/tracking-hazardous-events-and-losses-damages-delta-resilience'],
+  ['UNSSC · Securing Resilient Urban Futures','https://www.unssc.org/courses/learning-journey-securing-resilient-urban-futures-vision-action'],
+  ['Esri MOOCs · free course completion certificates','https://www.esri.com/en-us/training/catalog/live-training-seminars-moocs'],
+  ['WMO ETRP · free technical training; badge varies','https://etrp.wmo.int/'],
+  ['FEMA Independent Study · free completion records','https://training.fema.gov/is/'],
+  ['UN CC:eLearn · free learning; many certificates paid','https://unccelearn.org/']
+ ]}
+];
+const resourceGroup=g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="mf-resource-icon" aria-hidden="true">↗</span><span>'+esc(label)+'</span></a>').join('')+'</div></section>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brandIcon=k=>'<img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+const brandIcon=k=>'<span class="mf-icon-wrap"><img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mf-icon-fallback" aria-hidden="true" hidden>↗</span></span>';
 const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf-site-symbol" aria-hidden="true">'+esc(x.icon)+'</span><span class="mf-site-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.desc)+'</small></span><span class="mf-site-arrow" aria-hidden="true">↗</span></a>';
 function build(){
  if(!document.body||document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles / شبکه وب‌سایت‌ها و پروفایل‌ها');
- footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites · همه وب‌سایت‌ها ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms · وب‌سایت‌ها و سکوها</h3><span>One connected network · شبکه یکپارچه</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs · ابزارها و مراکز دانش</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites · همه وب‌سایت‌ها ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms · وب‌سایت‌ها و سکوها</h3><span>One connected network · شبکه یکپارچه</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs · ابزارها و مراکز دانش</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
