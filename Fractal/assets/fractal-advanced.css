@@ -35,3 +35,11 @@
 .fractal-network-nav a.current{background:#55d5c7;border-color:#55d5c7;color:#071b29;font-weight:800}
 @media(max-width:600px){.fractal-network-nav{padding-inline:10px;gap:5px}.fractal-network-nav a{padding:6px 9px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.fractal-network-nav a{transition:none}}
+
+/* M.A.S.A. network bridge — compact, responsive and keyboard accessible */
+.fractal-network-nav{position:relative;z-index:30;display:flex;align-items:center;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;padding:9px clamp(14px,3vw,34px);background:rgba(7,19,33,.96);border-bottom:1px solid rgba(85,213,199,.2);scrollbar-width:thin}
+.fractal-network-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;border:1px solid #29465e;border-radius:8px;color:#c5d5e2;text-decoration:none;font:600 10px/1.2 Inter,system-ui,sans-serif;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.fractal-network-nav a:hover,.fractal-network-nav a:focus-visible{background:#15354b;border-color:#55d5c7;color:#fff;outline-offset:2px}
+.fractal-network-nav a.current{background:#55d5c7;border-color:#55d5c7;color:#071b29;font-weight:800}
+@media(max-width:600px){.fractal-network-nav{padding-inline:10px;gap:5px}.fractal-network-nav a{padding:6px 9px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.fractal-network-nav a{transition:none}}
