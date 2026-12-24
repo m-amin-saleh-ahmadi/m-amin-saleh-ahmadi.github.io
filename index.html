@@ -136,20 +136,20 @@
 <div><b>Environmental / Environmental</b><p class="muted">Soil, water and air pollution (concentration and duration), salinity, soil erosion, groundwater decline, algal blooms, habitat degradation and ecosystem stress.</p></div>
 <div><b>Biological & cascading / Biological & Cascading</b><p class="muted">Communicable diseases, pests and plant disease; flood–landslide, earthquake–fire, storm–power outage, drought–wildfire and natural–technological (NaTech) cascades.</p></div>
 </div>
-<div class="notice">متغیرهای شدت فوق فهرست انتخاب/ثبت داده‌اند، نه مدل پیش‌فرض. از ترکیب واحدهای ناهمگن در یک منحنی آسیب یا شاخص وزنی بدون تبدیل مستند خودداری کنید. برای رخدادهای زنجیره‌ای، احتمال شرطی، وابستگی و هم‌زمانی باید جداگانه مدل‌سازی شود.</div>
+<div class="notice">The intensity variables above are data-entry options, not a default model. Do not combine heterogeneous units in a damage curve or weighted index without documented conversion. For cascading events, conditional probability, dependence and simultaneity must be modelled explicitly.</div>
 </div>
 <div class="grid2">
 <div class="card rs-card"><span class="kicker">01 · RISK COMPONENTS / SCREENING INDEX</span><h3>Risk Component Calculator</h3>
 <div class="formula">R* = (H × E × V) / C</div>
-<p class="muted">H شدت/احتمال نرمال‌شده مخاطره؛ E مواجهه؛ V آسیب‌پذیری؛ C ظرفیت مقابله/کاهش اثر. هر ورودی در بازه 0 تا 1 و C بزرگ‌تر از صفر. خروجی R* شاخص غربالگری بدون واحد است، نه احتمال یا زیان سالانه؛ آستانه‌های طبقه‌بندی عمومی ندارد و باید محلی کالیبره شود.</p>
+<p class="muted">H = normalized hazard intensity/probability; E = exposure; V = vulnerability; C = coping/risk-reduction capacity. Each input must be between 0 and 1, with C greater than zero. R* is a dimensionless screening index, not a probability or annual loss. It has no universal classification thresholds and requires local calibration.</p>
 <div class="rs-fields"><label>H · Hazard <input id="rsHazard" type="number" min="0" max="1" step=".01" value=".7"></label><label>E · Exposure <input id="rsExposure" type="number" min="0" max="1" step=".01" value=".8"></label><label>V · Vulnerability <input id="rsVulnerability" type="number" min="0" max="1" step=".01" value=".6"></label><label>C · Capacity <input id="rsCapacity" type="number" min=".001" max="1" step=".01" value=".5"></label></div>
 <button class="btn" id="rsCalcComponents">Calculate Risk Component Index</button>
-<div class="rs-result"><b id="rsRiskRaw">—</b><span id="rsRiskBand">در انتظار محاسبه</span><div class="rs-bar"><i id="rsRiskBar"></i></div><small id="rsRiskFormula">—</small></div>
+<div class="rs-result"><b id="rsRiskRaw">—</b><span id="rsRiskBand">Awaiting calculation</span><div class="rs-bar"><i id="rsRiskBar"></i></div><small id="rsRiskFormula">—</small></div>
 </div>
 
 <div class="card rs-card"><span class="kicker">02 · PROBABILISTIC LOSS / AAL</span><h3>Loss & Annual Risk Calculator</h3>
 <div class="formula">Lⱼ = Σᵢ(Vᵢ × Eᵢ × DRᵢ) &nbsp; | &nbsp; AAL = Σⱼ(λⱼ × Lⱼ)</div>
-<p class="muted">برای هر سناریو دقیقاً یکی از annualRate، annualProbability یا returnPeriodYears وارد شود. برای AEP، نرخ پواسون λ=−ln(1−p)؛ اگر T=1/AEP تعریف شود، λ=−ln(1−1/T) تحت فرض فرآیند پواسون ایستا. سناریوها باید نرخ‌های ناسازگار و هم‌پوشان نداشته باشند.</p>
+<p class="muted">For each scenario, enter exactly one of annualRate, annualProbability or returnPeriodYears. For AEP, the Poisson rate is λ=−ln(1−p). If T=1/AEP, then λ=−ln(1−1/T) under a stationary Poisson-process assumption. Scenarios must not contain inconsistent or overlapping rates.</p>
 <label>Scenarios & Assets · JSON (values must use one currency and price year)</label>
 <textarea id="rsScenarioJson" rows="10" spellcheck="false">[
  {"name":"River flood - illustrative","annualProbability":0.02,"assets":[{"value":1000000,"exposure":0.8,"damageRatio":0.25},{"value":500000,"exposure":0.4,"damageRatio":0.1}]},
@@ -157,29 +157,29 @@
 ]</textarea>
 <button class="btn" id="rsCalcAAL">Calculate Scenario Losses & AAL</button>
 <div class="rs-result"><b id="rsAAL">—</b><span>Expected annual loss · واحد پول ورودی / سال</span></div>
-<div class="tablewrap"><table><thead><tr><th>سناریو</th><th>λ / year</th><th>Event loss</th><th>Annualized</th></tr></thead><tbody id="rsAALRows"></tbody></table></div>
-<div class="row"><button class="btn secondary" id="rsExportCsv">خروجی CSV سناریوها</button><button class="btn secondary" id="rsExportJson">خروجی JSON مطالعه</button></div>
+<div class="tablewrap"><table><thead><tr><th>Scenario</th><th>λ / year</th><th>Event loss</th><th>Annualized</th></tr></thead><tbody id="rsAALRows"></tbody></table></div>
+<div class="row"><button class="btn secondary" id="rsExportCsv">Export scenario CSV</button><button class="btn secondary" id="rsExportJson">Export study JSON</button></div>
 </div>
 
 <div class="card rs-card"><span class="kicker">03 · COST–BENEFIT / LIFECYCLE</span><h3>Cost–Benefit & NPV/BCR Calculator</h3>
 <div class="formula">PV(B)=Σₜ Bₜ/(1+r)ᵗ · PV(C)=C₀+Σₜ Oₜ/(1+r)ᵗ<br>NPV=PV(B)−PV(C) · BCR=PV(B)/PV(C)</div>
-<p class="muted">منفعت سالانه کاهش ریسک = AAL پایه − AAL باقیمانده پس از مداخله. ثابت‌بودن جریان سالانه و وقوع در انتهای هر سال فرض شده است؛ ارز، سال قیمت و دامنه دارایی‌ها باید یکسان باشند.</p>
+<p class="muted">Annual risk-reduction benefit = baseline AAL − residual AAL after intervention. A constant annual cash flow occurring at each year-end is assumed. Currency, price year and asset scope must be consistent.</p>
 <div class="rs-fields"><label>Baseline AAL / ریسک سالانه پایه <input id="rsBaselineAAL" type="number" min="0" value="200000"></label><label>Residual AAL after intervention <input id="rsResidualAAL" type="number" min="0" value="80000"></label><label>Capital cost C₀ <input id="rsCapex" type="number" min="0" value="400000"></label><label>Annual O&M cost <input id="rsMaint" type="number" min="0" value="12000"></label><label>Other annual benefits <input id="rsOtherBenefit" type="number" min="0" value="0"></label><label>Analysis period (years) <input id="rsYears" type="number" min="1" max="100" value="30"></label><label>Discount rate r (%) <input id="rsDiscount" type="number" min="-99" max="100" step=".1" value="5"></label></div>
-<button class="btn" id="rsCalcCBA">محاسبه NPV و BCR</button>
-<div class="rs-kpis"><div><small>NPV</small><b id="rsNPV">—</b></div><div><small>BCR</small><b id="rsBCR">—</b></div><div><small>PV benefits</small><b id="rsPVB">—</b></div><div><small>PV costs</small><b id="rsPVC">—</b></div></div><p id="rsCBAStatus" class="muted">در انتظار محاسبه</p>
+<button class="btn" id="rsCalcCBA">Calculate NPV and BCR</button>
+<div class="rs-kpis"><div><small>NPV</small><b id="rsNPV">—</b></div><div><small>BCR</small><b id="rsBCR">—</b></div><div><small>PV benefits</small><b id="rsPVB">—</b></div><div><small>PV costs</small><b id="rsPVC">—</b></div></div><p id="rsCBAStatus" class="muted">Awaiting calculation</p>
 </div>
 
 <div class="card rs-card"><span class="kicker">04 · IMPACT COST / DIRECT + INDIRECT</span><h3>Impact Cost & Consequence Calculator</h3>
 <div class="formula">CImpact = CDirect + CDowntime + CResponse + CRecovery + CEnvironmental + CSocial</div>
-<p class="muted">هزینه‌های مستقیم فیزیکی، توقف خدمت/تولید، پاسخ اضطراری، بازسازی و پیامدهای محیطی و اجتماعی را جداگانه ثبت کنید. هم‌پوشانی، انتقالات مالی و دوباره‌شماری باید حذف شوند. تلفات انسانی را بدون روش ارزش‌گذاری مصوب وارد هزینه پولی نکنید.</p>
+<p class="muted">Record direct physical damage, service/production interruption, emergency response, reconstruction, and environmental and social consequences separately. Remove overlap, financial transfers and double counting. Do not monetize human losses without an approved valuation method.</p>
 <div class="rs-fields"><label>Direct physical loss <input id="rsDirect" type="number" min="0" value="0"></label><label>Indirect / downtime loss <input id="rsDowntime" type="number" min="0" value="0"></label><label>Emergency response cost <input id="rsResponseCost" type="number" min="0" value="0"></label><label>Recovery / reconstruction <input id="rsRecoveryCost" type="number" min="0" value="0"></label><label>Environmental cost <input id="rsEnvironment" type="number" min="0" value="0"></label><label>Social / service cost <input id="rsSocial" type="number" min="0" value="0"></label></div>
-<button class="btn" id="rsCalcImpact">محاسبه هزینه کل پیامد</button>
+<button class="btn" id="rsCalcImpact">Calculate total consequence cost</button>
 <div class="rs-kpis"><div><small>Total impact cost</small><b id="rsImpactTotal">—</b></div><div><small>Direct physical</small><b id="rsImpactDirect">—</b></div><div><small>Indirect + external</small><b id="rsImpactIndirect">—</b></div><div><small>Response + recovery</small><b id="rsImpactRecovery">—</b></div></div>
 </div>
 
 <div class="card rs-card"><span class="kicker">05 · CAPACITY / RESILIENCE / RECOVERY</span><h3>Service Capacity & Resilience Calculator</h3>
 <div class="formula">CI = Σ(wₖ × cₖ)/Σwₖ &nbsp; | &nbsp; Rₛ = 1 − I × min(Tᵣ/Tₕ,1)/2</div>
-<p class="muted">CI شاخص ظرفیت وزنی بر اساس امتیازهای 0–1؛ Rₛ مساحت نرمال‌شده زیر مسیر بازیابی خطی ساده‌شده. این دو سنجه مکمل‌اند و استاندارد جهانی واحد یا جایگزین منحنی واقعی بازیابی نیستند.</p>
+<p class="muted">CI is a weighted capacity index based on 0–1 scores; Rₛ is the normalized area under a simplified linear recovery trajectory. These complementary metrics are not a universal standard and do not replace an empirical recovery curve.</p>
 <div class="rs-fields rs-capacity">
 <label>Anticipation <input id="rsCap_anticipation" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_anticipation" type="number" min="0" step=".1" value="1"></label>
 <label>Absorption <input id="rsCap_absorption" type="number" min="0" max="1" step=".01" value=".6"></label><label>Weight <input id="rsW_absorption" type="number" min="0" step=".1" value="1"></label>
@@ -187,16 +187,16 @@
 <label>Response <input id="rsCap_response" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsW_response" type="number" min="0" step=".1" value="1"></label>
 <label>Recovery <input id="rsCap_recovery" type="number" min="0" max="1" step=".01" value=".5"></label><label>Weight <input id="rsW_recovery" type="number" min="0" step=".1" value="1"></label>
 <label>Initial service impact I <input id="rsServiceImpact" type="number" min="0" max="1" step=".01" value=".4"></label><label>Recovery time Tᵣ <input id="rsRecoveryTime" type="number" min="0" value="30"></label><label>Horizon Tₕ <input id="rsHorizon" type="number" min=".01" value="365"></label></div>
-<button class="btn" id="rsCalcResilience">محاسبه ظرفیت و تاب‌آوری</button>
+<button class="btn" id="rsCalcResilience">Calculate capacity and resilience</button>
 <div class="rs-kpis"><div><small>Capacity index</small><b id="rsCapacityIndex">—</b></div><div><small>Service resilience</small><b id="rsServiceIndex">—</b></div><div><small>Recovery / horizon</small><b id="rsRecoveryRatio">—</b></div></div>
 </div>
 
 <div class="card rs-card"><span class="kicker">06 · SITE INVESTIGATION / SPATIAL DATA QA</span><h3>Spatial Data QA & Site Investigation</h3>
-<p class="muted">مرز ساختگاه را به‌صورت GeoJSON بارگذاری کنید. این کنترل، ساختار، تعداد عوارض و دامنه مختصات را بررسی می‌کند؛ مساحت مهندسی، همپوشانی مخاطره یا ایمنی ساختگاه را بدون CRS مناسب، داده‌های مخاطره و بررسی میدانی تأیید نمی‌کند.</p>
+<p class="muted">Upload the site boundary as GeoJSON. This check validates structure, feature count and coordinate ranges; it does not certify engineering area, hazard overlap or site safety without an appropriate CRS, hazard data and field investigation.</p>
 <label>Site boundary GeoJSON · WGS84 / EPSG:4326</label><input id="rsSiteGeo" type="file" accept=".geojson,.json,application/geo+json,application/json">
 <button class="btn" id="rsInspectGeo">Validate GeoJSON Structure & Coordinates</button>
 <div class="rs-kpis"><div><small>Features</small><b id="rsGeoFeatures">—</b></div><div><small>Coordinate positions</small><b id="rsGeoPositions">—</b></div><div><small>Bounding box</small><b id="rsGeoBBox">—</b></div><div><small>CRS expectation</small><b id="rsGeoCRS">—</b></div></div>
-<div class="card" style="margin:12px 0;background:#0e2030"><h3>Multi-Criteria Site Suitability Screening · Weighted Sum Model</h3><div class="formula">SI = Σ(wᵢ × sᵢ) / Σwᵢ &nbsp; (higher score = more suitable)</div><p class="muted">امتیازها و وزن‌ها نمونه‌اند و باید با معیارهای پروژه، روش نرمال‌سازی و تحلیل حساسیت جایگزین شوند. قیود قانونی، گسل/حریم، سیلاب، ژئوتکنیک یا محیط‌زیست باید به‌صورت شرط رد/قبول مستقل بررسی شوند؛ امتیاز بالا نمی‌تواند قید ممنوعیت را جبران کند.</p>
+<div class="card" style="margin:12px 0;background:#0e2030"><h3>Multi-Criteria Site Suitability Screening · Weighted Sum Model</h3><div class="formula">SI = Σ(wᵢ × sᵢ) / Σwᵢ &nbsp; (higher score = more suitable)</div><p class="muted">Scores and weights are illustrative and must be replaced with project criteria, a documented normalization method and sensitivity analysis. Legal constraints, fault setbacks, flood, geotechnical and environmental exclusions must be assessed as independent pass/fail conditions; a high score cannot override a prohibitive constraint.</p>
 <div class="rs-fields">
 <label>Hazard suitability score <input id="rsSiteHazard" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsSiteHazardW" type="number" min="0" step=".1" value="2"></label>
 <label>Geotechnical suitability score <input id="rsSiteGeoScore" type="number" min="0" max="1" step=".01" value=".7"></label><label>Weight <input id="rsSiteGeoW" type="number" min="0" step=".1" value="3"></label>
@@ -206,10 +206,10 @@
 </div>
 <div class="rs-fields" style="margin-top:10px"><label><input id="rsGateHazard" type="checkbox" checked> Hazard exclusion criteria passed</label><label><input id="rsGateGeo" type="checkbox" checked> Geotechnical / legal constraints passed</label><label><input id="rsGateEnv" type="checkbox" checked> Environmental / social constraints passed</label></div>
 <button class="btn" id="rsCalcSite">Calculate Suitability Index & Check Constraints</button>
-<div class="rs-result"><b id="rsSiteIndex">—</b><span id="rsSiteDecision">در انتظار محاسبه</span></div></div>
+<div class="rs-result"><b id="rsSiteIndex">—</b><span id="rsSiteDecision">Awaiting calculation</span></div></div>
 <div class="rs-flow"><div>Boundary & land ownership</div><div>Topography / DEM / slope / aspect</div><div>Geology / faults / geomorphology</div><div>Geotechnical boreholes / groundwater</div><div>Flood / seismic / landslide / climate</div><div>Drainage / erosion / contamination</div><div>Access / utilities / lifelines</div><div>Constraints / alternatives / field verification</div></div>
 <div class="row"><a class="btn secondary" href="#geo-data-hub">Open Data Hub & Map</a><a class="btn secondary" href="#gis-analysis">GIS Overlay & Exposure Analysis</a><a class="btn secondary" href="/riskchanges/">RiskChanges Spatial Engine</a></div>
-<div class="notice">برای مطالعات ساختگاه ژئوتکنیکی: حفاری و نمونه‌برداری، SPT/CPT، آزمایش‌های آزمایشگاهی، سطح آب زیرزمینی، نشست/روانگرایی/گسیختگی شیب و پارامترهای طراحی باید توسط تیم صلاحیت‌دار و بر اساس استاندارد پروژه تفسیر شوند. این صفحه جایگزین گزارش ژئوتکنیک یا مطالعات لرزه‌خیزی ساختگاه نیست.</div>
+<div class="notice">For geotechnical site investigations, drilling and sampling, SPT/CPT, laboratory tests, groundwater levels, settlement, liquefaction, slope failure and design parameters must be interpreted by a qualified team under the governing project standards. This page is not a substitute for a geotechnical report or site-specific seismic-hazard study.</div>
 </div>
 </div>
 
@@ -224,7 +224,7 @@
 <div><b>Uncertainty</b><p class="muted">عدم‌قطعیت تصادفی/معرفتی، بازه اطمینان، کیفیت داده، حساسیت و سناریوهای جایگزین.</p></div>
 </div>
 <div class="formula">For each asset i and event j: Lᵢⱼ = Vᵢ × Eᵢⱼ × DRᵢⱼ; AAL = Σⱼ λⱼ Σᵢ Lᵢⱼ.<br>Net benefit = PV(avoided direct + indirect + co-benefits) − PV(capital + O&amp;M + residual impacts).</div>
-<p class="muted">برای مخاطرات وابسته یا زنجیره‌ای، ساختار رویداد مشترک/درخت رویداد/مدل شرطی یا مدل وابستگی کالیبره لازم است. جمع‌زدن AAL مخاطرات مستقل، فقط در صورت سازگاری تعریف رخدادها و جلوگیری از دوباره‌شماری قابل دفاع است. شاخص‌های وزنی MCDM باید وزن‌دهی، نرمال‌سازی و تحلیل حساسیت مستند داشته باشند.</p>
+<p class="muted">Dependent or cascading hazards require a joint-event structure, event tree, conditional model or calibrated dependence model. Summing AAL across hazards is defensible only when event definitions are consistent and double counting is prevented. Weighted MCDM indices require documented weighting, normalization and sensitivity analysis.</p>
 <div class="resource-grid grid3">
 <a href="https://www.undrr.org/building-risk-knowledge/risk-and-resilience/methodology" target="_blank" rel="noopener"><strong>UNDRR · Risk & Resilience Metrics</strong><span>Probabilistic loss, exposure, vulnerability and AAL methodology.</span></a>
 <a href="https://www.unisdr.org/files/52828_nationaldisasterriskassessmentpart1.pdf" target="_blank" rel="noopener"><strong>UNDRR / NDRA Guidelines</strong><span>Hazard, exposure, vulnerability, capacity and uncertainty analysis.</span></a>
