@@ -24,13 +24,13 @@
   <a class="nav-link" href="#discipline-network"><b>03</b> Discipline network</a>
   <a class="nav-link" href="#workflow"><b>04</b> Methods & workflow</a>
   <a class="nav-link" href="#schedule"><b>05</b> Planning & schedule</a>
+  <a class="nav-link" href="#knowledge"><b>05</b> Knowledge exchange</a>
   <a class="nav-link" href="#cognition"><b>06</b> Cognitive architecture</a>
   <a class="nav-link" href="#pinn"><b>07</b> Physics-informed learning</a>
   <a class="nav-link" href="#decisions"><b>08</b> Decision intelligence</a>
-  <a class="nav-link" href="#knowledge"><b>09</b> Knowledge exchange</a>
-  <a class="nav-link" href="#governance"><b>10</b> Governance & data</a>
+  <a class="nav-link" href="#governance"><b>09</b> Governance & data</a>
   <div class="side-note"><span class="side-kicker">DESIGN PRINCIPLE</span><p>Every branch must retain its parent, purpose, owner, evidence, dependencies and measurable output.</p><div class="mini-tags"><span>TRACEABLE</span><span>MODULAR</span><span>ITERATIVE</span></div></div>
-  <div class="side-bottom"><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal" target="_blank" rel="noopener">Source repository ↗</a><small>Fractal workspace · v0.1</small></div>
+  <div class="side-bottom"><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal" target="_blank" rel="noopener">Source repository ↗</a><small>Fractal workspace · v0.2</small></div>
 </aside>
 <main class="main">
 <section class="hero" id="overview">
@@ -120,7 +120,7 @@
 
 
 <section class="section advanced-section" id="cognition">
- <div class="section-heading"><div><div class="eyebrow">05 / COGNITIVE SYSTEMS & EXECUTIVE CONTROL</div><h2>A brain-inspired systems operating model</h2><p>Not a claim to reproduce a human brain: a functional architecture that coordinates attention, memory, causal reasoning, simulation, planning, execution monitoring and learning.</p></div><span class="section-index">F-05</span></div>
+ <div class="section-heading"><div><div class="eyebrow">06 / COGNITIVE SYSTEMS & EXECUTIVE CONTROL</div><h2>A brain-inspired systems operating model</h2><p>Not a claim to reproduce a human brain: a functional architecture that coordinates attention, memory, causal reasoning, simulation, planning, execution monitoring and learning.</p></div><span class="section-index">F-06</span></div>
  <div class="cognition-layout">
   <div class="panel cognition-panel">
    <div class="panel-head"><div><h3>Integrated cognition cycle</h3><p>Select a functional module to inspect its inputs, operations and outputs.</p></div><span class="micro-label">SENSE → REASON → ACT → LEARN</span></div>
@@ -131,7 +131,7 @@
  <div class="cognitive-loop"><span>Evidence intake</span><i>→</i><span>Attention & prioritisation</span><i>→</i><span>Working / long-term memory</span><i>→</i><span>Causal & predictive reasoning</span><i>→</i><span>Executive planning</span><i>→</i><span>Action & monitoring</span><i>↺</i><span>Learning / model update</span></div>
 </section>
 <section class="section advanced-section" id="pinn">
- <div class="section-heading"><div><div class="eyebrow">06 / SCIENTIFIC MACHINE LEARNING & PHYSICS-INFORMED COMPUTING</div><h2>Physics-informed learning laboratory</h2><p>Define a physics-constrained learning problem, separate observational and governing-equation losses, and inspect the weighted objective before training in a dedicated compute environment.</p></div><span class="section-index">F-06</span></div>
+ <div class="section-heading"><div><div class="eyebrow">07 / SCIENTIFIC MACHINE LEARNING & PHYSICS-INFORMED COMPUTING</div><h2>Physics-informed learning laboratory</h2><p>Define a physics-constrained learning problem, separate observational and governing-equation losses, and inspect the weighted objective before training in a dedicated compute environment.</p></div><span class="section-index">F-07</span></div>
  <div class="pinn-layout">
   <div class="panel pinn-panel">
    <div class="panel-head"><div><h3>PINN objective explorer</h3><p>Enter normalised loss components and weights to inspect the composite objective.</p></div><span class="micro-label">DIAGNOSTIC CALCULATOR · NOT MODEL TRAINING</span></div>
@@ -161,7 +161,7 @@
  </div>
 </section>
 <section class="section advanced-section" id="decisions">
- <div class="section-heading"><div><div class="eyebrow">07 / DECISION INTELLIGENCE & MULTI-CRITERIA ANALYSIS</div><h2>Turn evidence into transparent decisions</h2><p>Use explicit criteria, weights, scores and sensitivity checks. The starter example is illustrative; replace the scores and weights with documented stakeholder judgments and evidence.</p></div><span class="section-index">F-07</span></div>
+ <div class="section-heading"><div><div class="eyebrow">08 / DECISION INTELLIGENCE & MULTI-CRITERIA ANALYSIS</div><h2>Turn evidence into transparent decisions</h2><p>Use explicit criteria, weights, scores and sensitivity checks. The starter example is illustrative; replace the scores and weights with documented stakeholder judgments and evidence.</p></div><span class="section-index">F-08</span></div>
  <div class="decision-layout">
   <div class="panel decision-panel"><div class="panel-head"><div><h3>Weighted decision matrix</h3><p>Change criterion weights and alternative scores; rankings update immediately.</p></div><button class="btn btn-small btn-outline" id="resetDecision">Reset example</button></div><div class="decision-table-wrap"><table class="decision-table"><thead><tr><th>Criterion</th><th>Weight</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody id="decisionRows"></tbody></table></div><div class="decision-results" id="decisionResults"></div><p class="helper">Method: weighted sum model with benefit criteria and min-max normalisation. This is not AHP or TOPSIS; it is a transparent screening calculation. Correlated criteria, uncertainty and rank reversal need separate analysis.</p></div>
   <div class="panel decision-notes"><h3>Decision quality gates</h3><div class="gate"><b>01 · Traceability</b><span>Every score links to evidence, an assessor and a date.</span></div><div class="gate"><b>02 · Preference validity</b><span>Weights represent explicit priorities; test stakeholder disagreement.</span></div><div class="gate"><b>03 · Uncertainty</b><span>Run scenario, Monte Carlo and sensitivity analysis where warranted.</span></div><div class="gate"><b>04 · Governance</b><span>Record constraints, conflicts, approvals and reasons for selection.</span></div><div class="gate"><b>05 · Learning</b><span>Compare predicted outcomes with observed performance after implementation.</span></div></div>
@@ -169,7 +169,7 @@
 </section>
 
 <section class="section" id="governance">
- <div class="section-heading"><div><div class="eyebrow">06 / SYSTEM GOVERNANCE & INTEROPERABILITY</div><h2>Keep every branch auditable</h2><p>Fractal is intended to become a common structure for projects, methods, specialist profiles and connected engineering tools.</p></div><span class="section-index">F-06</span></div>
+ <div class="section-heading"><div><div class="eyebrow">09 / SYSTEM GOVERNANCE & INTEROPERABILITY</div><h2>Keep every branch auditable</h2><p>Fractal is intended to become a common structure for projects, methods, specialist profiles and connected engineering tools.</p></div><span class="section-index">F-09</span></div>
  <div class="governance-grid">
   <article class="governance-card"><span class="gov-no">01</span><h3>Ontology & identifiers</h3><p>Stable IDs, parent-child relationships, controlled vocabularies, discipline tags and explicit definitions.</p></article>
   <article class="governance-card"><span class="gov-no">02</span><h3>Evidence provenance</h3><p>Source, author, date, spatial/temporal scale, units, assumptions, uncertainty and version history.</p></article>
