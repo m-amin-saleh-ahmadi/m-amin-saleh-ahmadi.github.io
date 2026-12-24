@@ -68,7 +68,7 @@ const resourceGroups=[
 ];
 const resourceGroup=g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="mf-resource-icon" aria-hidden="true">↗</span><span>'+esc(label)+'</span></a>').join('')+'</div></section>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brandIcon=k=>'<span class="mf-icon-wrap"><img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mf-icon-fallback" aria-hidden="true" hidden>↗</span></span>';
+const brandIcon=k=>'<span class="mf-icon-wrap"><span class="mf-icon-fallback" aria-hidden="true">'+esc(k.slice(0,2).toUpperCase())+'</span><img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="'+esc(k)+' icon" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></span>';
 const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf-site-symbol" aria-hidden="true">'+esc(x.icon)+'</span><span class="mf-site-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.desc)+'</small></span><span class="mf-site-arrow" aria-hidden="true">↗</span></a>';
 function build(){
  if(!document.body||document.getElementById('masa-network-footer'))return;
