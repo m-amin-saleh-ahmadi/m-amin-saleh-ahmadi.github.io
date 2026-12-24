@@ -22,7 +22,7 @@ async function getJSON(name, url, check, headers = {}) {
 
 const probes = [
   ['NASA/JPL CAD', 'https://ssd-api.jpl.nasa.gov/cad.api?date-min=2026-11-24&date-max=2026-12-24&dist-max=0.05&body=Earth&neo=true', j => {
-    assert.equal(j.signature?.source, 'NASA/JPL Small-Body Database');
+    assert.equal(j.signature?.source, 'NASA/JPL SBDB Close Approach Data API');
     assert.ok(Array.isArray(j.fields) && j.fields.includes('dist'));
     assert.ok(Array.isArray(j.data));
   }],
