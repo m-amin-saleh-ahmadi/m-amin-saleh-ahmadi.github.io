@@ -23,7 +23,7 @@ The following baseline has been added to the six public application/site reposit
 - `SECURITY.md`: private vulnerability reporting guidance and secret-handling policy.
 - `CONTRIBUTING.md`: scientific/engineering contribution requirements and pull-request checklist.
 - `.github/dependabot.yml`: weekly GitHub Actions dependency updates; MHRP and the platform repository also monitor npm dependencies.
-- `.github/workflows/codeql.yml`: scheduled and change-triggered JavaScript/TypeScript CodeQL analysis.
+- `.github/workflows/security.yml`: calls the centrally maintained and commit-pinned `.github/workflows/reusable-security.yml`, which runs CodeQL and pull-request dependency review.
 
 Repository-specific validation is retained rather than replaced by a generic check:
 - R-D: framework and browser GIS structural validation; pull-request validation added.
