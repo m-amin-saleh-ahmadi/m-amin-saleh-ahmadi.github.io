@@ -34,227 +34,364 @@
 @media(prefers-reduced-motion:reduce){:where(*, *::before,*::after){scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
+
+
 /* =========================================================
-   M.A.S.A. PREMIUM EDITORIAL LAYOUT — shared six-site layer
-   Wider reading canvas, consistent rhythm, full-width notes,
-   source/reference panels, and balanced header/footer systems.
+   M.A.S.A. DESIGN SYSTEM v2 — measured, site-scoped layout
+   Principle: controlled reading width, clear hierarchy,
+   consistent rhythm. No blanket sizing of generic classes.
    ========================================================= */
 :root{
-  --masa-canvas-max:1640px;
-  --masa-reading-max:1160px;
-  --masa-gutter:clamp(18px,3.8vw,64px);
-  --masa-section-space:clamp(42px,5vw,82px);
-  --masa-type-body:clamp(14px,0.92vw,16px);
-  --masa-type-note:clamp(12px,.82vw,14px);
+  --masa-content-max:1320px;
+  --masa-wide-max:1480px;
+  --masa-reading-measure:72ch;
+  --masa-gutter:clamp(18px,3vw,44px);
+  --masa-space-1:6px;
+  --masa-space-2:10px;
+  --masa-space-3:16px;
+  --masa-space-4:24px;
+  --masa-space-5:36px;
+  --masa-space-6:52px;
+  --masa-body-size:15px;
+  --masa-small-size:12px;
+  --masa-note-size:12.5px;
+  --masa-line-height:1.78;
 }
-html{scroll-padding-top:96px}
-body{font-size:var(--masa-type-body)!important;line-height:1.72!important}
-:where(.wrap,.container,.main,.content,.page-shell,.site-shell,.layout-shell,.content-wrap){
-  width:min(var(--masa-canvas-max),calc(100% - 2 * var(--masa-gutter)))!important;
-  max-width:var(--masa-canvas-max)!important;
-  margin-inline:auto!important;
-}
-:where(main){min-width:0}
-:where(main > section,main > article,.section,.content-section,.workspace-section){
-  margin-block:clamp(26px,3.2vw,48px);
-}
-:where(.topbar,.top,.header,.site-header,.navbar,.masa-networkbar,#masa-global-nav,.site-network-nav){
-  width:100%;
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-size:var(--masa-body-size)}
+img,svg,video,canvas{max-width:100%}
+:where(main,section,article,aside,header,footer){min-width:0}
+:where(p,li,dd,figcaption){overflow-wrap:break-word}
+:where(pre,code,.formula,.equation,.formula-block){max-width:100%;overflow-x:auto}
+:where(table){max-width:100%;border-collapse:separate;border-spacing:0}
+:where(th,td){vertical-align:top}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--masa-teal,#55d5c7);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Shared network header — same height, rhythm and navigation treatment */
+.masa-networkbar{
   min-height:64px;
+  border-bottom:1px solid rgba(85,213,199,.22);
 }
-:where(.topbar,.top,.header,.site-header){
-  padding-inline:var(--masa-gutter)!important;
-  gap:clamp(14px,2vw,28px)!important;
-}
-:where(.nav,.navlinks,.navigation,.masa-network-links,.site-network-nav,#masa-global-nav .mgn-links){
-  gap:clamp(8px,1vw,16px)!important;
+.masa-networkbar-inner{
+  width:min(var(--masa-wide-max),calc(100% - 2 * var(--masa-gutter)));
+  max-width:var(--masa-wide-max);
+  min-height:64px;
+  margin-inline:auto;
+  padding:10px 0;
+  display:flex;
   align-items:center;
+  gap:clamp(12px,1.6vw,24px);
 }
-:where(.masa-networkbar-inner,#masa-global-nav .mgn-wrap){
-  width:min(var(--masa-canvas-max),calc(100% - 2 * var(--masa-gutter)))!important;
-  max-width:var(--masa-canvas-max)!important;
-  min-height:66px;
-  margin-inline:auto!important;
-  padding:12px 0!important;
-  gap:clamp(12px,1.8vw,26px)!important;
+.masa-network-brand{font-size:13px;letter-spacing:.14em}
+.masa-network-caption{font-size:10px;white-space:nowrap}
+.masa-network-links{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-inline-start:auto;
 }
-:where(.masa-network-links a,.site-network-nav a,#masa-global-nav a){
-  min-height:38px;
+.masa-network-links a{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  padding:8px 13px!important;
-  font-size:12px!important;
-  line-height:1.35!important;
-  border-radius:10px!important;
+  min-height:36px;
+  padding:7px 10px;
+  border-radius:8px;
+  font-size:11px;
+  line-height:1.35;
 }
-:where(.hero,.page-hero,.hero-panel,.masthead){
-  width:min(var(--masa-canvas-max),calc(100% - 2 * var(--masa-gutter)))!important;
-  max-width:var(--masa-canvas-max)!important;
-  margin:clamp(22px,3vw,42px) auto!important;
-  padding:clamp(30px,4.2vw,68px)!important;
-  border-radius:clamp(18px,2vw,28px)!important;
+#masa-global-nav{min-height:62px}
+#masa-global-nav .mgn-wrap{
+  width:min(var(--masa-wide-max),calc(100% - 2 * var(--masa-gutter)));
+  max-width:var(--masa-wide-max);
+  min-height:62px;
+  margin-inline:auto;
+  padding:9px 0;
+  gap:12px;
 }
-:where(.hero h1,.page-hero h1,.masthead h1){
-  font-size:clamp(32px,4vw,60px)!important;
-  line-height:1.16!important;
-  max-width:22ch;
+#masa-global-nav .mgn-links{gap:5px}
+#masa-global-nav a{min-height:36px;padding:7px 10px;font-size:11px;line-height:1.35}
+
+/* Shared network footer — balanced four-column editorial grid */
+.masa-footer{
+  margin-top:clamp(48px,6vw,76px);
+  padding:30px var(--masa-gutter) 22px;
 }
-:where(.hero p,.page-hero p,.masthead p,.lead,.intro){
-  max-width:76ch;
-  font-size:clamp(15px,1.08vw,18px)!important;
-  line-height:1.85!important;
-}
-:where(.section-heading,.section-head,.panel-head,.section-title-row){
-  margin-bottom:clamp(18px,2.4vw,32px)!important;
-  align-items:flex-end;
-}
-:where(.section-heading h2,.section-head h2,.section-title,.section h2){
-  font-size:clamp(22px,2.15vw,34px)!important;
-  line-height:1.35!important;
-}
-:where(.grid,.grid2,.grid3,.grid4,.cards,.modules-grid,.domain-grid,.feed-grid,.source-grid){
-  gap:clamp(14px,1.5vw,24px)!important;
-}
-:where(.card,.panel,.module,.tool-card,.feature-card,.stat-card,.metric-card,.workspace-card,.domain-card,.feed-card,.source-item){
-  border-radius:16px!important;
-  padding:clamp(16px,1.5vw,24px)!important;
-  min-width:0;
-}
-:where(.card,.panel,.module,.tool-card,.feature-card,.workspace-card,.domain-card,.feed-card){
-  box-shadow:0 12px 34px rgba(4,22,38,.10);
-}
-:where(.card h3,.panel h3,.module h3,.tool-card h3,.feature-card h3){
-  font-size:clamp(16px,1.15vw,19px)!important;
-  line-height:1.45!important;
-}
-:where(.card p,.panel p,.module p,.tool-card p,.feature-card p){
-  font-size:var(--masa-type-body)!important;
-  line-height:1.8!important;
-}
-:where(.note,.footnote,.foot-note,.headnote,.head-note,.page-note,.method-note,.source-note,.editorial-note,.disclaimer,.content-policy,.caption,.figure-caption,.reference-note,.provenance-note,.validation-note){
-  box-sizing:border-box;
-  width:100%!important;
-  max-width:none!important;
-  margin:clamp(14px,1.8vw,24px) 0!important;
-  padding:clamp(14px,1.55vw,22px) clamp(16px,2vw,28px)!important;
-  border-radius:13px!important;
-  font-size:var(--masa-type-note)!important;
-  line-height:1.9!important;
-  overflow-wrap:anywhere;
-}
-:where(.note,.footnote,.foot-note,.headnote,.head-note,.page-note,.method-note,.source-note,.editorial-note,.disclaimer,.content-policy,.reference-note,.provenance-note,.validation-note){
-  border-inline-start:3px solid var(--masa-teal,#55d5c7);
-}
-:where(.references,.reference-list,.sources,.source-list,.bibliography,.resource-list,.resource-grid,.citation-list){
-  width:100%!important;
-  max-width:none!important;
-  margin-block:clamp(18px,2.2vw,30px)!important;
-}
-:where(.references,.reference-list,.sources,.source-list,.bibliography,.citation-list){
+.masa-footer-inner{
+  width:min(var(--masa-wide-max),100%);
+  max-width:var(--masa-wide-max);
+  margin-inline:auto;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
-  gap:12px 16px;
+  grid-template-columns:minmax(170px,1fr) minmax(170px,1fr) minmax(280px,1.5fr) minmax(170px,1fr);
+  gap:16px;
+  align-items:stretch;
 }
-:where(.references a,.reference-list a,.sources a,.source-list a,.bibliography a,.citation-list a,.resource-item){
+.masa-footer-inner>section{
   min-width:0;
-  padding:13px 15px;
-  border:1px solid currentColor;
-  border-color:color-mix(in srgb,currentColor 16%,transparent);
-  border-radius:11px;
-  line-height:1.65;
-  overflow-wrap:anywhere;
+  padding:17px;
+  border-radius:15px;
 }
-:where(table){width:100%;font-size:13px!important;line-height:1.65}
-:where(th,td){padding:11px 13px!important}
-:where(pre,.code-block,.formula-block){max-width:100%;overflow:auto}
-:where(.masa-footer,#masa-global-nav-footer,.footer,.foot,.site-footer,body > footer){
-  width:100%!important;
-  max-width:none!important;
-  margin-top:clamp(46px,6vw,88px)!important;
-  padding:clamp(28px,3.8vw,58px) var(--masa-gutter) clamp(22px,2.8vw,38px)!important;
-  font-size:13px!important;
-  line-height:1.8!important;
-}
-:where(.masa-footer-inner,.footer-inner,.site-footer-inner,.footer-grid){
-  width:min(var(--masa-canvas-max),100%)!important;
-  max-width:var(--masa-canvas-max)!important;
-  margin-inline:auto!important;
-  gap:clamp(14px,1.8vw,28px)!important;
-  align-items:stretch!important;
-}
-:where(.masa-footer-inner > section,.footer-inner > section,.footer-grid > section){
-  min-width:0;
-  padding:clamp(16px,1.7vw,24px)!important;
-  border-radius:16px!important;
-}
-:where(.masa-footer h2,.masa-footer h3,.footer h2,.footer h3,.foot h2,.foot h3){
-  font-size:clamp(13px,.95vw,16px)!important;
-  line-height:1.5!important;
-  margin-bottom:12px!important;
-}
-:where(.masa-footer p,.footer p,.foot p,.site-footer p){
-  max-width:75ch;
+.masa-footer h2,.masa-footer h3{
   font-size:12px!important;
-  line-height:1.85!important;
+  line-height:1.55;
+  margin:0 0 12px;
 }
-:where(.masa-footer-bottom,.footer-bottom,.footer-meta){
-  width:min(var(--masa-canvas-max),100%)!important;
-  max-width:var(--masa-canvas-max)!important;
-  margin:24px auto 0!important;
-  padding-top:18px!important;
-  font-size:11px!important;
-  line-height:1.7!important;
-  gap:12px 24px!important;
+.masa-footer p{font-size:12px;line-height:1.8}
+.masa-footer-links{gap:7px 9px}
+.masa-footer .masa-footer-links:not(.masa-social-links) a{font-size:11px;padding:6px 9px}
+.masa-footer .masa-social-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
 }
-:where(.masa-social-links,.social-links){gap:10px!important}
-:where(.masa-social-link,.social-link){
-  min-height:48px;
-  padding:10px 12px!important;
-  border-radius:12px!important;
-  line-height:1.5!important;
-}
-:where(.masa-social-link strong,.social-link strong){font-size:12px!important}
-:where(.masa-social-link small,.social-link small){font-size:11px!important;line-height:1.55!important}
-:where(.resource-card,.reference-card,.source-card,.publication-card,.article-card){
-  height:100%;
+.masa-footer .masa-social-link{
   min-width:0;
-  padding:clamp(16px,1.5vw,23px)!important;
-  border-radius:15px!important;
+  min-height:46px;
+  padding:8px 9px;
+  border-radius:11px;
+  font-size:11px;
+  line-height:1.5;
 }
-@media(min-width:1500px){
-  :where(.main,.content,.wrap,.container,.page-shell){max-width:1640px!important}
+.masa-footer .masa-social-icon{width:24px;height:24px;flex-basis:24px}
+.masa-footer-bottom{
+  width:min(var(--masa-wide-max),100%);
+  max-width:var(--masa-wide-max);
+  margin:20px auto 0;
+  padding-top:14px;
+  font-size:10px;
+  line-height:1.7;
+  gap:10px 20px;
 }
-@media(max-width:900px){
-  :where(.masa-footer-inner,.footer-inner,.footer-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#masa-global-nav-footer{padding:16px var(--masa-gutter);font-size:12px}
+@media(max-width:1050px){
+  .masa-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:640px){
-  :where(.wrap,.container,.main,.content,.page-shell,.site-shell,.layout-shell,.content-wrap){
-    width:calc(100% - 28px)!important;
-  }
-  :where(.topbar,.top,.header,.site-header){padding-inline:14px!important}
-  :where(.masa-networkbar-inner,#masa-global-nav .mgn-wrap){width:calc(100% - 28px)!important}
-  :where(.masa-network-links,.site-network-nav,#masa-global-nav .mgn-links){
-    width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap!important;
-    padding-bottom:4px;scrollbar-width:thin;
-  }
-  :where(.masa-network-links a,.site-network-nav a,#masa-global-nav a){white-space:nowrap;flex:0 0 auto}
-  :where(.hero,.page-hero,.hero-panel,.masthead){
-    width:calc(100% - 28px)!important;
-    padding:25px 19px!important;
-    margin:16px auto!important;
-  }
-  :where(.section,.content-section,.workspace-section){margin-block:28px!important}
-  :where(.grid,.grid2,.grid3,.grid4,.cards,.modules-grid,.domain-grid,.feed-grid,.source-grid){
-    grid-template-columns:1fr!important;
-  }
-  :where(.references,.reference-list,.sources,.source-list,.bibliography,.citation-list){
-    grid-template-columns:1fr!important;
-  }
-  :where(.masa-footer-inner,.footer-inner,.footer-grid){grid-template-columns:1fr!important}
-  :where(.masa-footer,.footer,.foot,.site-footer,body > footer){padding:28px 14px 22px!important}
-  :where(.masa-footer-bottom,.footer-bottom,.footer-meta){align-items:flex-start!important;flex-direction:column}
-  :where(.note,.footnote,.foot-note,.headnote,.head-note,.page-note,.method-note,.source-note,.editorial-note,.disclaimer,.content-policy,.reference-note,.provenance-note,.validation-note){
-    padding:13px 14px!important;font-size:12px!important;
-  }
+  .masa-networkbar-inner{width:calc(100% - 28px);gap:8px;flex-wrap:wrap}
+  .masa-network-caption{display:none}
+  .masa-network-links{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 5px}
+  .masa-network-links a{white-space:nowrap;flex:0 0 auto}
+  #masa-global-nav .mgn-wrap{width:calc(100% - 28px)}
+  #masa-global-nav .mgn-links{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}
+  #masa-global-nav .mgn-links a{white-space:nowrap;flex:0 0 auto}
+  .masa-footer{padding:24px 14px 18px}
+  .masa-footer-inner{grid-template-columns:1fr!important;gap:10px}
+  .masa-footer-inner>section{padding:15px}
+  .masa-footer-bottom{align-items:flex-start;flex-direction:column}
 }
+
+/* Main M.A.S.A. portal — sidebar workspace + wide but controlled canvas */
+body:has(.layout) .layout{
+  width:min(100%,1680px);
+  max-width:1680px;
+  grid-template-columns:250px minmax(0,1fr);
+  margin-inline:auto;
+}
+body:has(.layout) .sidebar{padding:24px 15px}
+body:has(.layout) .main{
+  width:auto;
+  max-width:none;
+  min-width:0;
+  padding:34px clamp(22px,2.8vw,46px) 72px;
+}
+body:has(.layout) .hero{
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:clamp(28px,3vw,42px);
+  border-radius:18px;
+}
+body:has(.layout) .hero h1{font-size:clamp(30px,2.8vw,43px);line-height:1.22}
+body:has(.layout) .hero p{max-width:76ch;font-size:14px;line-height:1.9}
+body:has(.layout) .hero-actions{gap:10px;margin-top:22px}
+body:has(.layout) .metrics{gap:14px;margin:18px 0 36px}
+body:has(.layout) .metric{padding:17px 18px;border-radius:13px}
+body:has(.layout) .metric small{font-size:11px}
+body:has(.layout) .metric span{font-size:10px;line-height:1.55}
+body:has(.layout) .section{margin-top:46px;scroll-margin-top:100px}
+body:has(.layout) .section-head{margin-bottom:19px;gap:20px}
+body:has(.layout) .section-head h2{font-size:clamp(21px,1.7vw,26px);line-height:1.4}
+body:has(.layout) .section-head p{max-width:66ch;font-size:12.5px;line-height:1.8}
+body:has(.layout) .grid2,body:has(.layout) .grid3{gap:15px}
+body:has(.layout) .card{padding:clamp(17px,1.5vw,22px);border-radius:14px}
+body:has(.layout) .card h3{font-size:14px;line-height:1.5}
+body:has(.layout) .card p,body:has(.layout) .muted{font-size:12px;line-height:1.8}
+body:has(.layout) .notice{
+  padding:13px 16px;
+  font-size:12px;
+  line-height:1.85;
+  border-radius:9px;
+}
+body:has(.layout) .map-note{padding:12px 15px;font-size:11.5px;line-height:1.8}
+body:has(.layout) .mini{font-size:11px;line-height:1.7}
+body:has(.layout) .formula{padding:11px 13px;font-size:12px;line-height:1.8}
+body:has(.layout) .table{font-size:11px;line-height:1.65}
+body:has(.layout) .table th,body:has(.layout) .table td{padding:10px 11px}
+body:has(.layout) .resource-grid{gap:11px}
+body:has(.layout) .resource-grid a{padding:14px;border-radius:10px}
+body:has(.layout) .resource-grid strong{font-size:12px;line-height:1.55}
+body:has(.layout) .resource-grid span{font-size:11px;line-height:1.7}
+body:has(.layout) .footer{margin-top:54px;padding:22px 0;font-size:11px;line-height:1.7}
+@media(max-width:980px){
+  body:has(.layout) .layout{grid-template-columns:minmax(0,1fr)}
+  body:has(.layout) .main{padding:24px 18px 56px}
+  body:has(.layout) .section{margin-top:38px}
+}
+@media(max-width:640px){
+  body:has(.layout) .main{padding:18px 14px 44px}
+  body:has(.layout) .hero{padding:22px 18px}
+  body:has(.layout) .metrics{gap:8px;margin-bottom:26px}
+  body:has(.layout) .metric{padding:12px}
+  body:has(.layout) .section{margin-top:32px}
+  body:has(.layout) .section-head{display:block}
+  body:has(.layout) .section-head p{margin-top:7px}
+  body:has(.layout) .grid2,body:has(.layout) .grid3{grid-template-columns:1fr}
+}
+
+/* R-D research portal — measured editorial page width */
+body:has(.navlinks) .wrap{
+  width:min(100% - 48px,1280px);
+  max-width:1280px;
+  margin-inline:auto;
+}
+body:has(.navlinks) .hero{
+  width:100%;
+  max-width:none;
+  margin:28px 0 34px;
+  padding:clamp(34px,4vw,58px);
+  min-height:0;
+  border-radius:20px;
+}
+body:has(.navlinks) .hero h1{font-size:clamp(32px,3.6vw,50px);line-height:1.2}
+body:has(.navlinks) .hero p{max-width:72ch;font-size:16px;line-height:1.85}
+body:has(.navlinks) .section{margin-block:42px}
+body:has(.navlinks) .card,body:has(.navlinks) .panel{padding:22px;border-radius:15px}
+body:has(.navlinks) .footer{padding:26px 0;font-size:12px;line-height:1.8}
+@media(max-width:640px){
+  body:has(.navlinks) .wrap{width:calc(100% - 28px)}
+  body:has(.navlinks) .hero{padding:25px 19px;margin:18px 0 26px}
+}
+
+/* Risk workspace — dashboard hierarchy and legible method notes */
+body:has(.workspace-grid) .hero{
+  min-height:0;
+  padding:clamp(42px,5vw,68px) clamp(24px,6vw,86px);
+  gap:clamp(24px,4vw,58px);
+}
+body:has(.workspace-grid) .hero-copy>p{font-size:16px;line-height:1.95;max-width:66ch}
+body:has(.workspace-grid) .hero-note{font-size:12.5px;line-height:1.8}
+body:has(.workspace-grid) .section{padding:64px clamp(24px,5.5vw,80px) 26px}
+body:has(.workspace-grid) .section-heading{margin-bottom:24px;gap:28px}
+body:has(.workspace-grid) .section-heading h2{font-size:clamp(23px,2.2vw,30px);line-height:1.4}
+body:has(.workspace-grid) .section-heading>p{font-size:13px;line-height:1.85;max-width:60ch}
+body:has(.workspace-grid) .info-note,body:has(.workspace-grid) .warn-note{
+  padding:15px 18px;font-size:12.5px;line-height:1.9;border-radius:10px;
+}
+body:has(.workspace-grid) .panel-intro{font-size:12.5px;line-height:1.85}
+body:has(.workspace-grid) .data-table{font-size:12px}
+body:has(.workspace-grid) .data-table th,body:has(.workspace-grid) .data-table td{padding:11px 12px}
+body:has(.workspace-grid) .data-table td small{font-size:10.5px}
+body:has(.workspace-grid) .report-note{font-size:12.5px;line-height:1.9;padding:18px}
+body:has(.workspace-grid) .method-grid p{font-size:12px;line-height:1.9}
+body:has(.workspace-grid) footer{padding:30px clamp(24px,5.5vw,80px);font-size:12px;line-height:1.8}
+@media(max-width:760px){
+  body:has(.workspace-grid) .hero{padding:38px 22px 28px}
+  body:has(.workspace-grid) .section{padding:46px 18px 18px}
+}
+
+/* QC — specialist inspection/calculation workspace, consistent document width */
+body:has(.wrap) .wrap{
+  width:min(100% - 40px,1280px);
+  max-width:1280px;
+}
+body:has(.top) .hero{
+  width:100%;max-width:none;margin:0;padding:clamp(38px,4vw,58px) 0 38px;
+}
+body:has(.top) .hero h1{font-size:clamp(32px,3.8vw,52px);line-height:1.18}
+body:has(.top) .hero p{font-size:16px;line-height:1.9;max-width:72ch}
+body:has(.top) .section-head{margin-bottom:22px}
+body:has(.top) .card,body:has(.top) .panel{padding:22px;border-radius:15px}
+@media(max-width:640px){body:has(.wrap) .wrap{width:calc(100% - 28px)}}
+
+/* CEE — academic learning pages, notes, citations and worked examples */
+body:has(.engineering-guide) .engineering-guide{
+  width:min(100% - 48px,1240px);
+  max-width:1240px;
+  margin-inline:auto;
+}
+body:has(.exam-section) main{
+  width:min(100% - 40px,1240px);
+  max-width:1240px;
+  margin-inline:auto;
+}
+body:has(.engineering-guide) .guide-hero{padding:46px 0 38px}
+body:has(.engineering-guide) .guide-section{padding:42px 0}
+body:has(.engineering-guide) .guide-section>p{font-size:14px;line-height:2}
+body:has(.engineering-guide) .reference-list{gap:12px}
+body:has(.engineering-guide) .reference-list div{padding:15px 18px}
+body:has(.engineering-guide) .reference-list span{font-size:12px;line-height:1.9}
+body:has(.engineering-guide) .technical-note{font-size:12.5px!important;line-height:1.9;padding:16px 18px}
+body:has(.engineering-guide) .equation-callout p,body:has(.engineering-guide) .formula-card p{font-size:12px;line-height:1.9}
+body:has(.engineering-guide) .learning-path p{font-size:11.5px;line-height:1.8}
+body:has(.exam-section) .page-note{font-size:12px;line-height:1.7}
+body:has(.exam-section) .figure-caption{font-size:11.5px;line-height:1.6}
+body:has(.exam-section) .content-policy p{font-size:12.5px;line-height:1.9}
+body:has(.exam-section) .question-source-list p{font-size:12px;line-height:1.8}
+body:has(.exam-section) .exam-calc-units{font-size:12px;line-height:1.7}
+@media(max-width:640px){
+  body:has(.engineering-guide) .engineering-guide{width:calc(100% - 28px)}
+  body:has(.exam-section) main{width:calc(100% - 28px)}
+}
+
+/* MHRP — knowledge library and research publication reading measure */
+body:has(.library-page) .library-workbench,
+body:has(.library-page) .library-architecture{
+  width:min(100% - 48px,1240px);
+  max-width:1240px;
+  margin-inline:auto;
+  padding-inline:0;
+}
+body:has(.library-page) .library-hero{padding-inline:max(24px,calc((100vw - 1240px)/2))}
+body:has(.library-page) .library-section-head h2{font-size:clamp(24px,2.3vw,32px);line-height:1.35}
+body:has(.library-page) .library-section-head>p{font-size:13px;line-height:1.9;max-width:48ch}
+body:has(.library-page) .library-card{padding:22px;min-height:300px;border-radius:13px}
+body:has(.library-page) .library-card h3{font-size:18px;line-height:1.45}
+body:has(.library-page) .library-card p{font-size:12px;line-height:1.85}
+body:has(.library-page) .library-methods b{font-size:9px}
+body:has(.library-page) .library-methods span{font-size:11px;line-height:1.75}
+body:has(.library-page) .library-caveat{font-size:12px;line-height:1.9;padding:18px 21px}
+body:has(.intel-research-methods) .intel-method-notes{font-size:13px;line-height:1.9;padding:22px 24px}
+body:has(.intel-research-methods) .intel-research-methods .intel-method-grid p{font-size:12.5px;line-height:1.85}
+body:has(.intel-research-methods) .intel-image-credit{font-size:11.5px;line-height:1.8}
+@media(max-width:640px){
+  body:has(.library-page) .library-workbench,body:has(.library-page) .library-architecture{width:calc(100% - 28px)}
+  body:has(.library-page) .library-hero{padding-inline:22px}
+}
+
+/* General reference and footnote treatment — only semantic note classes */
+:where(.technical-note,.info-note,.warn-note,.report-note,.content-policy,.technical-caution,.attempt-guidance,.locked-solution,.library-caveat,.intel-method-notes){
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin-block:16px;
+  padding:15px 18px;
+  border-radius:11px;
+  font-size:var(--masa-note-size);
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+:where(.technical-note,.info-note,.warn-note,.report-note,.content-policy,.technical-caution,.attempt-guidance,.locked-solution,.library-caveat,.intel-method-notes) p{
+  font-size:inherit;
+  line-height:inherit;
+}
+:where(.page-note,.figure-caption,.question-source-list p,.exam-calc-units,.map-note,.hero-note,.mini,.muted){
+  font-size:var(--masa-small-size);
+  line-height:1.8;
+}
+:where(.reference-list,.question-source-list,.references,.bibliography){
+  margin-block:18px;
+}
+:where(.reference-list li,.question-source-list li){line-height:1.85}
