@@ -23,11 +23,11 @@
     out.dataset.state = isError ? "error" : "ready";
   };
   const fmt = n => Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
-  const fetchJson = async (url, timeout = 25000) => {
+  const fetchJson = async (url, timeout = 25000, extraHeaders = {}) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
+      const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json", ...extraHeaders } });
       if (!response.ok) throw new Error(`HTTP ${response.status} — ${response.statusText}`);
       return await response.json();
     } finally { clearTimeout(timer); }
@@ -35,18 +35,7 @@
 
   const actions = {
     nasa: async button => {
-      const { start, end } = dateWindow(30);
-      const q = new URLSearchParams({
-        "date-min": isoDay(start), "date-max": isoDay(end),
-        "dist-max": "0.05", body: "Earth", neo: "true"
-      });
-      const data = await fetchJson("https://ssd-api.jpl.nasa.gov/cad.api?" + q);
-      if (!Array.isArray(data.data) || !Array.isArray(data.fields)) throw new Error("Unexpected NASA CAD response schema.");
-      const rows = data.data.map(row => Object.fromEntries(data.fields.map((f, i) => [f, row[i]])));
-      const sample = rows.slice(0, 8).map(x =>
-        `${x.des || "Unknown object"} | ${x.cd || "date n/a"} | ${x.dist || "n/a"} AU | ${x.v_rel || "n/a"} km/s`
-      ).join("\n");
-      setOutput(button, `NASA/JPL CAD · ${rows.length} close-approach records in the next 30-day window (≤0.05 AU).\nAPI signature: ${JSON.stringify(data.signature || {})}\n\n${sample || "No records returned."}\n\nInterpretation: close-approach distance is not impact probability. Review dist_min/dist_max and the JPL risk service separately.`);
+      setOutput(button, `NASA/JPL request guidance — direct browser retrieval is intentionally not run here. The JPL service asks clients to identify themselves with an application-specific User-Agent; browsers do not permit JavaScript to set the User-Agent header. Use a server-side route or Python client, one request at a time, with an identifiable application name and contact address.\n\nReproducible Python example:\nimport requests\nurl = "https://ssd-api.jpl.nasa.gov/cad.api"\nparams = {"date-min": "2026-12-24", "date-max": "2027-01-23", "dist-max": "0.05", "body": "Earth", "neo": "true"}\nheaders = {"User-Agent": "MASA-Scientific-API/1.0 (contact: YOUR_EMAIL)"}\nr = requests.get(url, params=params, headers=headers, timeout=90)\nr.raise_for_status()\ndata = r.json()\n\nDo not treat close-approach distance as impact probability. Consult the official API documentation before operational use.`);
     },
     usgs: async button => {
       const { start, end } = dateWindow(30);
