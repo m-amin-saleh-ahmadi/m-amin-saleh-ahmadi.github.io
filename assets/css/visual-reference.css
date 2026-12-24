@@ -303,18 +303,18 @@ body:has(.workspace-grid) footer{padding:30px clamp(24px,5.5vw,80px);font-size:1
 }
 
 /* QC — specialist inspection/calculation workspace, consistent document width */
-body:has(.wrap) .wrap{
+body:has(.foot) .wrap{
   width:min(100% - 40px,1280px);
   max-width:1280px;
 }
-body:has(.top) .hero{
+body:has(.foot) .hero{
   width:100%;max-width:none;margin:0;padding:clamp(38px,4vw,58px) 0 38px;
 }
-body:has(.top) .hero h1{font-size:clamp(32px,3.8vw,52px);line-height:1.18}
-body:has(.top) .hero p{font-size:16px;line-height:1.9;max-width:72ch}
-body:has(.top) .section-head{margin-bottom:22px}
-body:has(.top) .card,body:has(.top) .panel{padding:22px;border-radius:15px}
-@media(max-width:640px){body:has(.wrap) .wrap{width:calc(100% - 28px)}}
+body:has(.foot) .hero h1{font-size:clamp(32px,3.8vw,52px);line-height:1.18}
+body:has(.foot) .hero p{font-size:16px;line-height:1.9;max-width:72ch}
+body:has(.foot) .section-head{margin-bottom:22px}
+body:has(.foot) .card,body:has(.foot) .panel{padding:22px;border-radius:15px}
+@media(max-width:640px){body:has(.foot) .wrap{width:calc(100% - 28px)}}
 
 /* CEE — academic learning pages, notes, citations and worked examples */
 body:has(.engineering-guide) .engineering-guide{
