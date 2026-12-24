@@ -29,7 +29,7 @@
 <section class="panel"><div class="tablewrap"><table><thead><tr><th>Control</th><th>Implementation</th><th>Purpose</th></tr></thead><tbody>
 <tr><td>Security policy</td><td><code>SECURITY.md</code> in six public projects and private platform</td><td>Private vulnerability reporting and secret-handling rules.</td></tr>
 <tr><td>Contribution standard</td><td><code>CONTRIBUTING.md</code></td><td>Review checklist, scientific provenance, units, validation and limitations.</td></tr>
-<tr><td>Static analysis</td><td><code>.github/workflows/codeql.yml</code></td><td>JavaScript/TypeScript CodeQL on pushes, pull requests and weekly schedule.</td></tr>
+<tr><td>Static analysis</td><td><code>.github/workflows/security.yml + shared reusable-security.yml</code></td><td>JavaScript/TypeScript CodeQL on pushes, pull requests and weekly schedule.</td></tr>
 <tr><td>Dependency updates</td><td><code>.github/dependabot.yml</code></td><td>Weekly GitHub Actions updates; npm updates also enabled for MHRP and platform.</td></tr>
 <tr><td>Project CI</td><td>Repository-specific workflows</td><td>Preserves scientific framework, numerical regression, exam-bank and static-build tests.</td></tr>
 </tbody></table></div></section>
