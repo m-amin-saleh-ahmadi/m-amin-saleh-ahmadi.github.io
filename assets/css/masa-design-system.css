@@ -103,3 +103,22 @@ a{transition:color .18s ease,opacity .18s ease}button,.btn,[role=button]{transit
  :where(.btn,.button){width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){:where(*,*::before,*::after){scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* M.A.S.A. editorial polish — 2026 */
+:root{--masa-content:1280px;--masa-gutter:clamp(18px,3.2vw,48px)}
+body{font-family:Inter,"Manrope",system-ui,sans-serif;line-height:1.7}
+:where(main,.main,.wrap,.container,.shell){min-width:0}
+:where(.hero,.hero-panel,.hero-visual){isolation:isolate}
+:where(.hero,.hero-panel){border-radius:22px}
+:where(.card,.metric,.stat,.panel,.module,.tool-card,.feature-card,.workspace-card){border-radius:16px;box-shadow:0 12px 34px rgba(2,15,28,.16)}
+:where(.card,.metric,.stat,.panel,.module,.tool-card,.feature-card,.workspace-card):hover{border-color:rgba(85,213,199,.55)}
+:where(.section,.section-head){scroll-margin-top:100px}
+:where(.eyebrow,.kicker,.section-tag){letter-spacing:.13em}
+:where(button,.btn,a[role=button]){min-height:40px}
+:where(img,svg,video,canvas){max-width:100%}
+:where(pre,code,.formula,.equation){max-width:100%;overflow-x:auto}
+:where(table){width:100%;border-collapse:separate;border-spacing:0}
+.masa-networkbar-inner{width:min(1480px,calc(100% - 2*var(--masa-gutter)))}
+.masa-footer{font-family:Inter,system-ui,sans-serif}
+@media(max-width:760px){:where(.hero,.hero-panel){padding:clamp(20px,5vw,32px)!important;border-radius:16px}.masa-network-links{gap:4px}.masa-network-links a{font-size:10px;padding:6px 8px}.masa-footer::before{min-height:118px}}
