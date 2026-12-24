@@ -72,3 +72,34 @@ a{transition:color .18s ease,opacity .18s ease}button,.btn,[role=button]{transit
 .masa-footer-bottom{padding-top:18px!important}
 @media(max-width:1050px){.masa-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.masa-footer::before{min-height:132px;margin-bottom:18px;border-radius:16px;background-position:center}.masa-footer-inner{grid-template-columns:1fr!important}.masa-footer .masa-social-links{grid-template-columns:1fr}.masa-footer-inner>section{padding:13px}}
+
+
+/* M.A.S.A. network UI refinement — shared by research and engineering workspaces */
+:root{--masa-ease:cubic-bezier(.2,.7,.2,1)}
+:where(.card,.panel,.module,.tool-card,.feature-card,.stat-card,.metric-card,.workspace-card,.architecture,.system-card){transition:transform .24s var(--masa-ease),border-color .24s,box-shadow .24s}
+:where(.card,.feature-card,.tool-card,.workspace-card):hover{transform:translateY(-3px);border-color:var(--masa-teal)!important}
+:where(img,svg,canvas,video){max-width:100%}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(th){position:sticky;top:0;z-index:1}
+:where(pre,code,.formula){overflow-wrap:anywhere}
+:where(input,select,textarea,button,a):focus-visible{outline:2px solid var(--masa-teal,#55d5c7);outline-offset:3px}
+:where(.hero,.page-hero){isolation:isolate;overflow:hidden}
+:where(.hero,.page-hero) :where(h1,h2,p,.eyebrow,.lead){position:relative;z-index:1}
+:where(.hero,.page-hero) :where(img){border-radius:16px}
+:where(.section-heading,.section-head,.panel-head){gap:16px}
+:where(.grid,.grid2,.grid3,.grid4,.cards,.modules-grid){align-items:stretch}
+:where(.card,.panel,.module,.tool-card){min-width:0}
+@media(max-width:760px){
+ :where(.hero,.page-hero){padding:34px 18px!important;min-height:auto!important}
+ :where(.hero h1,.page-hero h1){font-size:clamp(28px,8vw,42px)!important;line-height:1.2!important}
+ :where(.grid,.grid2,.grid3,.grid4,.cards,.modules-grid,.layout,.workspace-grid,.twocol){grid-template-columns:1fr!important}
+ :where(.section-heading,.section-head,.panel-head){align-items:flex-start!important;flex-direction:column}
+ :where(.metrics,.stats,.metrics-strip,.outputs){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ :where(.wrap,.container){width:min(100% - 24px,100%)!important}
+ :where(.toolbar,.tools,.nav,.links){gap:7px!important}
+}
+@media(max-width:420px){
+ :where(.metrics,.stats,.metrics-strip,.outputs){grid-template-columns:1fr!important}
+ :where(.btn,.button){width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){:where(*,*::before,*::after){scroll-behavior:auto!important;transition:none!important;animation:none!important}}
