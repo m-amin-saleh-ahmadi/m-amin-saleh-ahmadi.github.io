@@ -1,0 +1,35 @@
+name: M.A.S.A. Network and API Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sites.html'
+      - 'data-hub.html'
+      - 'open-data-api-lab.html'
+      - 'assets/**'
+      - 'Fractal/**'
+      - 'tests/**'
+      - '.github/workflows/network-validation.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  static-network-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate navigation, IDs, inline scripts and module inventory
+        run: node tests/network-validation.test.cjs
+  public-api-smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify all six API endpoints and response schemas
+        run: node tests/api-smoke.test.mjs
