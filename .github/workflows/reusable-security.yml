@@ -15,6 +15,7 @@ permissions:
 jobs:
   codeql:
     name: CodeQL static analysis
+    if: github.repository == 'm-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'
     runs-on: ubuntu-latest
     permissions:
       contents: read
