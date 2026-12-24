@@ -2,6 +2,12 @@ name: Reusable dependency review
 
 on:
   workflow_call:
+    inputs:
+      languages:
+        description: Retained for compatibility with existing callers; CodeQL runs in each repository's dedicated workflow.
+        required: false
+        type: string
+        default: javascript-typescript,python
 
 permissions:
   contents: read
