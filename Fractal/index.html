@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091522">
+<meta name="description" content="Fractal — a systems engineering workspace for root-cause analysis, interdisciplinary decomposition, planning, scheduling, implementation and specialist collaboration.">
+<meta property="og:title" content="Fractal | Systems Engineering & Planning Network">
+<meta property="og:description" content="From root causes to connected disciplines, work breakdown, schedules and implementation pathways.">
+<title>Fractal | Systems Engineering & Planning Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fractal.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#overview"><span class="brandmark">F</span><span>FRACTAL<small>SYSTEMS ENGINEERING NETWORK</small></span></a>
+  <div class="top-actions"><span class="status"><i></i> LOCAL WORKSPACE</span><a class="toplink" href="../">M.A.S.A. Main ↗</a><button class="btn btn-quiet" id="exportWorkspace">Export workspace</button></div>
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="side-kicker">WORKSPACE NAVIGATION</div>
+  <a class="nav-link active" href="#overview"><b>01</b> Overview</a>
+  <a class="nav-link" href="#decomposition"><b>02</b> Fractal decomposition</a>
+  <a class="nav-link" href="#discipline-network"><b>03</b> Discipline network</a>
+  <a class="nav-link" href="#workflow"><b>04</b> Methods & workflow</a>
+  <a class="nav-link" href="#schedule"><b>05</b> Planning & schedule</a>
+  <a class="nav-link" href="#knowledge"><b>06</b> Knowledge exchange</a>
+  <a class="nav-link" href="#governance"><b>07</b> Governance & data</a>
+  <div class="side-note"><span class="side-kicker">DESIGN PRINCIPLE</span><p>Every branch must retain its parent, purpose, owner, evidence, dependencies and measurable output.</p><div class="mini-tags"><span>TRACEABLE</span><span>MODULAR</span><span>ITERATIVE</span></div></div>
+  <div class="side-bottom"><a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal" target="_blank" rel="noopener">Source repository ↗</a><small>Fractal workspace · v0.1</small></div>
+</aside>
+<main class="main">
+<section class="hero" id="overview">
+ <div class="hero-copy"><div class="eyebrow">A SYSTEMS-THINKING OPERATING ENVIRONMENT</div>
+ <h1>From root causes to a living network of <em>disciplines, decisions and delivery.</em></h1>
+ <p>Fractal decomposes complex challenges into traceable branches, connects specialist disciplines, sequences analytical methods and turns the resulting structure into an executable plan. Each branch can expand into a deeper work package without losing its relationship to the whole.</p>
+ <div class="hero-actions"><a class="btn btn-primary" href="#decomposition">Open the fractal workspace <span>↘</span></a><a class="btn btn-outline" href="#workflow">Explore the method chain</a></div>
+ </div>
+ <div class="hero-art" aria-label="Fractal branching network illustration"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="root-node">ROOT<br><small>SYSTEM</small></div><div class="branch b1">ANALYSE</div><div class="branch b2">DESIGN</div><div class="branch b3">DELIVER</div><div class="branch b4">LEARN</div><span class="art-caption">ONE SYSTEM · MANY CONNECTED PATHS</span></div>
+</section>
+<div class="metrics">
+ <div class="metric"><span>STRUCTURAL LOGIC</span><strong>Recursive</strong><small>Parent → branch → sub-branch</small></div>
+ <div class="metric"><span>INTEGRATION MODEL</span><strong>Networked</strong><small>Disciplines · methods · data</small></div>
+ <div class="metric"><span>DELIVERY LOGIC</span><strong>Sequenced</strong><small>Dependencies · milestones · outputs</small></div>
+ <div class="metric"><span>LEARNING LOOP</span><strong>Adaptive</strong><small>Evidence → feedback → revision</small></div>
+</div>
+
+<section class="section" id="decomposition">
+ <div class="section-heading"><div><div class="eyebrow">01 / ROOT-CAUSE & FRACTAL DECOMPOSITION</div><h2>Grow the problem tree</h2><p>Start with a root challenge, identify its causal structure, then branch into objectives, disciplines, work packages and deliverables.</p></div><span class="section-index">F-01</span></div>
+ <div class="workspace-grid">
+  <div class="panel tree-panel">
+   <div class="panel-head"><div><h3>Recursive system tree</h3><p>Choose a node to inspect or extend its branch.</p></div><div class="head-actions"><button class="btn btn-small btn-outline" id="expandAll">Expand all</button><button class="btn btn-small btn-outline" id="collapseAll">Collapse all</button></div></div>
+   <div class="tree-toolbar"><label for="treeSearch">Find a branch</label><input id="treeSearch" type="search" placeholder="Search title, discipline or tag…"><button class="btn btn-small btn-primary" id="addRoot">＋ Add root branch</button></div>
+   <div class="tree-scroll"><div id="treeView" class="tree-view" role="tree" aria-label="Fractal project decomposition"></div></div>
+   <div class="tree-legend"><span><i class="dot dot-root"></i> Root system</span><span><i class="dot dot-branch"></i> Branch</span><span><i class="dot dot-leaf"></i> Work package / leaf</span></div>
+  </div>
+  <div class="panel detail-panel">
+   <div class="panel-head"><div><div class="eyebrow">SELECTED NODE</div><h3 id="nodeTitle">System challenge</h3></div><span class="node-id" id="nodeId">F-ROOT</span></div>
+   <div class="field"><label for="nodeName">Branch title</label><input id="nodeName" type="text"></div>
+   <div class="field"><label for="nodeType">Structural level</label><select id="nodeType"><option>Root system</option><option>Strategic branch</option><option>Discipline</option><option>Work package</option><option>Deliverable</option><option>Control / feedback</option></select></div>
+   <div class="field"><label for="nodePurpose">Purpose / problem statement</label><textarea id="nodePurpose" rows="3" placeholder="What does this branch explain, change or deliver?"></textarea></div>
+   <div class="field"><label for="nodeEvidence">Evidence, assumptions & source</label><textarea id="nodeEvidence" rows="2" placeholder="Record evidence, uncertainty, source and assumptions."></textarea></div>
+   <div class="field"><label for="nodeOwner">Responsible discipline / owner</label><input id="nodeOwner" type="text" placeholder="e.g. Systems engineering"></div>
+   <div class="field"><label for="nodeStatus">Status</label><select id="nodeStatus"><option>Defined</option><option>In analysis</option><option>In progress</option><option>Under review</option><option>Complete</option><option>Blocked</option></select></div>
+   <div class="detail-actions"><button class="btn btn-primary" id="saveNode">Save node</button><button class="btn btn-outline" id="addChild">＋ Add child branch</button><button class="btn btn-danger" id="deleteNode">Delete branch</button></div>
+   <p class="helper" id="nodeHelper">Changes are stored in this browser until exported or connected to a future shared backend.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="discipline-network">
+ <div class="section-heading"><div><div class="eyebrow">02 / INTERDISCIPLINARY SYSTEM INTEGRATION</div><h2>Connect disciplines like a living watershed</h2><p>Specialties are not isolated silos. They exchange requirements, data, models, constraints and decisions through explicit interfaces.</p></div><span class="section-index">F-02</span></div>
+ <div class="panel network-panel">
+  <div class="panel-head"><div><h3>Discipline river network</h3><p>Conceptual architecture: root challenge → analytical tributaries → integrated decision stream.</p></div><span class="micro-label">CONCEPTUAL SYSTEM MAP</span></div>
+  <div class="network-scroll"><svg id="disciplineSvg" viewBox="0 0 1100 440" role="img" aria-label="Discipline network showing root challenge, interdisciplinary analytical branches and integrated delivery"></svg></div>
+  <div class="network-foot"><span><i class="line-key key-root"></i> System definition</span><span><i class="line-key key-analysis"></i> Analytical disciplines</span><span><i class="line-key key-integration"></i> Integration & delivery</span><span class="micro-label">Select a discipline card below to filter the network.</span></div>
+ </div>
+ <div class="discipline-grid" id="disciplineCards"></div>
+</section>
+
+<section class="section" id="workflow">
+ <div class="section-heading"><div><div class="eyebrow">03 / METHOD SELECTION & ANALYTICAL SEQUENCING</div><h2>Choose methods by the question they answer</h2><p>A method is not a decoration. Each one needs a defined analytical purpose, inputs, assumptions, validation criteria and a place in the sequence.</p></div><span class="section-index">F-03</span></div>
+ <div class="method-layout">
+  <div class="panel method-panel"><div class="panel-head"><div><h3>Method library</h3><p>Filter by analytical function or discipline.</p></div></div>
+   <div class="method-filters"><input id="methodSearch" type="search" placeholder="Search methods…"><select id="methodCategory"><option value="all">All functions</option><option>Problem structuring</option><option>Root-cause analysis</option><option>Systems modelling</option><option>Risk & uncertainty</option><option>Planning & control</option><option>Decision analysis</option><option>Spatial analysis</option><option>Learning & optimisation</option></select></div>
+   <div id="methodList" class="method-list"></div>
+  </div>
+  <div class="panel sequence-panel"><div class="panel-head"><div><h3>Analytical sequence builder</h3><p>Arrange selected methods into a defensible chain.</p></div><button class="btn btn-small btn-outline" id="resetSequence">Reset sequence</button></div>
+   <div id="sequenceList" class="sequence-list"></div>
+   <div class="sequence-output"><span class="micro-label">SEQUENCE LOGIC</span><p id="sequenceSummary">Problem framing → causal analysis → model selection → validation → decision → implementation → learning.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="schedule">
+ <div class="section-heading"><div><div class="eyebrow">04 / IMPLEMENTATION, WORK BREAKDOWN & PROJECT CONTROLS</div><h2>Translate the system into an executable plan</h2><p>Break scope into work packages, connect predecessor logic, estimate durations and identify milestones. This starter schedule is illustrative until project-specific dates and resource calendars are entered.</p></div><span class="section-index">F-04</span></div>
+ <div class="schedule-summary" id="scheduleSummary"></div>
+ <div class="panel schedule-panel">
+  <div class="panel-head"><div><h3>Work breakdown & activity register</h3><p>Editable activities with predecessor links and relative day durations.</p></div><div class="head-actions"><button class="btn btn-small btn-outline" id="addTask">＋ Add activity</button><button class="btn btn-small btn-primary" id="recalculate">Recalculate network</button></div></div>
+  <div class="table-wrap"><table class="task-table"><thead><tr><th>WBS / Activity</th><th>Discipline</th><th>Predecessor</th><th>Duration (days)</th><th>Early start</th><th>Early finish</th><th>Critical</th><th></th></tr></thead><tbody id="taskRows"></tbody></table></div>
+  <div class="gantt-wrap"><div class="gantt-title"><b>Relative implementation timeline</b><span>Day 0 = project start · CPM forward-pass estimate</span></div><div id="ganttChart" class="gantt-chart"></div></div>
+  <div class="schedule-note" id="scheduleNote">The current plan uses a simple deterministic finish-to-start network. Calendar dates, resource levelling, lags, constraints and uncertainty distributions are not yet modelled.</div>
+ </div>
+</section>
+
+<section class="section" id="knowledge">
+ <div class="section-heading"><div><div class="eyebrow">05 / SPECIALIST NETWORK & KNOWLEDGE EXCHANGE</div><h2>Make expertise discoverable and connected</h2><p>A professional network should connect people to disciplines, methods, evidence and work packages—not merely display a list of profiles.</p></div><span class="section-index">F-05</span></div>
+ <div class="knowledge-layout">
+  <div class="panel people-panel"><div class="panel-head"><div><h3>Specialist capability map</h3><p>Starter role taxonomy; add or edit capability profiles in this browser.</p></div><button class="btn btn-small btn-primary" id="addSpecialist">＋ Add specialist</button></div><input id="peopleSearch" class="search-wide" type="search" placeholder="Search discipline, capability or role…"><div id="peopleGrid" class="people-grid"></div></div>
+  <div class="panel exchange-panel"><div class="panel-head"><div><h3>Knowledge exchange stream</h3><p>Draft a research question, method note or collaboration request.</p></div><span class="micro-label">LOCAL PROTOTYPE</span></div>
+   <form id="postForm"><div class="field"><label for="postType">Contribution type</label><select id="postType"><option>Research question</option><option>Method note</option><option>Project opportunity</option><option>Data / resource</option><option>Collaboration request</option></select></div><div class="field"><label for="postTitle">Title</label><input id="postTitle" required maxlength="110" placeholder="A specific question or contribution"></div><div class="field"><label for="postBody">Context and expected contribution</label><textarea id="postBody" rows="4" required placeholder="Describe the problem, discipline, evidence and what kind of input is needed."></textarea></div><div class="field"><label for="postTags">Disciplines / tags (comma-separated)</label><input id="postTags" placeholder="Systems engineering, GIS, risk"></div><button class="btn btn-primary" type="submit">Publish to local stream</button></form>
+   <div class="stream-head"><b>Recent contributions</b><span>Saved in this browser only</span></div><div id="postStream" class="post-stream"></div>
+  </div>
+ </div>
+ <div class="notice notice-warm">Collaboration boundary: this version provides a local prototype for capability mapping and content drafting. It does not create user accounts, transmit posts, authenticate specialists or provide real-time multi-user messaging. Those functions require a secure backend, identity management, moderation and privacy controls.</div>
+</section>
+
+<section class="section" id="governance">
+ <div class="section-heading"><div><div class="eyebrow">06 / SYSTEM GOVERNANCE & INTEROPERABILITY</div><h2>Keep every branch auditable</h2><p>Fractal is intended to become a common structure for projects, methods, specialist profiles and connected engineering tools.</p></div><span class="section-index">F-06</span></div>
+ <div class="governance-grid">
+  <article class="governance-card"><span class="gov-no">01</span><h3>Ontology & identifiers</h3><p>Stable IDs, parent-child relationships, controlled vocabularies, discipline tags and explicit definitions.</p></article>
+  <article class="governance-card"><span class="gov-no">02</span><h3>Evidence provenance</h3><p>Source, author, date, spatial/temporal scale, units, assumptions, uncertainty and version history.</p></article>
+  <article class="governance-card"><span class="gov-no">03</span><h3>Dependency management</h3><p>Predecessors, interfaces, data contracts, critical paths, decision gates and change impacts.</p></article>
+  <article class="governance-card"><span class="gov-no">04</span><h3>Model interoperability</h3><p>Structured JSON, CSV, GeoJSON and documented APIs with schema validation and reproducible transformations.</p></article>
+ </div>
+ <div class="panel governance-panel"><div><div class="eyebrow">WORKSPACE DATA MANAGEMENT</div><h3>Portable by design</h3><p>Export the complete workspace as JSON. Import a previous export to restore its branches, methods, schedule, profiles and local contributions. No project data is uploaded by this static prototype.</p></div><div class="governance-actions"><button class="btn btn-primary" id="exportWorkspaceBottom">Export JSON</button><label class="btn btn-outline file-button" for="importWorkspace">Import JSON<input id="importWorkspace" type="file" accept="application/json,.json"></label><button class="btn btn-danger" id="resetWorkspace">Reset demo data</button></div></div>
+</section>
+<footer class="footer"><div><b>FRACTAL</b><span> Systems Engineering & Planning Network</span></div><div>Recursive structure · Interdisciplinary integration · Traceable delivery</div><a href="../">Part of M.A.S.A. Engineering Intelligence ↗</a></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/fractal.js" defer></script>
+</body></html>
