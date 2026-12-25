@@ -18,6 +18,27 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Inject universal fractal network shell into every HTML page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          tag = '<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>'
+          excluded = {'.git', 'node_modules', 'out', '_site'}
+          changed = 0
+          for page in Path('.').rglob('*.html'):
+              if any(part in excluded for part in page.parts):
+                  continue
+              source = page.read_text(encoding='utf-8')
+              if 'masa-global-footer.js' in source:
+                  continue
+              if '</body>' in source:
+                  source = source.replace('</body>', tag + '\n</body>', 1)
+              else:
+                  source += '\n' + tag + '\n'
+              page.write_text(source, encoding='utf-8')
+              changed += 1
+          print(f'Universal fractal shell injected into {changed} HTML pages.')
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
