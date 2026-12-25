@@ -132,9 +132,9 @@ Use controlled tags beneath each domain. Cross-link an item to multiple sites on
 ## 11. Current connector boundaries (reviewed 2026-12-25)
 
 - GitHub connector can read and write the connected repositories, create branches/files/PRs and inspect workflow results, subject to repository permissions.
-- Buffer currently exposes three connected channels: LinkedIn profile (paused), Mastodon and Substack. Its Free organization has a three-channel limit and reported zero API credits at review time. Do not upgrade or buy credits.
-- Metricool currently reports one brand, “Disasters Engineering”, with Bluesky data. Its reported Bluesky handle is disasters-engineer.bsky.social; the previously supplied public profile URL uses disasters.bsky.social. Treat this as an identity mismatch and do not publish until confirmed.
-- Instagram, TikTok and YouTube are not yet confirmed connected to the active Metricool brand or Buffer organization.
+- Buffer currently exposes three connected channels: LinkedIn profile, Mastodon and Substack. Its Free organization has a three-channel limit and zero API credits at the latest audit (25 Dec 2026). LinkedIn was previously reported paused; recheck channel state before use. Observed channel timezones: LinkedIn Asia/Tehran; Mastodon and Substack America/Chicago. Do not upgrade or buy credits.
+- Metricool reports one brand, “Disasters Engineering” (brand ID 9045327; timezone Asia/Tehran), with both Bluesky and YouTube network data. The reported Bluesky handle is disasters-engineer.bsky.social, while the user-supplied public profile is disasters.bsky.social. The reported YouTube channel ID is UC85GmR4VpCWGTaQWWNFn9BQ, while the user-supplied public handle is @mohammad.amin.saleh.ahmadi. Treat both identity mappings and write permissions as unverified; do not publish until confirmed.
+- Instagram and TikTok are not yet confirmed connected to an active scheduler.
 - Telegram publishing is not yet available through a verified connected publishing action.
 - A LinkedIn profile lookup connector is not a LinkedIn publishing permission.
 - Connector availability, permissions, quotas and account connections must be rechecked before each new publishing integration.
