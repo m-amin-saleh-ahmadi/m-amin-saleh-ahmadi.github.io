@@ -135,6 +135,11 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body||document.querySelector('.masa-networkbar'))return;
+ const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{
+  const labels=(node.textContent||'').replace(/\\s+/g,' ');
+  return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));
+ });
+ if(hasNetworkDirectory)return;
  const links=[
   ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],
   ['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],
