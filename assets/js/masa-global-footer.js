@@ -120,8 +120,39 @@ const resourceGroup=g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brandIcon=k=>'<span class="mf-icon-wrap"><span class="mf-icon-fallback" aria-hidden="true">'+esc(k.slice(0,2).toUpperCase())+'</span><img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="'+esc(k)+' icon" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></span>';
 const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf-site-symbol" aria-hidden="true">'+esc(x.icon)+'</span><span class="mf-site-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.desc)+'</small></span><span class="mf-site-arrow" aria-hidden="true">↗</span></a>';
+function ensureNetworkStyles(){
+ const head=document.head||document.getElementsByTagName('head')[0];
+ if(!head)return;
+ const styles=[
+  ['masa-network-shell.css',root+'assets/css/masa-network-shell.css'],
+  ['masa-global-footer.css',root+'assets/css/masa-global-footer.css']
+ ];
+ for(const [needle,href] of styles){
+  if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(x=>x.href.includes(needle))){
+   const link=document.createElement('link');link.rel='stylesheet';link.href=href;head.appendChild(link);
+  }
+ }
+}
+function ensureNetworkBar(){
+ if(!document.body||document.querySelector('.masa-networkbar'))return;
+ const links=[
+  ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],
+  ['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],
+  ['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']
+ ];
+ const path=window.location.pathname||'/';
+ const nav=document.createElement('div');nav.className='masa-networkbar';
+ nav.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website network">'+links.map(([label,url])=>{
+  const u=new URL(url,root);const active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));
+  return '<a href="'+esc(url)+'"'+(active?' aria-current="page"':'')+(label==='All Websites'?' class="masa-network-all"':'')+'>'+esc(label)+'</a>';
+ }).join('')+'</nav></div>';
+ document.body.insertBefore(nav,document.body.firstChild);
+}
 function build(){
- if(!document.body||document.getElementById('masa-network-footer'))return;
+ if(!document.body)return;
+ ensureNetworkStyles();
+ ensureNetworkBar();
+ if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
  footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><ul class="mf-tree-root">'+treeNode(fractalTree)+'</ul></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
