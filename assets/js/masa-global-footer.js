@@ -10,6 +10,40 @@ const websites=[
  {title:'Fractal · Systems Engineering Network',url:root+'Fractal/',icon:'⌘',desc:'Recursive problem decomposition, interdisciplinary integration, planning, scheduling and specialist knowledge exchange.'},
  {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
 ];
+
+const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,children:[
+ {title:'Research & systems science',url:root+'R-D/',children:[
+  {title:'R&D · Research & Development',url:root+'R-D/'},
+  {title:'Risk · Risk & decision science',url:root+'Risk/'},
+  {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/'},
+  {title:'Fractal · Systems engineering',url:root+'Fractal/'}
+ ]},
+ {title:'Applied engineering & professional practice',url:root+'QC/',children:[
+  {title:'QC · Coatings, blasting & inspection',url:root+'QC/'},
+  {title:'CEE · Civil Engineering Exams',url:root+'CEE/'}
+ ]},
+ {title:'Data, software & knowledge infrastructure',url:root+'data-hub.html',children:[
+  {title:'Open Data & API Hub',url:root+'data-hub.html'},
+  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
+  {title:'Scientific Data Hub',url:root+'data-hub-science.html'},
+  {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html'}
+ ]},
+ {title:'Professional identity & public channels',url:'https://github.com/m-amin-saleh-ahmadi',children:[
+  {title:'GitHub · Source repositories',url:'https://github.com/m-amin-saleh-ahmadi'},
+  {title:'LinkedIn · Professional profile',url:'https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7'},
+  {title:'Telegram · Disaster Engineering',url:'https://t.me/disaster_engineering'},
+  {title:'Telegram · Rehabilitation',url:'https://t.me/rehabillation'},
+  {title:'Instagram · Disasters Engineering',url:'https://www.instagram.com/disasters.engineering/'},
+  {title:'Instagram · M.A.S.A. QC',url:'https://www.instagram.com/m.a.s.a.qc/'},
+  {title:'TikTok · Disasters Engineering',url:'https://www.tiktok.com/@Disasters_Engineering'},
+  {title:'YouTube · Mohammad Amin Saleh Ahmadi',url:'https://www.youtube.com/@mohammad.amin.saleh.ahmadi'},
+  {title:'Mastodon · Disasters',url:'https://techhub.social/@Disasters'},
+  {title:'Substack · Disaster Engineering',url:'https://substack.com/profile/121726981'},
+  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'}
+ ]}
+]};
+const treeNode=n=>'<li class="mf-tree-node"><a href="'+esc(n.url)+'">'+esc(n.title)+'</a>'+(n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'')+'</li>';
+
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
@@ -77,7 +111,7 @@ function build(){
  if(!document.body||document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><ul class="mf-tree-root">'+treeNode(fractalTree)+'</ul></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
