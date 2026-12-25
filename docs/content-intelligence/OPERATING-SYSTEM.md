@@ -13,7 +13,7 @@ Operate the M.A.S.A. web and social network as one evidence-led, topic-organized
 ### Central governance
 - M.A.S.A. Main: identity, network directory, editorial policy, canonical content registry, publication index, cross-site discovery.
 - Fractal: shared taxonomy, reusable content schemas, editorial workflow, provenance and quality gates.
-- R&D: methods, software, datasets, reproducible workflows and technical notes.
+- R&D (`https://m-amin-saleh-ahmadi.github.io/R-D/`; repository `m-amin-saleh-ahmadi/R-D`): methods, software, datasets, reproducible workflows and technical notes.
 
 ### Domain publications
 - Risk / RiskChanges: multi-hazard risk, climate risk, DRR, resilience, exposure, vulnerability, capacity, loss and cost-benefit analysis.
