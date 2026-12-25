@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Curated reciprocal navigation between specialist M.A.S.A. GitHub Pages workspaces. Edges are discovery links, not substitutes for primary scholarly citations or engineering standards.",
+  "root": "https://m-amin-saleh-ahmadi.github.io/",
+  "nodes": [
+    {
+      "id": "main",
+      "title": "M.A.S.A. Engineering Intelligence",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Central portal and network directory"
+    },
+    {
+      "id": "rd",
+      "title": "R&D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "scope": "Research methods, hazard science, geospatial intelligence and computational modelling"
+    },
+    {
+      "id": "risk",
+      "title": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "scope": "Probabilistic risk, uncertainty, cascading systems and decision support"
+    },
+    {
+      "id": "mhrp",
+      "title": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "scope": "Multi-hazard risk planning, resilience and knowledge integration"
+    },
+    {
+      "id": "qc",
+      "title": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "scope": "Coatings, blasting, inspection, materials and industrial asset integrity"
+    },
+    {
+      "id": "cee",
+      "title": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "scope": "Civil engineering examination learning: design, supervision and execution"
+    },
+    {
+      "id": "fractal",
+      "title": "Fractal",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Recursive systems engineering and interdisciplinary planning"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "rd",
+      "rationale": "Research portal to specialist research methods",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "risk",
+      "rationale": "Research portal to risk analysis",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "mhrp",
+      "rationale": "Research portal to multi-hazard planning",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "qc",
+      "rationale": "Research portal to quality and asset integrity",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "cee",
+      "rationale": "Research portal to civil engineering learning",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "fractal",
+      "rationale": "Research portal to systems integration",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "rd",
+      "to": "mhrp",
+      "rationale": "Hazard science and geospatial methods inform multi-hazard planning",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "rd",
+      "to": "risk",
+      "rationale": "Process modelling and scientific methods support probabilistic risk analysis",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "rd",
+      "to": "qc",
+      "rationale": "Materials and infrastructure research informs asset-integrity assessment",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "rd",
+      "to": "fractal",
+      "rationale": "Research methods are decomposed into interdisciplinary workstreams",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "risk",
+      "to": "rd",
+      "rationale": "Risk questions feed back into research and model development",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "risk",
+      "to": "mhrp",
+      "rationale": "Risk metrics support multi-hazard planning and resilience decisions",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "risk",
+      "to": "qc",
+      "rationale": "Inspection and condition evidence support asset-risk prioritisation",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "risk",
+      "to": "cee",
+      "rationale": "Structural and infrastructure risk connects to civil engineering fundamentals",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "risk",
+      "to": "fractal",
+      "rationale": "Complex risk systems are decomposed into traceable workstreams",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "rd",
+      "rationale": "Planning questions connect to hazard science and geospatial methods",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "risk",
+      "rationale": "Multi-hazard planning connects to probabilistic analysis and decision support",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "qc",
+      "rationale": "Asset integrity contributes to infrastructure resilience",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "cee",
+      "rationale": "Civil infrastructure knowledge supports resilience planning",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "fractal",
+      "rationale": "Multi-scale planning connects to systems engineering",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "qc",
+      "to": "risk",
+      "rationale": "Inspection and deterioration evidence inform asset-risk priorities",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "qc",
+      "to": "rd",
+      "rationale": "Coating and corrosion performance connect to engineering research",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "qc",
+      "to": "cee",
+      "rationale": "Materials and construction quality connect to civil engineering",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "qc",
+      "to": "mhrp",
+      "rationale": "Asset integrity contributes to multi-hazard infrastructure resilience",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "cee",
+      "to": "qc",
+      "rationale": "Civil engineering learning connects to materials, testing and quality assurance",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "cee",
+      "to": "risk",
+      "rationale": "Engineering performance connects to structural and infrastructure risk",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "cee",
+      "to": "rd",
+      "rationale": "Civil engineering topics connect to computational and research methods",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "cee",
+      "to": "mhrp",
+      "rationale": "Civil infrastructure connects to multi-hazard resilience planning",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "fractal",
+      "to": "rd",
+      "rationale": "Systems planning connects to research methods",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "fractal",
+      "to": "risk",
+      "rationale": "Systems planning connects to uncertainty and decision science",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "fractal",
+      "to": "mhrp",
+      "rationale": "Systems planning connects to multi-hazard knowledge integration",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "fractal",
+      "to": "qc",
+      "rationale": "Systems planning connects to applied engineering verification",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "fractal",
+      "to": "cee",
+      "rationale": "Systems planning connects to technical learning",
+      "relation_type": "curated_cross_reference"
+    }
+  ]
+}
