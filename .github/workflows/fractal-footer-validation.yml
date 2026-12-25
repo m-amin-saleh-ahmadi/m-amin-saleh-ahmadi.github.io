@@ -39,7 +39,8 @@ jobs:
             "https://www.instagram.com/m.a.s.a.qc/",
             "https://www.tiktok.com/@Disasters_Engineering",
             "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
-            "https://bsky.app/profile/disasters.bsky.social",\n            "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+            "https://bsky.app/profile/disasters.bsky.social",
+            "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
             "https://github.com/m-amin-saleh-ahmadi/QC",
             "https://github.com/m-amin-saleh-ahmadi/R-D",
             "https://github.com/m-amin-saleh-ahmadi/Risk",
@@ -48,7 +49,9 @@ jobs:
           ];
           const missing = required.filter(value => !source.includes(value));
           if (missing.length) throw new Error('Missing footer destinations: ' + missing.join(', '));
-          if (!source.includes('ensureNetworkBar')) throw new Error('Universal recursive network header missing.');\n          if (!source.includes('ensureNetworkStyles')) throw new Error('Universal shared styles loader missing.');\n          if (!source.includes('const treeNode=')) throw new Error('Recursive tree renderer missing.');
+          if (!source.includes('ensureNetworkBar')) throw new Error('Universal recursive network header missing.');
+          if (!source.includes('ensureNetworkStyles')) throw new Error('Universal shared styles loader missing.');
+          if (!source.includes('const treeNode=')) throw new Error('Recursive tree renderer missing.');
           if (!source.includes('mf-fractal')) throw new Error('Fractal footer section missing.');
           for (const page of ['Fractal/index.html', 'Fractal/science-library.html']) {
             const html = fs.readFileSync(page, 'utf8');
