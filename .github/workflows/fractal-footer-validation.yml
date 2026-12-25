@@ -5,6 +5,8 @@ on:
     paths:
       - 'assets/js/masa-global-footer.js'
       - 'assets/css/masa-global-footer.css'
+      - 'Fractal/index.html'
+      - 'Fractal/science-library.html'
       - '.github/workflows/fractal-footer-validation.yml'
   push:
     branches: [main, feat/fractal-network-footer]
@@ -48,5 +50,11 @@ jobs:
           if (missing.length) throw new Error('Missing footer destinations: ' + missing.join(', '));
           if (!source.includes('const treeNode=')) throw new Error('Recursive tree renderer missing.');
           if (!source.includes('mf-fractal')) throw new Error('Fractal footer section missing.');
-          console.log('Fractal footer syntax and website/social destination checks: PASS');
+          for (const page of ['Fractal/index.html', 'Fractal/science-library.html']) {
+            const html = fs.readFileSync(page, 'utf8');
+            if (!html.includes('masa-global-footer.css') || !html.includes('masa-global-footer.js')) {
+              throw new Error(page + ' does not load the shared footer assets.');
+            }
+          }
+          console.log('Fractal footer syntax, network links and page integration checks: PASS');
           NODE
