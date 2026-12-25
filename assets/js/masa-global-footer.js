@@ -93,6 +93,63 @@ const groups=[
   ['DRI Connect','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link']
  ]}
 ];
+
+const relatedByPath=[
+ {match:p=>p==='/R-D/'||p.startsWith('/R-D/'),title:'Related research pathways',items:[
+  ['MHRP · Multi-hazard risk planning','MHRP/','Translate hazard science and geospatial evidence into risk-reduction planning.'],
+  ['Risk · Probabilistic risk & decision science','Risk/','Connect process models, uncertainty, cascading risk and decision analysis.'],
+  ['QC · Asset integrity & coatings inspection','QC/','Link infrastructure exposure and deterioration to inspection evidence and asset integrity.'],
+  ['Fractal · Systems engineering','Fractal/','Structure interdisciplinary research questions, methods and work packages.']
+ ]},
+ {match:p=>p==='/Risk/'||p.startsWith('/Risk/'),title:'Related research pathways',items:[
+  ['R-D · Research & development','R-D/','Methods, geospatial intelligence, hazard modelling and scientific computing.'],
+  ['MHRP · Multi-hazard risk planning','MHRP/','Apply probabilistic risk evidence to multi-hazard planning and resilience.'],
+  ['QC · Quality control & asset integrity','QC/','Connect asset condition, inspection and deterioration to risk-informed priorities.'],
+  ['CEE · Civil engineering examinations','CEE/','Review civil engineering fundamentals relevant to structural and infrastructure risk.'],
+  ['Fractal · Systems engineering','Fractal/','Decompose complex risk systems into traceable analytical workstreams.']
+ ]},
+ {match:p=>p==='/QC/'||p.startsWith('/QC/'),title:'Related engineering pathways',items:[
+  ['Risk · Infrastructure risk & prioritisation','Risk/','Use condition and inspection findings as evidence in asset-risk prioritisation.'],
+  ['R-D · Research & modelling','R-D/','Connect corrosion, material performance and infrastructure exposure with research methods.'],
+  ['CEE · Civil engineering knowledge','CEE/','Cross-reference structural, materials and construction engineering fundamentals.'],
+  ['MHRP · Resilience & multi-hazard planning','MHRP/','Place asset integrity within wider infrastructure resilience and multi-hazard context.']
+ ]},
+ {match:p=>p==='/CEE/'||p.startsWith('/CEE/'),title:'Related engineering pathways',items:[
+  ['QC · Materials, inspection & quality control','QC/','Extend civil engineering theory into materials testing, inspection and quality assurance.'],
+  ['Risk · Structural & infrastructure risk','Risk/','Connect engineering performance and uncertainty with risk-informed decisions.'],
+  ['R-D · Engineering research methods','R-D/','Explore computational, geospatial and evidence-based research methods.'],
+  ['MHRP · Infrastructure resilience','MHRP/','Relate civil infrastructure to multi-hazard exposure, vulnerability and resilience.']
+ ]},
+ {match:p=>p==='/MHRP/'||p.startsWith('/MHRP/'),title:'Related scientific & engineering pathways',items:[
+  ['R-D · Hazard science & geospatial methods','R-D/','Research methods, GIS/EO, physical modelling and scientific computing.'],
+  ['Risk · Probabilistic analysis & decision support','Risk/','Risk metrics, uncertainty propagation, cascading dependencies and appraisal.'],
+  ['QC · Infrastructure asset integrity','QC/','Inspection, coatings, corrosion and condition evidence for critical assets.'],
+  ['CEE · Civil engineering fundamentals','CEE/','Engineering knowledge relevant to the built environment and infrastructure.'],
+  ['Fractal · Systems engineering','Fractal/','Integrate multi-scale methods, disciplines and decision workflows.']
+ ]},
+ {match:p=>p==='/Fractal/'||p.startsWith('/Fractal/'),title:'Connected specialist domains',items:[
+  ['R-D · Research & development','R-D/','Scientific methods, research synthesis and computational experimentation.'],
+  ['Risk · Risk & decision science','Risk/','Uncertainty, system dependencies and robust decision-making.'],
+  ['MHRP · Multi-hazard planning','MHRP/','Multi-hazard knowledge integration and resilience planning.'],
+  ['QC · Quality & asset integrity','QC/','Applied engineering verification and inspection systems.'],
+  ['CEE · Civil engineering education','CEE/','Structured technical knowledge and examination practice.']
+ ]},
+ {match:p=>p==='/'||p==='/index.html'||p==='/sites.html',title:'Explore the specialist research network',items:[
+  ['R-D · Research & development','R-D/','Scientific research, geospatial intelligence and computational methods.'],
+  ['Risk · Risk & decision science','Risk/','Probabilistic analysis, cascading risk and decision support.'],
+  ['MHRP · Multi-hazard planning','MHRP/','Knowledge, data and methods for multi-hazard risk reduction.'],
+  ['QC · Quality control engineering','QC/','Coatings, blasting, inspection and industrial asset integrity.'],
+  ['CEE · Civil engineering exams','CEE/','Civil engineering design, supervision and execution learning.'],
+  ['Fractal · Systems engineering','Fractal/','Cross-domain integration and recursive systems planning.']
+ ]}
+];
+function relatedSection(){
+ const path=window.location.pathname||'/';
+ const config=relatedByPath.find(x=>x.match(path));
+ if(!config)return '';
+ return '<section class="mf-group mf-related-pathways"><h3>'+esc(config.title)+'</h3><p class="mf-related-intro">Curated cross-site references. Each link points to a specialist workspace; follow its in-page references for methods, evidence and source documentation.</p><div class="mf-links">'+config.items.map(([label,relative,reason])=>'<a class="mf-chip mf-related-chip" href="'+esc(root+relative)+'"><span class="mf-resource-icon" aria-hidden="true">↗</span><span><strong>'+esc(label)+'</strong><small>'+esc(reason)+'</small></span></a>').join('')+'</div></section>';
+}
+
 const resourceGroups=[
  {title:'Scientific databases & authoritative data gateways',links:[
   ['EM-DAT · Disaster database','https://public.emdat.be/'],['EM-DAT documentation & licensing','https://doc.emdat.be/docs/data-accessibility/'],
@@ -160,7 +217,7 @@ function build(){
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner"><div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><ul class="mf-tree-root">'+treeNode(fractalTree)+'</ul></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><ul class="mf-tree-root">'+treeNode(fractalTree)+'</ul></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
