@@ -25,7 +25,7 @@ assert.equal(stats.mean, 3);
 assert.equal(stats.min, 1);
 assert.equal(stats.max, 5);
 assert.equal(stats.median, 3);
-assert.equal(stats.sampleStandardDeviation, Math.sqrt(2));
+assert.ok(Math.abs(stats.sampleStandardDeviation - Math.sqrt(2.5)) < 1e-12);
 assert.ok(stats.p05 >= 1 && stats.p95 <= 5);
 assert.equal(Object.isFrozen(core), true);
 console.log('Scientific core unit, numeric, interpolation, integration and statistics tests: OK');
