@@ -2,6 +2,7 @@
 const root='https://m-amin-saleh-ahmadi.github.io/';
 const websites=[
  {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'Central gateway to the engineering and research website network.'},
+ {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
  {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
  {title:'QC · Quality Control',url:root+'QC/',icon:'✓',desc:'Coating inspection, corrosion and industrial quality control.'},
@@ -23,6 +24,8 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'CEE · Civil Engineering Exams',url:root+'CEE/'}
  ]},
  {title:'Data, software & knowledge infrastructure',url:root+'data-hub.html',children:[
+  {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html'},
+  {title:'Research updates · Atom feed',url:root+'daily-research-feed.xml'},
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
   {title:'Scientific Data Hub',url:root+'data-hub-science.html'},
@@ -64,6 +67,7 @@ const tools=[
  {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},
  {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'Geospatial workspace for risk-change analysis.'},
  {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'Scientific methods, equations and worked examples.'},
+ {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Latest peer-reviewed research, standards and academic opportunities.'},
  {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html',icon:'⌗',desc:'Six reproducible public API integrations and research workflows.'},
  {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'}
 ];
