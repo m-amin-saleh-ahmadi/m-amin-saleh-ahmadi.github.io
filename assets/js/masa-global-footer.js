@@ -136,7 +136,7 @@ function ensureNetworkStyles(){
 function ensureNetworkBar(){
  if(!document.body||document.querySelector('.masa-networkbar'))return;
  const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{
-  const labels=(node.textContent||'').replace(/\\s+/g,' ');
+  const labels=(node.textContent||'').replace(/\s+/g,' ');
   return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));
  });
  if(hasNetworkDirectory)return;
