@@ -71,3 +71,11 @@
 .masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul>li>a:before{content:"↳";color:#6ed4c9;margin-right:6px}
 @media(max-width:850px){.masa-network-footer .mf-tree-node>ul{flex-wrap:wrap;gap:10px}.masa-network-footer .mf-tree-node>ul>.mf-tree-node{flex:1 1 42%;max-width:48%}}
 @media(max-width:560px){.masa-network-footer .mf-tree-node>ul{display:grid;grid-template-columns:1fr;padding-top:18px}.masa-network-footer .mf-tree-node>ul>.mf-tree-node{max-width:none;align-items:stretch;padding-left:13px;border-left:1px solid #4d8998}.masa-network-footer .mf-tree-node>ul>.mf-tree-node:before,.masa-network-footer .mf-tree-node>ul>.mf-tree-node:after{display:none}.masa-network-footer .mf-tree-node>ul>.mf-tree-node>a{justify-content:flex-start}.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul{padding-top:5px}}
+
+/* Context-aware reciprocal research references */
+.masa-network-footer .mf-related-pathways{border-color:rgba(110,212,201,.32);background:linear-gradient(145deg,#102d3a,#0d222c)}
+.masa-network-footer .mf-related-intro{max-width:820px;margin:0 0 12px;color:#9eb8bd;font-size:10px;line-height:1.65}
+.masa-network-footer .mf-related-chip{align-items:flex-start;min-height:54px}
+.masa-network-footer .mf-related-chip>span:last-child{display:flex;flex-direction:column;gap:4px}
+.masa-network-footer .mf-related-chip strong{font-size:10px;color:#dce9f2}
+.masa-network-footer .mf-related-chip small{font-size:9px;line-height:1.45;color:#91aaa9}
