@@ -7,7 +7,7 @@ This registry records user-supplied public destinations and connector-observed a
 | Domain | Repository / site | Editorial scope |
 |---|---|---|
 | M.A.S.A. Main | https://m-amin-saleh-ahmadi.github.io/ | Network hub, identity, directory and cross-domain index |
-| R&D | Main repository R&D section/site | Research methods, software, datasets and reproducibility |
+| R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ (repository: https://github.com/m-amin-saleh-ahmadi/R-D) | Research methods, software, datasets and reproducibility |
 | Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | RiskChanges, risk assessment, DRR and resilience |
 | QC | https://m-amin-saleh-ahmadi.github.io/QC/ | Coatings, blasting, inspection and engineering QC |
 | CEE | https://m-amin-saleh-ahmadi.github.io/CEE/ | Iranian Building Engineering Civil exams |
