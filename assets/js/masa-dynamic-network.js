@@ -34,7 +34,8 @@ function init(){
  document.body.appendChild(dialog);input=dialog.querySelector('input');list=dialog.querySelector('.mdn-results');
  dialog.querySelector('.mdn-close').addEventListener('click',close);
  dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
- input.addEventListener('input',render);\n input.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=list.querySelector('a.mdn-result');if(first){e.preventDefault();first.click()}}});
+ input.addEventListener('input',render);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=list.querySelector('a.mdn-result');if(first){e.preventDefault();first.click()}}});
  dialog.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;dialog.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape'&&!dialog.hidden)close()});
  render();
