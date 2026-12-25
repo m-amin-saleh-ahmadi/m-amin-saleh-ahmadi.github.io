@@ -49,9 +49,9 @@ jobs:
               if 'masa-dynamic-network.js' in source:
                   continue
               if '</body>' in source:
-                  source = source.replace('</body>', dynamic_tag + '\\n</body>', 1)
+                  source = source.replace('</body>', dynamic_tag + '\n</body>', 1)
               else:
-                  source += '\\n' + dynamic_tag + '\\n'
+                  source += '\n' + dynamic_tag + '\n'
               page.write_text(source, encoding='utf-8')
               dynamic_changed += 1
           print(f'Dynamic network search injected into {dynamic_changed} HTML pages.')
