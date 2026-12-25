@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate dynamic network registry
+        run: python3 scripts/validate_network_registry.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Inject universal fractal network shell into every HTML page
@@ -38,6 +40,21 @@ jobs:
               page.write_text(source, encoding='utf-8')
               changed += 1
           print(f'Universal fractal shell injected into {changed} HTML pages.')
+          dynamic_tag = '<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js" defer></script>'
+          dynamic_changed = 0
+          for page in Path('.').rglob('*.html'):
+              if any(part in excluded for part in page.parts):
+                  continue
+              source = page.read_text(encoding='utf-8')
+              if 'masa-dynamic-network.js' in source:
+                  continue
+              if '</body>' in source:
+                  source = source.replace('</body>', dynamic_tag + '\n</body>', 1)
+              else:
+                  source += '\n' + dynamic_tag + '\n'
+              page.write_text(source, encoding='utf-8')
+              dynamic_changed += 1
+          print(f'Dynamic network search injected into {dynamic_changed} HTML pages.')
           PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-26",
+  "network_name": "M.A.S.A. Engineering Intelligence",
+  "sites": [
+    {
+      "id": "main",
+      "name": "M.A.S.A. Portal",
+      "short": "Main",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Central portal, network directory, engineering knowledge and digital workspaces",
+      "tags": [
+        "portal",
+        "engineering",
+        "directory",
+        "knowledge",
+        "network"
+      ]
+    },
+    {
+      "id": "rd",
+      "name": "Research & Development",
+      "short": "R&D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "scope": "Hazard science, geospatial intelligence, computational modelling and research methods",
+      "tags": [
+        "research",
+        "GIS",
+        "earth observation",
+        "hazards",
+        "modelling",
+        "science"
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "Risk & Decision Science",
+      "short": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "scope": "Probabilistic risk, uncertainty, cascading systems and decision support",
+      "tags": [
+        "risk",
+        "probability",
+        "uncertainty",
+        "decision",
+        "cascading",
+        "resilience"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "name": "Multi-Hazard Risk Planning",
+      "short": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "scope": "Multi-hazard risk reduction, resilience planning, knowledge integration and impact pathways",
+      "tags": [
+        "multi-hazard",
+        "DRR",
+        "resilience",
+        "planning",
+        "impact",
+        "Sendai"
+      ]
+    },
+    {
+      "id": "qc",
+      "name": "Quality Control Engineering",
+      "short": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "scope": "Protective coatings, abrasive blasting, corrosion, inspection and industrial asset integrity",
+      "tags": [
+        "coatings",
+        "blasting",
+        "AMPP",
+        "corrosion",
+        "inspection",
+        "DFT",
+        "WFT",
+        "NDT",
+        "quality"
+      ]
+    },
+    {
+      "id": "cee",
+      "name": "Civil Engineering Examination",
+      "short": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "scope": "Iranian civil engineering professional examinations: design, supervision and execution",
+      "tags": [
+        "civil",
+        "exam",
+        "design",
+        "supervision",
+        "execution",
+        "structures",
+        "concrete",
+        "steel"
+      ]
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal Systems Engineering",
+      "short": "Fractal",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Recursive systems decomposition, interdisciplinary integration, planning and scheduling",
+      "tags": [
+        "fractal",
+        "systems",
+        "WBS",
+        "CPM",
+        "integration",
+        "planning"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "data-hub",
+      "name": "Open Data & API Hub",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+      "scope": "Curated public datasets and API gateways",
+      "tags": [
+        "data",
+        "API",
+        "datasets",
+        "open data"
+      ]
+    },
+    {
+      "id": "daily-brief",
+      "name": "Daily Research & Engineering Brief",
+      "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
+      "scope": "Research, standards and opportunity updates",
+      "tags": [
+        "research",
+        "papers",
+        "standards",
+        "PhD",
+        "news"
+      ]
+    },
+    {
+      "id": "engineering-lab",
+      "name": "Integrated Engineering Lab",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
+      "scope": "Engineering calculations, equations and worked examples",
+      "tags": [
+        "calculators",
+        "equations",
+        "engineering",
+        "math"
+      ]
+    },
+    {
+      "id": "open-api-lab",
+      "name": "Open Scientific API Lab",
+      "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
+      "scope": "Reproducible public API integrations and data workflows",
+      "tags": [
+        "API",
+        "science",
+        "data",
+        "workflow"
+      ]
+    }
+  ]
+}
