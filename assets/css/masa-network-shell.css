@@ -1,0 +1,15 @@
+/* M.A.S.A. shared network shell — consumed by every GitHub Pages site.
+   Keep this file limited to network navigation so specialist page themes remain independent. */
+:root{--masa-network-bg:#071321;--masa-network-panel:#0b1d30;--masa-network-line:#29465e;--masa-network-text:#edf5fb;--masa-network-muted:#9db1c3;--masa-network-accent:#55d5c7}
+.masa-networkbar{position:relative;z-index:10020;width:100%;background:rgba(5,16,29,.97);border-bottom:1px solid rgba(85,213,199,.28);backdrop-filter:blur(16px);color:var(--masa-network-text);font:500 12px/1.45 Inter,system-ui,sans-serif}
+.masa-networkbar *{box-sizing:border-box}
+.masa-networkbar-inner{width:min(1480px,100%);margin:0 auto;padding:9px clamp(14px,3vw,34px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.masa-network-brand{display:inline-flex;align-items:center;gap:9px;color:var(--masa-network-accent)!important;font-weight:900;letter-spacing:.16em;text-decoration:none!important;white-space:nowrap}
+.masa-network-caption{color:#8da7ba;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.masa-network-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.masa-network-links a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid transparent;border-radius:9px;color:#c5d5e2;text-decoration:none!important;transition:background .18s,border-color .18s,color .18s}
+.masa-network-links a:hover,.masa-network-links a:focus-visible,.masa-network-links a[aria-current=page]{color:#fff;background:#15334a;border-color:#2d6270;outline-offset:2px}
+.masa-network-links a.masa-active{color:#071b29;background:var(--masa-network-accent);font-weight:800}
+.masa-network-links .masa-network-all{border-color:rgba(85,213,199,.3);color:#83e5d8}
+@media(max-width:720px){.masa-networkbar-inner{gap:7px}.masa-network-caption{display:none}.masa-network-links{width:100%;margin-left:0;gap:4px}.masa-network-links a{padding:6px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.masa-networkbar *{scroll-behavior:auto;transition:none!important}}
