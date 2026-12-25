@@ -18,7 +18,7 @@ This registry records user-supplied public destinations and connector-observed a
 
 | Platform | Public destination | Connector status at 2026-12-25 |
 |---|---|---|
-| LinkedIn | https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7 | Buffer channel exists; previously reported paused; zero Buffer API credits |
+| LinkedIn | https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7 | Buffer channel currently connected and not marked disconnected/locked; write/publish unavailable while API credits are 0 |
 | Bluesky | https://bsky.app/profile/disasters.bsky.social | Metricool reports a different handle, disasters-engineer.bsky.social; identity mismatch unresolved; do not publish |
 | Telegram — Disaster Engineering | https://t.me/disaster_engineering | No verified publishing connector yet |
 | Telegram — Rehabilitation | https://t.me/rehabillation | No verified publishing connector yet |
@@ -26,8 +26,8 @@ This registry records user-supplied public destinations and connector-observed a
 | Instagram — M.A.S.A. QC | https://www.instagram.com/m.a.s.a.qc/ | Not confirmed connected to active scheduler |
 | TikTok | https://www.tiktok.com/@Disasters_Engineering | Not confirmed connected to active scheduler |
 | YouTube | https://www.youtube.com/@mohammad.amin.saleh.ahmadi | Metricool reports a YouTube connection (channel ID UC85GmR4VpCWGTaQWWNFn9BQ); mapping to supplied handle and write permission not yet verified |
-| Mastodon | Buffer connected account @Disasters on techhub.social | Connected in Buffer; no publishing credit available at last audit |
-| Substack | Buffer connected publication “Disaster Engineering” | Connected in Buffer; no publishing credit available at last audit |
+| Mastodon | Buffer connected account @Disasters on techhub.social | Buffer currently reports connected and not disconnected/locked; write/publish unavailable while API credits are 0 |
+| Substack | Buffer connected publication “Disaster Engineering” | Buffer currently reports connected and not disconnected/locked; write/publish unavailable while API credits are 0 |
 
 ## Scheduler observations
 
@@ -36,8 +36,10 @@ This registry records user-supplied public destinations and connector-observed a
 - Plan: Free
 - Channel slots: 3 of 3 occupied
 - API credits balance: 0 at latest audit (25 Dec 2026)
-- Channels: LinkedIn profile, Mastodon and Substack. LinkedIn was previously reported paused; recheck before use.
+- Channels: LinkedIn profile, Mastodon and Substack; latest list_channels reports all three not disconnected and not locked. The channel list does not expose a pause state.
 - Observed channel timezones: LinkedIn Asia/Tehran; Mastodon and Substack America/Chicago.
+- A LinkedIn post was saved as a draft on 2026-12-25: Buffer post ID `6b2ee07673b72b98a4d77987`; status `draft`, not scheduled or published. It is tagged Academic Brand / Needs Approval.
+- Draft creation succeeded despite zero credits; scheduling or publication remains blocked until credits/quota and destination permissions permit it.
 - Do not upgrade or buy credits without a separate explicit request.
 
 ### Metricool
