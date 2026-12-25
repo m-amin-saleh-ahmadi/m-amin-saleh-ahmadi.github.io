@@ -46,3 +46,28 @@
 .masa-network-footer .mf-icon-wrap{position:relative;display:inline-flex;flex:0 0 14px;width:14px;height:14px;align-items:center;justify-content:center}
 .masa-network-footer .mf-icon-fallback{position:absolute;inset:0;display:inline-flex!important;align-items:center;justify-content:center;border:1px solid #477286;border-radius:4px;background:#102438;color:#8fe0df;font-size:7px;font-weight:900;line-height:1;z-index:0}
 .masa-network-footer .mf-brand-icon{position:absolute;inset:0;z-index:1;width:14px;height:14px;background:#102438}
+
+
+/* Recursive fractal navigation: one root, domain branches, specialist leaves */
+.masa-network-footer .mf-fractal{margin:10px 0;padding:13px;border:1px solid #31566b;border-radius:12px;background:radial-gradient(ellipse at 50% 0,#173b50,#0a1a29 72%)}
+.masa-network-footer .mf-tree-root,.masa-network-footer .mf-tree-root ul{list-style:none;margin:0;padding:0}
+.masa-network-footer .mf-tree-root>.mf-tree-node{display:flex;flex-direction:column;align-items:center}
+.masa-network-footer .mf-tree-node>a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:8px 12px;border:1px solid #4b8190;border-radius:9px;background:linear-gradient(145deg,#17465a,#102a40);color:#eafaff;text-align:center;text-decoration:none;font-size:10px;font-weight:750;box-shadow:0 4px 14px #0003}
+.masa-network-footer .mf-tree-root>.mf-tree-node>a{font-size:12px;letter-spacing:.04em;background:linear-gradient(110deg,#17616a,#1b4260);border-color:#6bc8c5;padding:11px 20px}
+.masa-network-footer .mf-tree-node>a:hover{border-color:#83e5d7;background:#1a5260;color:white;transform:translateY(-1px)}
+.masa-network-footer .mf-tree-node>ul{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:12px;width:100%;padding-top:25px;margin-top:8px}
+.masa-network-footer .mf-tree-node>ul:before{content:"";position:absolute;top:0;left:50%;height:13px;border-left:1px solid #4d8998}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node{position:relative;display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;gap:8px}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node:before{content:"";position:absolute;top:-25px;left:50%;height:12px;border-left:1px solid #4d8998}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node:after{content:"";position:absolute;top:-13px;left:0;right:0;border-top:1px solid #4d8998}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node:first-child:after{left:50%}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node:last-child:after{right:50%}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node:only-child:after{display:none}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;padding:8px 0 0 12px;margin:0;border-left:1px dashed #315c70}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul:before{display:none}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul>.mf-tree-node{display:block}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul>.mf-tree-node:before,.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul>.mf-tree-node:after{display:none}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul a{display:flex;justify-content:flex-start;width:100%;padding:6px 8px;font-size:9px;background:#0e2638;border-color:#27495e;text-align:left}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul>li>a:before{content:"↳";color:#6ed4c9;margin-right:6px}
+@media(max-width:850px){.masa-network-footer .mf-tree-node>ul{flex-wrap:wrap;gap:10px}.masa-network-footer .mf-tree-node>ul>.mf-tree-node{flex:1 1 42%;max-width:48%}}
+@media(max-width:560px){.masa-network-footer .mf-tree-node>ul{display:grid;grid-template-columns:1fr;padding-top:18px}.masa-network-footer .mf-tree-node>ul>.mf-tree-node{max-width:none;align-items:stretch;padding-left:13px;border-left:1px solid #4d8998}.masa-network-footer .mf-tree-node>ul>.mf-tree-node:before,.masa-network-footer .mf-tree-node>ul>.mf-tree-node:after{display:none}.masa-network-footer .mf-tree-node>ul>.mf-tree-node>a{justify-content:flex-start}.masa-network-footer .mf-tree-node>ul>.mf-tree-node>ul{padding-top:5px}}
