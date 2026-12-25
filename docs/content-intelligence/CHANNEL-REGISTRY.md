@@ -38,7 +38,10 @@ This registry records user-supplied public destinations and connector-observed a
 - API credits balance: 0 at latest audit (25 Dec 2026)
 - Channels: LinkedIn profile, Mastodon and Substack; latest list_channels reports all three not disconnected and not locked. The channel list does not expose a pause state.
 - Observed channel timezones: LinkedIn Asia/Tehran; Mastodon and Substack America/Chicago.
-- A LinkedIn post was saved as a draft on 2026-12-25: Buffer post ID `6b2ee07673b72b98a4d77987`; status `draft`, not scheduled or published. It is tagged Academic Brand / Needs Approval.
+- Three platform-adapted posts were saved as Buffer drafts on 2026-12-25 (not scheduled or published), all tagged Academic Brand / Needs Approval:
+  - LinkedIn: `6b2ee07673b72b98a4d77987`
+  - Mastodon: `6b2ee0883b7750b7eab6e967`
+  - Substack: `6b2ee08a73b72b98a4d7813d`.
 - Draft creation succeeded despite zero credits; scheduling or publication remains blocked until credits/quota and destination permissions permit it.
 - Do not upgrade or buy credits without a separate explicit request.
 
