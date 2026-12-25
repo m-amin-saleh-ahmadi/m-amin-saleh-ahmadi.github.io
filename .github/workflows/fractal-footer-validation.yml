@@ -37,7 +37,12 @@ jobs:
             "https://www.instagram.com/m.a.s.a.qc/",
             "https://www.tiktok.com/@Disasters_Engineering",
             "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
-            "https://bsky.app/profile/disasters.bsky.social"
+            "https://bsky.app/profile/disasters.bsky.social",
+            "https://github.com/m-amin-saleh-ahmadi/QC",
+            "https://github.com/m-amin-saleh-ahmadi/R-D",
+            "https://github.com/m-amin-saleh-ahmadi/Risk",
+            "https://github.com/m-amin-saleh-ahmadi/CEE",
+            "https://github.com/m-amin-saleh-ahmadi/MHRP"
           ];
           const missing = required.filter(value => !source.includes(value));
           if (missing.length) throw new Error('Missing footer destinations: ' + missing.join(', '));
