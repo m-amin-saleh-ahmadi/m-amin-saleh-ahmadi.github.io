@@ -1,0 +1,47 @@
+name: Fractal network footer validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/js/masa-global-footer.js'
+      - 'assets/css/masa-global-footer.css'
+      - '.github/workflows/fractal-footer-validation.yml'
+  push:
+    branches: [main, feat/fractal-network-footer]
+    paths:
+      - 'assets/js/masa-global-footer.js'
+      - 'assets/css/masa-global-footer.css'
+      - '.github/workflows/fractal-footer-validation.yml'
+permissions:
+  contents: read
+jobs:
+  footer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate shared footer JavaScript syntax
+        run: node --check assets/js/masa-global-footer.js
+      - name: Verify all public websites and social destinations remain in footer source
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const source = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
+          const required = [
+            "root+'R-D/'", "root+'Risk/'", "root+'QC/'", "root+'CEE/'",
+            "root+'MHRP/'", "root+'Fractal/'", "root+'data-hub.html'",
+            "https://t.me/disaster_engineering", "https://t.me/rehabillation",
+            "https://www.instagram.com/disasters.engineering/",
+            "https://www.instagram.com/m.a.s.a.qc/",
+            "https://www.tiktok.com/@Disasters_Engineering",
+            "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+            "https://bsky.app/profile/disasters.bsky.social"
+          ];
+          const missing = required.filter(value => !source.includes(value));
+          if (missing.length) throw new Error('Missing footer destinations: ' + missing.join(', '));
+          if (!source.includes('const treeNode=')) throw new Error('Recursive tree renderer missing.');
+          if (!source.includes('mf-fractal')) throw new Error('Fractal footer section missing.');
+          console.log('Fractal footer syntax and website/social destination checks: PASS');
+          NODE
