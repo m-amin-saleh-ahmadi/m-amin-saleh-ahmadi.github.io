@@ -13,10 +13,7 @@ const websites=[
  {title:'CEE · Civil Engineering Exam',url:root+'CEE/',icon:'▤',desc:'Civil engineering exam preparation and mock examinations.'},
  {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/',icon:'◎',desc:'Knowledge, technology, data and impact for multi-hazard risk reduction.'},
  {title:'Fractal · Systems Engineering Network',url:root+'Fractal/',icon:'⌘',desc:'Recursive problem decomposition, interdisciplinary integration, planning, scheduling and specialist knowledge exchange.'},
- {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'},
- {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Federated website architecture and cross-domain references.'},
- {title:'Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical research-to-social publishing workflow.'},
- {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Network operations and post preparation.'}
+ {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
 ];
 
 const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,children:[
