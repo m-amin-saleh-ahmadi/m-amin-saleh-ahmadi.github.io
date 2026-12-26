@@ -12,6 +12,7 @@ on:
       - ".github/workflows/research-intelligence-harvester.yml"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: research-intelligence-harvester
   cancel-in-progress: false
@@ -43,9 +44,22 @@ jobs:
           print("Validated",len(p["records"]),"records")
           PY
       - name: Commit refreshed feed
+        id: commit_feed
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add intelligence/data/latest.json
-          if git diff --cached --quiet; then echo "No feed changes"; else git commit -m "chore(intelligence): refresh research feed"; git push; fi
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No feed changes"
+          else
+            git commit -m "chore(intelligence): refresh research feed"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy refreshed feed through GitHub Pages
+        if: github.event_name != 'pull_request' && steps.commit_feed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
