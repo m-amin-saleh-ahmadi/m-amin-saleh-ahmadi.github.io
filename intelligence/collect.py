@@ -72,9 +72,13 @@ def news(q,cat):
  url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl=US&ceid=US:en";r=get(url)
  if not r:return []
  out=[]
+ region_terms=["united states"," u.s."," usa"," australia","new zealand","university of california","stanford","mit ","cornell","harvard","university of queensland","monash","university of melbourne","university of sydney","australian national university","unsw","university of canterbury","university of auckland","university of otago","victoria university of wellington"]
  for e in feedparser.parse(r.content).entries[:MAX]:
   source=clean(getattr(e,"source",{}).get("title","Google News discovery"))
-  z=rec(e.get("title"),e.get("link"),cat,source,e.get("published",""),e.get("summary",""),"unverified-lead")
+  title=clean(e.get("title",""));summary=clean(e.get("summary",""))
+  if cat in ("opportunity","career") and not any(t in (title+" "+summary+" "+source).lower() for t in region_terms):
+   continue
+  z=rec(title,e.get("link"),cat,source,e.get("published",""),summary,"unverified-lead")
   if z:out.append(z)
  return out
 def main():
