@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "hub": "M.A.S.A. Fractal Social Media Intelligence & Publishing Hub",
+  "canonical_dashboard": "https://m-amin-saleh-ahmadi.github.io/social/",
+  "canonical_content_root": "content/social/",
+  "platforms": {
+    "telegram": {"adapter":"github-actions","status":"partially_verified","profiles":[{"id":"drr","handle":"@disaster_engineering","scope":"Disaster risk reduction, multi-hazard risk, resilience, climate risk, impacts, policy and planning","permission":"blocked_until_live_preflight"},{"id":"shm","handle":"@rehabillation","scope":"Structural health monitoring, inspection, sensing, asset condition and engineering","permission":"live_preflight_required"}]},
+    "linkedin": {"adapter":"buffer_or_metricool","status":"recheck_connection","profiles":[{"id":"professional","handle":"user-owned LinkedIn profile/page; resolve exact connected identity before writing","scope":"Professional engineering, research, technical commentary and career updates"}]},
+    "mastodon": {"adapter":"buffer","status":"recheck_connection","profiles":[{"id":"main","handle":"user-owned Mastodon profile; resolve exact server and identity before writing","scope":"Research, open-source tools, engineering and community discussion"}]},
+    "substack": {"adapter":"buffer","status":"recheck_connection","profiles":[{"id":"publication","handle":"user-owned Substack publication; resolve exact identity before writing","scope":"Long-form research notes, essays and technical explainers"}]},
+    "bluesky": {"adapter":"metricool_or_buffer","status":"identity_mismatch_requires_confirmation","profiles":[{"id":"main","handle":"disasters.bsky.social","known_connected_handle":"disasters-engineer.bsky.social","scope":"Research, open-source geospatial tools and engineering"}]},
+    "instagram": {"adapter":"buffer_or_metricool","status":"connection_unverified","profiles":[{"id":"engineering","handle":"Disasters.engineering","scope":"Visual explainers, maps, diagrams, field/engineering education"},{"id":"masa-qc","handle":"M.a.s.a.QC","scope":"Coatings, blasting, inspection, corrosion and QC visuals"}]},
+    "tiktok": {"adapter":"buffer_or_metricool","status":"connection_unverified","profiles":[{"id":"engineering","handle":"Disasters_Engineering","scope":"Short educational engineering videos and explainers"}]},
+    "youtube": {"adapter":"buffer_or_metricool","status":"identity_mismatch_requires_confirmation","profiles":[{"id":"main","handle":"@mohammad.amin.saleh.ahmadi","known_connected_channel_id":"UC85GmR4VpCWGTaQWWNFn9BQ","scope":"Technical videos, tutorials, demonstrations and research explainers"}]},
+    "github-pages": {"adapter":"github-actions","status":"canonical","profiles":[{"id":"network","handle":"m-amin-saleh-ahmadi.github.io and specialist GitHub Pages sites","scope":"Canonical long-form articles, tools, documentation and source material"}]}
+  },
+  "editorial_rules": {
+    "academic_geography_allowlist": ["United States","Australia","New Zealand"],
+    "image_required_for_visual_platforms": true,
+    "rights_metadata_required": ["asset_url","creator","source_url","license"],
+    "never_publish_without_live_identity_and_write_permission": true,
+    "platform_variants_must_be_native": true
+  }
+}
