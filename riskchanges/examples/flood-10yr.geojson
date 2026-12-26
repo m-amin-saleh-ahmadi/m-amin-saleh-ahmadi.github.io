@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","name":"sample_flood_10yr","features":[{"type":"Feature","id":"HZ10-A","properties":{"intensity":0.5,"zone":"Floodplain"},"geometry":{"type":"Polygon","coordinates":[[[50.9,35.6],[51.2,35.6],[51.2,35.9],[50.9,35.9],[50.9,35.6]]]}}]}

@@ -1,0 +1,2 @@
+WBS_ID,Study_ID,Intervention_ID,Work_Package,Deliverable,Duration_Days,Predecessors,Planned_Start,Planned_Finish,Owner,Contractor,Budget,Currency,Permits,Acceptance_Criteria,Delivery_Risk,Status,Actual_Start,Actual_Finish,Change_Request_ID
+DEMO-WBS-001,DEMO-STUDY-001,DEMO-INT-001,Feasibility and surveys,Approved feasibility report,28,,2027-01-01,2027-01-29,Planning Unit,To be procured,50000,USD,Survey access,Survey and feasibility report accepted,Access delay,Not_Started,,,

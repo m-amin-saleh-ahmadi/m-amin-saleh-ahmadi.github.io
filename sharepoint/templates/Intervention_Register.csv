@@ -1,0 +1,2 @@
+Intervention_ID,Study_ID,Name,Measure_Type,Description,Geometry_Reference,Capex,Annual_Opex,Currency,Design_Life_Years,Expected_Annual_Benefit,Residual_Risk,Owner,Dependencies,Permits_Status,Environmental_Safeguards,Equity_Assessment,Status,Approval_Status
+DEMO-INT-001,DEMO-STUDY-001,Illustrative flood detention,Structural,Concept option only,replace-with-geometry,2500000,50000,USD,30,450000,To be assessed,Demo Municipality,"[\"land acquisition\",\"hydraulic design\"]",Not_Started,Pending,Pending,Proposed,Not_Approved

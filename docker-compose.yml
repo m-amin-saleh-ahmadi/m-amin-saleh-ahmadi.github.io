@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    container_name: masa-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: masa
+      POSTGRES_USER: masa_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - masa_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masa_app -d masa"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [masa-internal]
+  api:
+    build:
+      context: ./raster-service
+    container_name: masa-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "8000"
+      DATABASE_URL: postgresql://masa_app:${POSTGRES_PASSWORD}@db:5432/masa
+      DATABASE_WRITE_API_KEY: ${DATABASE_WRITE_API_KEY:?Set DATABASE_WRITE_API_KEY in .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://m-amin-saleh-ahmadi.github.io}
+      CORS_ORIGIN_REGEX: ${CORS_ORIGIN_REGEX:-https://([a-z0-9-]+\\.)*(github\\.io|pages\\.dev)}
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 45s
+    networks: [masa-internal]
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: masa-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [masa-internal]
+volumes:
+  masa_pgdata:
+networks:
+  masa-internal:
+    driver: bridge

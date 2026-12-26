@@ -1,0 +1,2 @@
+Scenario_ID,Study_ID,Name,Hazard_Type,Sub_Hazard,Intensity_Measure,Intensity_Unit,Probability_Basis,Annual_Probability,Annual_Frequency,Duration_Hours,Climate_Pathway,Source_Dataset_ID,Model_Run_ID,Uncertainty_Notes,QA_Status,Approval_Status
+DEMO-SCEN-001,DEMO-STUDY-001,Illustrative river flood,Flood,Fluvial,Water_Depth,m,Annual_Exceedance_Probability,0.01,,24,Illustrative baseline,DEMO-DATA-001,DEMO-RUN-001,Synthetic example only,Pending,Not_Approved

@@ -1,0 +1,76 @@
+name: Telegram channel publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Select the destination channel"
+        required: true
+        type: choice
+        options:
+          - drr
+          - shm
+          - both
+      message:
+        description: "Final message or photo caption"
+        required: true
+        type: string
+      content_format:
+        description: "Use plain text or Telegram-supported HTML"
+        required: true
+        type: choice
+        options:
+          - plain
+          - html
+        default: plain
+      media_url:
+        description: "Optional HTTPS image URL; leave blank for text-only"
+        required: false
+        type: string
+      verify_connection:
+        description: "Verify the bot token with Telegram getMe; sends no channel post"
+        required: true
+        type: boolean
+        default: false
+      dry_run:
+        description: "Validate only; do not send to Telegram"
+        required: true
+        type: boolean
+        default: true
+      confirm_publish:
+        description: "I approve publishing this exact content to the selected channel(s)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run publisher validation tests
+        run: python -m unittest discover -s tests -p 'test_telegram_publish.py' -v
+      - name: Validate and publish
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: ${{ inputs.channel }}
+          MESSAGE: ${{ inputs.message }}
+          CONTENT_FORMAT: ${{ inputs.content_format }}
+          MEDIA_URL: ${{ inputs.media_url }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          VERIFY_CONNECTION: ${{ inputs.verify_connection }}
+        run: python scripts/telegram_publish.py

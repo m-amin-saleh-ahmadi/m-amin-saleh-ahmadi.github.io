@@ -1,0 +1,2 @@
+Risk_Result_ID,Study_ID,Scenario_ID,Asset_ID,Model_Run_ID,Risk_Metric,Value,Units,Annual_Frequency,Annual_Probability,Loss_Currency,Uncertainty_JSON,Spatial_Reference,Created_At,Review_Status
+DEMO-RISK-001,DEMO-STUDY-001,DEMO-SCEN-001,DEMO-ASSET-001,DEMO-RUN-001,Scenario_Loss,250000,USD,,,USD,"{}",EPSG:4326,2026-12-20,Illustrative

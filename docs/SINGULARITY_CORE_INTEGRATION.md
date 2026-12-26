@@ -27,61 +27,37 @@ The Singularity Core is a lightweight, read-only federation layer for the M.A.S.
 The registry is authoritative for discovery metadata, not proof of account access, engineering validity, or permission to publish.
 
 ## Browser API
-The shared footer loads `assets/js/masa-singularity-core.js` on pages that consume the M.A.S.A. global shell. The script exposes a stable namespace:
+The shared footer loads `assets/js/masa-singularity-core.js` on pages that consume the M.A.S.A. global shell:
 
 ```js
 await window.MASA.Singularity.getRegistry();
 await window.MASA.Singularity.getGraph();
 await window.MASA.Singularity.find('qc');
-await window.MASA.Singularity.search('coatings', {
-  types: ['sites', 'capabilities']
-});
+await window.MASA.Singularity.search('coatings', { types: ['sites','capabilities'] });
 await window.MASA.Singularity.related('risk');
-const unsubscribe = window.MASA.Singularity.subscribe(
-  'registry:loaded',
-  detail => console.info(detail)
-);
+const unsubscribe = window.MASA.Singularity.subscribe('registry:loaded', detail => console.info(detail));
 unsubscribe();
 ```
 
-Supported methods:
-- `getRegistry({refresh?})` — retrieve and validate the canonical registry.
-- `getGraph({refresh?})` — retrieve the canonical relationship graph.
-- `find(id)` — find one registry record by stable ID.
-- `search(query, {types?})` — search across stable IDs, names, scopes, tags and brands.
-- `related(id)` — retrieve graph nodes connected to a given node.
-- `subscribe(event, callback)` — subscribe to local integration events; returns an unsubscribe function.
-- `notify(event, detail)` — emit a namespaced browser event for client-side modules.
-
-Events are namespaced as `masa:registry:loaded`, `masa:registry:error`, `masa:graph:loaded`, and `masa:graph:error`. They carry metadata only. The client does not transmit user data or credentials.
+Methods: `getRegistry({refresh?})`, `getGraph({refresh?})`, `find(id)`, `search(query,{types?})`, `related(id)`, `subscribe(event,callback)` and `notify(event,detail)`. Events are namespaced as `masa:registry:loaded`, `masa:registry:error`, `masa:graph:loaded` and `masa:graph:error`.
 
 ## Interoperability contract
-Specialist tools remain authoritative for their own calculations. Cross-site exchange should use versioned JSON envelopes with:
-- `schema_version`
-- `record_id`
-- `source_site`
-- `created_at`
-- `units` where numeric measurements occur
-- `method` and `assumptions`
-- `data` and `provenance`
-- `validation_status`
+Specialist tools remain authoritative for their own calculations. Cross-site exchange uses versioned JSON envelopes with `schema_version`, `record_id`, `source_site`, `created_at`, `units`, `method`, `assumptions`, `data`, `provenance` and `validation_status`. Units and uncertainty must never be silently discarded. Use explicit adapters for GeoJSON, CSV, WMS/XYZ, measurement tables and domain-specific calculator results.
 
-Do not silently convert units, discard uncertainty, or present a discovery relationship as a validated engineering dependency. Use explicit adapters for GeoJSON, CSV, WMS/XYZ, measurement tables and domain-specific calculator results.
-
-## Governance and safety
+## Governance
 - GitHub Pages is the only website hosting target; no permanent server, paid API, Vercel, Cloudflare, Render or Replit hosting.
 - The core is read-only. It does not publish, schedule, queue, approve, or write to third-party platforms.
 - Social publication requires current explicit approval for the exact content item and exact destination.
-- Telegram remains connection-test-only with `DRY_RUN=true` and `VERIFY_CONNECTION=true` until the live bot identity and channel permissions pass preflight.
+- Telegram remains connection-test-only with `DRY_RUN=true` and `VERIFY_CONNECTION=true` until live bot identity and channel permissions pass preflight.
 - Academic and university opportunities are restricted to the USA, Australia and New Zealand.
 - Preserve the specialist scope of QC and CEE; cross-linking does not merge their domain logic.
-- Do not store secrets in static assets, registries, browser storage or public repository files.
+- Never store secrets in static assets, registries, browser storage or public repository files.
 
 ## Integration phases
-1. **Core federation:** shared registry, graph, browser client and navigation.
-2. **Data interoperability:** versioned result envelopes and explicit adapters between GIS, risk, MHRP, QC and CEE.
-3. **Operational observability:** CI, Pages deployment status, registry freshness and validation dashboards.
-4. **Knowledge distribution:** canonical research records and platform-native drafts with destination-specific approval.
-5. **Evidence and quality:** provenance, source verification, unit tests, schema checks and engineering-domain review gates.
+1. Core federation: shared registry, graph, browser client and navigation.
+2. Data interoperability: versioned result envelopes and explicit adapters between GIS, Risk, MHRP, QC and CEE.
+3. Operational observability: CI, Pages deployment status, registry freshness and validation dashboards.
+4. Knowledge distribution: canonical research records and platform-native drafts with destination-specific approval.
+5. Evidence and quality: provenance, source verification, unit tests, schema checks and engineering-domain review gates.
 
-A phase is complete only when its CI checks and deployed behavior are verified. A pull request or commit is not itself a deployment.
+A phase is complete only after CI and deployed behavior are verified. A pull request or commit is not itself a deployment.

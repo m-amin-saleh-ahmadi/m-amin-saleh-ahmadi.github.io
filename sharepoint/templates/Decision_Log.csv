@@ -1,0 +1,2 @@
+Decision_ID,Study_ID,Decision_Date,Decision_Gate,Decision_Question,Alternatives_Considered,Criteria_Set,Weights_Version,Scenario_Set,Decision_Outcome,Rationale,Residual_Risk,Approver,Stakeholder_Consultation,Conditions,Review_Date,Record_Link
+DEMO-DEC-001,DEMO-STUDY-001,2026-12-20,Options_Appraisal,Select preferred flood mitigation portfolio,DEMO-INT-001,Cost_Risk_Equity_Ecology,Version_1,Illustrative_Baseline,Pending,No real decision has been made,Not_Assessed,Not_Assigned,Not_Completed,Requires technical validation,2027-01-20,replace-with-controlled-document-link

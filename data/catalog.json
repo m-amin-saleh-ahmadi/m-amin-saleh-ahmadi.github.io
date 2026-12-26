@@ -1,0 +1,482 @@
+{
+  "title": "M.A.S.A. Open Geospatial & Multi-Hazard Data Catalogue",
+  "version": "1.0.0",
+  "policy": "Free-to-access or open-data services; check dataset-specific licence, attribution, registration and rate limits before operational use.",
+  "catalogues": [
+    {
+      "name": "Copernicus Data Space Ecosystem",
+      "themes": [
+        "Sentinel-1 SAR",
+        "Sentinel-2 optical",
+        "Sentinel-3",
+        "Sentinel-5P",
+        "land cover",
+        "flood mapping"
+      ],
+      "access": "Free account for downloads; STAC catalogue search",
+      "api": "https://stac.dataspace.copernicus.eu/v1/",
+      "portal": "https://dataspace.copernicus.eu/",
+      "standards": [
+        "STAC",
+        "OData",
+        "openEO"
+      ],
+      "use": "Satellite imagery search, flood extent mapping, land cover, change detection."
+    },
+    {
+      "name": "Element 84 Earth Search",
+      "themes": [
+        "Sentinel-2 L2A",
+        "Sentinel-1 GRD",
+        "Landsat Collection 2",
+        "Copernicus DEM"
+      ],
+      "access": "Public STAC",
+      "api": "https://earth-search.aws.element84.com/v1/",
+      "portal": "https://earth-search.aws.element84.com/v1/",
+      "standards": [
+        "STAC",
+        "Cloud Optimized GeoTIFF"
+      ],
+      "use": "Cloud-native optical/SAR imagery and DEM discovery."
+    },
+    {
+      "name": "Microsoft Planetary Computer",
+      "themes": [
+        "Landsat",
+        "Sentinel",
+        "ERA5",
+        "DEM",
+        "land cover",
+        "climate"
+      ],
+      "access": "Public STAC catalogue; some assets require signed URLs",
+      "api": "https://planetarycomputer.microsoft.com/api/stac/v1/",
+      "portal": "https://planetarycomputer.microsoft.com/",
+      "standards": [
+        "STAC",
+        "COG",
+        "Zarr"
+      ],
+      "use": "Analysis-ready environmental data and cloud-native geospatial processing."
+    },
+    {
+      "name": "NASA Earthdata / CMR STAC",
+      "themes": [
+        "MODIS",
+        "VIIRS",
+        "SMAP",
+        "SRTM",
+        "GEDI",
+        "ICESat-2",
+        "precipitation",
+        "soil moisture"
+      ],
+      "access": "Free account for many downloads; public catalogue search",
+      "api": "https://cmr.earthdata.nasa.gov/stac/",
+      "portal": "https://search.earthdata.nasa.gov/",
+      "standards": [
+        "STAC",
+        "CMR",
+        "HDF",
+        "NetCDF",
+        "GeoTIFF"
+      ],
+      "use": "Earth observation, hydrology, vegetation, fires and climate."
+    },
+    {
+      "name": "NASA GIBS",
+      "themes": [
+        "true colour",
+        "thermal anomalies",
+        "flood indicators",
+        "snow",
+        "vegetation",
+        "atmosphere"
+      ],
+      "access": "Public map services",
+      "api": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+      "portal": "https://worldview.earthdata.nasa.gov/",
+      "standards": [
+        "WMS",
+        "WMTS",
+        "TWMS"
+      ],
+      "use": "Near-real-time and historical imagery visualization; not a calibrated hazard model."
+    },
+    {
+      "name": "USGS Earthquake Hazards",
+      "themes": [
+        "earthquakes",
+        "ShakeMap",
+        "PAGER",
+        "ground shaking"
+      ],
+      "access": "Public GeoJSON feeds and APIs",
+      "api": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "portal": "https://earthquake.usgs.gov/",
+      "standards": [
+        "GeoJSON",
+        "FDSN",
+        "QuakeML"
+      ],
+      "use": "Earthquake event data, magnitude, location and intensity products."
+    },
+    {
+      "name": "USGS 3DEP / The National Map",
+      "themes": [
+        "elevation",
+        "LiDAR",
+        "DEM",
+        "hydrography"
+      ],
+      "access": "Free; primarily United States coverage",
+      "api": "https://tnmaccess.nationalmap.gov/api/v1/",
+      "portal": "https://www.usgs.gov/3d-elevation-program",
+      "standards": [
+        "REST",
+        "GeoTIFF",
+        "LAS/LAZ"
+      ],
+      "use": "High-resolution terrain and elevation derivatives in the US."
+    },
+    {
+      "name": "Copernicus DEM",
+      "themes": [
+        "global elevation",
+        "slope",
+        "terrain",
+        "watershed conditioning"
+      ],
+      "access": "Open access; terms vary by product",
+      "api": "https://registry.opendata.aws/copernicus-dem/",
+      "portal": "https://dataspace.copernicus.eu/",
+      "standards": [
+        "COG",
+        "GeoTIFF"
+      ],
+      "use": "Global elevation and terrain analysis."
+    },
+    {
+      "name": "OpenTopography",
+      "themes": [
+        "global DEM",
+        "LiDAR",
+        "topography",
+        "terrain"
+      ],
+      "access": "Free account/API key for selected services",
+      "api": "https://portal.opentopography.org/API/",
+      "portal": "https://opentopography.org/",
+      "standards": [
+        "REST",
+        "GeoTIFF",
+        "LAS/LAZ"
+      ],
+      "use": "DEM and point-cloud access; API key and quotas may apply."
+    },
+    {
+      "name": "WorldPop",
+      "themes": [
+        "population count",
+        "population density",
+        "age",
+        "sex",
+        "demographics"
+      ],
+      "access": "Open data; API coverage and task limits apply",
+      "api": "https://api.worldpop.org/",
+      "portal": "https://www.worldpop.org/",
+      "standards": [
+        "REST",
+        "GeoTIFF",
+        "STAC"
+      ],
+      "use": "Gridded population exposure and demographic disaggregation; modelled estimates, not census records."
+    },
+    {
+      "name": "GHSL - Global Human Settlement Layer",
+      "themes": [
+        "built-up surface",
+        "population",
+        "settlement model",
+        "urban centre"
+      ],
+      "access": "Open data",
+      "api": "https://human-settlement.emergency.copernicus.eu/",
+      "portal": "https://human-settlement.emergency.copernicus.eu/",
+      "standards": [
+        "GeoTIFF",
+        "GPKG",
+        "WMS"
+      ],
+      "use": "Urban exposure, built-up area, settlement and population mapping."
+    },
+    {
+      "name": "ESA WorldCover",
+      "themes": [
+        "land cover",
+        "built-up",
+        "water",
+        "cropland",
+        "forest"
+      ],
+      "access": "Open data",
+      "api": "https://esa-worldcover.org/en/data-access",
+      "portal": "https://esa-worldcover.org/",
+      "standards": [
+        "COG",
+        "GeoTIFF"
+      ],
+      "use": "Land cover and exposure classification."
+    },
+    {
+      "name": "JRC Global Surface Water",
+      "themes": [
+        "water occurrence",
+        "seasonality",
+        "transitions",
+        "floodplain context"
+      ],
+      "access": "Open data",
+      "api": "https://global-surface-water.appspot.com/",
+      "portal": "https://global-surface-water.appspot.com/",
+      "standards": [
+        "Google Earth Engine",
+        "GeoTIFF"
+      ],
+      "use": "Long-term surface-water occurrence and change; not event-specific flood depth."
+    },
+    {
+      "name": "CHIRPS",
+      "themes": [
+        "rainfall",
+        "precipitation anomalies",
+        "drought",
+        "extreme rainfall"
+      ],
+      "access": "Open data",
+      "api": "https://data.chc.ucsb.edu/products/CHIRPS-2.0/",
+      "portal": "https://www.chc.ucsb.edu/data/chirps",
+      "standards": [
+        "NetCDF",
+        "GeoTIFF",
+        "FTP/HTTPS"
+      ],
+      "use": "Rainfall time series, drought and precipitation extremes."
+    },
+    {
+      "name": "ERA5 / Copernicus Climate Data Store",
+      "themes": [
+        "temperature",
+        "precipitation",
+        "wind",
+        "soil moisture",
+        "climate reanalysis"
+      ],
+      "access": "Free registration/API key",
+      "api": "https://cds.climate.copernicus.eu/api",
+      "portal": "https://cds.climate.copernicus.eu/",
+      "standards": [
+        "NetCDF",
+        "GRIB",
+        "CDS API"
+      ],
+      "use": "Historical meteorological forcing and climate indicators."
+    },
+    {
+      "name": "NASA FIRMS",
+      "themes": [
+        "active fire",
+        "thermal anomalies",
+        "burned area context"
+      ],
+      "access": "Free MAP key for API",
+      "api": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "portal": "https://firms.modaps.eosdis.nasa.gov/map/",
+      "standards": [
+        "REST",
+        "CSV",
+        "GeoJSON"
+      ],
+      "use": "Near-real-time active fire detections; confidence and sensor metadata required."
+    },
+    {
+      "name": "NASA Global Landslide Catalog",
+      "themes": [
+        "landslide inventories",
+        "triggering rainfall",
+        "event locations"
+      ],
+      "access": "Public data download",
+      "api": "https://data.nasa.gov/",
+      "portal": "https://landslides.nasa.gov/",
+      "standards": [
+        "CSV",
+        "GeoJSON"
+      ],
+      "use": "Historical landslide inventory and model validation; completeness is uneven."
+    },
+    {
+      "name": "Global Flood Awareness System (GloFAS)",
+      "themes": [
+        "river flood forecast",
+        "reanalysis",
+        "return periods",
+        "discharge"
+      ],
+      "access": "Free CDS account/API",
+      "api": "https://cds.climate.copernicus.eu/",
+      "portal": "https://global-flood.emergency.copernicus.eu/",
+      "standards": [
+        "NetCDF",
+        "GRIB",
+        "CDS API"
+      ],
+      "use": "Global river flood forecasting and historical reanalysis."
+    },
+    {
+      "name": "HydroSHEDS / HydroATLAS",
+      "themes": [
+        "river networks",
+        "basins",
+        "flow direction",
+        "hydro-environmental attributes"
+      ],
+      "access": "Open data",
+      "api": "https://www.hydrosheds.org/",
+      "portal": "https://www.hydrosheds.org/",
+      "standards": [
+        "GeoTIFF",
+        "Shapefile",
+        "GeoPackage"
+      ],
+      "use": "Watersheds, river networks and hydrological context."
+    },
+    {
+      "name": "GDACS",
+      "themes": [
+        "earthquake",
+        "flood",
+        "tropical cyclone",
+        "volcano",
+        "tsunami alerts"
+      ],
+      "access": "Public API and feeds",
+      "api": "https://www.gdacs.org/gdacsapi/",
+      "portal": "https://www.gdacs.org/",
+      "standards": [
+        "GeoJSON",
+        "RSS",
+        "REST"
+      ],
+      "use": "Global disaster alerts and event situational awareness."
+    },
+    {
+      "name": "EM-DAT",
+      "themes": [
+        "disaster occurrence",
+        "affected population",
+        "economic losses"
+      ],
+      "access": "Free registration; terms apply",
+      "api": "https://www.emdat.be/",
+      "portal": "https://www.emdat.be/",
+      "standards": [
+        "CSV",
+        "database exports"
+      ],
+      "use": "Historical disaster loss database; national and event reporting limitations apply."
+    },
+    {
+      "name": "DesInventar Sendai",
+      "themes": [
+        "subnational disaster loss",
+        "event impacts",
+        "local disaster inventories"
+      ],
+      "access": "Public portals vary by country",
+      "api": "https://www.desinventar.net/",
+      "portal": "https://www.desinventar.net/",
+      "standards": [
+        "Database exports",
+        "CSV"
+      ],
+      "use": "Local disaster loss records and Sendai indicators."
+    },
+    {
+      "name": "GEM Global Seismic Hazard Model",
+      "themes": [
+        "probabilistic seismic hazard",
+        "ground motion",
+        "earthquake exposure"
+      ],
+      "access": "Open datasets and tools; check individual model licences",
+      "api": "https://hazard.openquake.org/",
+      "portal": "https://www.globalquakemodel.org/",
+      "standards": [
+        "OpenQuake",
+        "GeoTIFF",
+        "XML"
+      ],
+      "use": "Probabilistic seismic hazard and exposure modelling."
+    },
+    {
+      "name": "OpenStreetMap / Overpass",
+      "themes": [
+        "buildings",
+        "roads",
+        "bridges",
+        "hospitals",
+        "schools",
+        "critical facilities"
+      ],
+      "access": "Open database; ODbL attribution and server rate limits",
+      "api": "https://overpass-api.de/api/interpreter",
+      "portal": "https://www.openstreetmap.org/",
+      "standards": [
+        "Overpass QL",
+        "OSM XML",
+        "GeoJSON"
+      ],
+      "use": "Crowdsourced exposure and critical infrastructure; validate completeness and positional accuracy."
+    },
+    {
+      "name": "Humanitarian Data Exchange (HDX)",
+      "themes": [
+        "population",
+        "administrative boundaries",
+        "infrastructure",
+        "humanitarian indicators"
+      ],
+      "access": "Public datasets; some require accounts",
+      "api": "https://data.humdata.org/api/3/action/",
+      "portal": "https://data.humdata.org/",
+      "standards": [
+        "CKAN API",
+        "CSV",
+        "GeoJSON",
+        "Shapefile"
+      ],
+      "use": "Humanitarian and country-level baseline data."
+    },
+    {
+      "name": "Natural Earth",
+      "themes": [
+        "admin boundaries",
+        "coastlines",
+        "rivers",
+        "populated places"
+      ],
+      "access": "Public domain",
+      "api": "https://www.naturalearthdata.com/",
+      "portal": "https://www.naturalearthdata.com/",
+      "standards": [
+        "Shapefile",
+        "GeoPackage",
+        "GeoJSON"
+      ],
+      "use": "Small-scale global basemap and administrative context."
+    }
+  ]
+}

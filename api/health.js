@@ -1,0 +1,2 @@
+const {method}=require('../lib/http');
+module.exports=(req,res)=>{if(!method(req,res,['GET']))return;res.status(200).json({service:'M.A.S.A. Geospatial API',status:'ok',version:'1.0.0',capabilities:['events','stac-search','population','overpass','vector-processing'],limits:{vectorFeatures:2500,requestBytes:3500000},rasterProcessing:'external provider/backend required',timestamp:new Date().toISOString()});};

@@ -1,0 +1,68 @@
+# M.A.S.A. — Engineering & Research Network
+
+This repository is the canonical root GitHub Pages site for the M.A.S.A. engineering and research network.
+
+## Public entry points
+
+- Main portal: https://m-amin-saleh-ahmadi.github.io/
+- Website directory: https://m-amin-saleh-ahmadi.github.io/sites.html
+- GitHub Platform Operations: https://m-amin-saleh-ahmadi.github.io/github-platform.html
+- Open Data & API Hub: https://m-amin-saleh-ahmadi.github.io/data-hub.html
+- Open Scientific API Laboratory: https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html
+- Unified Open Geospatial Engine: https://m-amin-saleh-ahmadi.github.io/platform/geospatial-engine.html
+- Geospatial integration architecture: [docs/OPEN_GEOSPATIAL_ARCHITECTURE.md](docs/OPEN_GEOSPATIAL_ARCHITECTURE.md)
+- Scientific methods, diagrams, equations and worked examples: https://m-amin-saleh-ahmadi.github.io/data-hub-science.html
+- Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
+- GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
+
+## Fractal network operations
+
+- Interactive website, brand and social-channel map: https://m-amin-saleh-ahmadi.github.io/network/
+- Fractal Social Intelligence Hub: https://m-amin-saleh-ahmadi.github.io/social/
+- Unified Social & Network Control Center: https://m-amin-saleh-ahmadi.github.io/social/control-center.html
+- Research Intelligence Digest: https://m-amin-saleh-ahmadi.github.io/social/intelligence.html
+- Live Research & Opportunity Search (12-hour collection): https://m-amin-saleh-ahmadi.github.io/intelligence/
+- Canonical machine-readable registry: `data/network-registry.json`
+- Directed cross-reference graph: `data/network-reference-graph.json`
+- Social destination registry: `content/social/platform-registry.json`
+- Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
+
+The network has one core, six autonomous specialist websites, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
+
+## Public website network
+
+| Website | URL | Canonical repository | Scope |
+|---|---|---|---|
+| Main | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
+| R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ | `R-D` | Research, multi-hazard science, resilience and GIS |
+| Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | `Risk` | Multi-hazard risk modelling and decision support |
+| QC | https://m-amin-saleh-ahmadi.github.io/QC/ | `QC` | Coating, corrosion, inspection and engineering QC |
+| CEE | https://m-amin-saleh-ahmadi.github.io/CEE/ | `CEE` | Civil engineering exam learning and worked solutions |
+| MHRP | https://m-amin-saleh-ahmadi.github.io/MHRP/ | `MHRP` | Global multi-hazard knowledge, data and impacts |
+| Fractal | https://m-amin-saleh-ahmadi.github.io/Fractal/ | Root repository `Fractal/` folder | Systems engineering and decision intelligence |
+
+Fractal is a subdirectory of the root repository, not a separate GitHub repository.
+
+## Repository boundaries
+
+1. Keep the seven public websites within their stated technical scopes.
+2. Use the central directory and consistent network navigation to connect them.
+3. Preserve existing repository slugs and public URLs unless a deliberate migration plan is approved.
+4. Keep coating QC separate from disaster-risk research and civil-exam educational content.
+5. Label preliminary models, illustrative examples and unvalidated calculations explicitly.
+6. Do not delete or archive empty/duplicate repositories without an explicit decision.
+7. Keep this website-management work within GitHub and GitHub Pages; external hosting is not modified by these workflows.
+
+## Platform governance
+
+- [GitHub Platform Operations dashboard](github-platform.html)
+- [GitHub Platform Operating Model](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
+- Repository security policy: `SECURITY.md`
+- Contribution and scientific review requirements: `CONTRIBUTING.md`
+- Shared CodeQL and dependency review: `.github/workflows/security.yml` + `.github/workflows/reusable-security.yml`
+- Dependency updates: `.github/dependabot.yml`
+- Main portal structural tests: `tests/validate_portal.py`
+
+The public Data Hub catalogs authoritative disaster, climate, geospatial, population, humanitarian, research and engineering-standard sources. Browser-side API demonstrations test public endpoint connectivity; they are not scientific validation or an operational early-warning service.
+
+Authenticated providers may require credentials, token scopes, license acceptance or dataset-specific approval. Never commit secrets to this public repository. GitHub Pages is static hosting; protected integrations, scheduled ingestion, durable databases, server-side processing and private credentials require an explicitly authorized backend or managed database.

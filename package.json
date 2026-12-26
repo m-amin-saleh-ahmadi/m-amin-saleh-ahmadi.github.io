@@ -1,0 +1,8 @@
+{
+  "name": "masa-geospatial-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "M.A.S.A. geospatial API and multi-hazard vector processing functions",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@turf/turf": "^7.2.0" }
+}

@@ -1,0 +1,91 @@
+name: Platform and geospatial API quality checks
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'assets/js/**', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+  pull_request:
+    branches: [main]
+    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check inline JavaScript syntax in platform pages
+        run: |
+          python - <<'PY'
+          import re
+          for path in ['platform/index.html', 'platform/methodology.html', 'platform/operations.html']:
+              source = open(path, encoding='utf-8').read()
+              blocks = re.findall(r'<script>(.*?)</script>', source, re.S | re.I)
+              assert blocks, f'No inline application script found in {path}'
+              target = '/tmp/' + path.rsplit('/', 1)[-1] + '.js'
+              open(target, 'w', encoding='utf-8').write('\\n'.join(blocks))
+          PY
+          node --check /tmp/index.html.js
+          node --check /tmp/methodology.html.js
+          node --check /tmp/operations.html.js
+      - name: Repository-wide static website audit
+        run: node scripts/site-audit.js
+      - name: Check active RiskChanges systems workflow JavaScript
+        run: |
+          node --check assets/js/masa-riskchanges-workflow.js
+          node --check assets/js/masa-system-integration.js
+          node --check assets/js/masa-risk-studio.js
+          node --check riskchanges/risk-resilience-engine.js
+          node --check riskchanges/risk-resilience-ui.js
+          node tests/risk-studio.test.js
+          node tests/shared-study-contract.test.js
+      - name: Check Cloudflare Worker JavaScript
+        run: node --check cloudflare/worker/src/index.js
+      - name: Check integrated API resource contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          sql = Path("cloudflare/worker/schema.sql").read_text()
+          worker = Path("cloudflare/worker/src/index.js").read_text()
+          for table in ["domain_indicators", "exposure_summaries", "hazard_scenarios", "elements_at_risk", "interventions", "decisions", "model_runs", "risk_results"]:
+              assert f"CREATE TABLE IF NOT EXISTS {table}" in sql, f"Missing D1 table: {table}"
+          for route in ["domain-indicators", "exposure-summaries", "hazard-scenarios", "assets", "interventions", "decisions", "model-runs", "risk-results"]:
+              assert f'"{route}"' in worker, f"Missing Worker resource: {route}"
+          print("Cloudflare D1 / Worker resource contract: OK")
+          PY
+      - name: Compile Python service modules
+        run: python -m compileall -q raster-service
+      - name: Check database migration contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          sql = Path('raster-service/sql/001_initial_schema.sql').read_text()
+          required = ['CREATE EXTENSION IF NOT EXISTS postgis', 'CREATE TABLE IF NOT EXISTS studies', 'CREATE TABLE IF NOT EXISTS datasets', 'CREATE TABLE IF NOT EXISTS hazard_scenarios', 'CREATE TABLE IF NOT EXISTS elements_at_risk', 'CREATE TABLE IF NOT EXISTS interventions', 'CREATE TABLE IF NOT EXISTS vulnerability_functions', 'CREATE TABLE IF NOT EXISTS decisions', 'CREATE TABLE IF NOT EXISTS model_runs', 'CREATE TABLE IF NOT EXISTS risk_results', 'CREATE TABLE IF NOT EXISTS work_packages', 'CREATE TABLE IF NOT EXISTS kpi_observations']
+          missing = [item for item in required if item not in sql]
+          assert not missing, f'Missing schema objects: {missing}'
+          assert 'DATABASE_URL' in Path('raster-service/db_migrate.py').read_text()
+          assert 'ST_IsValid' in sql and 'footprint_geom' in sql and 'coverage_geom' in sql
+          api = Path('raster-service/db_api.py').read_text()
+          assert 'DATABASE_WRITE_API_KEY' in api and 'ST_AsGeoJSON' in api
+          print('PostGIS migration contract: OK')
+          PY
+      - name: Check technical documentation
+        run: |
+          test -s docs/SYSTEMS_ENGINEERING_PROCESS.md
+          test -s docs/MODEL_INTEROPERABILITY.md
+          test -s docs/SHAREPOINT_IMPLEMENTATION.md
+          test -s docs/VERIFICATION_VALIDATION.md
+          test -s docs/END_TO_END_MULTI_HAZARD_DATABASE_MAPPING_DELIVERY.md
+          test -s docs/POSTGIS_DEPLOYMENT.md
+          test -s sharepoint/templates/README.md
+          test -s sharepoint/templates/index.html
+          test -s sharepoint/templates/Hazard_Scenarios.csv
+          test -s sharepoint/templates/Elements_At_Risk.csv
+          test -s sharepoint/templates/Vulnerability_Functions.csv
+          test -s sharepoint/templates/Model_Run_Register.csv
+          test -s sharepoint/templates/Risk_Results.csv
+          test -s sharepoint/templates/Intervention_Register.csv
+          test -s sharepoint/templates/Work_Packages.csv
+          test -s sharepoint/templates/KPI_Observations.csv
+          test -s sharepoint/templates/Decision_Log.csv
+          test -s sharepoint/templates/Validation_Register.csv

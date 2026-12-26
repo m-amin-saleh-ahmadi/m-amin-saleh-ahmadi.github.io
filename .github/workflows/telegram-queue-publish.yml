@@ -1,0 +1,88 @@
+name: Telegram content hub publisher
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/telegram/posts/*.json"
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Approved content ID from content/telegram/posts/"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate only; never send a Telegram message"
+        required: true
+        type: boolean
+        default: true
+      confirm_publish:
+        description: "I approve publishing this exact approved post to its configured channel(s)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-content-hub
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'push' || inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run publisher validation tests
+        run: python -m unittest discover -s tests -p 'test_telegram_queue.py' -v
+      - name: Publish approved image posts committed to the queue
+        if: ${{ github.event_name == 'push' }}
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          GITHUB_ACTIONS: "true"
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'content/telegram/posts/*.json')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No post JSON files changed; nothing to publish."
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            [ -f "$file" ] || continue
+            POST_ID="$(basename "$file" .json)"
+            echo "Checking image and attribution metadata for $POST_ID"
+            python - "$file" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              post = json.load(f)
+          required = ("media_url", "media_credit", "media_source_url", "media_license")
+          missing = [key for key in required if not isinstance(post.get(key), str) or not post[key].strip()]
+          if missing:
+              raise SystemExit("Refusing automatic publication: missing image/attribution fields: " + ", ".join(missing))
+          if not post["media_url"].startswith("https://") or not post["media_source_url"].startswith("https://"):
+              raise SystemExit("Refusing automatic publication: image and source URLs must use HTTPS.")
+          PY
+            POST_ID="$POST_ID" DRY_RUN=false GITHUB_ACTIONS=true BOT_TOKEN="$BOT_TOKEN" python scripts/telegram_queue_publish.py
+          done
+      - name: Validate or publish one manually selected post
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          POST_ID: ${{ inputs.post_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_ACTIONS: "true"
+        run: python scripts/telegram_queue_publish.py
