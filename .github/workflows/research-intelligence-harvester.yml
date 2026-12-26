@@ -62,6 +62,8 @@ jobs:
           if ! gh pr view "$FEED_BRANCH" --json number >/dev/null 2>&1; then
             gh pr create --base main --head "$FEED_BRANCH" \
               --title "chore(intelligence): refresh research feed" \
-              --body "Automated 12-hour refresh of the public research intelligence feed. The generated JSON is schema-validated; GitHub branch protection and required checks remain in force. Merging this PR triggers the GitHub Pages deployment workflow."
+              --body "Automated 12-hour refresh of the public research intelligence feed. The generated JSON is schema-validated; GitHub branch protection and required checks remain in force. Merge this PR to publish the refreshed feed through GitHub Pages."
+          else
+            echo "Updated the existing research-feed pull request."
           fi
-          gh pr merge "$FEED_BRANCH" --auto --squash
+          echo "Feed update is staged for review; branch protection is not bypassed."
