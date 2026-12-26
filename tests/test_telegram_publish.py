@@ -58,6 +58,11 @@ class TelegramPublisherTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("1024", result.stderr)
 
+    def test_connection_verification_requires_token(self):
+        result = run_publisher(VERIFY_CONNECTION="true")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Missing TELEGRAM_BOT_TOKEN", result.stderr)
+
     def test_invalid_format_is_rejected(self):
         result = run_publisher(CONTENT_FORMAT="markdown")
         self.assertNotEqual(result.returncode, 0)
