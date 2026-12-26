@@ -47,6 +47,7 @@ def main() -> int:
     media_url = os.environ.get("MEDIA_URL", "").strip()
     dry_run = os.environ.get("DRY_RUN", "true").lower() == "true"
     token = os.environ.get("BOT_TOKEN", "")
+    verify_connection = os.environ.get("VERIFY_CONNECTION", "false").lower() == "true"
 
     if channel not in {"drr", "shm", "both"}:
         fail("Invalid channel selection.")
@@ -66,6 +67,19 @@ def main() -> int:
     if len(message) > limit:
         fail(f"Telegram {'photo captions' if is_photo else 'messages'} must be {limit} characters or fewer.")
         return 2
+
+    if verify_connection:
+        if not token:
+            fail("Missing TELEGRAM_BOT_TOKEN secret; cannot verify the bot connection.")
+            return 2
+        try:
+            bot = telegram_call(token, "getMe", {})
+            print(f"CONNECTION OK: Telegram bot @{bot.get('username', '(no username)')}; bot_id={bot.get('id')}")
+            print("No channel message was sent.")
+            return 0
+        except Exception as exc:
+            fail(str(exc))
+            return 1
 
     if dry_run:
         print("DRY RUN: validation passed; no Telegram API request was made.")
