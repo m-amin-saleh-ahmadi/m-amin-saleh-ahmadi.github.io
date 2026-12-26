@@ -1,0 +1,33 @@
+name: Fractal social content validation
+
+on:
+  pull_request:
+    paths:
+      - "content/social/**"
+      - "scripts/social_content_validate.py"
+      - "tests/test_social_content.py"
+      - ".github/workflows/social-content-validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "content/social/**"
+      - "scripts/social_content_validate.py"
+      - "tests/test_social_content.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry JSON
+        run: python -m json.tool content/social/platform-registry.json > /dev/null
+      - name: Run social content tests
+        run: python -m unittest discover -s tests -p 'test_social_content.py' -v
+      - name: Compile validator
+        run: python -m py_compile scripts/social_content_validate.py
