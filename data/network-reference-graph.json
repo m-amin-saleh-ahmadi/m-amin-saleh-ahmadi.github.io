@@ -170,6 +170,34 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/",
       "scope": "Canonical website publishing destination",
       "kind": "platform"
+    },
+    {
+      "id": "channel-researchgate",
+      "title": "ResearchGate · Academic Profile",
+      "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+      "scope": "Academic profile, publications and research collaboration",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-academia",
+      "title": "Academia.edu · Academic Profile",
+      "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+      "scope": "Academic profile and scholarly material",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-slideshare",
+      "title": "SlideShare · Technical Presentations",
+      "url": "https://es.slideshare.net/aminsalehahmadi",
+      "scope": "Engineering presentations and technical learning materials",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-github-profile",
+      "title": "GitHub · Source Profile",
+      "url": "https://github.com/m-amin-saleh-ahmadi",
+      "scope": "Open-source repositories, issue tracking and project source code",
+      "kind": "profile"
     }
   ],
   "edges": [
@@ -646,6 +674,54 @@
       "to": "channel-github-pages",
       "rationale": "CEE educational distribution branch.",
       "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-researchgate",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-researchgate",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-academia",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-academia",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-slideshare",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-slideshare",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-github-profile",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-github-profile",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
     }
   ],
   "updated": "2026-12-26"
