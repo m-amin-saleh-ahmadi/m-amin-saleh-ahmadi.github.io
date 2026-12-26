@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0.0",
+  "network_id": "masa-engineering-intelligence",
+  "canonical_owner": "m-amin-saleh-ahmadi",
+  "updated_at": "2026-12-26",
+  "hosting_policy": {
+    "primary": "GitHub Pages",
+    "allowed_hosting": [
+      "GitHub Pages"
+    ],
+    "prohibited_for_site_deployments": [
+      "Cloudflare Pages",
+      "Vercel",
+      "Render",
+      "external servers"
+    ],
+    "shared_assets": "https://m-amin-saleh-ahmadi.github.io/assets/"
+  },
+  "hubs": {
+    "main": {
+      "title": "M.A.S.A. Engineering Intelligence",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "role": "Root portal, directory, governance, shared assets, data/API index and network orchestration"
+    },
+    "social": {
+      "title": "Fractal Social Intelligence Hub",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+      "path": "social/",
+      "role": "Canonical editorial intake, evidence-linked content records, platform adapters, audit and publication governance"
+    },
+    "control_center": {
+      "title": "Unified Social & GitHub Control Center",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
+      "path": "social/control-center.html",
+      "role": "Operational dashboard, account readiness, site directory and platform-native draft preparation"
+    },
+    "network_map": {
+      "title": "M.A.S.A. Network Map",
+      "url": "https://m-amin-saleh-ahmadi.github.io/network/",
+      "path": "network/",
+      "role": "Public architecture map, site responsibility matrix and reciprocal navigation"
+    },
+    "research_intelligence": {
+      "title": "Research Intelligence Digest",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
+      "path": "social/intelligence.html",
+      "role": "Dated, source-linked research, software, hardware and postgraduate opportunity digest"
+    }
+  },
+  "sites": [
+    {
+      "id": "main",
+      "name": "M.A.S.A.",
+      "repo": "m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "scope": "Central engineering intelligence, geospatial platform, data/API hub, system integration",
+      "routes": [
+        "network",
+        "governance",
+        "geospatial",
+        "open-data",
+        "social-intelligence"
+      ],
+      "related": [
+        "R-D",
+        "Risk",
+        "MHRP",
+        "QC",
+        "CEE"
+      ]
+    },
+    {
+      "id": "rd",
+      "name": "R-D",
+      "repo": "R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "scope": "Research methods, hydrology, flood science, EO/GIS, computational modelling and scientific development",
+      "routes": [
+        "research",
+        "methods",
+        "hydrology",
+        "remote-sensing",
+        "scientific-computing"
+      ],
+      "related": [
+        "M.A.S.A.",
+        "Risk",
+        "MHRP",
+        "QC"
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "Risk",
+      "repo": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "scope": "Probabilistic multi-hazard risk, exposure, vulnerability, uncertainty, cascading dependencies and decision support",
+      "routes": [
+        "risk-analysis",
+        "uncertainty",
+        "cba",
+        "decision-support",
+        "infrastructure-risk"
+      ],
+      "related": [
+        "M.A.S.A.",
+        "R-D",
+        "MHRP",
+        "QC",
+        "CEE"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "name": "MHRP",
+      "repo": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "scope": "Multi-hazard risk reduction, global knowledge, impacts, early warning, resilience, opportunities and technology",
+      "routes": [
+        "multi-hazard",
+        "resilience",
+        "impact",
+        "early-warning",
+        "opportunities",
+        "knowledge"
+      ],
+      "related": [
+        "M.A.S.A.",
+        "R-D",
+        "Risk",
+        "QC",
+        "CEE"
+      ]
+    },
+    {
+      "id": "qc",
+      "name": "QC",
+      "repo": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "scope": "Protective coatings and linings, corrosion, blasting, surface preparation, inspection, NDT and engineering QC",
+      "routes": [
+        "coatings",
+        "corrosion",
+        "blasting",
+        "ndt",
+        "inspection",
+        "asset-integrity"
+      ],
+      "related": [
+        "M.A.S.A.",
+        "R-D",
+        "Risk",
+        "CEE",
+        "MHRP"
+      ]
+    },
+    {
+      "id": "cee",
+      "name": "CEE",
+      "repo": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "scope": "Iranian civil engineering professional exams: calculations, supervision and execution; code-based learning and mock exams",
+      "routes": [
+        "civil-exams",
+        "calculations",
+        "supervision",
+        "execution",
+        "codes"
+      ],
+      "related": [
+        "M.A.S.A.",
+        "R-D",
+        "Risk",
+        "QC",
+        "MHRP"
+      ]
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal",
+      "repo": "m-amin-saleh-ahmadi.github.io/Fractal",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "scope": "Systems engineering, recursive decomposition, cross-domain planning and integration",
+      "routes": [
+        "systems-engineering",
+        "planning",
+        "integration"
+      ],
+      "related": [
+        "all"
+      ]
+    }
+  ],
+  "social_destinations": [
+    {
+      "id": "linkedin",
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+      "status": "connected_buffer_readiness_limited",
+      "routing": [
+        "professional",
+        "research",
+        "career",
+        "opportunities"
+      ]
+    },
+    {
+      "id": "mastodon",
+      "platform": "Mastodon",
+      "url": "https://techhub.social/@Disasters",
+      "status": "connected_buffer_api_credits_zero",
+      "routing": [
+        "research",
+        "open-source",
+        "technical-briefs"
+      ]
+    },
+    {
+      "id": "substack",
+      "platform": "Substack",
+      "url": "https://substack.com/profile/121726981",
+      "status": "connected_buffer_api_credits_zero",
+      "routing": [
+        "longform",
+        "reviews",
+        "editorials"
+      ]
+    },
+    {
+      "id": "bluesky",
+      "platform": "Bluesky",
+      "url": "https://bsky.app/profile/disasters.bsky.social",
+      "status": "identity_reconciliation_required",
+      "routing": [
+        "research",
+        "science",
+        "technology"
+      ]
+    },
+    {
+      "id": "instagram_disasters",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/disasters.engineering/",
+      "status": "connection_unverified",
+      "routing": [
+        "visual-research",
+        "infographics",
+        "field-work"
+      ]
+    },
+    {
+      "id": "instagram_qc",
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/m.a.s.a.qc/",
+      "status": "connection_unverified",
+      "routing": [
+        "coatings",
+        "inspection",
+        "qc-visuals"
+      ]
+    },
+    {
+      "id": "tiktok",
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@Disasters_Engineering",
+      "status": "connection_unverified",
+      "routing": [
+        "short-explainers",
+        "engineering-visuals"
+      ]
+    },
+    {
+      "id": "youtube",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+      "status": "channel_identity_reconciliation_required",
+      "routing": [
+        "tutorials",
+        "lectures",
+        "demonstrations"
+      ]
+    },
+    {
+      "id": "telegram_drr",
+      "platform": "Telegram",
+      "url": "https://t.me/disaster_engineering",
+      "status": "bot_permission_live_preflight_required",
+      "routing": [
+        "drr",
+        "multi-hazard",
+        "public-updates"
+      ]
+    },
+    {
+      "id": "telegram_shm",
+      "platform": "Telegram",
+      "url": "https://t.me/rehabillation",
+      "status": "bot_permission_live_recheck_required",
+      "routing": [
+        "structural-health-monitoring",
+        "rehabilitation"
+      ]
+    }
+  ],
+  "routing_rules": {
+    "canonical_content": "content/social/items/<content_id>.json",
+    "evidence": "Every factual item carries source URL, publication date, source class, verification status and limitations.",
+    "derivatives": "Platform-specific text, media, alt text and CTA are variants of one canonical content record; do not create disconnected duplicate posts.",
+    "cross_references": "Each site links to the central portal, network map, social hub and its topical related sites. Related links must explain the technical relationship.",
+    "postgraduate_opportunities": "Only universities in USA, Australia and New Zealand; verify international eligibility, funding, fees and deadlines from official sources.",
+    "approval": "Draft preparation does not imply approval or publication. Require current identity, writable permission, quota, media-rights and policy checks.",
+    "credentials": "Never expose tokens, private messages, secrets or credentials in GitHub Pages, public JSON, source code or browser localStorage."
+  }
+}
