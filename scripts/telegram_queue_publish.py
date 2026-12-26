@@ -79,6 +79,30 @@ def telegram_call(token: str, method: str, fields: dict[str, str]) -> dict:
     return payload["result"]
 
 
+def has_post_permission(member: dict) -> bool:
+    status = member.get("status")
+    return status == "creator" or (
+        status == "administrator" and member.get("can_post_messages") is True
+    )
+
+
+def verify_channel_ready(token: str, channel: str) -> None:
+    chat_id, label = CHANNELS[channel]
+    bot = telegram_call(token, "getMe", {})
+    bot_id = str(bot.get("id"))
+    member = telegram_call(
+        token,
+        "getChatMember",
+        {"chat_id": chat_id, "user_id": bot_id},
+    )
+    if not has_post_permission(member):
+        raise RuntimeError(
+            f"{label} is not ready: bot status={member.get('status', 'unknown')}; "
+            "can_post_messages permission is missing."
+        )
+    print(f"READY: {label}; bot status={member.get('status')}; can_post_messages=true")
+
+
 def load_ledger() -> dict:
     if not LEDGER.exists():
         return {"version": 1, "posts": {}}
@@ -140,6 +164,15 @@ def main() -> int:
     if not token:
         print("ERROR: missing TELEGRAM_BOT_TOKEN secret.", file=sys.stderr)
         return 2
+
+    # Verify every selected destination before writing a sending marker or posting.
+    # This prevents a known permission problem from leaving a post stuck for review.
+    try:
+        for channel in post["channels"]:
+            verify_channel_ready(token, channel)
+    except Exception as exc:
+        print(f"ERROR: destination preflight failed: {exc}", file=sys.stderr)
+        return 1
 
     for channel in post["channels"]:
         existing = post_state["channels"].get(channel, {})

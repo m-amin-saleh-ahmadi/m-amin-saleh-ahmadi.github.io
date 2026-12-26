@@ -21,6 +21,18 @@ def valid_post():
 
 
 class TelegramQueueTests(unittest.TestCase):
+    def test_creator_has_post_permission(self):
+        self.assertTrue(MODULE.has_post_permission({"status": "creator"}))
+
+    def test_admin_with_post_permission_is_ready(self):
+        self.assertTrue(MODULE.has_post_permission({"status": "administrator", "can_post_messages": True}))
+
+    def test_admin_without_post_permission_is_not_ready(self):
+        self.assertFalse(MODULE.has_post_permission({"status": "administrator", "can_post_messages": False}))
+
+    def test_non_admin_is_not_ready(self):
+        self.assertFalse(MODULE.has_post_permission({"status": "member"}))
+
     def test_valid_approved_post(self):
         self.assertEqual(MODULE.validate_post(valid_post(), "risk-brief-001"), [])
 
