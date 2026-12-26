@@ -25,9 +25,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate registry JSON
+      - name: Validate platform registry JSON
         run: python -m json.tool content/social/platform-registry.json > /dev/null
+      - name: Validate publication ledger JSON
+        run: python -m json.tool state/social-publication-ledger.json > /dev/null
       - name: Run social content tests
         run: python -m unittest discover -s tests -p 'test_social_content.py' -v
       - name: Compile validator
         run: python -m py_compile scripts/social_content_validate.py
+      - name: Validate every canonical content item
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          items=(content/social/items/*.json)
+          if [ "${#items[@]}" -eq 0 ]; then
+            echo "No canonical content items yet; schema and policy tests passed."
+          fi
+          for item in "${items[@]}"; do
+            python scripts/social_content_validate.py "$item"
+          done
