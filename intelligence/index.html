@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرکز هوشمندی پژوهش و فرصت‌ها | M.A.S.A.</title>
+<meta name="description" content="جست‌وجو و پایش مقالات علمی، اخبار تخصصی، فرصت‌های تحصیلات تکمیلی دارای فاند و مشاغل مهندسی.">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111f32;--line:#29415d;--ink:#edf5ff;--muted:#a9bdd3;--accent:#65d5c4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08111f,#10243a);color:var(--ink);font:15px/1.8 system-ui,Tahoma,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 18px 70px}.hero,.filters,.item{background:rgba(17,31,50,.94);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}h2{font-size:20px;margin:0 0 12px}.muted,.meta{color:var(--muted)}.tag{display:inline-block;border:1px solid #3c617d;border-radius:20px;padding:2px 10px;margin:3px;color:#c7e8f4;font-size:12px}
+input,select{background:#091727;color:var(--ink);border:1px solid #3a5876;border-radius:10px;padding:12px;font:inherit;min-width:0;width:100%}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.quick{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.item h3{margin:0 0 5px;font-size:18px}.item p{margin:7px 0}.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.empty{padding:30px;text-align:center;color:var(--muted)}
+button{border:1px solid var(--line);background:#17334b;color:var(--ink);padding:9px 14px;border-radius:10px;cursor:pointer}
+@media(max-width:720px){.controls{grid-template-columns:1fr}}
+</style></head><body><main>
+<section class="hero"><div class="tag">M.A.S.A. · FRACTAL RESEARCH INTELLIGENCE</div>
+<h1>مرکز جست‌وجو و پایش دانش، اخبار و فرصت‌ها</h1>
+<p class="muted">گردآوری زمان‌بندی‌شده هر ۱۲ ساعت از نمایه‌های علمی و خوراک‌های عمومی. هر نتیجه به منبع اصلی ارجاع می‌دهد؛ فرصت‌ها پیش از اقدام باید در وب‌سایت رسمی بررسی شوند.</p>
+<div class="quick"><a href="../network/">نقشه شبکه</a><a href="../social/">هاب محتوا</a><a href="../">درگاه M.A.S.A.</a></div>
+<p id="status" class="muted">در حال بارگذاری فهرست…</p></section>
+<section class="filters"><h2>جست‌وجو و پالایش</h2><div class="controls">
+<input id="q" type="search" placeholder="عبارت، موضوع، دانشگاه، نویسنده یا کلیدواژه…">
+<select id="cat"><option value="">همه دسته‌ها</option><option value="article">مقاله علمی</option><option value="preprint">پیش‌چاپ</option><option value="news">خبر تخصصی</option><option value="opportunity">فرصت تحصیلات تکمیلی و فاند</option><option value="career">فرصت شغلی</option></select>
+<select id="verify"><option value="">همه وضعیت‌ها</option><option value="metadata-indexed">نمایه‌شده</option><option value="unverified-lead">سرنخ نیازمند راستی‌آزمایی</option></select>
+</div><div class="quick"><button data-cat="">همه</button><button data-cat="article">مقالات</button><button data-cat="news">اخبار</button><button data-cat="opportunity">فاند و تحصیلات تکمیلی</button><button data-cat="career">مشاغل</button><button id="refresh">بارگذاری مجدد</button></div></section>
+<section><div class="row"><h2>نتایج گردآوری‌شده</h2><span id="count" class="muted"></span></div><div id="results" class="empty">در حال دریافت داده‌ها…</div></section>
+<section class="hero"><h2>ابزارهای جست‌وجوی مستقیم</h2><p class="muted">برای پوشش بیشتر، جست‌وجو در منابع تخصصی زیر نیز در دسترس است. این لینک‌ها جست‌وجوی زنده در سرویس اصلی را باز می‌کنند.</p>
+<div class="quick">
+<a id="s-openalex" target="_blank" rel="noopener" href="https://openalex.org/">OpenAlex · مقاله</a><a id="s-crossref" target="_blank" rel="noopener" href="https://search.crossref.org/">Crossref · DOI</a><a id="s-arxiv" target="_blank" rel="noopener" href="https://arxiv.org/search/">arXiv · پیش‌چاپ</a><a id="s-scholar" target="_blank" rel="noopener" href="https://scholar.google.com/">Google Scholar</a><a id="s-news" target="_blank" rel="noopener" href="https://news.google.com/">Google News</a><a target="_blank" rel="noopener" href="https://www.nature.com/search">Nature</a><a target="_blank" rel="noopener" href="https://www.science.org/">Science</a><a id="s-phd" target="_blank" rel="noopener" href="https://www.findaphd.com/">FindAPhD</a><a id="s-jobs" target="_blank" rel="noopener" href="https://www.google.com/search?q=research+jobs+USA+Australia+New+Zealand">Jobs · USA/AU/NZ</a><a target="_blank" rel="noopener" href="https://www.timeshighereducation.com/unijobs/">THE Jobs</a><a target="_blank" rel="noopener" href="https://www.usajobs.gov/">USAJOBS</a><a target="_blank" rel="noopener" href="https://www.jobs.govt.nz/">NZ Government Jobs</a><a target="_blank" rel="noopener" href="https://www.seek.com.au/">SEEK Australia</a>
+</div><p class="muted">فید فرصت‌های دانشگاهی برای ایالات متحده، استرالیا و نیوزیلند طراحی شده است. وجود نتیجه به معنی تأیید فاند یا واجدشرایط‌بودن متقاضی بین‌المللی نیست.</p></section>
+</main><script>
+const DATA_URL='./data/latest.json';let records=[];const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function label(c){return ({article:'مقاله علمی',preprint:'پیش‌چاپ',news:'خبر تخصصی',opportunity:'فرصت تحصیلی/فاند',career:'فرصت شغلی'})[c]||c;}
+function render(){const q=$('q').value.trim().toLowerCase(),cat=$('cat').value,v=$('verify').value;
+const found=records.filter(x=>(!cat||x.category===cat)&&(!v||x.verification_status===v)&&(!q||[x.title,x.summary,x.source].join(' ').toLowerCase().includes(q)));
+$('count').textContent=found.length+' نتیجه';$('results').className=found.length?'':'empty';
+$('results').innerHTML=found.length?found.slice(0,100).map(x=>'<article class="item"><div class="row"><span class="tag">'+esc(label(x.category))+'</span><span class="meta">'+esc(x.published||'تاریخ نامشخص')+' · '+esc(x.source)+'</span></div><h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a></h3><p>'+esc(x.summary||'خلاصه در نمایه منبع موجود نیست.')+'</p><div class="row"><span class="meta">'+(x.verification_status==='unverified-lead'?'نیازمند بررسی صفحه ناشر/کارفرما':'فراداده نمایه‌شده')+'</span><a href="'+esc(x.url)+'" target="_blank" rel="noopener">مشاهده منبع اصلی ←</a></div></article>').join(''):'نتیجه‌ای با این فیلترها پیدا نشد.';}
+async function load(){$('status').textContent='در حال دریافت…';try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();records=d.records||[];$('status').textContent='آخرین به‌روزرسانی: '+new Date(d.generated_at).toLocaleString('fa-IR')+' · بازه پوشش: '+d.coverage_window_days+' روز · فاصله به‌روزرسانی: ۱۲ ساعت';render();}catch(e){$('status').textContent='فید هنوز منتشر نشده یا در دسترس نیست؛ پس از اجرای موفق GitHub Actions داده‌ها نمایش داده می‌شوند.';$('results').textContent='فعلاً داده‌ای بارگذاری نشد.';}}
+function updateSearchLinks(){const q=$('q').value.trim();const e=encodeURIComponent(q);const links={ 's-openalex':'https://openalex.org/works?search='+e,'s-crossref':'https://api.crossref.org/works?query='+e,'s-arxiv':'https://arxiv.org/search/?query='+e+'&searchtype=all','s-scholar':'https://scholar.google.com/scholar?q='+e,'s-news':'https://news.google.com/search?q='+e,'s-phd':'https://www.google.com/search?q='+encodeURIComponent('site:findaphd.com funded PhD '+q+' USA OR Australia OR New Zealand'),'s-jobs':'https://www.google.com/search?q='+encodeURIComponent('research engineering jobs '+q+' USA OR Australia OR New Zealand')};Object.entries(links).forEach(([id,url])=>$(id).href=url);}
+['q','cat','verify'].forEach(id=>$(id).addEventListener('input',()=>{render();updateSearchLinks();}));document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{$('cat').value=b.dataset.cat;render();});$('refresh').onclick=load;updateSearchLinks();load();
+</script></body></html>
