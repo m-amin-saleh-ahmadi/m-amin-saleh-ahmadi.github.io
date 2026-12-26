@@ -74,9 +74,24 @@ def main() -> int:
             return 2
         try:
             bot = telegram_call(token, "getMe", {})
-            print(f"CONNECTION OK: Telegram bot @{bot.get('username', '(no username)')}; bot_id={bot.get('id')}")
+            bot_id = str(bot.get("id"))
+            print(f"CONNECTION OK: Telegram bot @{bot.get('username', '(no username)')}; bot_id={bot_id}")
+            readiness_failures = 0
+            for key, (chat_id, label) in CHANNELS.items():
+                try:
+                    member = telegram_call(token, "getChatMember", {"chat_id": chat_id, "user_id": bot_id})
+                    status = member.get("status", "unknown")
+                    can_post = status == "creator" or (status == "administrator" and member.get("can_post_messages") is True)
+                    if can_post:
+                        print(f"READY: {label}; bot status={status}; can_post_messages=true")
+                    else:
+                        readiness_failures += 1
+                        print(f"NOT READY: {label}; bot status={status}; posting permission is missing", file=sys.stderr)
+                except Exception as exc:
+                    readiness_failures += 1
+                    print(f"NOT READY: {label}; {exc}", file=sys.stderr)
             print("No channel message was sent.")
-            return 0
+            return 1 if readiness_failures else 0
         except Exception as exc:
             fail(str(exc))
             return 1
