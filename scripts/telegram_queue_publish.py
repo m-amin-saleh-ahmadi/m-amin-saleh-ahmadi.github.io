@@ -21,16 +21,19 @@ CHANNELS = {
     "shm": ("@rehabillation", "Structural Health Monitoring"),
 }
 POST_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{2,79}$")
+SITE_IDS = {"masa", "rd", "risk", "qc", "cee", "mhrp"}
 
 
 def validate_post(post: dict, expected_id: str) -> list[str]:
     errors: list[str] = []
+    if not isinstance(post, dict):
+        return ["Post JSON root must be an object."]
     if post.get("post_id") != expected_id:
         errors.append("post_id inside the JSON must match the requested post_id.")
     if post.get("status") != "approved":
         errors.append("Post is not approved. Set status to 'approved' only after editorial review.")
-    if not isinstance(post.get("site"), str) or not post["site"].strip():
-        errors.append("A site identifier is required.")
+    if post.get("site") not in SITE_IDS:
+        errors.append("site must be one of the registered site IDs: masa, rd, risk, qc, cee, mhrp.")
     message = post.get("message")
     if not isinstance(message, str) or not message.strip():
         errors.append("message must be a non-empty string.")
@@ -40,13 +43,16 @@ def validate_post(post: dict, expected_id: str) -> list[str]:
     channels = post.get("channels")
     if not isinstance(channels, list) or not channels or any(c not in CHANNELS for c in channels):
         errors.append("channels must be a non-empty list containing only drr and/or shm.")
+    elif len(set(channels)) != len(channels):
+        errors.append("channels must not contain duplicates.")
     if isinstance(message, str):
         media = post.get("media_url", "")
-        if media and (not isinstance(media, str) or not media.startswith("https://")):
+        if not isinstance(media, str) or (media and not media.startswith("https://")):
             errors.append("media_url must be blank or an HTTPS URL.")
         limit = 1024 if media else 4096
-        if len(message) > limit:
-            errors.append(f"Message/caption exceeds Telegram's {limit}-character limit.")
+        telegram_length = len(message.encode("utf-16-le")) // 2
+        if telegram_length > limit:
+            errors.append(f"Message/caption exceeds the {limit}-character limit.")
     return errors
 
 
