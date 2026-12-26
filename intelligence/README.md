@@ -14,5 +14,5 @@ GitHub Actions refreshes this static intelligence feed every 12 hours (UTC).
 - Confirm international eligibility, stipend, tuition, deadline and vacancy status.
 - Academic opportunities are scoped to the United States, Australia and New Zealand.
 - Uses public endpoints and no paid API key. Source outages or rate limits are logged.
-- Updates the GitHub Pages feed only; it does not publish to social accounts.
+- When the JSON feed changes, the workflow explicitly dispatches the repository's GitHub Pages deployment workflow; it does not publish to social accounts.
 - The scheduled workflow runs from the default branch after PR merge. It never merges a PR.
