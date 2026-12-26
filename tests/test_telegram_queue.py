@@ -1,0 +1,49 @@
+import importlib.util
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "telegram_queue_publish.py"
+SPEC = importlib.util.spec_from_file_location("telegram_queue_publish", SCRIPT)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+def valid_post():
+    return {
+        "post_id": "risk-brief-001",
+        "site": "Risk",
+        "status": "approved",
+        "channels": ["drr"],
+        "content_format": "plain",
+        "message": "A reviewed risk-planning update.",
+        "media_url": ""
+    }
+
+
+class TelegramQueueTests(unittest.TestCase):
+    def test_valid_approved_post(self):
+        self.assertEqual(MODULE.validate_post(valid_post(), "risk-brief-001"), [])
+
+    def test_unapproved_post_is_rejected(self):
+        post = valid_post()
+        post["status"] = "draft"
+        self.assertTrue(any("not approved" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+    def test_unknown_channel_is_rejected(self):
+        post = valid_post()
+        post["channels"] = ["other"]
+        self.assertTrue(any("channels" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+    def test_message_limit_is_enforced(self):
+        post = valid_post()
+        post["message"] = "x" * 4097
+        self.assertTrue(any("4096" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+    def test_photo_requires_https(self):
+        post = valid_post()
+        post["media_url"] = "http://example.org/image.jpg"
+        self.assertTrue(any("HTTPS" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+
+if __name__ == "__main__":
+    unittest.main()
