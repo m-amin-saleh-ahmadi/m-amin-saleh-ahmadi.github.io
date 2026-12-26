@@ -11,6 +11,7 @@ on:
       - 'Fractal/**'
       - 'network/**'
       - 'social/**'
+      - 'intelligence/**'
       - 'data/network-*.json'
       - 'content/social/**'
       - 'tests/**'
