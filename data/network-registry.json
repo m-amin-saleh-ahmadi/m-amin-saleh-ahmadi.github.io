@@ -216,6 +216,21 @@
         "opportunities",
         "news"
       ]
+    },
+    {
+      "id": "intelligence-search",
+      "name": "Live Research & Opportunity Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+      "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
+      "tags": [
+        "research",
+        "articles",
+        "news",
+        "PhD",
+        "funding",
+        "jobs",
+        "12-hour"
+      ]
     }
   ],
   "social_channels": [
