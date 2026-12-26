@@ -53,7 +53,17 @@
           "channel_id": "6b24e1a9b77058c0400b76fa"
         }
       ],
-      "note": "No Buffer post was scheduled or published during this audit. Existing drafts remain drafts."
+      "note": "No Buffer post was scheduled or published during this audit. Existing drafts remain drafts.",
+      "ideas": {
+        "total": 7,
+        "superseding_opportunity_watchlist_id": "6b303bd3d6bd91e3bfa4a40a",
+        "superseded_uk_watchlist_id": "6b2eca95e4219db2017ba936",
+        "research_idea_ids": [
+          "6b303bdd82a4beb3ff5c4420",
+          "6b303bdee4219db2017eea2a"
+        ],
+        "note": "The older UK-focused Buffer idea cannot be edited or deleted with the available Buffer connector. A newer idea explicitly marks it superseded and excludes UK/non-allowlisted opportunities. Do not publish the older idea."
+      }
     },
     "metricool": {
       "brand_id": 9045327,

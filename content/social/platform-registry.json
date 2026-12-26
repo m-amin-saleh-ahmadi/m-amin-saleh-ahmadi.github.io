@@ -228,5 +228,11 @@
       "youtube": "channel_id_not_reconciled_with_public_handle"
     }
   },
-  "audit_snapshot": "content/social/audit-snapshots/2026-12-27.json"
+  "audit_snapshot": "content/social/audit-snapshots/2026-12-27.json",
+  "buffer": {
+    "idea_count": 7,
+    "superseding_opportunity_watchlist_id": "6b303bd3d6bd91e3bfa4a40a",
+    "superseded_uk_watchlist_id": "6b2eca95e4219db2017ba936",
+    "note": " A UK-focused legacy idea remains in Buffer because the available connector has no edit/delete-idea action; a newer allowlist-only idea marks it superseded. Do not publish the legacy idea."
+  }
 }
