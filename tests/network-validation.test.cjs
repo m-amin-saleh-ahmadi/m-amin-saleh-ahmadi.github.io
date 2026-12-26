@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html'];
+const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html'];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const ids = [...html.matchAll(/<[a-z][^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
@@ -26,6 +26,12 @@ for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fracta
 for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'"]) {
   assert.ok(footer.includes(path), 'Global footer missing ' + path);
 }
+const registry = JSON.parse(fs.readFileSync('data/network-registry.json','utf8'));
+assert.equal(registry.sites.length,7,'Network registry must include six sites plus Fractal');
+assert.ok(registry.social_channels.length >= 10,'Network registry must include all social destination leaves');
+for (const channel of registry.social_channels) assert.ok(channel.id && channel.url && channel.scope && channel.write_readiness,'Incomplete social channel node: '+channel.id);
+const graph = JSON.parse(fs.readFileSync('data/network-reference-graph.json','utf8'));
+for (const id of ['social-hub','social-control','brand-disasters','brand-masa-qc','channel-linkedin','channel-telegram-drr']) assert.ok(graph.nodes.some(n=>n.id===id),'Fractal graph missing '+id);
 const apiLab = fs.readFileSync('open-data-api-lab.html','utf8');
 assert.equal((apiLab.match(/<span class="tag">0[1-6] ·/g)||[]).length,6,'API lab must expose six documented APIs');
 for (const fn of ['loadUSGS','loadGBIF','loadWiki','loadWorldBank','loadOpenMeteo']) assert.ok(apiLab.includes('function '+fn+'('),'Missing API demonstration: '+fn);
