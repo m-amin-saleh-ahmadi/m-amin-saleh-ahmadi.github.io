@@ -12,11 +12,28 @@ on:
           - shm
           - both
       message:
-        description: "Approved message text (plain text; no HTML/Markdown parsing)"
+        description: "Final message or photo caption"
         required: true
         type: string
+      content_format:
+        description: "Use plain text or Telegram-supported HTML"
+        required: true
+        type: choice
+        options:
+          - plain
+          - html
+        default: plain
+      media_url:
+        description: "Optional HTTPS image URL; leave blank for text-only"
+        required: false
+        type: string
+      dry_run:
+        description: "Validate only; do not send to Telegram"
+        required: true
+        type: boolean
+        default: true
       confirm_publish:
-        description: "I approve publishing this exact message to the selected channel(s)"
+        description: "I approve publishing this exact content to the selected channel(s)"
         required: true
         type: boolean
         default: false
@@ -32,45 +49,20 @@ jobs:
   publish:
     if: ${{ inputs.confirm_publish == true }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Validate configuration and message
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and publish
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MESSAGE: ${{ inputs.message }}
-        run: |
-          set -euo pipefail
-          test -n "$BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN secret"; exit 1; }
-          test -n "$MESSAGE" || { echo "::error::Message cannot be empty"; exit 1; }
-          if [ "${#MESSAGE}" -gt 4096 ]; then
-            echo "::error::Telegram messages must be 4096 characters or fewer."
-            exit 1
-          fi
-      - name: Publish to selected channel(s)
-        env:
-          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MESSAGE: ${{ inputs.message }}
           CHANNEL: ${{ inputs.channel }}
-        run: |
-          set -euo pipefail
-          send_message() {
-            local chat_id="$1"
-            local label="$2"
-            response="$(curl --silent --show-error --fail-with-body \
-              --request POST \
-              "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${chat_id}" \
-              --data-urlencode "text=${MESSAGE}")"
-            echo "$response" | jq -e '.ok == true' >/dev/null
-            message_id="$(echo "$response" | jq -r '.result.message_id')"
-            echo "Published to ${label}; Telegram message_id=${message_id}"
-          }
-          case "$CHANNEL" in
-            drr) send_message "@disaster_engineering" "DRR Planning" ;;
-            shm) send_message "@rehabillation" "Structural Health Monitoring" ;;
-            both)
-              send_message "@disaster_engineering" "DRR Planning"
-              send_message "@rehabillation" "Structural Health Monitoring"
-              ;;
-            *) echo "::error::Invalid channel selection"; exit 1 ;;
-          esac
+          MESSAGE: ${{ inputs.message }}
+          CONTENT_FORMAT: ${{ inputs.content_format }}
+          MEDIA_URL: ${{ inputs.media_url }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python scripts/telegram_publish.py
