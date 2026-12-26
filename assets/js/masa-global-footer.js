@@ -4,8 +4,10 @@ const websites=[
  {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'Central gateway to the engineering and research website network.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, platform adapters, brand routing and publication governance.'},
+ {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
  {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
  {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
+ {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
  {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
  {title:'QC · Quality Control',url:root+'QC/',icon:'✓',desc:'Coating inspection, corrosion and industrial quality control.'},
@@ -207,7 +209,7 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const links=[['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ const links=[['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
  let bar=document.querySelector('.masa-networkbar');
  if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
  let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
