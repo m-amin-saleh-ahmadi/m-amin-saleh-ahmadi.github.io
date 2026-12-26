@@ -412,7 +412,6 @@
       "channel_ids": [
         "linkedin",
         "youtube",
-        "telegram-shm",
         "github-pages"
       ]
     }
