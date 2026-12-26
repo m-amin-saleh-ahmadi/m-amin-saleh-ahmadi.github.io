@@ -22,14 +22,14 @@ const singularity = fs.readFileSync('assets/js/masa-singularity-core.js','utf8')
 assert.ok(singularity.includes('getRegistry') && singularity.includes('getGraph'),'Singularity core registry and graph clients missing');
 assert.ok(singularity.includes('function search(') && singularity.includes('function related('),'Singularity core search and graph traversal missing');
 assert.ok(singularity.includes('subscribe') && singularity.includes('notify'),'Singularity event interface missing');
-assert.ok(footer.includes('masa-singularity-core.js'),'Shared footer does not load Singularity core');
-assert.ok(footer.includes('ensureSingularityCore();'),'Shared footer does not initialize Singularity core');
 const singularityDocs = fs.readFileSync('docs/SINGULARITY_CORE_INTEGRATION.md','utf8');
 for (const term of ['Interoperability contract','GitHub Pages is the only website hosting target','exact content item and exact destination','DRY_RUN=true']) {
   assert.ok(singularityDocs.includes(term),'Singularity governance or contract missing: '+term);
 }
 const directory = fs.readFileSync('sites.html', 'utf8');
 const footer = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
+assert.ok(footer.includes('masa-singularity-core.js'),'Shared footer does not load Singularity core');
+assert.ok(footer.includes('ensureSingularityCore();'),'Shared footer does not initialize Singularity core');
 for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
