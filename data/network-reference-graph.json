@@ -198,6 +198,13 @@
       "url": "https://github.com/m-amin-saleh-ahmadi",
       "scope": "Open-source repositories, issue tracking and project source code",
       "kind": "profile"
+    },
+    {
+      "id": "intelligence-search",
+      "title": "Live Research & Opportunity Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+      "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
+      "kind": "knowledge"
     }
   ],
   "edges": [
@@ -716,6 +723,18 @@
       "to": "channel-github-profile",
       "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
       "relation_type": "profile_reference"
+    },
+    {
+      "from": "main",
+      "to": "intelligence-search",
+      "rationale": "Central research intelligence and opportunity discovery service.",
+      "relation_type": "knowledge_service"
+    },
+    {
+      "from": "social-hub",
+      "to": "intelligence-search",
+      "rationale": "Research discoveries become source-verified canonical content candidates.",
+      "relation_type": "knowledge_service"
     }
   ],
   "updated": "2026-12-26"
