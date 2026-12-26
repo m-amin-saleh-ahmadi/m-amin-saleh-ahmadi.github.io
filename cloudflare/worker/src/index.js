@@ -1,4 +1,4 @@
-const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "no-referrer", "permissions-policy": "camera=(), microphone=(), geolocation=()" };
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
@@ -31,11 +31,53 @@ function authorized(request, env) {
   return diff === 0;
 }
 
+function httpError(message, status) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
 async function bodyJson(request) {
+  const maxBytes = 256_000;
   const length = Number(request.headers.get("content-length") || 0);
-  if (length > 256_000) throw new Error("Request body exceeds 256 KB.");
-  const body = await request.json();
-  if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("JSON object required.");
+  if (length > maxBytes) throw httpError("Request body exceeds 256 KB.", 413);
+
+  const reader = request.body?.getReader();
+  if (!reader) throw httpError("JSON request body required.", 400);
+
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw httpError("Request body exceeds 256 KB.", 413);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  let body;
+  try {
+    body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch {
+    throw httpError("Malformed JSON request body.", 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    throw httpError("JSON object required.", 400);
+  }
   return body;
 }
 
@@ -73,11 +115,19 @@ function parseJsonColumns(row, fields) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const requestId = crypto.randomUUID();
     const origin = request.headers.get("origin");
-    const cors = corsHeaders(origin, env);
+    const cors = { ...corsHeaders(origin, env), "x-request-id": requestId };
 
     if (request.method === "OPTIONS") {
-      if (!allowedOrigin(origin, env)) return new Response(null, { status: 403 });
+      const requestedMethod = request.headers.get("access-control-request-method") || "";
+      const requestedHeaders = (request.headers.get("access-control-request-headers") || "")
+        .split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+      const permittedHeaders = new Set(["content-type", "authorization"]);
+      const headersAllowed = requestedHeaders.every(header => permittedHeaders.has(header));
+      if (!allowedOrigin(origin, env) || !["GET", "POST"].includes(requestedMethod.toUpperCase()) || !headersAllowed) {
+        return new Response(null, { status: 403, headers: { "vary": "Origin", "x-request-id": requestId } });
+      }
       return new Response(null, { status: 204, headers: cors });
     }
     if (!env.DB) return json({ error: "D1 binding DB is not configured." }, 503, cors);
@@ -186,7 +236,18 @@ export default {
 
       return json({ error: "Route not found." }, 404, cors);
     } catch (error) {
-      return json({ error: "Request failed.", detail: String(error.message || error) }, 400, cors);
+      const status = Number.isInteger(error?.status) && error.status >= 400 && error.status <= 599 ? error.status : 500;
+      console.error(JSON.stringify({
+        event: "masa_api_request_error",
+        request_id: requestId,
+        method: request.method,
+        path: url.pathname,
+        error_type: error?.name || "Error"
+      }));
+      return json({
+        error: status >= 500 ? "Internal server error." : "Invalid request.",
+        request_id: requestId
+      }, status, cors);
     }
   }
 };
