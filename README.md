@@ -5,6 +5,7 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 ## Public entry points
 
 - Main portal: https://m-amin-saleh-ahmadi.github.io/
+- Fractal Social Media Intelligence Hub: https://m-amin-saleh-ahmadi.github.io/social/
 - Website directory: https://m-amin-saleh-ahmadi.github.io/sites.html
 - GitHub Platform Operations: https://m-amin-saleh-ahmadi.github.io/github-platform.html
 - Open Data & API Hub: https://m-amin-saleh-ahmadi.github.io/data-hub.html
@@ -15,17 +16,21 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
+## Fractal social publishing
+
+The platform-neutral publishing core is documented in [docs/social/FRactal-SOCIAL-OPERATING-SYSTEM.md](docs/social/FRactal-SOCIAL-OPERATING-SYSTEM.md) and [docs/social/PLATFORM-ADAPTERS-AND-OPERATIONS.md](docs/social/PLATFORM-ADAPTERS-AND-OPERATIONS.md). Canonical records live in content/social/; destination readiness is tracked in content/social/platform-registry.json; validation runs through scripts/social_content_validate.py and .github/workflows/social-content-validate.yml. Telegram is a legacy leaf adapter, not the network-wide content hub. Keep its existing queue and delivery workflow intact until the other destination adapters are verified.
+
 ## Public website network
 
 | Website | URL | Canonical repository | Scope |
 |---|---|---|---|
-| Main | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
-| R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ | `R-D` | Research, multi-hazard science, resilience and GIS |
-| Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | `Risk` | Multi-hazard risk modelling and decision support |
-| QC | https://m-amin-saleh-ahmadi.github.io/QC/ | `QC` | Coating, corrosion, inspection and engineering QC |
-| CEE | https://m-amin-saleh-ahmadi.github.io/CEE/ | `CEE` | Civil engineering exam learning and worked solutions |
-| MHRP | https://m-amin-saleh-ahmadi.github.io/MHRP/ | `MHRP` | Global multi-hazard knowledge, data and impacts |
-| Fractal | https://m-amin-saleh-ahmadi.github.io/Fractal/ | Root repository `Fractal/` folder | Systems engineering and decision intelligence |
+| Main | https://m-amin-saleh-ahmadi.github.io/ | m-amin-saleh-ahmadi.github.io | Central engineering intelligence portal |
+| R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ | R-D | Research, multi-hazard science, resilience and GIS |
+| Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | Risk | Multi-hazard risk modelling and decision support |
+| QC | https://m-amin-saleh-ahmadi.github.io/QC/ | QC | Coating, corrosion, inspection and engineering QC |
+| CEE | https://m-amin-saleh-ahmadi.github.io/CEE/ | CEE | Civil engineering exam learning and worked solutions |
+| MHRP | https://m-amin-saleh-ahmadi.github.io/MHRP/ | MHRP | Global multi-hazard knowledge, data and impacts |
+| Fractal | https://m-amin-saleh-ahmadi.github.io/Fractal/ | Root repository Fractal/ folder | Systems engineering and decision intelligence |
 
 Fractal is a subdirectory of the root repository, not a separate GitHub repository.
 
@@ -41,13 +46,13 @@ Fractal is a subdirectory of the root repository, not a separate GitHub reposito
 
 ## Platform governance
 
-- [GitHub Platform Operations dashboard](github-platform.html)
-- [GitHub Platform Operating Model](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
-- Repository security policy: `SECURITY.md`
-- Contribution and scientific review requirements: `CONTRIBUTING.md`
-- Shared CodeQL and dependency review: `.github/workflows/security.yml` + `.github/workflows/reusable-security.yml`
-- Dependency updates: `.github/dependabot.yml`
-- Main portal structural tests: `tests/validate_portal.py`
+- GitHub Platform Operations dashboard: github-platform.html
+- GitHub Platform Operating Model: docs/GITHUB_PLATFORM_OPERATING_MODEL.md
+- Repository security policy: SECURITY.md
+- Contribution and scientific review requirements: CONTRIBUTING.md
+- Shared CodeQL and dependency review: .github/workflows/security.yml + .github/workflows/reusable-security.yml
+- Dependency updates: .github/dependabot.yml
+- Main portal structural tests: tests/validate_portal.py
 
 The public Data Hub catalogs authoritative disaster, climate, geospatial, population, humanitarian, research and engineering-standard sources. Browser-side API demonstrations test public endpoint connectivity; they are not scientific validation or an operational early-warning service.
 
