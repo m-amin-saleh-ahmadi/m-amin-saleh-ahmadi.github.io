@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
  try{
   for(const path of paths){
    const page=await browser.newPage();
-   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
    const response=await page.goto('http://127.0.0.1:4173/'+path,{waitUntil:'domcontentloaded'});
    assert.ok(response&&response.ok(),'Page did not load: '+path);
    if(path.includes('advanced-systems-lab')){
