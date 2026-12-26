@@ -1,3 +1,4 @@
+import importlib.util
 import os
 import subprocess
 import sys
@@ -5,6 +6,9 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "telegram_publish.py"
+SPEC = importlib.util.spec_from_file_location("telegram_publish", SCRIPT)
+PUBLISHER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(PUBLISHER)
 
 
 def run_publisher(**overrides):
@@ -28,6 +32,11 @@ def run_publisher(**overrides):
 
 
 class TelegramPublisherTests(unittest.TestCase):
+    def test_verification_checks_only_selected_channel_unless_both(self):
+        self.assertEqual(PUBLISHER.verification_channels("shm"), ["shm"])
+        self.assertEqual(PUBLISHER.verification_channels("drr"), ["drr"])
+        self.assertEqual(PUBLISHER.verification_channels("both"), ["drr", "shm"])
+
     def test_dry_run_validates_without_token_or_network(self):
         result = run_publisher()
         self.assertEqual(result.returncode, 0, result.stderr)

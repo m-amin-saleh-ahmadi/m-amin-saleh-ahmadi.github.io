@@ -15,6 +15,11 @@ CHANNELS = {
 }
 
 
+def verification_channels(channel: str) -> list[str]:
+    """Verify only selected destinations; verify both only for an explicit both selection."""
+    return list(CHANNELS) if channel == "both" else [channel]
+
+
 def fail(message: str) -> None:
     print(f"::error::{message}", file=sys.stderr)
 
@@ -77,7 +82,8 @@ def main() -> int:
             bot_id = str(bot.get("id"))
             print(f"CONNECTION OK: Telegram bot @{bot.get('username', '(no username)')}; bot_id={bot_id}")
             readiness_failures = 0
-            for key, (chat_id, label) in CHANNELS.items():
+            for key in verification_channels(channel):
+                chat_id, label = CHANNELS[key]
                 try:
                     member = telegram_call(token, "getChatMember", {"chat_id": chat_id, "user_id": bot_id})
                     status = member.get("status", "unknown")
