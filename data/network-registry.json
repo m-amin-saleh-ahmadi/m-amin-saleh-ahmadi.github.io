@@ -169,6 +169,53 @@
         "data",
         "workflow"
       ]
+    },
+    {
+      "id": "network-map",
+      "name": "Fractal Network Map",
+      "url": "https://m-amin-saleh-ahmadi.github.io/network/",
+      "scope": "Interactive map of all sites, brands and social platform adapters",
+      "tags": [
+        "network",
+        "fractal",
+        "social",
+        "graph"
+      ]
+    },
+    {
+      "id": "social-hub",
+      "name": "Fractal Social Intelligence Hub",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+      "scope": "Canonical content core and platform-native distribution branches",
+      "tags": [
+        "social",
+        "publishing",
+        "brands",
+        "platforms"
+      ]
+    },
+    {
+      "id": "social-control",
+      "name": "Social & Network Control Center",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
+      "scope": "Account readiness, governance and publishing operations",
+      "tags": [
+        "control",
+        "governance",
+        "accounts"
+      ]
+    },
+    {
+      "id": "research-digest",
+      "name": "Research Intelligence Digest",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
+      "scope": "Evidence-led research, specialist news and academic opportunity intelligence",
+      "tags": [
+        "research",
+        "papers",
+        "opportunities",
+        "news"
+      ]
     }
   ],
   "social_channels": [
