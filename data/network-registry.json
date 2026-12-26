@@ -321,6 +321,42 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/",
       "scope": "Canonical articles, tools and specialist website publishing",
       "write_readiness": "canonical website publishing target"
+    },
+    {
+      "id": "researchgate",
+      "name": "ResearchGate · Academic Profile",
+      "platform": "ResearchGate",
+      "brand": "Disasters Engineering",
+      "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+      "scope": "Academic profile, publications and research collaboration",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "academia",
+      "name": "Academia.edu · Academic Profile",
+      "platform": "Academia.edu",
+      "brand": "Disasters Engineering",
+      "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+      "scope": "Academic profile and scholarly material",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "slideshare",
+      "name": "SlideShare · Technical Presentations",
+      "platform": "SlideShare",
+      "brand": "Disasters Engineering",
+      "url": "https://es.slideshare.net/aminsalehahmadi",
+      "scope": "Engineering presentations and technical learning materials",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "github-profile",
+      "name": "GitHub · Source Profile",
+      "platform": "GitHub",
+      "brand": "M.A.S.A. Network",
+      "url": "https://github.com/m-amin-saleh-ahmadi",
+      "scope": "Open-source repositories, issue tracking and project source code",
+      "write_readiness": "profile link; repository write access separately verified"
     }
   ],
   "brand_branches": [
@@ -344,7 +380,10 @@
         "youtube",
         "telegram-drr",
         "telegram-shm",
-        "github-pages"
+        "github-pages",
+        "researchgate",
+        "academia",
+        "slideshare"
       ]
     },
     {
@@ -359,7 +398,8 @@
         "linkedin",
         "mastodon",
         "substack",
-        "github-pages"
+        "github-pages",
+        "github-profile"
       ]
     },
     {
