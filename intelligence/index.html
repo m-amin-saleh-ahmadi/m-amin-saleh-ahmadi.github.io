@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مرکز هوشمندی پژوهش و فرصت‌ها | M.A.S.A.</title>
-<meta name="description" content="جست‌وجو و پایش مقالات علمی، اخبار تخصصی، فرصت‌های تحصیلات تکمیلی دارای فاند و مشاغل مهندسی.">
+<meta name="description" content="جست‌وجو و پایش مقالات علمی، اخبار تخصصی، فرصت‌های تحصیلات تکمیلی دارای فاند و مشاغل مهندسی."><link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-network-shell.css"><link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-global-footer.css">
 <style>
 :root{color-scheme:dark;--bg:#08111f;--panel:#111f32;--line:#29415d;--ink:#edf5ff;--muted:#a9bdd3;--accent:#65d5c4}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08111f,#10243a);color:var(--ink);font:15px/1.8 system-ui,Tahoma,sans-serif}
@@ -16,7 +16,7 @@ button{border:1px solid var(--line);background:#17334b;color:var(--ink);padding:
 <section class="hero"><div class="tag">M.A.S.A. · FRACTAL RESEARCH INTELLIGENCE</div>
 <h1>مرکز جست‌وجو و پایش دانش، اخبار و فرصت‌ها</h1>
 <p class="muted">گردآوری زمان‌بندی‌شده هر ۱۲ ساعت از نمایه‌های علمی و خوراک‌های عمومی. هر نتیجه به منبع اصلی ارجاع می‌دهد؛ فرصت‌ها پیش از اقدام باید در وب‌سایت رسمی بررسی شوند.</p>
-<div class="quick"><a href="../network/">نقشه شبکه</a><a href="../social/">هاب محتوا</a><a href="../">درگاه M.A.S.A.</a></div>
+<div class="quick"><a href="../network/">نقشه شبکه</a><a href="../social/">هاب محتوا</a><a href="../social/control-center.html">مرکز کنترل</a><a href="../">درگاه M.A.S.A.</a></div>
 <p id="status" class="muted">در حال بارگذاری فهرست…</p></section>
 <section class="filters"><h2>جست‌وجو و پالایش</h2><div class="controls">
 <input id="q" type="search" placeholder="عبارت، موضوع، دانشگاه، نویسنده یا کلیدواژه…">
@@ -39,4 +39,4 @@ $('results').innerHTML=found.length?found.slice(0,100).map(x=>'<article class="i
 async function load(){$('status').textContent='در حال دریافت…';try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();records=d.records||[];$('status').textContent='آخرین به‌روزرسانی: '+new Date(d.generated_at).toLocaleString('fa-IR')+' · بازه پوشش: '+d.coverage_window_days+' روز · فاصله به‌روزرسانی: ۱۲ ساعت';render();}catch(e){$('status').textContent='فید هنوز منتشر نشده یا در دسترس نیست؛ پس از اجرای موفق GitHub Actions داده‌ها نمایش داده می‌شوند.';$('results').textContent='فعلاً داده‌ای بارگذاری نشد.';}}
 function updateSearchLinks(){const q=$('q').value.trim();const e=encodeURIComponent(q);const links={ 's-openalex':'https://openalex.org/works?search='+e,'s-crossref':'https://api.crossref.org/works?query='+e,'s-arxiv':'https://arxiv.org/search/?query='+e+'&searchtype=all','s-scholar':'https://scholar.google.com/scholar?q='+e,'s-news':'https://news.google.com/search?q='+e,'s-phd':'https://www.google.com/search?q='+encodeURIComponent('site:findaphd.com funded PhD '+q+' USA OR Australia OR New Zealand'),'s-jobs':'https://www.google.com/search?q='+encodeURIComponent('research engineering jobs '+q+' USA OR Australia OR New Zealand')};Object.entries(links).forEach(([id,url])=>$(id).href=url);}
 ['q','cat','verify'].forEach(id=>$(id).addEventListener('input',()=>{render();updateSearchLinks();}));document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{$('cat').value=b.dataset.cat;render();});$('refresh').onclick=load;updateSearchLinks();load();
-</script></body></html>
+</script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js" defer></script></body></html>
