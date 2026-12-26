@@ -62,7 +62,7 @@ def crossref(q):
   if z:out.append(z)
  return out
 def arxiv(q):
- out=[];r=get("https://export.arxiv.org/api/query",{"search_query":"all:"+q.replace(" ","+"),"start":0,"max_results":15,"sortBy":"submittedDate","sortOrder":"descending"})
+ out=[];r=get("https://export.arxiv.org/api/query",{"search_query":(q if q.startswith("cat:") else "all:"+q),"start":0,"max_results":15,"sortBy":"submittedDate","sortOrder":"descending"})
  if not r:return out
  for e in feedparser.parse(r.content).entries:
   z=rec(e.get("title"),e.get("link"),"preprint","arXiv",e.get("published",""),e.get("summary",""))
@@ -72,7 +72,7 @@ def news(q,cat):
  url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl=US&ceid=US:en";r=get(url)
  if not r:return []
  out=[]
- region_terms=["united states"," u.s."," usa"," australia","new zealand","university of california","stanford","mit ","cornell","harvard","university of queensland","monash","university of melbourne","university of sydney","australian national university","unsw","university of canterbury","university of auckland","university of otago","victoria university of wellington"]
+ region_terms=["united states"," u.s."," usa"," america"," australia","new zealand","university of california","stanford","mit ","cornell","harvard","purdue","georgia tech","university of michigan","university of texas","university of washington","university of florida","university of arizona","university of queensland","monash","university of melbourne","university of sydney","australian national university","unsw","university of canterbury","university of auckland","university of otago","victoria university of wellington"]
  for e in feedparser.parse(r.content).entries[:MAX]:
   source=clean(getattr(e,"source",{}).get("title","Google News discovery"))
   title=clean(e.get("title",""));summary=clean(e.get("summary",""))
