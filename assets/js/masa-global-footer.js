@@ -49,20 +49,25 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Fractal · source folder',url:'https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal'}
  ]},
  {title:'Professional identity & public channels',url:'https://github.com/m-amin-saleh-ahmadi',children:[
-  {title:'GitHub · Source repositories',url:'https://github.com/m-amin-saleh-ahmadi'},
-  {title:'LinkedIn · Professional profile',url:'https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7'},
-  {title:'Telegram · Disaster Engineering',url:'https://t.me/disaster_engineering'},
-  {title:'Telegram · Rehabilitation',url:'https://t.me/rehabillation'},
-  {title:'Instagram · Disasters Engineering',url:'https://www.instagram.com/disasters.engineering/'},
-  {title:'Instagram · M.A.S.A. QC',url:'https://www.instagram.com/m.a.s.a.qc/'},
-  {title:'TikTok · Disasters Engineering',url:'https://www.tiktok.com/@Disasters_Engineering'},
-  {title:'YouTube · Mohammad Amin Saleh Ahmadi',url:'https://www.youtube.com/@mohammad.amin.saleh.ahmadi'},
-  {title:'Mastodon · Disasters',url:'https://techhub.social/@Disasters'},
-  {title:'Substack · Disaster Engineering',url:'https://substack.com/profile/121726981'},
-  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'}
+  {title:'GitHub · Source repositories',url:'https://github.com/m-amin-saleh-ahmadi',icon:'github'},
+  {title:'LinkedIn · Professional profile',url:'https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7',icon:'linkedin'},
+  {title:'Telegram · Disaster Engineering',url:'https://t.me/disaster_engineering',icon:'telegram'},
+  {title:'Telegram · Rehabilitation',url:'https://t.me/rehabillation',icon:'telegram'},
+  {title:'Instagram · Disasters Engineering',url:'https://www.instagram.com/disasters.engineering/',icon:'instagram'},
+  {title:'Instagram · M.A.S.A. QC',url:'https://www.instagram.com/m.a.s.a.qc/',icon:'instagram'},
+  {title:'TikTok · Disasters Engineering',url:'https://www.tiktok.com/@Disasters_Engineering',icon:'tiktok'},
+  {title:'YouTube · Mohammad Amin Saleh Ahmadi',url:'https://www.youtube.com/@mohammad.amin.saleh.ahmadi',icon:'youtube'},
+  {title:'Mastodon · Disasters',url:'https://techhub.social/@Disasters',icon:'mastodon'},
+  {title:'Substack · Disaster Engineering',url:'https://substack.com/profile/121726981',icon:'substack'},
+  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social',icon:'bluesky'},
+  {title:'ResearchGate · Research profile',url:'https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi',icon:'researchgate'},
+  {title:'Publons · Researcher profile',url:'https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/',icon:'publons'},
+  {title:'Academia.edu · Academic profile',url:'https://tehran.academia.edu/aminsalehahmadiutacir',icon:'academiaedu'},
+  {title:'SlideShare · Presentations',url:'https://es.slideshare.net/aminsalehahmadi',icon:'slideshare'},
+  {title:'DRI Connect · Professional network',url:'https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi',icon:'link'}
  ]}
 ]};
-const treeNode=n=>'<li class="mf-tree-node"><a href="'+esc(n.url)+'">'+esc(n.title)+'</a>'+(n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'')+'</li>';
+const treeNode=n=>'<li class="mf-tree-node"><a href="'+esc(n.url)+'">'+(n.icon?brandIcon(n.icon):'')+'<span>'+esc(n.title)+'</span></a>'+(n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'')+'</li>';
 
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
@@ -80,25 +85,23 @@ const tools=[
  {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'}
 ];
 const groups=[
- {title:'Social channels',links:[
+ {title:'Professional identity & public channels',links:[
+  ['GitHub · Source repositories','https://github.com/m-amin-saleh-ahmadi','github'],
+  ['LinkedIn · Professional profile','https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
   ['Telegram · Disaster Engineering','https://t.me/disaster_engineering','telegram'],
   ['Telegram · Rehabilitation','https://t.me/rehabillation','telegram'],
   ['Instagram · Disasters Engineering','https://www.instagram.com/disasters.engineering/','instagram'],
   ['Instagram · M.A.S.A. QC','https://www.instagram.com/m.a.s.a.qc/','instagram'],
   ['TikTok · Disasters Engineering','https://www.tiktok.com/@Disasters_Engineering','tiktok'],
-  ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
-  ['Mastodon','https://techhub.social/@Disasters','mastodon'],
-  ['Substack','https://substack.com/profile/121726981','substack'],
-  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky']
- ]},
- {title:'Professional profiles',links:[
-  ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
-  ['LinkedIn','https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
-  ['ResearchGate','https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','researchgate'],
-  ['Publons','https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/','publons'],
-  ['Academia.edu','https://tehran.academia.edu/aminsalehahmadiutacir','academiaedu'],
-  ['SlideShare','https://es.slideshare.net/aminsalehahmadi','slideshare'],
-  ['DRI Connect','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link']
+  ['YouTube · Mohammad Amin Saleh Ahmadi','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
+  ['Mastodon · Disasters','https://techhub.social/@Disasters','mastodon'],
+  ['Substack · Disaster Engineering','https://substack.com/profile/121726981','substack'],
+  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky'],
+  ['ResearchGate · Research profile','https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','researchgate'],
+  ['Publons · Researcher profile','https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/','publons'],
+  ['Academia.edu · Academic profile','https://tehran.academia.edu/aminsalehahmadiutacir','academiaedu'],
+  ['SlideShare · Presentations','https://es.slideshare.net/aminsalehahmadi','slideshare'],
+  ['DRI Connect · Professional network','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link']
  ]}
 ];
 
