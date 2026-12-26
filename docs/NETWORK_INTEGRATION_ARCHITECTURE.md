@@ -55,7 +55,7 @@ GitHub Pages on the existing repositories is the sole website hosting target. No
 
 ## 8. Research intelligence refresh
 
-The root `intelligence/` portal provides searchable scholarly metadata, specialist news discovery, funded postgraduate leads and career discovery. GitHub Actions refreshes the static feed every 12 hours from public OpenAlex, Crossref, arXiv and Google News RSS sources. News, opportunity and career records are discovery leads; verify official publisher, university or employer pages, funding, international eligibility, tuition and deadlines before acting. Academic opportunities are limited to the USA, Australia and New Zealand. The workflow updates the repository feed only and never publishes to social accounts.
+The root `intelligence/` portal provides searchable scholarly metadata, specialist news discovery, funded postgraduate leads and career discovery. GitHub Actions refreshes the static feed every 12 hours from public OpenAlex, Crossref, arXiv and Google News RSS sources. News, opportunity and career records are discovery leads; verify official publisher, university or employer pages, funding, international eligibility, tuition and deadlines before acting. Academic opportunities are limited to the USA, Australia and New Zealand. The workflow updates the repository feed and explicitly dispatches the root GitHub Pages deployment workflow when data changes; it never publishes to social accounts.
 
 ## 9. Operational states
 
