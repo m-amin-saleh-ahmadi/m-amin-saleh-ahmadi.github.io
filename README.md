@@ -16,6 +16,10 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
+## Federated network integration
+
+The six specialist GitHub Pages sites are connected through a shared navigation/footer shell, canonical network registry and topic-routing contract. Start at the [Network Map](https://m-amin-saleh-ahmadi.github.io/network/) and read [docs/NETWORK_INTEGRATION_ARCHITECTURE.md](docs/NETWORK_INTEGRATION_ARCHITECTURE.md). Machine-readable directory and routing rules: [network/registry.json](network/registry.json). The [Unified Control Center](https://m-amin-saleh-ahmadi.github.io/social/control-center.html) connects social operations, site status and platform-native draft preparation. MHRP uses its native Next.js navigation/footer but follows the same reciprocal-link contract.
+
 ## Fractal social publishing
 
 The platform-neutral publishing core is documented in [docs/social/FRactal-SOCIAL-OPERATING-SYSTEM.md](docs/social/FRactal-SOCIAL-OPERATING-SYSTEM.md) and [docs/social/PLATFORM-ADAPTERS-AND-OPERATIONS.md](docs/social/PLATFORM-ADAPTERS-AND-OPERATIONS.md). Canonical records live in content/social/; destination readiness is tracked in content/social/platform-registry.json; validation runs through scripts/social_content_validate.py and .github/workflows/social-content-validate.yml. Telegram is a legacy leaf adapter, not the network-wide content hub. Keep its existing queue and delivery workflow intact until the other destination adapters are verified.
