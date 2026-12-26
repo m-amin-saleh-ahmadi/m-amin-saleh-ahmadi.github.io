@@ -30,6 +30,7 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
  ]},
  {title:'Data, software & knowledge infrastructure',url:root+'data-hub.html',children:[
   {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html'},
+  {title:'Live Research & Opportunity Search · 12-hour refresh',url:root+'intelligence/'},
   {title:'Research updates · Atom feed',url:root+'daily-research-feed.xml'},
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
