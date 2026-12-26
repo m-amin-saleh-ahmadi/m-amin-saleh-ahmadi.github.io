@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26",
+  "locale": "fa-IR",
+  "scope": [
+    "M.A.S.A.",
+    "R-D",
+    "Risk",
+    "MHRP",
+    "QC",
+    "CEE"
+  ],
+  "editorial_note": "Curated evidence-linked intelligence digest; news, peer-reviewed research, technical reports, product announcements and opportunities are distinguished. No social post was published by this update.",
+  "social_status_snapshot": {
+    "buffer": {
+      "credits": 0,
+      "connected": [
+        "LinkedIn",
+        "Mastodon",
+        "Substack"
+      ],
+      "draft_records": 7,
+      "sent_records": 1,
+      "drafts_with_media": 0,
+      "linkedin_queue_paused": true
+    },
+    "metricool": {
+      "bluesky_identity_mismatch": true,
+      "youtube_identity_reconciliation_required": true,
+      "scheduled_posts_in_checked_window": 0
+    },
+    "unverified": [
+      "Instagram Disasters.engineering",
+      "Instagram M.a.s.a.QC",
+      "TikTok Disasters_Engineering"
+    ],
+    "telegram": {
+      "drr_permission_live_preflight_required": true,
+      "shm_permission_requires_live_recheck": true
+    }
+  },
+  "items": [
+    {
+      "site": "M.A.S.A.",
+      "type": "peer-reviewed research",
+      "title": "GeoPandas: Fundamental data structures for vector spatial data in Python",
+      "date": "2026-12",
+      "doi": "10.1016/j.compenvurbsys.2026.102495",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0198971526000979"
+    },
+    {
+      "site": "R-D",
+      "type": "peer-reviewed model description",
+      "title": "INFLOW-AI v2.1: a machine learning framework for predicting out-of-sample extreme seasonal flood extents",
+      "date": "2026-12-16",
+      "doi": "10.5194/gmd-19-11931-2026",
+      "url": "https://gmd.copernicus.org/articles/19/11931/2026/index.html"
+    },
+    {
+      "site": "R-D",
+      "type": "peer-reviewed research",
+      "title": "Event-specific flood extent prediction using ensemble machine learning and multi-source geospatial data",
+      "date": "2026-12",
+      "doi": "10.1016/j.ejrh.2026.104069",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2214581826009675"
+    },
+    {
+      "site": "Risk",
+      "type": "institutional technical report",
+      "title": "Project Danu: monitoring emerging risks by leveraging the concept of a digital twin",
+      "date": "2026-11-24",
+      "url": "https://www.bis.org/publications/project-danu-monitoring-emerging-risks-leveraging-concept-digital-twin"
+    },
+    {
+      "site": "MHRP",
+      "type": "institutional workshop report",
+      "title": "Highlights from the ECMWF Workshop on Machine Learning for Land and Hydrology",
+      "date": "2026-12-15",
+      "url": "https://destine.ecmwf.int/news/highlights-from-the-ecmwf-workshop-on-machine-learning-for-land-and-hydrology/"
+    },
+    {
+      "site": "QC",
+      "type": "industry technical announcement",
+      "title": "AMPP calls for global study of ship coating performance nearly two decades after adoption of IMO standard",
+      "date": "2026-12-15",
+      "url": "https://www.ampp.org/blogs/webmasternaceorg/2026/12/14/ampp-calls-for-global-study-of-ship-coating-performance-nearly-two-decades-after-adoption-of-imo-standard"
+    },
+    {
+      "site": "CEE",
+      "type": "professional roadmap",
+      "title": "AI Roadmap for Application in Civil Engineering (AI RACE)",
+      "date": "2026",
+      "url": "https://www.asce.org/initiatives/ai-race"
+    },
+    {
+      "site": "M.A.S.A.",
+      "type": "software release",
+      "title": "QGIS 4.4 release",
+      "date": "2026-11-20",
+      "url": "https://qgis.github.io/QGIS-Website/project/visual-changelogs/visualchangelog44/"
+    },
+    {
+      "site": "M.A.S.A.",
+      "type": "software release",
+      "title": "RustGIS v0.12.0",
+      "date": "2026-12-21",
+      "url": "https://github.com/opengeos/RustGIS/releases"
+    },
+    {
+      "site": "QC",
+      "type": "NDT software",
+      "title": "Clearshot DR digital radiography software",
+      "date": "2026-12-21",
+      "url": "https://www.bindt.org/News/december-2026/digital-radiography-software/"
+    },
+    {
+      "site": "QC",
+      "type": "NDT hardware and sensing",
+      "title": "Terahertz non-contact coating and composite inspection; CODA SM sensor positioner; industrial AI measurement microphone",
+      "date": "2026-12-14/24",
+      "url": "https://www.bindt.org/News/december-2026/"
+    }
+  ],
+  "opportunities": [
+    {
+      "country": "United States",
+      "university": "University of Florida",
+      "topic": "GeoAI, Earth observation and carbon-water ecosystem services",
+      "deadline": "2026-12-31",
+      "start": "Fall 2027",
+      "funding": "NSF-funded project; exact stipend, tuition and international eligibility to confirm",
+      "url": "https://environment.uw.edu/opportunities/ph-d-position-ecosystem-services-earth-system-science-and-geoai/"
+    },
+    {
+      "country": "New Zealand",
+      "university": "University of Canterbury",
+      "topic": "Erosion and sedimentation under high-intensity rainfall",
+      "deadline": "2027-01-11",
+      "funding": "NZ$35,000/year for 3 years plus fees; international applicants explicitly eligible and domestic tuition stated",
+      "url": "https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/quantifying-erosion-and-sedimentation-rates-during-high-intensit"
+    },
+    {
+      "country": "Australia",
+      "university": "University of Queensland / ARC Training Centre for Climate-Resilient Water",
+      "topic": "Climate-resilient water management and related projects",
+      "deadline": "2027-01-11",
+      "funding": "3.5-year scholarships, top-up and tuition; OSHC for international applicants stated by programme; project-specific conditions apply",
+      "url": "https://climateresilientwater.org/phd-scholarships/"
+    },
+    {
+      "country": "New Zealand",
+      "university": "University of Canterbury",
+      "topic": "Dependency-informed criticality of critical infrastructure",
+      "deadline": "Rolling until filled",
+      "funding": "3.5 years, NZ$35,000/year and fees; international fee eligibility to confirm",
+      "url": "https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/dependency-informed-criticality-of-critical-infrastructure-and-s"
+    },
+    {
+      "country": "Australia",
+      "university": "CSIRO / James Cook University",
+      "topic": "Hydroclimate forecasts and Australian climate extremes",
+      "deadline": "Until filled",
+      "funding": "Industry PhD; funding and international eligibility to confirm with supervisors",
+      "url": "https://research.csiro.au/iphd-opportunities/improving-hydro-climate-forecasts-and-projections-for-australian-climate-extremes/"
+    },
+    {
+      "country": "New Zealand",
+      "university": "University of Auckland",
+      "topic": "Doctoral scholarship general route",
+      "deadline": "Programme application schedule",
+      "funding": "2027 stipend up to NZ$36,887/year for up to 42 months; international tuition subject to domestic-fees policy",
+      "url": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html"
+    }
+  ],
+  "publication_state": "dashboard content staged on feat/fractal-social-network-v2; no external social publication performed"
+}
