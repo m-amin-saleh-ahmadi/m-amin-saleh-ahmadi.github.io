@@ -214,10 +214,16 @@ function ensureNetworkBar(){
  const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
  for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
 }
+function ensureDynamicSearch(){
+ const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
+ if(loaded)return;
+ const script=document.createElement('script');script.src=root+'assets/js/masa-dynamic-network.js';script.defer=true;script.dataset.masaDynamicNetwork='';document.head.appendChild(script);
+}
 function build(){
  if(!document.body)return;
  ensureNetworkStyles();
  ensureNetworkBar();
+ ensureDynamicSearch();
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
