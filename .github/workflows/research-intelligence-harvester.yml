@@ -1,0 +1,65 @@
+name: Research Intelligence Harvester
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "intelligence/**"
+      - ".github/workflows/research-intelligence-harvester.yml"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: research-intelligence-harvester
+  cancel-in-progress: false
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests feedparser
+      - name: Collect public intelligence
+        run: python intelligence/collect.py
+      - name: Validate generated feed
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open("intelligence/data/latest.json",encoding="utf-8"))
+          assert p["schema_version"] == "1.0.0"
+          assert isinstance(p["records"],list)
+          for x in p["records"]:
+              assert x.get("title") and x.get("url","").startswith("http")
+              assert x.get("verification_status")
+          print("Validated",len(p["records"]),"records")
+          PY
+      - name: Commit refreshed feed
+        id: commit_feed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add intelligence/data/latest.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No feed changes"
+          else
+            git commit -m "chore(intelligence): refresh research feed"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy refreshed feed through GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.commit_feed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

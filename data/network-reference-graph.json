@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "purpose": "Curated reciprocal navigation between specialist M.A.S.A. GitHub Pages workspaces. Edges are discovery links, not substitutes for primary scholarly citations or engineering standards.",
+  "purpose": "Curated reciprocal navigation between specialist M.A.S.A. GitHub Pages workspaces. Edges are discovery links, not substitutes for primary scholarly citations or engineering standards. Social brands and platform adapters are separate nodes; edges describe topic routing, not confirmed publishing permission.",
   "root": "https://m-amin-saleh-ahmadi.github.io/",
   "nodes": [
     {
@@ -51,6 +51,160 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Recursive systems engineering and interdisciplinary planning"
+    },
+    {
+      "id": "social-hub",
+      "title": "Fractal Social Intelligence Hub",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+      "scope": "Canonical content, brand routing and platform adapters",
+      "kind": "orchestration"
+    },
+    {
+      "id": "social-control",
+      "title": "Social & Network Control Center",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
+      "scope": "Account readiness, approvals and operations",
+      "kind": "control"
+    },
+    {
+      "id": "research-digest",
+      "title": "Research Intelligence Digest",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
+      "scope": "Research and opportunity intelligence",
+      "kind": "knowledge"
+    },
+    {
+      "id": "brand-disasters",
+      "title": "Disasters Engineering",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+      "scope": "DRR, research, geospatial, resilience and SHM",
+      "kind": "brand"
+    },
+    {
+      "id": "brand-masa-qc",
+      "title": "M.A.S.A. QC",
+      "url": "https://www.instagram.com/m.a.s.a.qc/",
+      "scope": "Coatings, blasting, corrosion and inspection",
+      "kind": "brand"
+    },
+    {
+      "id": "brand-cee",
+      "title": "CEE Engineering Education",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "scope": "Civil engineering examination education",
+      "kind": "brand"
+    },
+    {
+      "id": "channel-linkedin",
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+      "scope": "Buffer queue paused; API credits unavailable",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-mastodon",
+      "title": "Mastodon",
+      "url": "https://techhub.social/@Disasters",
+      "scope": "Buffer connected; queue active; API credits unavailable",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-substack",
+      "title": "Substack",
+      "url": "https://substack.com/profile/121726981",
+      "scope": "Buffer connected; queue active; API credits unavailable",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-bluesky",
+      "title": "Bluesky",
+      "url": "https://bsky.app/profile/disasters.bsky.social",
+      "scope": "Connected identity mismatch requires reconciliation",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-instagram-disasters",
+      "title": "Instagram · Disasters Engineering",
+      "url": "https://www.instagram.com/disasters.engineering/",
+      "scope": "Connection unverified",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-instagram-qc",
+      "title": "Instagram · M.A.S.A. QC",
+      "url": "https://www.instagram.com/m.a.s.a.qc/",
+      "scope": "Connection unverified",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-tiktok",
+      "title": "TikTok",
+      "url": "https://www.tiktok.com/@Disasters_Engineering",
+      "scope": "Connection unverified",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-youtube",
+      "title": "YouTube",
+      "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+      "scope": "Connected channel ID requires reconciliation",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-telegram-drr",
+      "title": "Telegram · DRR",
+      "url": "https://t.me/disaster_engineering",
+      "scope": "Live bot posting permission preflight required",
+      "kind": "channel"
+    },
+    {
+      "id": "channel-telegram-shm",
+      "title": "Telegram · SHM",
+      "url": "https://t.me/rehabillation",
+      "scope": "Live bot posting permission preflight required",
+      "kind": "channel"
+    },
+    {
+      "id": "channel-github-pages",
+      "title": "GitHub Pages",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "scope": "Canonical website publishing destination",
+      "kind": "platform"
+    },
+    {
+      "id": "channel-researchgate",
+      "title": "ResearchGate · Academic Profile",
+      "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+      "scope": "Academic profile, publications and research collaboration",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-academia",
+      "title": "Academia.edu · Academic Profile",
+      "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+      "scope": "Academic profile and scholarly material",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-slideshare",
+      "title": "SlideShare · Technical Presentations",
+      "url": "https://es.slideshare.net/aminsalehahmadi",
+      "scope": "Engineering presentations and technical learning materials",
+      "kind": "profile"
+    },
+    {
+      "id": "channel-github-profile",
+      "title": "GitHub · Source Profile",
+      "url": "https://github.com/m-amin-saleh-ahmadi",
+      "scope": "Open-source repositories, issue tracking and project source code",
+      "kind": "profile"
+    },
+    {
+      "id": "intelligence-search",
+      "title": "Live Research & Opportunity Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+      "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
+      "kind": "knowledge"
     }
   ],
   "edges": [
@@ -251,6 +405,337 @@
       "to": "cee",
       "rationale": "Systems planning connects to technical learning",
       "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "main",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "rd",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "risk",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "mhrp",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "qc",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "cee",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "fractal",
+      "to": "social-hub",
+      "rationale": "Specialist website participates in shared content and social intelligence.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "social-control",
+      "rationale": "Editorial and destination governance is operated through the control center.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "research-digest",
+      "rationale": "Verified research intelligence feeds content branches.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "brand-disasters",
+      "rationale": "Canonical content is routed into a distinct brand branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "brand-masa-qc",
+      "rationale": "Canonical content is routed into a distinct brand branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "brand-cee",
+      "rationale": "Canonical content is routed into a distinct brand branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-linkedin",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-mastodon",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-substack",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-bluesky",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-instagram-disasters",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-instagram-qc",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-tiktok",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-youtube",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-telegram-drr",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-telegram-shm",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-github-pages",
+      "rationale": "Independent platform adapter with its own identity, permissions and delivery state.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "main",
+      "to": "brand-disasters",
+      "rationale": "Research and resilience content routes to Disasters Engineering.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "rd",
+      "to": "brand-disasters",
+      "rationale": "Research and resilience content routes to Disasters Engineering.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "risk",
+      "to": "brand-disasters",
+      "rationale": "Research and resilience content routes to Disasters Engineering.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "mhrp",
+      "to": "brand-disasters",
+      "rationale": "Research and resilience content routes to Disasters Engineering.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "qc",
+      "to": "brand-masa-qc",
+      "rationale": "Coatings and inspection content routes to M.A.S.A. QC.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "cee",
+      "to": "brand-cee",
+      "rationale": "Civil engineering examination content routes to CEE Education.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-linkedin",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-mastodon",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-substack",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-bluesky",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-instagram-disasters",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-tiktok",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-youtube",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-telegram-drr",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-telegram-shm",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-github-pages",
+      "rationale": "Disasters Engineering distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-masa-qc",
+      "to": "channel-instagram-qc",
+      "rationale": "M.A.S.A. QC distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-masa-qc",
+      "to": "channel-linkedin",
+      "rationale": "M.A.S.A. QC distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-masa-qc",
+      "to": "channel-github-pages",
+      "rationale": "M.A.S.A. QC distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-cee",
+      "to": "channel-linkedin",
+      "rationale": "CEE educational distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-cee",
+      "to": "channel-youtube",
+      "rationale": "CEE educational distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "brand-cee",
+      "to": "channel-github-pages",
+      "rationale": "CEE educational distribution branch.",
+      "relation_type": "fractal_branch"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-researchgate",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-researchgate",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-academia",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-academia",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-slideshare",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-slideshare",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "social-hub",
+      "to": "channel-github-profile",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "brand-disasters",
+      "to": "channel-github-profile",
+      "rationale": "Academic and professional profile leaf; profile link does not imply connected publishing permissions.",
+      "relation_type": "profile_reference"
+    },
+    {
+      "from": "main",
+      "to": "intelligence-search",
+      "rationale": "Central research intelligence and opportunity discovery service.",
+      "relation_type": "knowledge_service"
+    },
+    {
+      "from": "social-hub",
+      "to": "intelligence-search",
+      "rationale": "Research discoveries become source-verified canonical content candidates.",
+      "relation_type": "knowledge_service"
     }
-  ]
+  ],
+  "updated": "2026-12-26"
 }

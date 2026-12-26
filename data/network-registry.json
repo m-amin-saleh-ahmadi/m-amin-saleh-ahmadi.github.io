@@ -169,6 +169,282 @@
         "data",
         "workflow"
       ]
+    },
+    {
+      "id": "network-map",
+      "name": "Fractal Network Map",
+      "url": "https://m-amin-saleh-ahmadi.github.io/network/",
+      "scope": "Interactive map of all sites, brands and social platform adapters",
+      "tags": [
+        "network",
+        "fractal",
+        "social",
+        "graph"
+      ]
+    },
+    {
+      "id": "social-hub",
+      "name": "Fractal Social Intelligence Hub",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+      "scope": "Canonical content core and platform-native distribution branches",
+      "tags": [
+        "social",
+        "publishing",
+        "brands",
+        "platforms"
+      ]
+    },
+    {
+      "id": "social-control",
+      "name": "Social & Network Control Center",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
+      "scope": "Account readiness, governance and publishing operations",
+      "tags": [
+        "control",
+        "governance",
+        "accounts"
+      ]
+    },
+    {
+      "id": "research-digest",
+      "name": "Research Intelligence Digest",
+      "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
+      "scope": "Evidence-led research, specialist news and academic opportunity intelligence",
+      "tags": [
+        "research",
+        "papers",
+        "opportunities",
+        "news"
+      ]
+    },
+    {
+      "id": "intelligence-search",
+      "name": "Live Research & Opportunity Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+      "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
+      "tags": [
+        "research",
+        "articles",
+        "news",
+        "PhD",
+        "funding",
+        "jobs",
+        "12-hour"
+      ]
     }
-  ]
+  ],
+  "social_channels": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn · Professional Profile",
+      "platform": "LinkedIn",
+      "brand": "Disasters Engineering",
+      "url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+      "scope": "Professional engineering, research and career updates",
+      "write_readiness": "blocked: Buffer queue paused and API credits 0",
+      "verification": "connected; live channel read 2026-12-26"
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon · Disasters",
+      "platform": "Mastodon",
+      "brand": "Disasters Engineering",
+      "url": "https://techhub.social/@Disasters",
+      "scope": "Open-source GIS, research and engineering communities",
+      "write_readiness": "blocked: Buffer API credits 0",
+      "verification": "connected; queue active; live channel read 2026-12-26"
+    },
+    {
+      "id": "substack",
+      "name": "Substack · Disaster Engineering",
+      "platform": "Substack",
+      "brand": "Disasters Engineering",
+      "url": "https://substack.com/profile/121726981",
+      "scope": "Long-form research and technical explainers",
+      "write_readiness": "blocked: Buffer API credits 0",
+      "verification": "connected; queue active; live channel read 2026-12-26"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky · Disasters Engineering",
+      "platform": "Bluesky",
+      "brand": "Disasters Engineering",
+      "url": "https://bsky.app/profile/disasters.bsky.social",
+      "scope": "Research and open-source geospatial tools",
+      "write_readiness": "blocked: identity mismatch; observed connected handle disasters-engineer.bsky.social",
+      "verification": "Metricool connection exists; identity not reconciled"
+    },
+    {
+      "id": "instagram-disasters",
+      "name": "Instagram · Disasters Engineering",
+      "platform": "Instagram",
+      "brand": "Disasters Engineering",
+      "url": "https://www.instagram.com/disasters.engineering/",
+      "scope": "Maps, diagrams, carousels and visual explainers",
+      "write_readiness": "blocked: connection not verified"
+    },
+    {
+      "id": "instagram-qc",
+      "name": "Instagram · M.A.S.A. QC",
+      "platform": "Instagram",
+      "brand": "M.A.S.A. QC",
+      "url": "https://www.instagram.com/m.a.s.a.qc/",
+      "scope": "Coatings, blasting, inspection, corrosion and QC visuals",
+      "write_readiness": "blocked: connection not verified"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok · Disasters Engineering",
+      "platform": "TikTok",
+      "brand": "Disasters Engineering",
+      "url": "https://www.tiktok.com/@Disasters_Engineering",
+      "scope": "Short engineering explainers",
+      "write_readiness": "blocked: connection not verified"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube · Mohammad Amin Saleh Ahmadi",
+      "platform": "YouTube",
+      "brand": "Disasters Engineering",
+      "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+      "scope": "Technical videos, tutorials and research explainers",
+      "write_readiness": "blocked: connected channel ID not reconciled to supplied handle"
+    },
+    {
+      "id": "telegram-drr",
+      "name": "Telegram · Disaster Engineering",
+      "platform": "Telegram",
+      "brand": "Disasters Engineering",
+      "url": "https://t.me/disaster_engineering",
+      "scope": "DRR, multi-hazard risk, resilience and planning",
+      "write_readiness": "blocked until live bot administrator and can_post_messages preflight"
+    },
+    {
+      "id": "telegram-shm",
+      "name": "Telegram · Rehabilitation / SHM",
+      "platform": "Telegram",
+      "brand": "Disasters Engineering",
+      "url": "https://t.me/rehabillation",
+      "scope": "Structural health monitoring, inspection and sensing",
+      "write_readiness": "live preflight required before write"
+    },
+    {
+      "id": "github-pages",
+      "name": "GitHub Pages · Canonical publishing",
+      "platform": "GitHub Pages",
+      "brand": "M.A.S.A. Network",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "scope": "Canonical articles, tools and specialist website publishing",
+      "write_readiness": "canonical website publishing target"
+    },
+    {
+      "id": "researchgate",
+      "name": "ResearchGate · Academic Profile",
+      "platform": "ResearchGate",
+      "brand": "Disasters Engineering",
+      "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+      "scope": "Academic profile, publications and research collaboration",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "academia",
+      "name": "Academia.edu · Academic Profile",
+      "platform": "Academia.edu",
+      "brand": "Disasters Engineering",
+      "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+      "scope": "Academic profile and scholarly material",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "slideshare",
+      "name": "SlideShare · Technical Presentations",
+      "platform": "SlideShare",
+      "brand": "Disasters Engineering",
+      "url": "https://es.slideshare.net/aminsalehahmadi",
+      "scope": "Engineering presentations and technical learning materials",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed"
+    },
+    {
+      "id": "github-profile",
+      "name": "GitHub · Source Profile",
+      "platform": "GitHub",
+      "brand": "M.A.S.A. Network",
+      "url": "https://github.com/m-amin-saleh-ahmadi",
+      "scope": "Open-source repositories, issue tracking and project source code",
+      "write_readiness": "profile link; repository write access separately verified"
+    }
+  ],
+  "brand_branches": [
+    {
+      "id": "disasters-engineering",
+      "name": "Disasters Engineering",
+      "scope": "Research, DRR, geospatial, hydrology, resilience and SHM",
+      "site_ids": [
+        "main",
+        "rd",
+        "risk",
+        "mhrp"
+      ],
+      "channel_ids": [
+        "linkedin",
+        "mastodon",
+        "substack",
+        "bluesky",
+        "instagram-disasters",
+        "tiktok",
+        "youtube",
+        "telegram-drr",
+        "telegram-shm",
+        "github-pages",
+        "researchgate",
+        "academia",
+        "slideshare",
+        "github-profile"
+      ]
+    },
+    {
+      "id": "masa-qc",
+      "name": "M.A.S.A. QC",
+      "scope": "Coatings, corrosion, blasting, inspection, NDT and asset integrity",
+      "site_ids": [
+        "qc"
+      ],
+      "channel_ids": [
+        "instagram-qc",
+        "linkedin",
+        "mastodon",
+        "substack",
+        "github-pages"
+      ]
+    },
+    {
+      "id": "cee-learning",
+      "name": "CEE Engineering Education",
+      "scope": "Iranian civil engineering examination learning",
+      "site_ids": [
+        "cee"
+      ],
+      "channel_ids": [
+        "linkedin",
+        "youtube",
+        "github-pages"
+      ]
+    }
+  ],
+  "routing_rules": {
+    "content_core": "One evidence-backed canonical item with independently validated platform-native derivatives.",
+    "site_ownership": {
+      "main": "Network orchestration and engineering intelligence",
+      "rd": "Research methods, hydrology, geospatial science and scientific computing",
+      "risk": "Probabilistic risk, uncertainty and decision support",
+      "mhrp": "Multi-hazard risk reduction and resilience planning",
+      "qc": "Coatings, corrosion, blasting, inspection, NDT and asset integrity",
+      "cee": "Iranian civil engineering exam education",
+      "fractal": "Systems decomposition, WBS, CPM and interdisciplinary integration"
+    },
+    "platform_routing": "Route by brand, topic, audience, platform format and live account readiness; a blocked destination must not block other branches.",
+    "academic_geography": "University news, funded postgraduate opportunities and academic vacancies are restricted to USA, Australia and New Zealand.",
+    "publishing_safety": "No social write without live identity, permission, media rights, quota, schedule and timezone checks. No paid upgrades.",
+    "hosting": "GitHub Pages only."
+  }
 }

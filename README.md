@@ -15,6 +15,20 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
+## Fractal network operations
+
+- Interactive website, brand and social-channel map: https://m-amin-saleh-ahmadi.github.io/network/
+- Fractal Social Intelligence Hub: https://m-amin-saleh-ahmadi.github.io/social/
+- Unified Social & Network Control Center: https://m-amin-saleh-ahmadi.github.io/social/control-center.html
+- Research Intelligence Digest: https://m-amin-saleh-ahmadi.github.io/social/intelligence.html
+- Live Research & Opportunity Search (12-hour collection): https://m-amin-saleh-ahmadi.github.io/intelligence/
+- Canonical machine-readable registry: `data/network-registry.json`
+- Directed cross-reference graph: `data/network-reference-graph.json`
+- Social destination registry: `content/social/platform-registry.json`
+- Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
+
+The network has one core, six autonomous specialist websites, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
+
 ## Public website network
 
 | Website | URL | Canonical repository | Scope |

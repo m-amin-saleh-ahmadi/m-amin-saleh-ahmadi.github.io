@@ -3,6 +3,11 @@ const root='https://m-amin-saleh-ahmadi.github.io/';
 const websites=[
  {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'Central gateway to the engineering and research website network.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
+ {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, platform adapters, brand routing and publication governance.'},
+ {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
+ {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
+ {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
  {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
  {title:'QC · Quality Control',url:root+'QC/',icon:'✓',desc:'Coating inspection, corrosion and industrial quality control.'},
@@ -25,6 +30,7 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
  ]},
  {title:'Data, software & knowledge infrastructure',url:root+'data-hub.html',children:[
   {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html'},
+  {title:'Live Research & Opportunity Search · 12-hour refresh',url:root+'intelligence/'},
   {title:'Research updates · Atom feed',url:root+'daily-research-feed.xml'},
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
@@ -39,6 +45,14 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'CEE · source',url:'https://github.com/m-amin-saleh-ahmadi/CEE'},
   {title:'MHRP · source',url:'https://github.com/m-amin-saleh-ahmadi/MHRP'},
   {title:'Fractal · source folder',url:'https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/tree/main/Fractal'}
+ ]},
+ {title:'Social brands & editorial orchestration',url:root+'social/',children:[
+  {title:'Fractal Social Intelligence Hub',url:root+'social/'},
+  {title:'Unified Control Center',url:root+'social/control-center.html'},
+  {title:'Research Intelligence Digest',url:root+'social/intelligence.html'},
+  {title:'Disasters Engineering · DRR, research & SHM',url:root+'social/'},
+  {title:'M.A.S.A. QC · coatings & inspection',url:'https://www.instagram.com/m.a.s.a.qc/'},
+  {title:'CEE · civil engineering education',url:root+'CEE/'}
  ]},
  {title:'Professional identity & public channels',url:'https://github.com/m-amin-saleh-ahmadi',children:[
   {title:'GitHub · Source repositories',url:'https://github.com/m-amin-saleh-ahmadi'},
@@ -69,7 +83,11 @@ const tools=[
  {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'Scientific methods, equations and worked examples.'},
  {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Latest peer-reviewed research, standards and academic opportunities.'},
  {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html',icon:'⌗',desc:'Six reproducible public API integrations and research workflows.'},
- {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'}
+ {title:'Scientific Library · MHRP',url:root+'MHRP/library/',icon:'▦',desc:'Library of multi-hazard references and methods.'},
+ {title:'Social Intelligence & Publishing Hub',url:root+'social/',icon:'◎',desc:'Platform-neutral editorial core and content routing.'},
+ {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Operational controls and platform readiness.'},
+ {title:'Research Intelligence Digest',url:root+'social/intelligence.html',icon:'◷',desc:'Daily research, software, hardware and opportunities.'},
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Fractal graph of sites, brands and channels.'}
 ];
 const groups=[
  {title:'Social channels',links:[
@@ -191,29 +209,24 @@ function ensureNetworkStyles(){
  }
 }
 function ensureNetworkBar(){
- if(!document.body||document.querySelector('.masa-networkbar'))return;
- const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{
-  const labels=(node.textContent||'').replace(/\s+/g,' ');
-  return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));
- });
- if(hasNetworkDirectory)return;
- const links=[
-  ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],
-  ['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],
-  ['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']
- ];
- const path=window.location.pathname||'/';
- const nav=document.createElement('div');nav.className='masa-networkbar';
- nav.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website network">'+links.map(([label,url])=>{
-  const u=new URL(url,root);const active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));
-  return '<a href="'+esc(url)+'"'+(active?' aria-current="page"':'')+(label==='All Websites'?' class="masa-network-all"':'')+'>'+esc(label)+'</a>';
- }).join('')+'</nav></div>';
- document.body.insertBefore(nav,document.body.firstChild);
+ if(!document.body)return;
+ const links=[['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ let bar=document.querySelector('.masa-networkbar');
+ if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
+ let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
+ const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
+ for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
+}
+function ensureDynamicSearch(){
+ const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
+ if(loaded)return;
+ const script=document.createElement('script');script.src=root+'assets/js/masa-dynamic-network.js';script.defer=true;script.dataset.masaDynamicNetwork='';document.head.appendChild(script);
 }
 function build(){
  if(!document.body)return;
  ensureNetworkStyles();
  ensureNetworkBar();
+ ensureDynamicSearch();
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');

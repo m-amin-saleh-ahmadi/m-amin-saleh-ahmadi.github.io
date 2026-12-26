@@ -9,6 +9,11 @@ on:
       - 'open-data-api-lab.html'
       - 'assets/**'
       - 'Fractal/**'
+      - 'network/**'
+      - 'social/**'
+      - 'intelligence/**'
+      - 'data/network-*.json'
+      - 'content/social/**'
       - 'tests/**'
       - '.github/workflows/network-validation.yml'
   pull_request:
