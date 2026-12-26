@@ -1,0 +1,50 @@
+name: Telegram content hub publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Approved content ID from content/telegram/posts/"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate only; never send a Telegram message"
+        required: true
+        type: boolean
+        default: true
+      confirm_publish:
+        description: "I approve publishing this exact approved post to its configured channel(s)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-content-hub
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run publisher validation tests
+        run: python -m unittest discover -s tests -p 'test_telegram_queue.py' -v
+      - name: Validate or publish approved content
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          POST_ID: ${{ inputs.post_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GITHUB_ACTIONS: "true"
+        run: python scripts/telegram_queue_publish.py
