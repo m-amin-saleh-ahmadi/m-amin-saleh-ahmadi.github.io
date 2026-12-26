@@ -18,6 +18,7 @@ const assert = require('node:assert/strict');
      await page.locator('#graphBtn').click();
      assert.equal(await page.locator('#graphOut img').count(),0,'Network node labels must render as text');
     assert.equal(await page.locator('#graphOut table tr').count(),4,'Expected header plus three distinct nodes from the adversarial edge sample');
+    // Distinct node count is three; the table includes one header row.
    }else{
     await page.waitForSelector('#calcSelect');
     await page.locator('#runCalc').click();
