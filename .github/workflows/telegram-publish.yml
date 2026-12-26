@@ -27,6 +27,11 @@ on:
         description: "Optional HTTPS image URL; leave blank for text-only"
         required: false
         type: string
+      verify_connection:
+        description: "Verify the bot token with Telegram getMe; sends no channel post"
+        required: true
+        type: boolean
+        default: false
       dry_run:
         description: "Validate only; do not send to Telegram"
         required: true
@@ -67,4 +72,5 @@ jobs:
           CONTENT_FORMAT: ${{ inputs.content_format }}
           MEDIA_URL: ${{ inputs.media_url }}
           DRY_RUN: ${{ inputs.dry_run }}
+          VERIFY_CONNECTION: ${{ inputs.verify_connection }}
         run: python scripts/telegram_publish.py
