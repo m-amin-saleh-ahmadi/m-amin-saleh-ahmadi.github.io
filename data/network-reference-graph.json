@@ -665,12 +665,6 @@
     },
     {
       "from": "brand-cee",
-      "to": "channel-telegram-shm",
-      "rationale": "CEE educational distribution branch.",
-      "relation_type": "fractal_branch"
-    },
-    {
-      "from": "brand-cee",
       "to": "channel-github-pages",
       "rationale": "CEE educational distribution branch.",
       "relation_type": "fractal_branch"
