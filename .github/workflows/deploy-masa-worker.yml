@@ -34,6 +34,66 @@ jobs:
         run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js
 
 
+      - name: Normalize Cloudflare token formatting without logging it
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          token="${CLOUDFLARE_API_TOKEN//        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret."; exit 1; }
+          test -n "$MASA_API_TOKEN" || { echo "::error::Missing MASA_API_TOKEN repository secret."; exit 1; }
+          test "${#MASA_API_TOKEN}" -ge 32 || { echo "::error::MASA_API_TOKEN must contain at least 32 characters."; exit 1; }
+
+      - name: Deploy D1 schema (idempotent)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+        run: |
+          npx --yes wrangler@4 d1 execute masa-db --remote --file=cloudflare/worker/schema.sql --config=cloudflare/worker/wrangler.toml
+
+      - name: Set API token secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+          MASA_API_TOKEN: ${{ secrets.MASA_API_TOKEN }}
+        run: |
+          printf '%s' "$MASA_API_TOKEN" | npx --yes wrangler@4 secret put API_TOKEN --config=cloudflare/worker/wrangler.toml
+
+      - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+        run: |
+          npx --yes wrangler@4 deploy --config=cloudflare/worker/wrangler.toml
+\\r'/}"
+          token="${token//        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN repository secret."; exit 1; }
+          test -n "$MASA_API_TOKEN" || { echo "::error::Missing MASA_API_TOKEN repository secret."; exit 1; }
+          test "${#MASA_API_TOKEN}" -ge 32 || { echo "::error::MASA_API_TOKEN must contain at least 32 characters."; exit 1; }
+
+      - name: Deploy D1 schema (idempotent)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+        run: |
+          npx --yes wrangler@4 d1 execute masa-db --remote --file=cloudflare/worker/schema.sql --config=cloudflare/worker/wrangler.toml
+
+      - name: Set API token secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+          MASA_API_TOKEN: ${{ secrets.MASA_API_TOKEN }}
+        run: |
+          printf '%s' "$MASA_API_TOKEN" | npx --yes wrangler@4 secret put API_TOKEN --config=cloudflare/worker/wrangler.toml
+
+      - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+        run: |
+          npx --yes wrangler@4 deploy --config=cloudflare/worker/wrangler.toml
+\\n'/}"
+          printf 'CLOUDFLARE_API_TOKEN=%s\\n' "$token" >> "$GITHUB_ENV"
+
       - name: Validate deployment secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
