@@ -32,11 +32,11 @@ def telegram_call(token: str, method: str, fields: dict[str, str]) -> dict:
             detail = json.loads(exc.read().decode("utf-8")).get("description", "HTTP error")
         except Exception:
             detail = f"HTTP {exc.code}"
-        raise RuntimeError(f"Telegram API rejected the request ({detail}).") from None
+        raise RuntimeError(f"Telegram API method {method} rejected the request ({detail}).") from None
     except (URLError, TimeoutError, json.JSONDecodeError):
-        raise RuntimeError("Telegram API request failed or returned invalid JSON.") from None
+        raise RuntimeError(f"Telegram API method {method} request failed or returned invalid JSON.") from None
     if not payload.get("ok"):
-        raise RuntimeError(f"Telegram API error: {payload.get('description', 'unknown error')}")
+        raise RuntimeError(f"Telegram API method {method} error: {payload.get('description', 'unknown error')}")
     return payload["result"]
 
 
