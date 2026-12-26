@@ -135,3 +135,8 @@ All public site builds and hosting remain on GitHub Pages. Do not switch to Clou
 - Social Hub, control center and intelligence digest are being maintained on branch `feat/fractal-social-network-v2` under PR #35.
 - PR #35 is open and unmerged at the time of this specification. Root-repository updates on that branch are not yet public.
 - Social platform states are subject to live preflight; connected does not mean write-ready.
+
+
+## Automated research intelligence harvesting
+
+The root portal hosts the searchable research intelligence interface at `intelligence/`. The `research-intelligence-harvester.yml` GitHub Actions workflow runs every 12 hours (UTC) and refreshes `intelligence/data/latest.json` using public OpenAlex, Crossref, arXiv and Google News RSS discovery endpoints. The browser interface provides local search/filtering and direct links to OpenAlex, Crossref, arXiv, Google Scholar and selected job portals. Scholarly metadata is labelled separately from unverified news, opportunity and career leads. Funding, international eligibility, tuition, deadlines and vacancy status must be verified on the original official page. Academic opportunity leads are limited to USA, Australia and New Zealand. The harvester updates the GitHub Pages data feed only; it does not publish to social accounts. Scheduled execution becomes active on the default branch after PR #35 is merged; it does not merge that PR itself.
