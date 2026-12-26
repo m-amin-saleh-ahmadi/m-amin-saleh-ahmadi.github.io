@@ -8,8 +8,8 @@ const vm = require('node:vm');
  try{
   for(const path of paths){
    const html=fs.readFileSync(path,'utf8');
-   for(const match of html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)) new vm.Script(match[1],{filename:path+':inline-script'});
-   for(const match of html.matchAll(/<script[^>]+src=[\"']([^\"']+)[\"'][^>]*><\\/script>/gi)){if(!/^https?:/.test(match[1])) new vm.Script(fs.readFileSync(require('node:path').join(require('node:path').dirname(path),match[1]),'utf8'),{filename:match[1]});}
+   for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) new vm.Script(match[1],{filename:path+':inline-script'});
+   for(const match of html.matchAll(/<script[^>]+src=["']([^"']+)["'][^>]*><\/script>/gi)){if(!/^https?:/.test(match[1])) new vm.Script(fs.readFileSync(require('node:path').join(require('node:path').dirname(path),match[1]),'utf8'),{filename:match[1]});}
    const page=await browser.newPage();
    const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message));
    const response=await page.goto('http://127.0.0.1:4173/'+path,{waitUntil:'domcontentloaded'});
