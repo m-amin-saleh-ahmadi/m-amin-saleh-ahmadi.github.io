@@ -69,10 +69,11 @@ jobs:
           git switch -c "$FEED_BRANCH"
           git commit -m "chore(intelligence): refresh research feed"
           git push --force-with-lease origin "HEAD:refs/heads/$FEED_BRANCH"
-          if ! gh pr view "$FEED_BRANCH" --json number >/dev/null 2>&1; then
+          open_pr="$(gh pr list --head "$FEED_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$open_pr" ]; then
             if ! gh pr create --base main --head "$FEED_BRANCH" \
               --title "chore(intelligence): refresh research feed" \
               --body "Automated 12-hour discovery-feed refresh. Data is explicitly marked discovery_only and publication_ready=false; unverified and out-of-policy academic leads are excluded. Review source quality and branch checks before merge."; then
               echo "::warning::GitHub Actions cannot create pull requests in this repository. The protected update branch was pushed; create/reuse its PR through the connected GitHub integration."
             fi
-          else echo "Updated the existing research-feed pull request"; fi
+          else echo "Updated existing open research-feed PR #$open_pr"; fi
