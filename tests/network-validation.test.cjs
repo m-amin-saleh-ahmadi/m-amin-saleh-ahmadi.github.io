@@ -15,7 +15,7 @@ for (const file of htmlFiles) {
     if (match[2].trim()) new vm.Script(match[2], { filename: file + ':inline-script-' + i });
   }
 }
-for (const file of ['Fractal/assets/fractal.js','Fractal/assets/fractal-cognition.js','assets/js/masa-global-footer.js']) {
+for (const file of ['Fractal/assets/fractal.js','Fractal/assets/fractal-cognition.js','assets/js/masa-global-footer.js','assets/js/masa-dynamic-network.js']) {
   new vm.Script(fs.readFileSync(file, 'utf8'), { filename: file });
 }
 const directory = fs.readFileSync('sites.html', 'utf8');
@@ -29,6 +29,8 @@ for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'
 const registry = JSON.parse(fs.readFileSync('data/network-registry.json','utf8'));
 assert.equal(registry.sites.length,7,'Network registry must include six sites plus Fractal');
 assert.ok(registry.social_channels.length >= 10,'Network registry must include all social destination leaves');
+assert.ok(registry.brand_branches.length >= 3,'Network registry must include independent brand branches');
+for (const cap of ['network-map','social-hub','social-control','research-digest']) assert.ok(registry.capabilities.some(x=>x.id===cap),'Missing shared capability '+cap);
 for (const channel of registry.social_channels) assert.ok(channel.id && channel.url && channel.scope && channel.write_readiness,'Incomplete social channel node: '+channel.id);
 const graph = JSON.parse(fs.readFileSync('data/network-reference-graph.json','utf8'));
 for (const id of ['social-hub','social-control','brand-disasters','brand-masa-qc','channel-linkedin','channel-telegram-drr']) assert.ok(graph.nodes.some(n=>n.id===id),'Fractal graph missing '+id);
