@@ -154,22 +154,24 @@
     "update_branch": "feat/fractal-social-network-v2",
     "pull_request": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/pull/35",
     "pull_request_state": "open_not_merged",
-    "latest_observed_checks": "in_progress",
-    "note": "Dashboard audit changes are committed to the PR branch; public main-branch dashboard is not updated until PR review and merge.",
+    "latest_observed_checks": "no_runs_observed_for_current_head",
+    "note": "Dashboard audit changes are committed to the PR branch; PR #35 remains open and public main-branch dashboard is not updated until review and merge.",
     "latest_check_summary": {
+      "checked_head_sha": "bc37ff15a852154a91be2da17c8ed8d16b47cec5",
       "completed_success": [
-        "Platform and geospatial API quality checks",
-        "Main portal validation"
-      ],
-      "in_progress": [
         "Fractal social content validation",
-        "Workbench browser smoke",
-        "Fractal systems browser smoke",
-        "Shared security and supply-chain checks",
+        "Platform and geospatial API quality checks",
+        "Main portal validation",
         "M.A.S.A. Network and API Validation"
       ],
-      "checked_at": "2026-12-26T19:27Z"
-    }
+      "in_progress_at_last_observation": [
+        "Workbench browser smoke",
+        "Fractal systems browser smoke",
+        "Shared security and supply-chain checks"
+      ],
+      "note": "No workflow run was observed yet for the current PR head. The preceding commit's run batch is not proof that the current head passed."
+    },
+    "current_head_sha": "37afddb1f643594df4c29603a75537673c8a7dc6"
   },
   "limitations": [
     "GitHub Pages deployment workflow success was verified; page HTTP rendering was not independently browser-tested in this audit.",
