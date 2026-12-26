@@ -46,6 +46,12 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
       "path": "social/intelligence.html",
       "role": "Dated, source-linked research, software, hardware and postgraduate opportunity digest"
+    },
+    "intelligence_portal": {
+      "title": "Live Research & Opportunity Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+      "path": "intelligence/",
+      "role": "12-hour public-source collection, searchable scholarly metadata, specialist news, postgraduate funding leads and career discovery"
     }
   },
   "sites": [
@@ -310,6 +316,9 @@
     "cross_references": "Each site links to the central portal, network map, social hub and its topical related sites. Related links must explain the technical relationship.",
     "postgraduate_opportunities": "Only universities in USA, Australia and New Zealand; verify international eligibility, funding, fees and deadlines from official sources.",
     "approval": "Draft preparation does not imply approval or publication. Require current identity, writable permission, quota, media-rights and policy checks.",
-    "credentials": "Never expose tokens, private messages, secrets or credentials in GitHub Pages, public JSON, source code or browser localStorage."
+    "credentials": "Never expose tokens, private messages, secrets or credentials in GitHub Pages, public JSON, source code or browser localStorage.",
+    "intelligence_refresh": "GitHub Actions refreshes the public intelligence feed every 12 hours; records retain source URLs and verification labels.",
+    "intelligence_quality": "Opportunity and career records are discovery leads only; confirm country, official institution/employer page, international eligibility, funding, tuition, deadline and status before presenting as verified.",
+    "intelligence_geography": "Academic and university opportunities are restricted to USA, Australia and New Zealand."
   }
 }
