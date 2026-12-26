@@ -27,7 +27,7 @@ A successful dry run validates the inputs only. It does not contact Telegram and
 
 ## Verify the bot token without publishing
 
-Run the workflow with **Verify connection** enabled. This calls Telegram's `getMe` endpoint using the Actions secret and reports the bot username/ID. It does not send a channel message. If it fails with HTTP 404, replace the secret with a fresh token copied from BotFather; do not paste the token into chat or workflow inputs.
+Run the workflow with **Verify connection** enabled. This calls Telegram's `getMe` endpoint using the Actions secret and reports the bot username/ID and checks that it is an administrator with posting permission in both configured channels. It does not send a channel message. If it fails with HTTP 404, replace the secret with a fresh token copied from BotFather; do not paste the token into chat or workflow inputs.
 
 ## Publish
 
