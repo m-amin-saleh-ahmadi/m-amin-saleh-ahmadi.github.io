@@ -1,0 +1,31 @@
+name: M.A.S.A. Worker API tests
+
+on:
+  pull_request:
+    paths:
+      - "cloudflare/worker/**"
+      - ".github/workflows/worker-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "cloudflare/worker/**"
+      - ".github/workflows/worker-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  worker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Worker JavaScript syntax
+        run: node --check cloudflare/worker/src/index.js
+      - name: Run Worker API security tests
+        run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js
