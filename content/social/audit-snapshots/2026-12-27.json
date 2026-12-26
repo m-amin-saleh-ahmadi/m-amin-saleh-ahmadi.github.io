@@ -174,9 +174,14 @@
       "visibility": "public",
       "admin_push": true,
       "pages_workflow": "success",
-      "checked_run": "https://github.com/m-amin-saleh-ahmadi/MHRP/actions/runs/52005106102",
-      "checked_at": "2026-12-26T20:35:39Z",
-      "metadata_note": "GitHub repository homepage metadata still references a legacy Vercel URL; GitHub Pages workflow is the canonical deployment target."
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/MHRP/actions/runs/52016289664",
+      "checked_at": "2026-12-26T22:11:59Z",
+      "metadata_note": "GitHub repository homepage metadata still references a legacy Vercel URL; GitHub Pages workflow is the canonical deployment target.",
+      "deployed_commit_sha": "0e6d96fb55dc51be82987e1844c9e76b5c80700a",
+      "new_content": [
+        "/MHRP/articles/natech-kbs-2026.html",
+        "/MHRP/library/"
+      ]
     },
     {
       "repo": "QC",
@@ -219,7 +224,7 @@
     "note": "This dated snapshot is staged on PR #35. PR #35 remains open and has not been merged; main-branch Pages does not yet contain this update."
   },
   "automation": {
-    "github_actions_harvester": "12-hour cron is present on PR #35 branch: 17 */12 * * * UTC; it becomes active only after merge to the default branch.",
+    "github_actions_harvester": "12-hour cron is present on PR #35 branch: 17 */12 * * * UTC; not active until PR #35 is merged. PR #35 is currently dirty/conflicted.",
     "chatgpt_automation_schedule": "Hourly/12-hour recurrence was rejected by the current plan; allowed frequencies are once, daily, weekly, monthly and yearly. Existing daily automation remains unchanged.",
     "run_now": "Daily research automation was started in this conversation and its research/audit work is being completed here."
   },
@@ -229,5 +234,34 @@
     "Metricool LinkedIn URN and YouTube channel ID remain unreconciled; Bluesky handle is mismatched.",
     "Telegram bot permissions were not freshly observable.",
     "Repository homepage metadata for R-D and MHRP still contains legacy Vercel URLs; no Vercel deployment was invoked or used."
-  ]
+  ],
+  "content_updates": {
+    "mhrp": {
+      "state": "deployed_to_github_pages",
+      "commit": "0e6d96fb55dc51be82987e1844c9e76b5c80700a",
+      "pages_workflow": "success",
+      "run_id": 52016289664,
+      "items": [
+        "public/articles/natech-kbs-2026.html",
+        "public/assets/natech-kbs-mcda-framework.svg",
+        "app/library/page.js"
+      ]
+    },
+    "rd": {
+      "state": "staged_in_open_pull_request",
+      "pull_request": "https://github.com/m-amin-saleh-ahmadi/R-D/pull/6",
+      "head_sha": "fd2bebd647e4957eb1414057fcb6a159c5441fd2",
+      "mergeable_state": "clean",
+      "checks": "all observed checks succeeded",
+      "note": "Not merged; public deployment awaits explicit merge approval."
+    },
+    "central_social": {
+      "state": "staged_in_open_pull_request",
+      "pull_request": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/pull/35",
+      "head_sha": "65242481bb4bf10f3e4a3fb5ad16bed4e1efff8b",
+      "mergeable_state": "dirty",
+      "checks": "no checks were associated with latest head SHA",
+      "note": "PR has merge conflicts; no merge or public deployment. Manual conflict resolution is required."
+    }
+  }
 }
