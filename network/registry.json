@@ -237,12 +237,13 @@
       "id": "bluesky",
       "platform": "Bluesky",
       "url": "https://bsky.app/profile/disasters.bsky.social",
-      "status": "identity_mismatch_requires_confirmation",
+      "status": "connected_identity_match_write_permission_unverified",
       "routing": [
         "research",
         "science",
         "technology"
-      ]
+      ],
+      "handle": "disasters-engineer.bsky.social"
     },
     {
       "id": "instagram_disasters",

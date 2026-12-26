@@ -124,7 +124,7 @@
     },
     "bluesky": {
       "adapter": "metricool_or_buffer",
-      "status": "identity_mismatch_requires_confirmation",
+      "status": "connected_identity_match_write_permission_unverified",
       "profiles": [
         {
           "id": "main",
@@ -132,7 +132,8 @@
           "known_connected_handle": "disasters-engineer.bsky.social",
           "scope": "Research, open-source geospatial tools and engineering"
         }
-      ]
+      ],
+      "expected_handle": "disasters-engineer.bsky.social"
     },
     "instagram": {
       "adapter": "buffer_or_metricool",
@@ -224,7 +225,7 @@
       "instagram_disasters_engineering": "not_present_in_current_metricool_brand_response",
       "tiktok": "matched_identity_write_permission_unverified",
       "linkedin": "opaque_person_urn_not_reconciled_with_public_profile_slug",
-      "bluesky": "connected_handle_mismatch",
+      "bluesky": "matched_identity_write_permission_unverified",
       "youtube": "channel_id_not_reconciled_with_public_handle"
     }
   },

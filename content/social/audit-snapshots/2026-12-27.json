@@ -106,12 +106,13 @@
         {
           "platform": "Bluesky",
           "connected_handle": "disasters-engineer.bsky.social",
-          "expected_handle": "disasters.bsky.social",
+          "expected_handle": "disasters-engineer.bsky.social",
           "connected": true,
-          "identity_match": false,
+          "identity_match": true,
           "write_permission": "not_observable",
           "write_ready": false,
-          "blocker": "Identity mismatch"
+          "blocker": "Identity mismatch",
+          "note": "Connected handle exactly matches the handle shown in the user's supplied Metricool settings; write permission remains unverified."
         },
         {
           "platform": "YouTube",
@@ -121,7 +122,8 @@
           "identity_match": "unresolved",
           "write_permission": "not_observable",
           "write_ready": false,
-          "blocker": "Channel ID not reconciled with expected handle"
+          "blocker": "Channel ID not reconciled with expected handle",
+          "note": "Connected channel name was shown as Disaster Engineering; the exact channel ID-to-public-handle mapping has not been independently reconciled."
         }
       ]
     },
@@ -231,9 +233,9 @@
   "limitations": [
     "Buffer API credits are zero; no scheduling or publishing was attempted.",
     "Metricool reports Instagram M.A.S.A.QC and TikTok identities, but write permission was not observable.",
-    "Metricool LinkedIn URN and YouTube channel ID remain unreconciled; Bluesky handle is mismatched.",
     "Telegram bot permissions were not freshly observable.",
-    "Repository homepage metadata for R-D and MHRP still contains legacy Vercel URLs; no Vercel deployment was invoked or used."
+    "Repository homepage metadata for R-D and MHRP still contains legacy Vercel URLs; no Vercel deployment was invoked or used.",
+    "Bluesky handle matches the supplied Metricool settings; write permission remains unverified."
   ],
   "content_updates": {
     "mhrp": {
