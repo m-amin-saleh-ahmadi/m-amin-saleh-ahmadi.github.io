@@ -19,5 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test Telegram publisher input validation
+        run: python3 -m unittest discover -s tests -p 'test_telegram_publish.py' -v
       - name: Validate portal structure and network navigation
         run: python3 tests/validate_portal.py
