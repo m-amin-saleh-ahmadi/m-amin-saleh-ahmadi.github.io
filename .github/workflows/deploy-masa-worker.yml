@@ -30,6 +30,9 @@ jobs:
 
       - name: Validate Worker JavaScript syntax
         run: node --check cloudflare/worker/src/index.js
+      - name: Run Worker API security tests
+        run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js
+
 
       - name: Validate deployment secrets
         env:
