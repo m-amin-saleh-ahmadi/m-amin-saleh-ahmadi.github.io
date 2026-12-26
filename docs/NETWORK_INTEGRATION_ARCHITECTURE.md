@@ -53,6 +53,10 @@ Do not purchase credits, upgrade plans, store tokens in public code, or publish 
 
 GitHub Pages on the existing repositories is the sole website hosting target. No Vercel, Cloudflare Pages/Workers, Render, Replit hosting or other external hosting is part of this architecture. The root repository is protected and changes are submitted through pull requests; the MHRP Next.js site is independently built and deployed by its own GitHub Actions workflow.
 
-## 8. Operational states
+## 8. Research intelligence refresh
+
+The root `intelligence/` portal provides searchable scholarly metadata, specialist news discovery, funded postgraduate leads and career discovery. GitHub Actions refreshes the static feed every 12 hours from public OpenAlex, Crossref, arXiv and Google News RSS sources. News, opportunity and career records are discovery leads; verify official publisher, university or employer pages, funding, international eligibility, tuition and deadlines before acting. Academic opportunities are limited to the USA, Australia and New Zealand. The workflow updates the repository feed only and never publishes to social accounts.
+
+## 9. Operational states
 
 Always distinguish: discovered, researched, drafted, validated, approved, queued, scheduled, published, blocked and failed. A commit is not a deployment; a queued post is not a publication; a connected account is not proof of write permission. Reconcile results with GitHub Actions, GitHub Pages and the per-platform publication ledger.
