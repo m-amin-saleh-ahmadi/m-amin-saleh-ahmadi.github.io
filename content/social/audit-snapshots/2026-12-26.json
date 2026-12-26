@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-26",
+  "mode": "read_only",
+  "scope": [
+    "Buffer",
+    "Metricool",
+    "Telegram permission history",
+    "six GitHub Pages repositories",
+    "GitHub Actions deployments"
+  ],
+  "social": {
+    "buffer": {
+      "organization": "My organization",
+      "api_credits": 0,
+      "records_returned": 8,
+      "counts": {
+        "draft": 7,
+        "sent": 1
+      },
+      "drafts_with_media": 0,
+      "channels": [
+        {
+          "platform": "Mastodon",
+          "profile": "https://techhub.social/@Disasters",
+          "connected": true,
+          "queue_paused": false,
+          "write_ready": false,
+          "blocker": "Buffer API credits are zero"
+        },
+        {
+          "platform": "Substack",
+          "profile": "https://substack.com/profile/121726981",
+          "connected": true,
+          "queue_paused": false,
+          "write_ready": false,
+          "blocker": "Buffer API credits are zero"
+        },
+        {
+          "platform": "LinkedIn",
+          "profile": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+          "connected": true,
+          "queue_paused": true,
+          "write_ready": false,
+          "blockers": [
+            "Buffer API credits are zero",
+            "LinkedIn queue is paused"
+          ]
+        }
+      ]
+    },
+    "metricool": {
+      "brand_id": 9045327,
+      "timezone": "Asia/Tehran",
+      "scheduled_posts_checked_window": "2026-12-26 through 2027-01-26",
+      "scheduled_posts_found": 0,
+      "networks": [
+        {
+          "platform": "Bluesky",
+          "connected_handle": "disasters-engineer.bsky.social",
+          "expected_handle": "disasters.bsky.social",
+          "write_ready": false,
+          "blocker": "Identity mismatch"
+        },
+        {
+          "platform": "YouTube",
+          "connected_channel_id": "UC85GmR4VpCWGTaQWWNFn9BQ",
+          "expected_handle": "@mohammad.amin.saleh.ahmadi",
+          "write_ready": false,
+          "blocker": "Channel ID not reconciled with expected handle"
+        }
+      ]
+    },
+    "instagram": {
+      "handles": [
+        "Disasters.engineering",
+        "M.a.s.a.QC"
+      ],
+      "status": "unverified_not_confirmed_connected"
+    },
+    "tiktok": {
+      "handle": "Disasters_Engineering",
+      "status": "unverified_not_confirmed_connected"
+    },
+    "telegram": {
+      "drr": {
+        "handle": "@disaster_engineering",
+        "status": "blocked_pending_live_permission_preflight"
+      },
+      "shm": {
+        "handle": "@rehabillation",
+        "status": "historically_verified_admin_post_permission_but_not_rechecked_in_this_audit"
+      }
+    }
+  },
+  "github_pages": [
+    {
+      "repo": "m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/actions/runs/51988664198",
+      "checked_at": "2026-12-26T18:18:12Z"
+    },
+    {
+      "repo": "R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/R-D/actions/runs/51902632653",
+      "checked_at": "2026-12-26T05:24:33Z"
+    },
+    {
+      "repo": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/Risk/actions/runs/51902637994",
+      "checked_at": "2026-12-26T05:24:36Z"
+    },
+    {
+      "repo": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/MHRP/actions/runs/51902651791",
+      "checked_at": "2026-12-26T05:24:44Z"
+    },
+    {
+      "repo": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/QC/actions/runs/51902640704",
+      "checked_at": "2026-12-26T05:24:38Z"
+    },
+    {
+      "repo": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/CEE/actions/runs/51902645736",
+      "checked_at": "2026-12-26T05:24:41Z"
+    }
+  ],
+  "central_dashboard": {
+    "canonical_url": "https://m-amin-saleh-ahmadi.github.io/social/",
+    "update_branch": "feat/fractal-social-network-v2",
+    "pull_request": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/pull/35",
+    "pull_request_state": "open_not_merged",
+    "latest_observed_checks": "success",
+    "note": "Dashboard audit changes are committed to the PR branch; public main-branch dashboard is not updated until PR review and merge."
+  },
+  "limitations": [
+    "GitHub Pages deployment workflow success was verified; page HTTP rendering was not independently browser-tested in this audit.",
+    "Telegram permissions were not rechecked live in this audit.",
+    "Instagram and TikTok connection status could not be verified from the available connected social connectors.",
+    "No posts were scheduled or published by this audit."
+  ]
+}
