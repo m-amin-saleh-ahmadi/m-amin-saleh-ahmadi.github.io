@@ -2,6 +2,10 @@
 const root='https://m-amin-saleh-ahmadi.github.io/';
 const websites=[
  {title:'M.A.S.A. Portal',url:root,icon:'⌂',desc:'Central gateway to the engineering and research website network.'},
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Federated site topology, scope boundaries and reciprocal references.'},
+ {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, evidence, platform routing and publication governance.'},
+ {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Social account readiness, GitHub sites and platform-native draft preparation.'},
+ {title:'Research Intelligence Digest',url:root+'social/intelligence.html',icon:'◷',desc:'Dated research, software, hardware and postgraduate opportunities.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
  {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
@@ -9,7 +13,10 @@ const websites=[
  {title:'CEE · Civil Engineering Exam',url:root+'CEE/',icon:'▤',desc:'Civil engineering exam preparation and mock examinations.'},
  {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/',icon:'◎',desc:'Knowledge, technology, data and impact for multi-hazard risk reduction.'},
  {title:'Fractal · Systems Engineering Network',url:root+'Fractal/',icon:'⌘',desc:'Recursive problem decomposition, interdisciplinary integration, planning, scheduling and specialist knowledge exchange.'},
- {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
+ {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'},
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Federated website architecture and cross-domain references.'},
+ {title:'Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical research-to-social publishing workflow.'},
+ {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Network operations and post preparation.'}
 ];
 
 const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,children:[
@@ -29,7 +36,10 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
   {title:'Scientific Data Hub',url:root+'data-hub-science.html'},
-  {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html'}
+  {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html'},
+  {title:'Social Intelligence Hub',url:root+'social/'},
+  {title:'Unified Control Center',url:root+'social/control-center.html'},
+  {title:'Network Map',url:root+'network/'}
  ]},
  {title:'GitHub source repositories',url:'https://github.com/m-amin-saleh-ahmadi',children:[
   {title:'Main portal · source',url:'https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'},
@@ -147,7 +157,7 @@ function relatedSection(){
  const path=window.location.pathname||'/';
  const config=relatedByPath.find(x=>x.match(path));
  if(!config)return '';
- return '<section class="mf-group mf-related-pathways"><h3>'+esc(config.title)+'</h3><p class="mf-related-intro">Curated cross-site references. Each link points to a specialist workspace; follow its in-page references for methods, evidence and source documentation.</p><div class="mf-links">'+config.items.map(([label,relative,reason])=>'<a class="mf-chip mf-related-chip" href="'+esc(root+relative)+'"><span class="mf-resource-icon" aria-hidden="true">↗</span><span><strong>'+esc(label)+'</strong><small>'+esc(reason)+'</small></span></a>').join('')+'</div></section>';
+ return '<section class="mf-group mf-related-pathways"><h3>'+esc(config.title)+'</h3><p class="mf-related-intro">Curated cross-site references. Each link points to a specialist workspace; follow its in-page references for methods, evidence and source documentation.</p><div class="mf-links">'+config.items.map(([label,relative,reason])=>'<a class="mf-chip mf-related-chip" href="'+esc(root+relative)+'"><span class="mf-resource-icon" aria-hidden="true">↗</span><span><strong>'+esc(label)+'</strong><small>'+esc(reason)+'</small></span></a>').join('')+'</div><h3>Network operations & knowledge flow</h3><div class="mf-links"><a class="mf-chip" href="'+root+'network/">Network Map</a><a class="mf-chip" href="'+root+'social/">Social Intelligence Hub</a><a class="mf-chip" href="'+root+'social/control-center.html">Unified Control Center</a><a class="mf-chip" href="'+root+'social/intelligence.html">Research Intelligence Digest</a></div></section>';
 }
 
 const resourceGroups=[
