@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-26T22:09:37.538Z",
+  "mode": "read_only",
+  "scope": [
+    "Buffer live account/channel/posts audit",
+    "Metricool brand settings/library/scheduled posts audit",
+    "Telegram permissions observability",
+    "six GitHub Pages repositories and latest main-branch Actions runs",
+    "PR #35 branch/check audit"
+  ],
+  "social": {
+    "buffer": {
+      "organization": "My organization",
+      "organization_id": "6b24df343b45a156de016cca",
+      "api_credits": 0,
+      "posts": {
+        "draft": 7,
+        "scheduled": 0,
+        "sent": 1,
+        "errors": 0,
+        "records_returned": 8
+      },
+      "channels": [
+        {
+          "platform": "Mastodon",
+          "profile": "https://techhub.social/@Disasters",
+          "connected": true,
+          "queue_paused": false,
+          "write_ready": false,
+          "blocker": "Buffer API credits are zero",
+          "channel_id": "6b24f2b5b77058c0400c56c7"
+        },
+        {
+          "platform": "Substack",
+          "profile": "https://substack.com/profile/121726981",
+          "connected": true,
+          "queue_paused": false,
+          "write_ready": false,
+          "blocker": "Buffer API credits are zero",
+          "channel_id": "6b24e2cfb77058c0400b8060"
+        },
+        {
+          "platform": "LinkedIn",
+          "profile": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+          "connected": true,
+          "queue_paused": true,
+          "write_ready": false,
+          "blockers": [
+            "Buffer API credits are zero",
+            "LinkedIn queue is paused"
+          ],
+          "channel_id": "6b24e1a9b77058c0400b76fa"
+        }
+      ],
+      "note": "No Buffer post was scheduled or published during this audit. Existing drafts remain drafts."
+    },
+    "metricool": {
+      "brand_id": 9045327,
+      "brand_label": "m.a.s.a.qc",
+      "timezone": "Asia/Tehran",
+      "scheduled_posts_checked_window": "2026-12-27 through 2027-01-27",
+      "scheduled_posts_found": 0,
+      "library_items_found": 0,
+      "networks": [
+        {
+          "platform": "Instagram",
+          "connected_handle": "m.a.s.a.qc",
+          "expected_handle": "m.a.s.a.qc",
+          "connected": true,
+          "identity_match": true,
+          "write_permission": "not_observable",
+          "write_ready": false,
+          "note": "The M.A.S.A.QC Instagram identity matches; the separate Disasters.engineering account was not present in this brand response."
+        },
+        {
+          "platform": "TikTok",
+          "connected_handle": "Disasters_Engineering",
+          "expected_handle": "Disasters_Engineering",
+          "connected": true,
+          "identity_match": true,
+          "write_permission": "not_observable",
+          "write_ready": false,
+          "note": "Identity matches; write permission and media publishing readiness were not confirmed."
+        },
+        {
+          "platform": "LinkedIn",
+          "connected_identifier": "urn:li:person:4r9xChG20W",
+          "expected_profile": "mohammad-amin-saleh-ahmadi-681a10a7",
+          "connected": true,
+          "identity_match": "unresolved",
+          "write_permission": "not_observable",
+          "write_ready": false,
+          "note": "Buffer confirms the expected public LinkedIn profile; Metricool's opaque person URN has not been reconciled."
+        },
+        {
+          "platform": "Bluesky",
+          "connected_handle": "disasters-engineer.bsky.social",
+          "expected_handle": "disasters.bsky.social",
+          "connected": true,
+          "identity_match": false,
+          "write_permission": "not_observable",
+          "write_ready": false,
+          "blocker": "Identity mismatch"
+        },
+        {
+          "platform": "YouTube",
+          "connected_channel_id": "UC85GmR4VpCWGTaQWWNFn9BQ",
+          "expected_handle": "@mohammad.amin.saleh.ahmadi",
+          "connected": true,
+          "identity_match": "unresolved",
+          "write_permission": "not_observable",
+          "write_ready": false,
+          "blocker": "Channel ID not reconciled with expected handle"
+        }
+      ]
+    },
+    "telegram": {
+      "drr": {
+        "handle": "@disaster_engineering",
+        "status": "blocked_permission_not_rechecked",
+        "write_permission": "not_observable"
+      },
+      "shm": {
+        "handle": "@rehabillation",
+        "status": "historical_permission_only_live_recheck_required",
+        "write_permission": "not_observable"
+      },
+      "note": "No authorized live Telegram bot-permission connector was available in this audit; no message was sent."
+    }
+  },
+  "github_pages": [
+    {
+      "repo": "m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/actions/runs/52006621570",
+      "checked_at": "2026-12-26T20:48:47Z"
+    },
+    {
+      "repo": "R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/R-D/actions/runs/51902632653",
+      "checked_at": "2026-12-26T05:24:33Z",
+      "metadata_note": "GitHub repository homepage metadata still references a legacy Vercel URL; GitHub Pages workflow is the canonical deployment target."
+    },
+    {
+      "repo": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/Risk/actions/runs/51902637994",
+      "checked_at": "2026-12-26T05:24:36Z"
+    },
+    {
+      "repo": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/MHRP/actions/runs/52005106102",
+      "checked_at": "2026-12-26T20:35:39Z",
+      "metadata_note": "GitHub repository homepage metadata still references a legacy Vercel URL; GitHub Pages workflow is the canonical deployment target."
+    },
+    {
+      "repo": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/QC/actions/runs/51902640704",
+      "checked_at": "2026-12-26T05:24:38Z"
+    },
+    {
+      "repo": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "visibility": "public",
+      "admin_push": true,
+      "pages_workflow": "success",
+      "checked_run": "https://github.com/m-amin-saleh-ahmadi/CEE/actions/runs/51902645736",
+      "checked_at": "2026-12-26T05:24:41Z"
+    }
+  ],
+  "central_dashboard": {
+    "canonical_url": "https://m-amin-saleh-ahmadi.github.io/social/",
+    "update_branch": "feat/fractal-social-network-v2",
+    "pull_request": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/pull/35",
+    "pull_request_state": "open_not_merged",
+    "head_sha": "bc5743f6886e6f78fb61ab850d17e5df9bcf9725",
+    "latest_observed_checks": "all 9 latest observed PR checks completed successfully",
+    "latest_check_run_ids": [
+      52003469658,
+      52003469567,
+      52003469569,
+      52003469575,
+      52003469678,
+      52003469633,
+      52003469592,
+      52003469631,
+      52003469618
+    ],
+    "public_deployment_of_this_dashboard_update": false,
+    "note": "This dated snapshot is staged on PR #35. PR #35 remains open and has not been merged; main-branch Pages does not yet contain this update."
+  },
+  "automation": {
+    "github_actions_harvester": "12-hour cron is present on PR #35 branch: 17 */12 * * * UTC; it becomes active only after merge to the default branch.",
+    "chatgpt_automation_schedule": "Hourly/12-hour recurrence was rejected by the current plan; allowed frequencies are once, daily, weekly, monthly and yearly. Existing daily automation remains unchanged.",
+    "run_now": "Daily research automation was started in this conversation and its research/audit work is being completed here."
+  },
+  "limitations": [
+    "Buffer API credits are zero; no scheduling or publishing was attempted.",
+    "Metricool reports Instagram M.A.S.A.QC and TikTok identities, but write permission was not observable.",
+    "Metricool LinkedIn URN and YouTube channel ID remain unreconciled; Bluesky handle is mismatched.",
+    "Telegram bot permissions were not freshly observable.",
+    "Repository homepage metadata for R-D and MHRP still contains legacy Vercel URLs; no Vercel deployment was invoked or used."
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "content_id": "flood-forecasting-da-ml-2026-12-27",
+  "state": "drafted",
+  "title": "Improving flood forecasts through data assimilation and machine-learning post-processing",
+  "brand": "R-D",
+  "site": "rd",
+  "topic_pillars": [
+    "flood-hydrology",
+    "data-assimilation",
+    "machine-learning",
+    "forecast-verification"
+  ],
+  "language": "en",
+  "created_at": "2026-12-27",
+  "updated_at": "2026-12-27",
+  "claim_summary": "A peer-reviewed large-sample study across 687 French catchments finds that ML post-processing improves short-lead streamflow forecast skill, while complementing rather than replacing data assimilation.",
+  "risk_class": "low",
+  "academic_or_university_related": false,
+  "institution_country": null,
+  "auto_publish": false,
+  "image_required": true,
+  "duplicate_fingerprint": "doi:10.1016/j.jhydrol.2026.136402",
+  "sources": [
+    {
+      "source_type": "peer_reviewed_article",
+      "title": "Improving flood forecasts: the combined impact of data assimilation and machine learning post-processing",
+      "url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "published_at": "2026-11",
+      "evidence_note": "Publisher page provides authors, journal details, 687-catchment methods, quantitative results, open-access status and data-availability statement."
+    }
+  ],
+  "evidence": {
+    "methods": "GR5H-RI hydrological forecasts across 687 metropolitan-France catchments; Random Forest and MLP post-processing at 3, 6, 12 and 24 h; three calibration/data-assimilation configurations.",
+    "results": "Median persistence score increased from 0.33 to 0.54 at 3 h in the highest-skill setup; 89.7% of catchments improved. Post-processing partly compensates for absent state updating but cannot replace data assimilation.",
+    "limitations": "France-only model/catchment setting; observed precipitation reduces representation of meteorological forecast uncertainty; data available on request; external transfer needs independent validation."
+  },
+  "variants": {
+    "github-pages": {
+      "state": "drafted",
+      "profile_id": "network",
+      "format": "research_article",
+      "text": "Research brief: Gabbardo dos Reis et al. (2026), Journal of Hydrology. A 687-catchment evaluation shows ML post-processing can improve short-lead flood forecasts, but does not replace data assimilation. DOI: https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "UTC",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "linkedin": {
+      "state": "drafted",
+      "profile_id": "professional",
+      "format": "single_image_post",
+      "text": "Flood forecasting is a chain of distinct error-control stages—not a choice between physics and AI.\n\nA 2026 Journal of Hydrology study tested GR5H-RI forecasts across 687 French catchments, combining data-assimilation configurations with Random Forest and MLP post-processing at 3–24 h lead times.\n\nAt 3 h, median persistence skill rose from 0.33 to 0.54 in the strongest setup; 89.7% of catchments improved. The key qualification: ML post-processing partly compensates for missing state updating, but does not replace data assimilation.\n\nTransfer to other basins still requires independent validation and explicit treatment of meteorological forcing uncertainty.\n\nDOI: https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "Asia/Tehran",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "mastodon": {
+      "state": "drafted",
+      "profile_id": "main",
+      "format": "image_post",
+      "text": "A 687-catchment study in the Journal of Hydrology (2026) finds that ML post-processing improves short-lead flood forecasts, but only complements data assimilation. At 3 h, median persistence skill rose 0.33→0.54 in the strongest setup. Transferability and forcing uncertainty still need testing. https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "America/Chicago",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "substack": {
+      "state": "drafted",
+      "profile_id": "publication",
+      "format": "short_research_note",
+      "text": "A concise research note on the complementary roles of hydrological state updating and machine-learning residual correction in operational flood forecasting. The study covers 687 French catchments and reports improvements in 89.7% of catchments, while noting that post-processing cannot replace data assimilation. DOI: https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "America/Chicago",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "bluesky": {
+      "state": "blocked",
+      "profile_id": "main",
+      "format": "short_post",
+      "text": "Flood forecasting: ML post-processing improves short-lead skill across 687 French catchments, but it complements rather than replaces data assimilation. DOI: https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "blocker": "Connected Bluesky handle does not match the supplied profile; draft only.",
+      "approval": "pending"
+    },
+    "instagram": {
+      "state": "blocked",
+      "profile_id": "engineering",
+      "format": "carousel",
+      "text": "Visual explainer: how hydrological forecasts, state updating and ML post-processing work together. Account Disasters.engineering is not present in the current connected Metricool brand data; draft only.",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "blocker": "The connected Metricool Instagram identity is M.A.S.A.QC, not Disasters.engineering.",
+      "approval": "pending"
+    },
+    "telegram": {
+      "state": "drafted",
+      "profile_id": "drr",
+      "format": "photo_caption",
+      "text": "**پژوهش جدید در پیش‌بینی سیلاب**\n\nمطالعه‌ای در Journal of Hydrology (2026) عملکرد پیش‌بینی ساعتی دبی را در ۶۸۷ حوضه فرانسه بررسی کرده است. ترکیب مدل هیدرولوژیک GR5H-RI با Random Forest و MLP در افق‌های ۳ تا ۲۴ ساعت، مهارت پیش‌بینی کوتاه‌مدت را بهبود داده؛ در بهترین پیکربندی، امتیاز میانه در افق ۳ ساعت از ۰٫۳۳ به ۰٫۵۴ رسیده و ۸۹٫۷٪ حوضه‌ها بهبود داشته‌اند.\n\nنکته مهم: پس‌پردازش یادگیری ماشین می‌تواند بخشی از ضعف به‌روزرسانی حالت را جبران کند، اما جایگزین Data Assimilation نیست. تعمیم نتایج به حوضه‌های دیگر و عدم‌قطعیت بارش پیش‌بینی‌شده نیازمند اعتبارسنجی مستقل است.\n\nمنبع: https://doi.org/10.1016/j.jhydrol.2026.136402\n\nتصویر: نمودار توضیحی اصیل M.A.S.A. بر پایه مقاله؛ CC BY 4.0.",
+      "media": [
+        {
+          "path": "content/social/assets/flood-da-ml-workflow.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/flood-da-ml-workflow.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Gabbardo dos Reis et al. (2026), Journal of Hydrology, DOI 10.1016/j.jhydrol.2026.136402; CC BY 4.0.",
+          "alt_text": "Workflow diagram showing GR5H-RI hydrological forecasts, data assimilation, Random Forest or MLP post-processing, 3–24 hour lead times and independent evaluation."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "UTC",
+      "approval": "pending",
+      "idempotency_version": 1,
+      "delivery_note": "GitHub content draft only; not sent. Telegram bot permission not freshly verified."
+    },
+    "tiktok": {
+      "state": "blocked",
+      "profile_id": "engineering",
+      "format": "vertical_video",
+      "text": "Video storyboard not created; no publishing permission verified.",
+      "blocker": "A video asset and live writable account confirmation are required."
+    },
+    "youtube": {
+      "state": "blocked",
+      "profile_id": "main",
+      "format": "video",
+      "text": "Video package not created; channel identity remains unreconciled.",
+      "blocker": "Connected channel ID has not been reconciled with the supplied public handle."
+    }
+  }
+}

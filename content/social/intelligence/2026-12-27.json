@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-27",
+  "generated_at": "2026-12-26T22:09:37.538Z",
+  "locale": "fa-IR",
+  "scope": [
+    "M.A.S.A.",
+    "R-D",
+    "Risk",
+    "MHRP",
+    "QC",
+    "CEE"
+  ],
+  "editorial_note": "Curated, source-verified intelligence. No social post was sent. All opportunity entries are restricted to universities in the United States, Australia and New Zealand; eligibility is stated explicitly and is not inferred.",
+  "items": [
+    {
+      "site": "R-D",
+      "type": "peer-reviewed research article",
+      "title": "Improving flood forecasts: the combined impact of data assimilation and machine learning post-processing",
+      "authors": [
+        "Gustavo Gabbardo dos Reis",
+        "Paul C. Astagneau",
+        "François Bourgin",
+        "Vazken Andréassian",
+        "Charles Perrin"
+      ],
+      "journal": "Journal of Hydrology, Volume 680, Part A, Article 136402",
+      "published": "2026-11",
+      "doi": "10.1016/j.jhydrol.2026.136402",
+      "url": "https://doi.org/10.1016/j.jhydrol.2026.136402",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S002216942601499X",
+      "source_type": "peer_reviewed_open_access_article",
+      "methods": "GR5H-RI hourly forecasts across 687 metropolitan-France catchments; three calibration/data-assimilation configurations; Random Forest and Multilayer Perceptron post-processing at 3, 6, 12 and 24-hour lead times; continuous skill and threshold-based flood-event detection metrics.",
+      "findings": "At the 3-hour lead time, median persistence skill rose from 0.33 to 0.54 in the highest-skill setup; forecast performance improved in 89.7% of catchments. Post-processing gains were largest without data assimilation, indicating partial compensation but not replacement of state updating. Neural networks slightly outperformed tree-based models on continuous metrics, with smaller differences for event detection.",
+      "validation": "Large-sample evaluation across 687 catchments; results assessed using continuous and event-detection metrics.",
+      "limitations": "The study is based on metropolitan France and a particular GR5H-RI modelling chain. Data are stated as available on request. The experimental design uses observed precipitation, so meteorological forcing uncertainty is not fully represented. Transfer to other hydroclimatic regimes requires independent validation.",
+      "relevance": "Directly informs R-D flood forecasting and Risk probabilistic early-warning pipelines; supports a layered architecture in which physical hydrology, data assimilation and ML residual correction remain distinct and testable."
+    },
+    {
+      "site": "MHRP",
+      "related_sites": [
+        "Risk",
+        "R-D"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "A knowledge-based decision support framework for multi-hazard and cascading NaTech risk assessment: Systematic review and multi-criteria evaluation",
+      "authors": [
+        "MohammadReza Modarres",
+        "Miguel Almeida",
+        "Emilio de Diego",
+        "Luis Torres",
+        "Laura Asensio Martínez",
+        "Ana I. Miranda"
+      ],
+      "journal": "International Journal of Disaster Risk Reduction, Volume 144, Article 106402",
+      "published": "2026-10-01",
+      "doi": "10.1016/j.ijdrr.2026.106402",
+      "url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S2212420926004140",
+      "source_type": "peer_reviewed_open_access_article",
+      "methods": "Structured knowledge-engineering review of 27 multi-hazard and NaTech modelling frameworks; multi-criteria evaluation of scientific robustness, EU geospatial interoperability and operational readiness; emphasis on cascading wildfire-NaTech scenarios at Mediterranean wildland-industrial interfaces.",
+      "findings": "The paper treats declarative hazard taxonomies, procedural cascade logic and expert elicitation as complementary components of a knowledge-based inference architecture, with MCDA used explicitly to compare frameworks.",
+      "validation": "Comparative review of 27 frameworks; the source identifies a systematic-review and multi-criteria evaluation design.",
+      "limitations": "The scenario emphasis is Mediterranean wildfire-NaTech and EU interoperability; conclusions should not be generalized to all hazard families or operational contexts without local validation. A framework review is not itself proof of predictive performance.",
+      "relevance": "Useful for MHRP/Risk knowledge graphs, cascading-risk logic, MCDA governance and auditable decision-support design."
+    }
+  ],
+  "opportunities": [
+    {
+      "country": "Australia",
+      "university": "The University of Queensland",
+      "topic": "Local drivers of mesoscale modification of rainfall across Australia's major cities",
+      "supervisor": "Dr Jessica Eisma",
+      "deadline": "2027-01-12",
+      "start": "Not specified on project page",
+      "funding": "AUD 40,600 per annum tax-free (2027 rate), indexed annually, plus tuition fees covered.",
+      "research_fit": "Urban rainfall modification, large meteorological datasets, machine learning and possible WRF/TUFLOW modelling; strong overlap with urban flood modelling and hydrology.",
+      "international_eligibility": "Not explicitly stated on the project page; the listing is visible in the international-student search, but confirm with the supervisor before treating as eligible.",
+      "application": "Submit an EOI; select advertised project 'Research project scholarship' and code RAINFALL-EISMA.",
+      "contact": "j.eisma@uq.edu.au",
+      "url": "https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/local-drivers-mesoscale-modification-rainfall-across-australias-major-cities",
+      "status": "EOI open at time checked"
+    },
+    {
+      "country": "Australia",
+      "university": "ARC Training Centre for Climate-Resilient Water (UQ, Griffith University, UTS)",
+      "topic": "Current PhD projects including collaborative climate-resilient water management and stormwater monitoring/control",
+      "deadline": "2027-01-11 for listed open EOIs",
+      "start": "Flexible start during 2027",
+      "funding": "University scholarship route: university stipend for 3.5 years plus AUD 15,000/year top-up for 3 years; full Centre route: starts at AUD 41,500/year for 3.5 years plus AUD 5,000/year top-up for 3 years. Tuition coverage and OSHC for international applicants are stated by the Centre.",
+      "research_fit": "Hydrology, water resources, environmental engineering, data science, monitoring, climate resilience and decision-making.",
+      "international_eligibility": "The Centre explicitly refers to tuition coverage and OSHC for international applicants; project-specific admission and eligibility conditions still require confirmation.",
+      "application": "Select a current project and submit its EOI before the stated project deadline; check the hosting university's academic and English requirements.",
+      "contact": "climateresilientwater@uq.edu.au",
+      "url": "https://climateresilientwater.org/phd-scholarships/",
+      "status": "Several EOIs open at time checked"
+    },
+    {
+      "country": "New Zealand",
+      "university": "University of Canterbury",
+      "topic": "Quantifying erosion and sedimentation rates during high intensity rainfall events, Whakaraupō | Lyttelton Harbour",
+      "supervisor": "Katherine Yates; Darren Gravley",
+      "deadline": "2027-01-11",
+      "start": "April/May 2027",
+      "funding": "NZD 35,000 annual stipend for 3 years plus fees paid for 3 years.",
+      "research_fit": "Field mapping, high-intensity rainfall, sediment monitoring instrumentation, GIS and erosion/sediment-fate modelling.",
+      "international_eligibility": "Explicitly open to domestic and international candidates; international students moving to New Zealand pay domestic tuition fees.",
+      "application": "Email CV, transcripts, a one-page cover letter and contact details for two academic references to the primary supervisor.",
+      "contact": "katherine.yates@canterbury.ac.nz",
+      "url": "https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/quantifying-erosion-and-sedimentation-rates-during-high-intensit",
+      "status": "Open at time checked"
+    },
+    {
+      "country": "New Zealand",
+      "university": "University of Canterbury",
+      "topic": "Dependency-Informed Criticality of Critical Infrastructure and Services",
+      "supervisor": "Yi Wang; Tom Logan; Conrad Zorn",
+      "deadline": "Rolling until filled",
+      "start": "Not specified",
+      "funding": "3.5-year scholarship; NZD 35,000/year tax-free stipend and all university fees paid; research travel support stated.",
+      "research_fit": "Infrastructure dependencies across transport, electricity, telecommunications and water; natural-hazard disruption, recovery, GIS, network modelling, statistical analysis and computational simulation. Very close topical fit to multi-hazard infrastructure-risk research.",
+      "international_eligibility": "Not explicitly stated on the project page; ask the primary supervisor before assuming eligibility.",
+      "application": "Email CV, academic transcripts and a one-page motivation/skills/research-interest letter.",
+      "contact": "y.wang@canterbury.ac.nz",
+      "url": "https://www.canterbury.ac.nz/study/uc-graduate-school/future-research-students/research-projects/dependency-informed-criticality-of-critical-infrastructure-and-s",
+      "status": "Rolling applications at time checked"
+    }
+  ],
+  "leads_needing_confirmation": [
+    {
+      "country": "United States",
+      "institution": "Marquette University",
+      "topic": "Two fully funded graduate research assistantships in AI/remote sensing for water resources and stormwater infrastructure",
+      "start": "Summer/Fall 2027",
+      "funding": "Third-party EGU listing describes fully funded assistantships; the exact stipend, tuition package and international eligibility are not specified in the lead and must be confirmed by the university.",
+      "status": "Unverified lead; do not present as a confirmed open university position",
+      "lead_url": "https://www.egu.eu/jobs/8881/",
+      "official_faculty_url": "https://www.marquette.edu/civil-construction-environmental-engineering/directory/walter-mcdonald.php",
+      "contact": "walter.mcdonald@marquette.edu"
+    }
+  ],
+  "excluded_or_not_eligible": [
+    {
+      "institution": "University of Southern Queensland",
+      "topic": "Physics-Informed and Explainable AI for Water Security",
+      "reason": "The official eligibility section restricts applicants to Australian/New Zealand citizens or Australian permanent residents; do not include as an eligible international opportunity unless the university confirms otherwise.",
+      "url": "https://www.unisq.edu.au/scholarships/hdr-scholarship-physics-informed-and-explainable-ai-for-water-security"
+    }
+  ],
+  "publication_state": "Research and opportunity digest staged on feat/fractal-social-network-v2; no external social publication performed."
+}

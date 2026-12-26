@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "network_id": "masa-engineering-intelligence",
   "canonical_owner": "m-amin-saleh-ahmadi",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "hosting_policy": {
     "primary": "GitHub Pages",
     "allowed_hosting": [
@@ -203,7 +203,7 @@
       "id": "linkedin",
       "platform": "LinkedIn",
       "url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
-      "status": "connected_buffer_readiness_limited",
+      "status": "connected_buffer_queue_paused_api_credits_zero_metricool_urn_unreconciled",
       "routing": [
         "professional",
         "research",
@@ -237,7 +237,7 @@
       "id": "bluesky",
       "platform": "Bluesky",
       "url": "https://bsky.app/profile/disasters.bsky.social",
-      "status": "identity_reconciliation_required",
+      "status": "identity_mismatch_requires_confirmation",
       "routing": [
         "research",
         "science",
@@ -248,7 +248,7 @@
       "id": "instagram_disasters",
       "platform": "Instagram",
       "url": "https://www.instagram.com/disasters.engineering/",
-      "status": "connection_unverified",
+      "status": "not_present_in_current_metricool_brand_response",
       "routing": [
         "visual-research",
         "infographics",
@@ -259,7 +259,7 @@
       "id": "instagram_qc",
       "platform": "Instagram",
       "url": "https://www.instagram.com/m.a.s.a.qc/",
-      "status": "connection_unverified",
+      "status": "connected_identity_match_write_permission_unverified",
       "routing": [
         "coatings",
         "inspection",
@@ -270,7 +270,7 @@
       "id": "tiktok",
       "platform": "TikTok",
       "url": "https://www.tiktok.com/@Disasters_Engineering",
-      "status": "connection_unverified",
+      "status": "connected_identity_match_write_permission_unverified",
       "routing": [
         "short-explainers",
         "engineering-visuals"
@@ -291,7 +291,7 @@
       "id": "telegram_drr",
       "platform": "Telegram",
       "url": "https://t.me/disaster_engineering",
-      "status": "bot_permission_live_preflight_required",
+      "status": "permission_not_observable_live_preflight_required",
       "routing": [
         "drr",
         "multi-hazard",
@@ -302,7 +302,7 @@
       "id": "telegram_shm",
       "platform": "Telegram",
       "url": "https://t.me/rehabillation",
-      "status": "bot_permission_live_recheck_required",
+      "status": "historical_permission_only_live_recheck_required",
       "routing": [
         "structural-health-monitoring",
         "rehabilitation"
@@ -320,5 +320,6 @@
     "intelligence_refresh": "GitHub Actions refreshes the public intelligence feed every 12 hours; records retain source URLs and verification labels.",
     "intelligence_quality": "Opportunity and career records are discovery leads only; confirm country, official institution/employer page, international eligibility, funding, tuition, deadline and status before presenting as verified.",
     "intelligence_geography": "Academic and university opportunities are restricted to USA, Australia and New Zealand."
-  }
+  },
+  "last_audit_snapshot": "content/social/audit-snapshots/2026-12-27.json"
 }
