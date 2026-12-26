@@ -12,7 +12,7 @@ on:
       - ".github/workflows/research-intelligence-harvester.yml"
 permissions:
   contents: write
-  actions: write
+  pull-requests: write
 concurrency:
   group: research-intelligence-harvester
   cancel-in-progress: false
@@ -43,23 +43,27 @@ jobs:
               assert x.get("verification_status")
           print("Validated",len(p["records"]),"records")
           PY
-      - name: Commit refreshed feed
-        id: commit_feed
+      - name: Create protected-branch update PR
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FEED_BRANCH: automation/research-intelligence-feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add intelligence/data/latest.json
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No feed changes"
-          else
-            git commit -m "chore(intelligence): refresh research feed"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-      - name: Deploy refreshed feed through GitHub Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.commit_feed.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+          git switch -c "$FEED_BRANCH"
+          git commit -m "chore(intelligence): refresh research feed"
+          git push --force-with-lease origin "HEAD:refs/heads/$FEED_BRANCH"
+          if ! gh pr view "$FEED_BRANCH" --json number >/dev/null 2>&1; then
+            gh pr create --base main --head "$FEED_BRANCH" \
+              --title "chore(intelligence): refresh research feed" \
+              --body "Automated 12-hour refresh of the public research intelligence feed. The generated JSON is schema-validated; GitHub branch protection and required checks remain in force. Merge this PR to publish the refreshed feed through GitHub Pages."
+          else
+            echo "Updated the existing research-feed pull request."
+          fi
+          echo "Feed update is staged for review; branch protection is not bypassed."
