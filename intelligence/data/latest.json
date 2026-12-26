@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "",
+  "refresh_interval_hours": 12,
+  "coverage_window_days": 45,
+  "total": 0,
+  "records": [],
+  "quality_note": "Initial placeholder. The first successful scheduled GitHub Actions run populates this feed."
+}
