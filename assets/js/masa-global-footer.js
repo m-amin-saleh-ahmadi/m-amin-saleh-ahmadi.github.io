@@ -6,6 +6,7 @@ const websites=[
  {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, evidence, platform routing and publication governance.'},
  {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Social account readiness, GitHub sites and platform-native draft preparation.'},
  {title:'Research Intelligence Digest',url:root+'social/intelligence.html',icon:'◷',desc:'Dated research, software, hardware and postgraduate opportunities.'},
+ {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour indexed research, specialist news, funded postgraduate leads and career discovery.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
  {title:'Risk · Risk Planning',url:root+'Risk/',icon:'◈',desc:'Physics-informed analysis, cascading risk and decision support.'},
