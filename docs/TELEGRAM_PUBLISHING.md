@@ -20,14 +20,18 @@ The integration runs on GitHub Actions. GitHub Pages remains static; no server o
 1. Open **Actions → Telegram channel publisher → Run workflow**.
 2. Select `drr`, `shm`, or `both`.
 3. Enter the final message/caption.
-4. Keep **Dry run** enabled.
+4. Keep **Dry run** enabled and **Verify connection** disabled for a local validation-only run.
 5. Set the exact-content approval checkbox to true and start the run.
 
 A successful dry run validates the inputs only. It does not contact Telegram and does not prove that the token or channel permissions work.
 
+## Verify the bot token without publishing
+
+Run the workflow with **Verify connection** enabled. This calls Telegram's `getMe` endpoint using the Actions secret and reports the bot username/ID. It does not send a channel message. If it fails with HTTP 404, replace the secret with a fresh token copied from BotFather; do not paste the token into chat or workflow inputs.
+
 ## Publish
 
-Repeat the steps above, but turn **Dry run** off. Keep the explicit approval checkbox enabled. The workflow sends only to the selected fixed channel destinations.
+Repeat the steps above, keep **Verify connection** disabled, turn **Dry run** off, and keep the explicit approval checkbox enabled. The workflow sends only to the selected fixed channel destinations.
 
 ### Supported content
 
