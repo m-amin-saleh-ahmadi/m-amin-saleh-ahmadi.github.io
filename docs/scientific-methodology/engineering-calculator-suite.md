@@ -9,7 +9,7 @@ Version 1.1.0 · SI-first · deterministic formula engines
 5. Euler elastic buckling: Pcr=π²EI/(KL)². Ideal prismatic, straight, elastic column with ideal end restraint; not a design resistance.
 6. Rational method: Q=0.00277778 C i A for i in mm/h, A in ha, Q in m³/s. Small catchments and consistent design duration/return period required.
 7. Manning rectangular channel: Q=(1/n) A R^(2/3) S^(1/2), uniform steady flow assumption.
-8. Coating coverage: theoretical coverage=10×VSfraction/DFT(µm); practical coverage applies transfer efficiency. Does not account for roughness, stripe coats, losses, porosity or geometry complexity.
+8. Coating coverage: theoretical coverage=1000×VSfraction/DFT(µm); practical coverage applies transfer efficiency. Does not account for roughness, stripe coats, losses, porosity or geometry complexity.
 9. Magnus dew point approximation: Tdp=bγ/(a−γ), γ=ln(RH/100)+aT/(b+T), a=17.625, b=243.04°C. Verify instrument accuracy and applicable atmospheric range.
 10. Vertical cylindrical tank area: shell πDH plus optional flat circular top/bottom. Excludes roof curvature, annular plates, nozzles, appurtenances, laps and deductions.
 11. Single-degree-of-freedom undamped natural frequency: f=(1/2π)√(k/m). Not a modal analysis of a real distributed structure.
@@ -18,7 +18,7 @@ Version 1.1.0 · SI-first · deterministic formula engines
 14. Single cash-flow present value: PV=FV/(1+r)^n; nominal/real consistency and timing conventions remain user responsibility.
 15. Axial member response: σ=P/A, ε=σ/E, ΔL=εL; concentric axial force, prismatic member and linear-elastic material only.
 16. Elastic bending stress: σmax=M/Z; elastic section modulus and linear-elastic homogeneous section assumptions; no lateral-torsional/local buckling or code resistance checks.
-17. Coating volume requirement: Vtheoretical=A×DFT/(10×VSfraction), Vpractical=Vtheoretical/transfer efficiency; excludes unmodelled losses and geometry-specific allowances.
+17. Coating volume requirement: Vtheoretical=A×DFT/(1000×VSfraction), Vpractical=Vtheoretical/transfer efficiency; excludes unmodelled losses and geometry-specific allowances.
 18. Pipe coating geometry: external area πDoL and internal area πDiL for a straight cylindrical pipe; annular end area is reported separately. Fittings, flanges, valves, supports and surface-profile allowances are excluded.
 19. Rectangular prism: six-face external area 2(ab+bc+ac) and volume abc; openings, contact faces and internal surfaces are not deducted.
 20. Sphere: surface area 4πr² and volume 4πr³/3; coating exclusions and nozzle deductions are not included.
