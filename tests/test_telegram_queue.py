@@ -13,7 +13,7 @@ def valid_post():
         "post_id": "risk-brief-001",
         "site": "risk",
         "status": "approved",
-        "channels": ["drr"],
+        "channels": ["shm"],
         "content_format": "plain",
         "message": "A reviewed risk-planning update.",
         "media_url": ""
@@ -40,6 +40,16 @@ class TelegramQueueTests(unittest.TestCase):
         post = valid_post()
         post["status"] = "draft"
         self.assertTrue(any("not approved" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+    def test_drr_channel_is_rejected(self):
+        post = valid_post()
+        post["channels"] = ["drr"]
+        self.assertTrue(any("@rehabillation" in e for e in MODULE.validate_post(post, post["post_id"])))
+
+    def test_both_channels_are_rejected(self):
+        post = valid_post()
+        post["channels"] = ["drr", "shm"]
+        self.assertTrue(any("@rehabillation" in e for e in MODULE.validate_post(post, post["post_id"])))
 
     def test_unknown_channel_is_rejected(self):
         post = valid_post()
