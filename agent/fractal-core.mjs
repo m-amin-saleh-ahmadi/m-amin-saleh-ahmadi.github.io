@@ -2,7 +2,7 @@ const DEFAULT_LIMITS={maxDepth:4,maxNodes:180,maxChildren:8};
 const SPECIALISTS=[
 {id:"rd",label:"R&D",terms:["research","paper","article","doi","hydrology","hec-ras","gis","geoai","sentinel","raster","vector","qgis","cesium","leaflet","سیلاب","هیدرولوژی","نقشه","پژوهش","مقاله"]},
 {id:"risk",label:"Risk",terms:["risk","hazard","vulnerability","exposure","fragility","aal","loss","resilience","probability","uncertainty","ریسک","مخاطره","تاب‌آوری","زلزله"]},
-{id:"mhrp",label:"MHRP",terms:["drr","sendai","recovery","pdna","multi-hazard","کاهش خطر","بازسازی","مدیریت بحران"]},
+{id:"mhrp",label:"MHRP",terms:["drr","sendai","recovery","pdna","multi-hazard","resilience","resilience planning","کاهش خطر","بازسازی","مدیریت بحران","تاب‌آوری"]},
 {id:"qc",label:"QC",terms:["coating","paint","blast","abrasive","dft","wft","ampp","iso 8501","salt","corrosion","پوشش","رنگ","سندبلاست","بازرسی","خوردگی"]},
 {id:"cee",label:"CEE",terms:["civil exam","building code","supervision","execution","design","نظارت","محاسبات","اجرا","مبحث","بتن","فولاد","عمران","آزمون"]},
 {id:"fractal",label:"Fractal",terms:["integrate","integration","architecture","system","fractal","singular","workflow","project","یکپارچه","معماری","فرکتال","سینگولار","سیستم"]}
