@@ -46,6 +46,8 @@ let graph=null,selected='main',registry=null;
 function el(tag,attrs={},text){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
 function svgEl(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
 function title(n){return n.title||n.name||n.id}
+const SAFE_HOSTS=new Set(['m-amin-saleh-ahmadi.github.io','github.com','t.me','instagram.com','www.instagram.com','bsky.app','youtube.com','www.youtube.com','linkedin.com','ir.linkedin.com','tiktok.com','www.tiktok.com','techhub.social','substack.com','www.substack.com']);
+function safeUrl(raw){try{const u=new URL(String(raw),window.location.href);if(u.protocol!=='https:'||!SAFE_HOSTS.has(u.hostname.toLowerCase()))return '';return u.href}catch{return ''}}
 function dedupEdges(edges){const seen=new Set();return edges.filter(e=>{const k=[e.from,e.to].sort().join('|');if(seen.has(k))return false;seen.add(k);return true})}
 function relatedIds(id){return new Set(graph.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from))}
 function drawGraph(){
@@ -64,11 +66,11 @@ function renderList(){
 function renderDetails(){
  const n=graph.nodes.find(x=>x.id===selected);if(!n)return;
  $('detail-title').textContent=title(n);$('detail-scope').textContent=n.scope||'Network node';
- $('detail-open').href=n.url||'#';$('detail-open').hidden=!n.url;
+ const detailUrl=safeUrl(n.url);$('detail-open').href=detailUrl||'#';$('detail-open').hidden=!detailUrl;
  const host=$('relations');host.replaceChildren();
  const edges=graph.edges.filter(e=>e.from===selected||e.to===selected);
  if(!edges.length){host.append(el('p',{class:'empty'},'No direct relationships are registered for this node.'));return}
- edges.forEach(e=>{const outgoing=e.from===selected,other=graph.nodes.find(x=>x.id===(outgoing?e.to:e.from));if(!other)return;const box=el('div',{class:'relation'});const direction=outgoing?'→ outgoing':'← incoming';const h=el('b',{},direction+' · '+title(other));box.append(h);box.append(el('small',{},e.rationale||e.relation_type||'Curated relationship'));if(other.url){const a=el('a',{href:other.url},'Open '+title(other)+' ↗');a.style.fontSize='10px';box.append(a)}host.append(box)});
+ edges.forEach(e=>{const outgoing=e.from===selected,other=graph.nodes.find(x=>x.id===(outgoing?e.to:e.from));if(!other)return;const box=el('div',{class:'relation'});const direction=outgoing?'→ outgoing':'← incoming';const h=el('b',{},direction+' · '+title(other));box.append(h);box.append(el('small',{},e.rationale||e.relation_type||'Curated relationship'));const otherUrl=safeUrl(other.url);if(otherUrl){const a=el('a',{href:otherUrl},'Open '+title(other)+' ↗');a.style.fontSize='10px';box.append(a)}host.append(box)});
 }
 function select(id){if(!graph.nodes.some(n=>n.id===id))return;selected=id;drawGraph();renderList();renderDetails()}
 async function init(){
@@ -76,7 +78,7 @@ async function init(){
  if(!g.ok||!r.ok)throw Error('Network registry unavailable ('+g.status+'/'+r.status+').');
  graph=await g.json();registry=await r.json();
  const core=graph.nodes.filter(n=>CORE.includes(n.id)).length;
- $('stats').innerHTML='';[[''+graph.nodes.length,'Network nodes'],[''+graph.edges.length,'Relationships'],[''+core,'Core specialist sites'],[''+(registry.capabilities||[]).length,'Shared capabilities']].forEach(([v,l])=>{const d=el('div',{class:'stat'});d.append(el('strong',{},v),el('small',{},l));$('stats').append(d)});
+ $('stats').replaceChildren();[[''+graph.nodes.length,'Network nodes'],[''+graph.edges.length,'Relationships'],[''+core,'Core specialist sites'],[''+(registry.capabilities||[]).length,'Shared capabilities']].forEach(([v,l])=>{const d=el('div',{class:'stat'});d.append(el('strong',{},v),el('small',{},l));$('stats').append(d)});
  drawGraph();renderList();renderDetails();
 }
 $('search').addEventListener('input',renderList);$('reset').addEventListener('click',()=>{$('search').value='';select('main')});$('tree').addEventListener('click',()=>location.href='./tree.html');
