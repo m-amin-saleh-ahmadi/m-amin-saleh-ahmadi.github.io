@@ -3,8 +3,6 @@ on:
   schedule:
     - cron: "17 */12 * * *"
   workflow_dispatch:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
     paths:
@@ -59,7 +57,7 @@ jobs:
                   if x.get("doi"): assert x["doi"].strip()
               if x["category"] in {"opportunity","career"}: assert x.get("country") in allow, x.get("title")
               # Geographic restriction is enforced by the collector for university-related news leads;
-  # keep the hard CI gate focused on actionable academic opportunities and careers.
+              # keep the hard CI gate focused on actionable academic opportunities and careers.
               value=x.get("published","")
               try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
               except ValueError: d=parsedate_to_datetime(value)

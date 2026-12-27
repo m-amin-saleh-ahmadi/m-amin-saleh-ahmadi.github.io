@@ -14,6 +14,7 @@ SINCE=SINCE_DT.strftime("%Y-%m-%d")
 HEADERS={"User-Agent":"MASA-Research-Intelligence/1.1 (GitHub Pages)"}
 TIMEOUT=25
 MAX=25
+ALLOWED_SOURCE_ENDPOINTS=('https://api.openalex.org/works','https://api.crossref.org/works','https://export.arxiv.org/api/query','https://news.google.com/rss/search')
 ALLOWED_INSTITUTIONS={
  "monash university":"Australia","university of queensland":"Australia","griffith university":"Australia",
  "university of technology sydney":"Australia","university of melbourne":"Australia","deakin university":"Australia",
@@ -77,7 +78,7 @@ def parse_date(value):
  return dt.astimezone(timezone.utc)
 def in_window(value):
  d=parse_date(value)
- return bool(d and SINCE_DT<=d<=NOW+timedelta(hours=12))
+ return bool(d and SINCE_DT<=d<=NOW)
 def allowed_country(value):
  text=clean(value).lower()
  for name,country in ALLOWED_INSTITUTIONS.items():
@@ -97,7 +98,19 @@ def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country
  return item
 def get(url,params=None):
  try:
-  r=requests.get(url,params=params,headers=HEADERS,timeout=TIMEOUT);r.raise_for_status();return r
+  if url=="https://api.openalex.org/works":
+   r=requests.get("https://api.openalex.org/works",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  elif url=="https://api.crossref.org/works":
+   r=requests.get("https://api.crossref.org/works",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  elif url=="https://export.arxiv.org/api/query":
+   r=requests.get("https://export.arxiv.org/api/query",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  elif url=="https://news.google.com/rss/search":
+   r=requests.get("https://news.google.com/rss/search",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  else:
+   raise ValueError("Source endpoint is not allowlisted")
+  if 300<=r.status_code<400:
+   raise ValueError("Redirects are disabled for source requests")
+  r.raise_for_status();return r
  except Exception as e:
   print("WARN",url,str(e)[:160]);return None
 def openalex(q):
@@ -145,7 +158,7 @@ def arxiv(q):
   if z:out.append(z)
  return out
 def news(q,cat,locale="US"):
- url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl="+locale+"&ceid="+locale+":en";r=get(url)
+ url="https://news.google.com/rss/search";r=get(url,{"q":q,"hl":"en-US","gl":locale,"ceid":locale+":en"})
  if not r:return []
  out=[]
  for e in feedparser.parse(r.content).entries[:MAX]:

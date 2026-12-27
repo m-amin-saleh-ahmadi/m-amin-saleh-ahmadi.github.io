@@ -1,0 +1,57 @@
+name: Research Intelligence PR Validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  collect-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests feedparser
+      - name: Collect public intelligence
+        run: python intelligence/collect.py
+      - name: Run offline collector quality tests
+        run: python -m unittest discover -s intelligence/tests -v
+      - name: Check public scientific API availability
+        run: python intelligence/validate_sources.py
+      - name: Validate generated feed and policy
+        run: |
+          python - <<'PY'
+          import json, re
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+          p=json.load(open("intelligence/data/latest.json",encoding="utf-8"))
+          assert p["schema_version"] == "1.2.0"
+          assert p["stage"] == "discovery_only" and p["publication_ready"] is False
+          assert p["refresh_interval_hours"] == 12 and isinstance(p["records"],list)
+          h=json.load(open("data/source-health.json",encoding="utf-8"))
+          assert h["schema_version"] == "1.0.0" and h["check_scope"] == "availability_only"
+          assert h["total"] == len(h["checks"]) and h["healthy"]+h["degraded"]+h["unavailable"] == h["total"]
+          allow={"United States","Australia","New Zealand"}
+          now=datetime.now(timezone.utc)
+          academic=re.compile(r"\b(university|universities|college|faculty|campus|scholarship|phd|doctoral|postdoctoral|graduate|academic)\b",re.I)
+          for x in p["records"]:
+              assert x.get("title") and x.get("url","").startswith("https://")
+              assert x.get("verification_status") and x.get("peer_review_status")
+              if x["category"] in {"article","preprint"}:
+                  assert x.get("publication_type")
+                  if x.get("doi"): assert x["doi"].strip()
+              if x["category"] in {"opportunity","career"}: assert x.get("country") in allow, x.get("title")
+              # Geographic restriction is enforced by the collector for university-related news leads;
+              # keep the hard CI gate focused on actionable academic opportunities and careers.
+              value=x.get("published","")
+              try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
+              except ValueError: d=parsedate_to_datetime(value)
+              if d.tzinfo is None: d=d.replace(tzinfo=timezone.utc)
+              assert d <= now.replace(hour=23,minute=59,second=59,microsecond=999999), x.get("title")
+          print("Validated",len(p["records"]),"discovery records and geographic/date policy")
+          PY

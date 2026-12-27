@@ -8,6 +8,7 @@ const websites=[
  {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
  {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
  {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
+ {title:'Fractal Relationship Explorer',url:root+'network/relations.html',icon:'⤳',desc:'Interactive graph of curated relationships between specialist websites and shared capabilities.'},
  {title:'Fractal Website & Repository Tree',url:root+'network/tree.html',icon:'⌘',desc:'Recursive tree of public sites, private infrastructure and reserved repositories.'},
  {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
@@ -36,6 +37,7 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Singular Control Hub · site and source orchestration',url:root+'hub/'},
   {title:'Research updates · Atom feed',url:root+'daily-research-feed.xml'},
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
+  {title:'Fractal Relationship Explorer',url:root+'network/relations.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
   {title:'Scientific Data Hub',url:root+'data-hub-science.html'},
   {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html'}
@@ -79,10 +81,19 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'}
  ]}
 ]};
-const treeNode=n=>'<li class="mf-tree-node"><a href="'+esc(n.url)+'">'+esc(n.title)+'</a>'+(n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'')+'</li>';
+const FOOTER_TAGS=new Set(['a','div','footer','h3','li','nav','p','section','small','span','strong','ul']);
+const el=(tag,cls,text)=>{if(!FOOTER_TAGS.has(tag))throw new Error('Unapproved footer element: '+tag);const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
+const ALLOWED_LINK_HOSTS=new Set(['m-amin-saleh-ahmadi.github.io','instagram.com','www.instagram.com','t.me','bsky.app','youtube.com','www.youtube.com','linkedin.com','ir.linkedin.com','techhub.social','substack.com','www.substack.com','github.com','tiktok.com','www.tiktok.com','researchgate.net','tehran.academia.edu','es.slideshare.net']);
+const anchor=(href,text,cls)=>{const a=el('a',cls,text);try{const u=new URL(String(href),root);if(u.protocol==='https:'&&ALLOWED_LINK_HOSTS.has(u.hostname.toLowerCase()))a.href=u.href;else a.href=root;}catch{a.href=root;}return a;};
+function treeNode(n){const li=el('li','mf-tree-node');li.appendChild(anchor(n.url,n.title));if(n.children&&n.children.length){const ul=el('ul');n.children.forEach(c=>ul.appendChild(treeNode(c)));li.appendChild(ul);}return li;}
+function brandIcon(k){const wrap=el('span','mf-icon-wrap');const fallback=el('span','mf-icon-fallback',String(k).slice(0,2).toUpperCase());fallback.setAttribute('aria-hidden','true');wrap.append(fallback);return wrap;}
+function siteCard(x){const a=anchor(x.url,'','mf-site-card');a.append(el('span','mf-site-symbol',x.icon));const copy=el('span','mf-site-copy');copy.append(el('strong','',x.title),el('small','',x.desc));a.append(copy,el('span','mf-site-arrow','↗'));return a;}
+
 
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
+ {title:'Engineering Calculators',url:root+'engineering-calculators-advanced.html',icon:'∑',desc:'Structural, hydraulic, hydrologic, coating, SHM, thermal and probabilistic calculation modules.'},
+ {title:'Engineering Calculators · Structural, hydraulic, QC & SHM',url:root+'engineering-calculators-advanced.html',icon:'∑',desc:'Twelve SI-first calculation families with numerical QA, transparent equations and method limits.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
  {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'Economic appraisal of risk reduction and scenarios.'},
  {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'Coating consumption, WFT/DFT and dew-point calculations.'},
@@ -98,7 +109,8 @@ const tools=[
  {title:'Social Intelligence & Publishing Hub',url:root+'social/',icon:'◎',desc:'Platform-neutral editorial core and content routing.'},
  {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Operational controls and platform readiness.'},
  {title:'Research Intelligence Digest',url:root+'social/intelligence.html',icon:'◷',desc:'Daily research, software, hardware and opportunities.'},
- {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Fractal graph of sites, brands and channels.'}
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Fractal graph of sites, brands and channels.'},
+ {title:'Fractal Relationship Explorer',url:root+'network/relations.html',icon:'⤳',desc:'Curated cross-site relationships and specialist pathways.'}
 ];
 const groups=[
  {title:'Social channels',links:[
@@ -176,8 +188,14 @@ const relatedByPath=[
 function relatedSection(){
  const path=window.location.pathname||'/';
  const config=relatedByPath.find(x=>x.match(path));
- if(!config)return '';
- return '<section class="mf-group mf-related-pathways"><h3>'+esc(config.title)+'</h3><p class="mf-related-intro">Curated cross-site references. Each link points to a specialist workspace; follow its in-page references for methods, evidence and source documentation.</p><div class="mf-links">'+config.items.map(([label,relative,reason])=>'<a class="mf-chip mf-related-chip" href="'+esc(root+relative)+'"><span class="mf-resource-icon" aria-hidden="true">↗</span><span><strong>'+esc(label)+'</strong><small>'+esc(reason)+'</small></span></a>').join('')+'</div></section>';
+ if(!config)return null;
+ const section=el('section','mf-group mf-related-pathways');
+ section.appendChild(el('h3','',config.title));
+ section.appendChild(el('p','mf-related-intro','Curated cross-site references. Each link points to a specialist workspace; follow its in-page references for methods, evidence and source documentation.'));
+ const links=el('div','mf-links');
+ config.items.forEach(([label,relative,reason])=>{const a=anchor(root+relative,'','mf-chip mf-related-chip');const icon=el('span','mf-resource-icon','↗');icon.setAttribute('aria-hidden','true');const copy=el('span');copy.append(el('strong','',label),el('small','',reason));a.append(icon,copy);links.appendChild(a);});
+ section.appendChild(links);
+ return section;
 }
 
 const resourceGroups=[
@@ -203,10 +221,11 @@ const resourceGroups=[
   ['UN CC:eLearn · free learning; many certificates paid','https://unccelearn.org/']
  ]}
 ];
-const resourceGroup=g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="mf-resource-icon" aria-hidden="true">↗</span><span>'+esc(label)+'</span></a>').join('')+'</div></section>';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brandIcon=k=>'<span class="mf-icon-wrap"><span class="mf-icon-fallback" aria-hidden="true">'+esc(k.slice(0,2).toUpperCase())+'</span><img class="mf-icon mf-brand-icon" src="https://cdn.simpleicons.org/'+encodeURIComponent(k)+'/dce9f2" alt="'+esc(k)+' icon" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></span>';
-const siteCard=x=>'<a class="mf-site-card" href="'+esc(x.url)+'"><span class="mf-site-symbol" aria-hidden="true">'+esc(x.icon)+'</span><span class="mf-site-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.desc)+'</small></span><span class="mf-site-arrow" aria-hidden="true">↗</span></a>';
+function resourceGroup(g){
+ const section=el('section','mf-group');section.appendChild(el('h3','',g.title));const links=el('div','mf-links');
+ g.links.forEach(([label,url])=>{const a=anchor(url,'','mf-chip');const icon=el('span','mf-resource-icon','↗');icon.setAttribute('aria-hidden','true');a.append(icon,el('span','',label));a.target='_blank';a.rel='noopener noreferrer';links.appendChild(a);});
+ section.appendChild(links);return section;
+}
 function ensureNetworkStyles(){
  const head=document.head||document.getElementsByTagName('head')[0];
  if(!head)return;
@@ -222,18 +241,28 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Relations',root+'network/relations.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
  let bar=document.querySelector('.masa-networkbar');
- if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
- let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
+ if(!bar){
+  const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});
+  if(hasNetworkDirectory)return;
+  bar=el('div','masa-networkbar');const inner=el('div','masa-networkbar-inner');
+  inner.append(anchor(root,'M.A.S.A.','masa-network-brand'),el('span','masa-network-caption','Engineering intelligence · recursive digital network'));
+  inner.appendChild(el('nav','masa-network-links'));bar.appendChild(inner);document.body.insertBefore(bar,document.body.firstChild);
+ }
+ let nav=bar.querySelector('.masa-network-links');
+ if(!nav){nav=el('nav','masa-network-links');nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
  const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
- for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
+ for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=anchor(url,label);if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
 }
-let runtimePromise=null;
 function loadRuntimeScript(file){
  return new Promise((resolve,reject)=>{
   const script=document.createElement('script');
-  script.src=root+'assets/js/'+file;
+  if(file==='masa-singularity-contracts.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-contracts.js';
+  else if(file==='masa-singularity-core.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-core.js';
+  else if(file==='masa-federation-bridge.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-federation-bridge.js';
+  else if(file==='masa-dynamic-network.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js';
+  else {reject(new Error('Unapproved M.A.S.A. runtime asset: '+file));return;}
   script.async=false;
   script.dataset.masaRuntime=file;
   script.onload=()=>resolve(file);
@@ -267,9 +296,20 @@ function build(){
  ensureSingularityRuntime().catch(error=>console.error(error));
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
- const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><ul class="mf-tree-root">'+treeNode(fractalTree)+'</ul></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
- document.body.appendChild(footer);
+ const footer=el('footer','masa-network-footer');footer.id='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
+ const inner=el('div','mf-inner');const related=relatedSection();if(related)inner.appendChild(related);
+ const head=el('div','mf-head');const brand=anchor(root,'','mf-brand');brand.append(el('span','','M.A.S.A.'),el('small','','ENGINEERING · RESEARCH · DIGITAL PLATFORMS'));head.append(brand,anchor(root+'sites.html','All websites ↗','mf-toplink'));inner.appendChild(head);
+ const directory=el('section','mf-directory');const sectionHead=el('div','mf-section-head');sectionHead.append(el('h3','','Websites & platforms'),el('span','','One connected network'));directory.appendChild(sectionHead);
+ const siteGrid=el('div','mf-site-grid');websites.forEach(x=>siteGrid.appendChild(siteCard(x)));directory.appendChild(siteGrid);
+ directory.appendChild(el('div','mf-tools-title','Selected tools & knowledge hubs'));const toolGrid=el('div','mf-tool-grid');tools.forEach(x=>toolGrid.appendChild(siteCard(x)));directory.appendChild(toolGrid);inner.appendChild(directory);
+ const fractal=el('section','mf-fractal');const fractalHead=el('div','mf-section-head');fractalHead.append(el('h3','','Fractal network architecture'),el('span','','Root → domains → platforms → specialist channels'));fractal.appendChild(fractalHead);
+ const tree=el('ul','mf-tree-root');tree.appendChild(treeNode(fractalTree));fractal.appendChild(tree);inner.appendChild(fractal);
+ const groupWrap=el('div','mf-groups');
+ groups.forEach(g=>{const section=el('section','mf-group');section.appendChild(el('h3','',g.title));const links=el('div','mf-links');g.links.forEach(([label,url,key])=>{const a=anchor(url,'','mf-chip');a.target='_blank';a.rel='noopener noreferrer';a.append(brandIcon(key),el('span','',label));links.appendChild(a);});section.appendChild(links);groupWrap.appendChild(section);});
+ inner.appendChild(groupWrap);
+ const resources=el('div','mf-groups');resourceGroups.forEach(g=>resources.appendChild(resourceGroup(g)));inner.appendChild(resources);
+ const bottom=el('div','mf-bottom');bottom.append(el('span','','© M.A.S.A. · Mohammad Amin Saleh Ahmadi'),el('span','','Official websites & public profiles'));inner.appendChild(bottom);
+ footer.appendChild(inner);document.body.appendChild(footer);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();
