@@ -20,6 +20,13 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertEqual(dt.tzinfo, collect.timezone.utc)
         self.assertEqual(dt.hour, 15)
 
+    def test_source_url_allowlist_blocks_untrusted_hosts(self):
+        self.assertTrue(collect.is_allowed_source_url('https://api.openalex.org/works'))
+        self.assertTrue(collect.is_allowed_source_url('https://news.google.com/rss/search?q=flood'))
+        self.assertFalse(collect.is_allowed_source_url('http://api.openalex.org/works'))
+        self.assertFalse(collect.is_allowed_source_url('https://evil.example/'))
+        self.assertFalse(collect.is_allowed_source_url('https://user:pass@api.openalex.org/works'))
+
     def test_future_dated_records_are_excluded(self):
         future = (collect.NOW + collect.timedelta(hours=1)).isoformat()
         recent = (collect.NOW - collect.timedelta(hours=1)).isoformat()
