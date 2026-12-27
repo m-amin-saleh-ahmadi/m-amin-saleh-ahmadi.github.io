@@ -69,6 +69,10 @@ const envelope = interop.createEnvelope({
   provenance:{sources:[{id:'inspection-sheet-001'}]}, validation_status:'pending'
 });
 assert.equal(interop.validateEnvelope(envelope).valid,true,'Valid QC result envelope rejected');
+assert.equal(interop.validateEnvelope({...envelope,created_at:'27 Dec 2026'}).valid,false,'Non-ISO timestamp must be rejected');
+assert.equal(interop.validateEnvelope({...envelope,data:undefined}).valid,false,'Undefined result payload must be rejected');
+assert.equal(interop.validateEnvelope({...envelope,assumptions:[42]}).valid,false,'Non-text assumptions must be rejected');
+
 assert.ok(interop.validateEnvelope(envelope).warnings.length,'Pending result must be explicitly warned');
 const geo = interop.toFeatureCollection(envelope);
 assert.equal(geo.features.length,1,'GeoJSON adapter lost features');
