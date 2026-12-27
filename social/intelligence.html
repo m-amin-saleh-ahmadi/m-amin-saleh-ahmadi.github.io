@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="گزارش مستند پژوهش، فناوری، مقالات داوری‌شده و فرصت‌های تحصیلات تکمیلی در آمریکا، استرالیا و نیوزیلند.">
+<title>هوشمندی پژوهش و فرصت‌ها | M.A.S.A.</title>
+<link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-network-shell.css">
+<link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-global-footer.css">
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#122238;--line:#29445d;--ink:#edf5fb;--muted:#a7b9ca;--accent:#65d5c6;--gold:#e5bf7c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0,#17394b,transparent 34%),var(--bg);color:var(--ink);font:15px/1.85 system-ui,Tahoma,sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 18px 70px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero,.notice,.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#172b42,#101d30);padding:18px;margin:14px 0}
+.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.1em;font-weight:800}h1{font-size:clamp(2rem,5vw,3rem);margin:.35em 0;line-height:1.3}h2{font-size:1.45rem;margin:28px 0 8px}h3{font-size:1.05rem;margin:4px 0 8px}
+.lead,.muted,.meta{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.tag{display:inline-block;border:1px solid #477080;border-radius:99px;padding:2px 9px;color:#c5e9e3;font-size:.75rem;margin:2px}
+.kpi{font-size:1.7rem;font-weight:800;color:var(--accent)}.meta{font-size:.85rem}.error{color:#f2b2a8}
+.card p{margin:.5em 0}.card ul{padding-right:20px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="eyebrow">M.A.S.A. · ENGINEERING INTELLIGENCE</div>
+<h1>مرکز هوشمندی پژوهش، فناوری و فرصت‌ها</h1>
+<p class="lead">گردآوری و سازمان‌دهی منابع علمی، اخبار تخصصی، نرم‌افزارها و فرصت‌های تحصیلات تکمیلی. داده‌های این صفحه برای بررسی و تصمیم‌گیری هستند؛ هیچ محتوایی از این داشبورد به شبکه اجتماعی ارسال نمی‌شود.</p>
+<div class="actions"><a href="./index.html">هاب شبکه‌های اجتماعی</a><a href="./control-center.html">مرکز فرمان</a><a href="https://m-amin-saleh-ahmadi.github.io/intelligence/">جست‌وجوی زنده و فید ۱۲ ساعته</a></div>
+</header>
+<div class="notice"><strong>سیاست فرصت‌های دانشگاهی:</strong> فقط دانشگاه‌های آمریکا، استرالیا و نیوزیلند نمایش داده می‌شوند. تأمین مالی، مهلت و واجدشرایط بودن متقاضی بین‌المللی باید از صفحه رسمی دانشگاه یا استاد راهنما دوباره تأیید شود.</div>
+<section class="grid" aria-label="خلاصه">
+<article class="card"><div class="muted">پژوهش‌ها و گزارش‌ها</div><div class="kpi" id="item-count">—</div></article>
+<article class="card"><div class="muted">فرصت‌های دانشگاهی</div><div class="kpi" id="opportunity-count">—</div></article>
+<article class="card"><div class="muted">تاریخ آخرین به‌روزرسانی</div><div class="kpi" id="updated-at">—</div></article>
+</section>
+<h2>پژوهش‌ها، گزارش‌ها و فناوری</h2><section id="items" class="grid" aria-live="polite"><article class="card">در حال بارگذاری فید…</article></section>
+<h2>فرصت‌های تحصیلات تکمیلی</h2><section id="opportunities" class="grid" aria-live="polite"><article class="card">در حال بارگذاری فرصت‌ها…</article></section>
+<h2>موارد نیازمند تأیید تکمیلی</h2><section id="leads" class="grid"></section>
+<p class="meta">منبع داده: <a href="../content/social/intelligence/2026-12-27.json">فید ساختاریافته ۲۷ دسامبر ۲۰۲۶</a>. اطلاعات discovery lead به‌معنی پذیرش، فاند قطعی یا باز بودن فعلی موقعیت نیست.</p>
+<footer>این صفحه فقط محتوای مرجع و پیش‌نویس تحریریه را نمایش می‌دهد. انتشار اجتماعی به تأیید مستقل، مجوز زنده مقصد و کنترل نهایی نیاز دارد. مقصد تلگرام این سامانه فقط @rehabillation است.</footer>
+</main>
+<script>
+(()=> {
+ const FEED='../content/social/intelligence/2026-12-27.json';
+ const $=id=>document.getElementById(id);
+ function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;}
+ function link(url,label){const a=node('a','',label||'منبع');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+ function card(title,tag,description,url,meta){
+  const a=node('article','card');if(tag)a.append(node('span','tag',tag));a.append(node('h3','',title));
+  if(description)a.append(node('p','',description));
+  if(meta)a.append(node('p','meta',meta));
+  if(url&&/^https:\/\//.test(url)){const p=node('p','');p.append(link(url,'مشاهده منبع اصلی'));a.append(p);}
+  return a;
+ }
+ fetch(FEED,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{
+  const items=Array.isArray(data.items)?data.items:[];
+  const allow=new Set(['United States','Australia','New Zealand']);
+  const opportunities=(Array.isArray(data.opportunities)?data.opportunities:[]).filter(x=>allow.has(x.country));
+  $('item-count').textContent=items.length;
+  $('opportunity-count').textContent=opportunities.length;
+  $('updated-at').textContent=data.updated_at||data.generated_at||'نامشخص';
+  $('items').replaceChildren();
+  items.forEach(x=>{
+   const title=x.title||'بدون عنوان';
+   const description=x.findings||x.summary||x.methods||x.description||'برای جزئیات به منبع اصلی مراجعه کنید.';
+   const meta=[x.authors,x.journal,x.published||x.date,x.doi].filter(Boolean).join(' · ');
+   $('items').append(card(title,(x.site||'M.A.S.A.')+' · '+(x.type||'Research'),description,x.url||x.source_url,meta));
+  });
+  $('opportunities').replaceChildren();
+  opportunities.forEach(x=>{
+   const description=[x.topic,x.funding,x.eligibility].filter(Boolean).join(' — ');
+   const meta=[x.university,x.deadline&&('Deadline: '+x.deadline),x.start&&('Start: '+x.start)].filter(Boolean).join(' · ');
+   $('opportunities').append(card(x.title||x.university||'PhD opportunity',x.country,description,x.url,meta));
+  });
+  const leads=Array.isArray(data.leads_needing_confirmation)?data.leads_needing_confirmation:[];
+  $('leads').replaceChildren();
+  leads.forEach(x=>$('leads').append(card(x.title||'Lead needs confirmation',x.country||'Needs verification',x.reason||x.note||'Eligibility and funding details need confirmation.',x.url||null,x.status||'')));
+  if(!items.length)$('items').append(node('article','card','در این نسخه موردی ثبت نشده است.'));
+  if(!opportunities.length)$('opportunities').append(node('article','card','فرصت واجد شرایط در فید فعلی موجود نیست.'));
+  if(!leads.length)$('leads').append(node('article','card','موردی برای تأیید تکمیلی ثبت نشده است.'));
+ }).catch(err=>{
+  ['items','opportunities','leads'].forEach(id=>$(id).replaceChildren(node('article','card error','بارگذاری فید ناموفق بود: '+err.message)));
+ });
+})();
+</script>
+<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
+</body></html>
