@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Validate the M.A.S.A. fractal federation's typed topology and data-flow model."""
+import json
+from pathlib import Path
+
+model = json.loads(Path("data/fractal-flow-model.json").read_text(encoding="utf-8"))
+assert model.get("schema_version") == "1.0.0"
+nodes = model.get("nodes", [])
+ids = [n.get("id") for n in nodes]
+assert len(ids) == len(set(ids)), "Duplicate node IDs"
+known = set(ids)
+patterns = {p["id"]: p for p in model.get("patterns", [])}
+required = {"branching-tree", "capillary-mesh", "river-pipeline", "respiratory-loop", "leaf-venation", "mycelial-mesh", "neural-control-plane", "delta-branching"}
+assert required.issubset(patterns), f"Missing patterns: {required - set(patterns)}"
+tree = patterns["branching-tree"]["parent_child_edges"]
+parents = {}
+for parent, child in tree:
+    assert parent in known and child in known, f"Unknown tree endpoint: {parent}->{child}"
+    assert child not in parents, f"Node has multiple tree parents: {child}"
+    parents[child] = parent
+root = patterns["branching-tree"]["root"]
+assert root in known
+for node in known - {root}:
+    assert node in parents, f"Unattached node: {node}"
+    seen = set()
+    cur = node
+    while cur != root:
+        assert cur not in seen, f"Tree cycle at {cur}"
+        seen.add(cur)
+        assert cur in parents, f"Node {cur} does not reach root"
+        cur = parents[cur]
+for edge in patterns["capillary-mesh"]["edges"]:
+    assert edge["from"] in known and edge["to"] in known, f"Unknown capillary endpoint: {edge}"
+    assert edge.get("relation") and edge.get("mode"), f"Unspecified capillary relation: {edge}"
+river = patterns["river-pipeline"]["stages"]
+assert len(river) >= 5 and all(s.get("nodes") for s in river), "River pipeline stages are incomplete"
+assert all(n in known for s in river for n in s["nodes"]), "Unknown river-stage node"
+resp = patterns["respiratory-loop"]
+assert resp.get("inhalation") and resp.get("exhalation") and resp.get("renewal"), "Respiratory loop requires inhale, exhale and renewal"
+assert resp["inhalation"][0] in known and resp["exhalation"][-1] in known
+print(f"Fractal federation valid: {len(nodes)} nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns.")
