@@ -23,6 +23,15 @@ assert.ok(graph.edges.some(e=>e.from==='fractal'&&e.to==='network-relations'));
 function walk(n,found=[]){found.push(n.id);(n.children||[]).forEach(c=>walk(c,found));return found}
 const treeIds=walk(tree.root);
 assert.ok(treeIds.includes('network-relations'),'fractal tree must include the relationship explorer');
+const calcNode=graph.nodes.find(n=>n.id==='engineering-calculator-suite');
+assert.ok(calcNode,'engineering calculator suite must be represented in the graph');
+assert.equal(calcNode.url,'https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html');
+assert.ok(graph.edges.some(e=>e.from==='main'&&e.to==='engineering-calculator-suite'));
+assert.ok(registry.capabilities.some(x=>x.id==='engineering-calculator-suite'));
+assert.ok(treeIds.includes('engineering-calculator-suite'),'fractal tree must include engineering calculators');
+const calcHtml=fs.readFileSync(path.join(root,'engineering-calculators-advanced.html'),'utf8');
+for(const token of ['masa-engineering-calculators.js','data-action="beam"','data-action="rat"','data-action="coat"','data-action="freq"','data-action="pois"'])assert.ok(calcHtml.includes(token),'calculator suite missing '+token);
+
 const qc=registry.sites.find(s=>s.id==='qc'),cee=registry.sites.find(s=>s.id==='cee');
 assert.match(qc.scope,/coatings|blasting|corrosion/i,'QC must retain its specialist coatings scope');
 assert.match(cee.scope,/Iranian civil engineering professional examinations/i,'CEE must retain its Iranian examination scope');
