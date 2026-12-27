@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict");const c=require("../assets/js/masa-engineering-calculators.js");
+const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),a+" != "+b);
+let r=c.rectangle(0.3,0.6);near(r.area_m2,.18);near(r.Ix_m4,.0054);
+r=c.beamUDL(10,6,200,8000);near(r.max_moment_kNm,45);near(r.max_deflection_mm,5*10*6**4/(384*(200e6*8000e-8))*1000);
+r=c.eulerBuckling(200,8000,3,1);near(r.Pcr_kN,Math.PI**2*200e6*8000e-8/9);
+near(c.rational(.7,50,10).Q_m3_s,.9722222222222223);
+r=c.manningRect(3,1,.015,.001);near(r.area_m2,3);assert.ok(r.Q_m3_s>0&&r.velocity_m_s>0);
+r=c.coating(400,60,75,10);near(r.theoretical_coverage_m2_L,.015);near(r.covered_area_m2,.1125);
+near(c.dewPoint(30,60).dew_point_C,21.39,.01);
+r=c.tankCylinder(10,12,true,true);near(r.total_area_m2,Math.PI*10*12+Math.PI*100/2);
+r=c.naturalFrequency(10000,100);near(r.frequency_Hz,Math.sqrt(100)/(2*Math.PI));
+r=c.conduction(10,2,20,.1);near(r.heat_rate_W,40000);
+near(c.poissonAEP(.1).AEP,1-Math.exp(-.1));
+near(c.presentValue(1000,5,10).PV,1000/1.05**10);
+for(const fn of [()=>c.rectangle(0,1),()=>c.rational(1.2,10,2),()=>c.manningRect(2,1,0,.1),()=>c.coating(100,0,50,1),()=>c.dewPoint(20,0),()=>c.eulerBuckling(200,10,0)])assert.throws(fn);
+console.log("Engineering calculator QA passed: 12 calculation families + validation guards.");
