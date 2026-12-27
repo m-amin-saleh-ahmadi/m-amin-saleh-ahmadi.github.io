@@ -231,6 +231,19 @@
         "jobs",
         "12-hour"
       ]
+    },
+    {
+      "id": "network-relations",
+      "name": "Fractal Relationship Explorer",
+      "url": "https://m-amin-saleh-ahmadi.github.io/network/relations.html",
+      "scope": "Interactive graph of curated relationships between specialist websites, shared capabilities and social branches",
+      "tags": [
+        "fractal",
+        "relationships",
+        "integration",
+        "graph",
+        "websites"
+      ]
     }
   ],
   "social_channels": [
