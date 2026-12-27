@@ -8,7 +8,7 @@ One governed orchestration surface across the M.A.S.A. engineering network while
 - Orchestrator: deterministic intent classification, scope selection and task decomposition in the browser.
 - Specialist roles: Research/RAG, GeoAI/GIS, Risk & Resilience, DRR Planning, Coatings QC, Civil Exam Tutor, Developer and Governance.
 - Federated registries: `data/network-registry.json`, `data/domain-navigation.json`, `data/source-registry.json` and the research discovery feed.
-- Tool adapters: public registry search, specialist navigation, GitHub.dev hand-off, prefilled GitHub Issue and JSON export.
+- Tool adapters: three server-side read-only search tools over fixed public network, source and research registries; specialist navigation, GitHub.dev hand-off, prefilled GitHub Issue and JSON export.
 - Governance: no secret collection, arbitrary command execution, silent writes or social publishing.
 
 ## Lifecycle
@@ -39,5 +39,5 @@ Intent routing is keyword-based. Search covers only public static registries and
 - The Worker validates origin, bearer authorization, message roles, payload size, HTTPS provider URL and upstream timeout.
 - Provider credentials are server-side Worker secrets. The browser only holds the owner API bearer token in volatile page memory.
 - The adapter is OpenAI chat-completions compatible and stateless in this release; the UI carries a bounded recent-message window. Durable project memory and retrieval/tool adapters remain separate implementation phases.
-- The model receives no executable tools. It cannot commit, deploy, publish, mutate D1, or invoke arbitrary code. It must not claim actions it has not performed.
+- The model receives only three allowlisted read-only search tools over fixed public M.A.S.A. JSON registries. It cannot commit, deploy, publish, mutate D1, fetch arbitrary URLs, or invoke arbitrary code. It must not claim actions it has not performed.
 - Provider URL/model/key must be configured by the account owner. The implementation does not select a paid model or trigger deployment automatically.
