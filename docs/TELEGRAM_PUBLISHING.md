@@ -1,52 +1,42 @@
-# Telegram publishing for M.A.S.A.
+# M.A.S.A. Telegram publishing
 
-This repository provides a manual, approval-gated publisher for:
+This repository's publishing system is exclusively connected to:
 
-- DRR Planning: https://t.me/disaster_engineering
 - Structural Health Monitoring: https://t.me/rehabillation
 
-The integration runs on GitHub Actions. GitHub Pages remains static; no server or always-on process is required.
+The DRR channel and multi-channel route are not available in this system. GitHub Actions runs the publisher; GitHub Pages remains static. No external server or always-on process is required.
 
 ## One-time setup
 
-1. In Telegram, open [@BotFather](https://t.me/BotFather), run `/newbot`, and follow its instructions.
-2. Add the bot to **both** channels as an administrator with permission to post.
-3. In the repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Set the name to `TELEGRAM_BOT_TOKEN` and paste the BotFather token as the value.
-5. Never put the token in source code, workflow inputs, issues, chat messages, or screenshots.
+1. Add the configured bot to **@rehabillation** as an administrator with permission to post.
+2. In repository Settings → Secrets and variables → Actions, store the bot token as `TELEGRAM_BOT_TOKEN`.
+3. Never put the token in source code, workflow inputs, issues, chat messages or screenshots.
 
-## Run a validation (no publication)
+## Canonical publisher
 
-1. Open **Actions → Telegram channel publisher → Run workflow**.
-2. Select `drr`, `shm`, or `both`.
-3. Enter the final message/caption.
-4. Keep **Dry run** enabled and **Verify connection** disabled for a local validation-only run.
-5. Set the exact-content approval checkbox to true and start the run.
+Open **Actions → Telegram channel publisher → Run workflow**.
 
-A successful dry run validates the inputs only. It does not contact Telegram and does not prove that the token or channel permissions work.
+- Supply a unique `content_id`.
+- Supply the final text or caption.
+- Keep `dry_run=true` for validation.
+- For a live post, set `dry_run=false` and `confirm_publish=true`.
+- The publisher checks the shared ledger and suppresses previously delivered content IDs.
+- The ledger is written to the separate `automation/telegram-publication-ledger` branch, not directly to protected `main`.
 
-## Verify the bot token without publishing
+## Legacy queue compatibility
 
-Run the workflow with **Verify connection** enabled. This calls Telegram's `getMe` endpoint using the Actions secret and reports the bot username/ID and checks that it is an administrator with posting permission in both configured channels. It does not send a channel message. If it fails with HTTP 404, replace the secret with a fresh token copied from BotFather; do not paste the token into chat or workflow inputs.
+The legacy queue workflow is retained only as a manual compatibility adapter. It accepts exactly `channels: ["shm"]`, requires `status: "approved"`, uses the same canonical publisher and shared ledger, and performs a live bot permission preflight. It has no push trigger and cannot publish to DRR or multiple channels.
 
-## Publish
+## ChatGPT relay
 
-Repeat the steps above, keep **Verify connection** disabled, turn **Dry run** off, and keep the explicit approval checkbox enabled. The workflow sends only to the selected fixed channel destinations.
+The ChatGPT → GitHub issue relay accepts only an owner-authored issue titled with `[SHM-PUBLISH]` and containing a canonical `content_id` plus `APPROVE_PUBLISH_TO_REHABILLATION`. The issue contains no message text or credentials; the workflow loads the reviewed canonical content item from the repository. It verifies live posting permission, rasterizes original SVG diagrams to PNG, and sends only to @rehabillation.
 
-### Supported content
+## Safety
 
-- Text-only messages: up to 4096 characters.
-- Optional image by public HTTPS URL, with a caption up to 1024 characters.
-- Plain text or Telegram-supported HTML. In HTML mode, use only Telegram's supported HTML tags and correctly escape literal ampersands and angle brackets.
-- When `both` is selected, each channel is attempted independently. The log reports success/failure and the Telegram message ID for each successful destination.
-
-## Safety and operational notes
-
-- The workflow is manual only. It has no cron schedule and does not publish on repository commits.
-- `confirm_publish` must be true. `dry_run` defaults to true, so a separate deliberate change is needed before a live send.
-- Channel IDs are fixed in the script; arbitrary destinations cannot be supplied by workflow input.
-- The token is read from the Actions secret and is never printed by the publisher.
-- The publisher validates message/caption length and HTTPS media URLs before sending.
-- Telegram Bot API does not provide a general idempotency key for sendMessage/sendPhoto. Do not blindly rerun a partially successful `both` attempt: inspect the per-channel log first to avoid duplicate posts.
-- This is a publishing tool, not full Telegram administration. It does not provide complete channel history, subscriber management, comment moderation, private-message access, or full channel analytics.
-- A successful dry run is not an end-to-end connection test. A live test requires the secret and bot administrator permissions in the destination channel.
+- Every live send requires explicit approval; no social post is automatically published on a repository push or schedule.
+- The destination is fixed in the workflow and publisher script.
+- The bot token is read only from GitHub Actions Secrets and is never logged.
+- Text-only messages are limited to 4096 characters; photo captions are limited to 1024.
+- Telegram photo uploads accept raster JPG/JPEG/PNG. SVG assets are converted to PNG on the Actions runner.
+- A shared content ID is used for duplicate suppression across the canonical and legacy compatibility workflows.
+- A successful dry run does not send a message. Live permission preflight uses Telegram getMe/getChatMember and sends no message.
