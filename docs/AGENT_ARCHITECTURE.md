@@ -5,10 +5,10 @@ One governed orchestration surface across the M.A.S.A. engineering network while
 
 ## Logical components
 - UI: `/agent/` on the canonical GitHub Pages site.
-- Orchestrator: deterministic intent classification, scope selection and task decomposition in the browser.
+- Orchestrator: deterministic intent classification, bounded recursive WBS decomposition, graph traversal and task-contract validation in the browser.
 - Specialist roles: Research/RAG, GeoAI/GIS, Risk & Resilience, DRR Planning, Coatings QC, Civil Exam Tutor, Developer and Governance.
-- Federated registries: `data/network-registry.json`, `data/domain-navigation.json`, `data/source-registry.json` and the research discovery feed.
-- Tool adapters: three server-side read-only search tools over fixed public network, source and research registries; specialist navigation, GitHub.dev hand-off, prefilled GitHub Issue and JSON export.
+- Federated registries: `data/network-registry.json`, `data/domain-navigation.json`, `data/network-reference-graph.json`, `data/agent-system.json`, `data/source-registry.json` and the research discovery feed.
+- Tool adapters: four server-side read-only search tools over fixed public network, source, research and architecture registries; specialist navigation, GitHub.dev hand-off, prefilled GitHub Issue and JSON export.
 - Governance: no secret collection, arbitrary command execution, silent writes or social publishing.
 
 ## Lifecycle
@@ -31,7 +31,7 @@ GitHub Pages is static and cannot safely host private model credentials or trust
 R&D owns GIS/EO/hydrology/research; Risk owns probabilistic and cascading risk; MHRP owns DRR planning; QC owns coatings/blasting/inspection; CEE owns Iranian civil-engineering exam content; the root owns registries, routing and governance.
 
 ## Limitations
-Intent routing is keyword-based. Search covers only public static registries and feeds. This is not an LLM, does not execute arbitrary code, does not validate engineering designs, and does not commit or publish content.
+The deterministic browser planner provides bounded fractal decomposition and contract validation; model inference is optional until provider credentials are configured. Retrieval covers fixed public registries and feeds. The agent does not certify engineering designs, execute arbitrary code, or perform repository writes or publishing.
 
 
 ## Live model adapter
@@ -39,5 +39,14 @@ Intent routing is keyword-based. Search covers only public static registries and
 - The Worker validates origin, bearer authorization, message roles, payload size, HTTPS provider URL and upstream timeout.
 - Provider credentials are server-side Worker secrets. The browser only holds the owner API bearer token in volatile page memory.
 - The adapter is OpenAI chat-completions compatible and stateless in this release; the UI carries a bounded recent-message window. Durable project memory and retrieval/tool adapters remain separate implementation phases.
-- The model receives only three allowlisted read-only search tools over fixed public M.A.S.A. JSON registries. It cannot commit, deploy, publish, mutate D1, fetch arbitrary URLs, or invoke arbitrary code. It must not claim actions it has not performed.
+- The model receives only four allowlisted read-only search tools over fixed public M.A.S.A. JSON registries. It cannot commit, deploy, publish, mutate D1, fetch arbitrary URLs, or invoke arbitrary code. It must not claim actions it has not performed.
 - Provider URL/model/key must be configured by the account owner. The implementation does not select a paid model or trigger deployment automatically.
+
+
+## Singular and fractal integration contract
+- `data/agent-system.json` is the versioned source for the singular core, specialist node ownership, task contract, bounded recursion policy and governance invariants.
+- `agent/fractal-core.mjs` generates a recursive task tree with parent/child IDs, levels, owners, phases, inputs, outputs, dependencies, acceptance criteria, evidence slots and approval flags.
+- `agent/fractal-ui.js` renders the task tree and a graph projection from `data/network-reference-graph.json`; it exports the task contract as JSON.
+- Every branch repeats the same lifecycle and contract shape; recursion is bounded by `maxDepth`, `maxNodes` and `maxChildren` to prevent unbounded task explosion.
+- Specialist sites remain autonomous. The root integrates their identities and dependency edges; graph edges are curated discovery relationships, not claims of live runtime/API connectivity.
+- CI tests specialist routing, recursion limits, graph traversal, parent-child invariants and static UI integration.
