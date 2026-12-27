@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {normCdf,solveFORM,runMonteCarlo,runImportanceSampling}=require('../assets/js/masa-reliability-engine.js');
+const {normCdf,solveFORM,solveSORM,runMonteCarlo,runImportanceSampling}=require('../assets/js/masa-reliability-engine.js');
 assert.ok(Math.abs(normCdf(0)-.5)<1e-7);
 const linear=u=>3-u[0];
 const form=solveFORM({dimension:1,limitState:linear});
@@ -17,3 +17,12 @@ assert.ok(Math.abs(two.reliability_index_beta-Math.SQRT2)<1e-5);
 assert.throws(()=>solveFORM({dimension:1,limitState:()=>1}),/gradient/);
 assert.throws(()=>runMonteCarlo({dimension:1,limitState:()=>1,sampleCount:10}),/sampleCount/);
 console.log('Reliability engine tests passed: HLRF FORM, seeded Monte Carlo, importance sampling and input guards.');
+
+const sorm=solveSORM({dimension:2,initialPoint:[1,0],limitState:u=>4-u[0]*u[0]-u[1]*u[1]});
+assert.equal(sorm.available,true);
+assert.ok(Math.abs(sorm.FORM_reliability_index-2)<1e-4);
+assert.ok(Math.abs(sorm.principal_curvatures[0]-.5)<1e-3);
+assert.ok(Math.abs(sorm.SORM_probability_of_failure-normCdf(-2)/Math.sqrt(2))<1e-4);
+const linearSorm=solveSORM({dimension:1,limitState:u=>3-u[0]});
+assert.equal(linearSorm.available,true);
+assert.equal(linearSorm.SORM_probability_of_failure,linearSorm.FORM_probability_of_failure);
