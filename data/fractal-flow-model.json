@@ -476,6 +476,11 @@
       "id": "versioned-artifact",
       "kind": "artifact",
       "scope": "New immutable artifact version"
+    },
+    {
+      "id": "quality-confluence",
+      "kind": "quality-gate",
+      "scope": "Converged data-quality gates before specialist routing"
     }
   ],
   "boundaries": {
