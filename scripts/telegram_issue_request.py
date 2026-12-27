@@ -77,11 +77,25 @@ def main() -> int:
     if len(re.sub(r"<[^>]+>", "", safe)) > 4096:
         return fail("Telegram text exceeds the 4096-character limit.")
 
+    media_path = ""
+    media = variant.get("media") or []
+    if media:
+        candidate = media[0].get("path", "")
+        if not isinstance(candidate, str) or not candidate.startswith("content/social/assets/"):
+            return fail("Telegram media must reference a canonical repository asset.")
+        asset = (ROOT / candidate).resolve()
+        if ROOT not in asset.parents or not asset.is_file():
+            return fail("Canonical Telegram media asset is missing or outside the repository.")
+        if asset.suffix.lower() not in {".svg", ".png", ".jpg", ".jpeg"}:
+            return fail("Telegram media must be SVG, PNG, JPG or JPEG before rasterization.")
+        media_path = candidate
+
     values = {
         "content_id": content_id,
         "message": safe,
         "content_format": "html",
         "media_url": "",
+        "media_path": media_path,
     }
     with Path(output_path).open("a", encoding="utf-8") as out:
         for key, value in values.items():
