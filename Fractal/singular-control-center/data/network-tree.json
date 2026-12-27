@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.1.0",
+  "snapshot_date": "2026-12-27",
+  "system": "M.A.S.A. Singular Engineering Intelligence",
+  "root": {
+    "id": "masa-core",
+    "name": "M.A.S.A. Singular Core",
+    "type": "core",
+    "children": [
+      {
+        "id": "fractal",
+        "name": "Fractal · Singular Control Center",
+        "type": "control-plane",
+        "path": "Fractal/singular-control-center/"
+      },
+      {
+        "id": "sites",
+        "name": "Specialist Websites",
+        "type": "portfolio",
+        "children": [
+          {
+            "id": "main",
+            "name": "M.A.S.A. Main Portal",
+            "repo": "m-amin-saleh-ahmadi.github.io",
+            "url": "https://m-amin-saleh-ahmadi.github.io/"
+          },
+          {
+            "id": "rd",
+            "name": "R&D",
+            "repo": "R-D",
+            "url": "https://m-amin-saleh-ahmadi.github.io/R-D/"
+          },
+          {
+            "id": "risk",
+            "name": "Risk",
+            "repo": "Risk",
+            "url": "https://m-amin-saleh-ahmadi.github.io/Risk/"
+          },
+          {
+            "id": "mhrp",
+            "name": "MHRP",
+            "repo": "MHRP",
+            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/"
+          },
+          {
+            "id": "qc",
+            "name": "QC · Coatings & Inspection",
+            "repo": "QC",
+            "url": "https://m-amin-saleh-ahmadi.github.io/QC/"
+          },
+          {
+            "id": "cee",
+            "name": "CEE · Civil Engineering Exams",
+            "repo": "CEE",
+            "url": "https://m-amin-saleh-ahmadi.github.io/CEE/"
+          }
+        ]
+      },
+      {
+        "id": "services",
+        "name": "Shared Intelligence Services",
+        "type": "services",
+        "children": [
+          {
+            "id": "harvester",
+            "name": "Research Harvester · 12-hour schedule",
+            "type": "automation"
+          },
+          {
+            "id": "sources",
+            "name": "48-source Registry",
+            "type": "data"
+          },
+          {
+            "id": "citations",
+            "name": "DOI / Citation / Provenance",
+            "type": "governance"
+          },
+          {
+            "id": "distribution",
+            "name": "Approval-gated Distribution",
+            "type": "distribution"
+          }
+        ]
+      }
+    ]
+  }
+}
