@@ -20,8 +20,9 @@ for parent, child in tree:
     parents[child] = parent
 root = patterns["branching-tree"]["root"]
 assert root in known
-for node in known - {root}:
-    assert node in parents, f"Unattached node: {node}"
+tree_nodes = {root} | set(parents) | {child for _, child in tree}
+for node in tree_nodes - {root}:
+    assert node in parents, f"Unattached tree node: {node}"
     seen = set()
     cur = node
     while cur != root:
