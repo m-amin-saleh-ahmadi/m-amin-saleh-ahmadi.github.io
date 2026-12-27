@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: "22"
       - name: Validate module syntax
-        run: node --check agent/fractal-core.mjs && node --check agent/fractal-ui.js
+        run: node --check agent/fractal-core.mjs && node --check agent/fractal-ui.js && node --check agent/agent-search.js
       - name: Run fractal decomposition and graph tests
         run: node --test agent/tests/fractal-core.test.mjs
       - name: Check static agent integration
