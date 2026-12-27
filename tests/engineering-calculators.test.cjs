@@ -1,5 +1,5 @@
 "use strict";
-const assert=require("node:assert/strict");const c=require("../assets/js/masa-engineering-calculators.js");
+const assert=require("node:assert/strict");const fs=require("node:fs");const page=fs.readFileSync("engineering-calculators-advanced.html","utf8");const c=require("../assets/js/masa-engineering-calculators.js");
 const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),a+" != "+b);
 let r=c.rectangle(0.3,0.6);near(r.area_m2,.18);near(r.Ix_m4,.0054);
 r=c.beamUDL(10,6,200,8000);near(r.max_moment_kNm,45);near(r.reaction_each_kN,30);near(r.max_deflection_mm,5*10*6**4/(384*(200e6*8000e-8))*1000);
@@ -22,4 +22,9 @@ r=c.manningTrapezoid(3,1,1,.015,.001);near(r.area_m2,4);assert.ok(r.Q_m3_s>0);
 near(c.darcyFlow(.001,.1,2).Q_m3_s,.0002);
 near(c.orificeFlow(.6,.01,2).Q_m3_s,.6*.01*Math.sqrt(2*9.80665*2));
 for(const fn of [()=>c.iSection(.1,.02,.2,.3),()=>c.pipeCoatingArea(.4,2,.4),()=>c.manningTrapezoid(2,1,-1,.03,.001),()=>c.orificeFlow(1.2,.1,2),()=>c.rectangle(0,1),()=>c.rational(1.2,10,2),()=>c.manningRect(2,1,0,.1),()=>c.coating(100,0,50,1),()=>c.dewPoint(20,0),()=>c.eulerBuckling(200,10,0)])assert.throws(fn);
-console.log("Engineering calculator QA passed: 20 calculation functions + numerical benchmarks + validation guards.");
+
+assert.ok(page.includes('/assets/js/masa-engineering-calculators.js'));
+for(const action of ["rect","beam","buck","rat","man","coat","dew","tank","freq","heat","pois","pv","isection","point","pipe","prism","trapezoid","darcy"])assert.ok(page.includes('data-action="'+action+'"'),"Missing UI action "+action);
+for(const id of ["rect-out","beam-out","buck-out","rat-out","man-out","coat-out","dew-out","tank-out","freq-out","heat-out","pois-out","pv-out","is-out","point-out","pipe-out","prism-out","trapezoid-out","darcy-out"])assert.ok(page.includes('id="'+id+'"'),"Missing result target "+id);
+assert.equal((page.match(/data-action="/g)||[]).length,18,"Expected 18 interactive UI cards");
+console.log("Engineering calculator QA passed: 20 engine functions, 18 UI cards, numerical benchmarks, UI linkage and validation guards.");
