@@ -1,5 +1,18 @@
 {
   "schema_version": 1,
   "description": "Per-platform delivery ledger. Empty initial state; never infer delivery from content queue or GitHub commit.",
-  "records": {}
+  "records": {
+    "telegram:@rehabillation:masa-social-directory-20261227": {
+      "status": "published",
+      "destination": "@rehabillation",
+      "content_id": "masa-social-directory-20261227",
+      "message_id": 596,
+      "published_at": "2026-12-27T13:34:25.207975+00:00",
+      "content_sha256": "27bb636be00c3b66d912ef1c37fcae0228df133ff39710a6f18d02a8ca1ba970",
+      "content_format": "plain",
+      "media_url": null,
+      "media_asset": null,
+      "workflow_run_id": "52116304381"
+    }
+  }
 }
