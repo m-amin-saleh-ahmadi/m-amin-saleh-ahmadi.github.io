@@ -50,7 +50,7 @@
         "shared-contract"
       ],
       "integration_mode": "canonical-control-plane",
-      "runtime_api": "existing-worker-read-only-tools",
+      "runtime_api": "worker-model-endpoint-pending-deployment",
       "ownership": "central"
     },
     {
@@ -312,5 +312,12 @@
       "no_external_search_proxy": true
     },
     "runtime": "client-side static index; no API key or paid search service required"
+  },
+  "deployment": {
+    "site_pages": "pending-merge-and-github-pages-deploy",
+    "worker_model_route": "pending-merge-and-authorized-worker-deploy",
+    "model_provider": "not-configured",
+    "credentials": "must-be-configured-server-side-by-owner",
+    "paid_services": "not-authorized"
   }
 }
