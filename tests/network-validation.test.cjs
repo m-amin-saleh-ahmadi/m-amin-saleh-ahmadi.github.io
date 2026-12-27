@@ -15,11 +15,23 @@ for (const file of htmlFiles) {
     if (match[2].trim()) new vm.Script(match[2], { filename: file + ':inline-script-' + i });
   }
 }
-for (const file of ['Fractal/assets/fractal.js','Fractal/assets/fractal-cognition.js','assets/js/masa-global-footer.js','assets/js/masa-dynamic-network.js']) {
+for (const file of ['Fractal/assets/fractal.js','Fractal/assets/fractal-cognition.js','assets/js/masa-global-footer.js','assets/js/masa-dynamic-network.js','assets/js/masa-singularity-core.js']) {
   new vm.Script(fs.readFileSync(file, 'utf8'), { filename: file });
+}
+const singularity = fs.readFileSync('assets/js/masa-singularity-core.js','utf8');
+assert.ok(singularity.includes('getRegistry') && singularity.includes('getGraph'),'Singularity core registry and graph clients missing');
+assert.ok(singularity.includes('function search(') && singularity.includes('function related('),'Singularity core search and graph traversal missing');
+assert.ok(singularity.includes('subscribe') && singularity.includes('notify'),'Singularity event interface missing');
+const singularityDocs = fs.readFileSync('docs/SINGULARITY_CORE_INTEGRATION.md','utf8');
+for (const term of ['Interoperability contract','GitHub Pages is the only website hosting target','exact content item and exact destination','DRY_RUN=true']) {
+  assert.ok(singularityDocs.includes(term),'Singularity governance or contract missing: '+term);
 }
 const directory = fs.readFileSync('sites.html', 'utf8');
 const footer = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
+assert.ok(footer.includes('masa-singularity-core.js'),'Shared footer does not load Singularity core');
+assert.ok(footer.includes('ensureSingularityCore();'),'Shared footer does not initialize Singularity core');
+assert.ok(footer.includes('masa-singularity-contracts.js'),'Shared footer does not load the interoperability contract');
+assert.ok(footer.includes('ensureSingularityContracts();'),'Shared footer does not initialize the interoperability contract');
 for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
@@ -41,3 +53,64 @@ for (const source of ['ssd-api.jpl.nasa.gov','earthquake.usgs.gov','api.gbif.org
 assert.ok(apiLab.includes('Cross-API research designs'),'Cross-API integration guidance missing');
 assert.ok(fs.readFileSync('assets/css/masa-design-system.css','utf8').includes('@media(max-width:620px)'),'Shared mobile design breakpoint missing');
 console.log('M.A.S.A. network validation passed: 5 central HTML pages, inline JavaScript syntax, unique IDs, all 7 public sites, shared footer, Fractal scripts and 6 API modules.');
+
+
+const contractSource = fs.readFileSync('assets/js/masa-singularity-contracts.js','utf8');
+new vm.Script(contractSource,{filename:'assets/js/masa-singularity-contracts.js'});
+const contractContext = { window: { MASA: {} }, Date, JSON, Set, TypeError, Object, Array, Number, String };
+vm.runInNewContext(contractSource,contractContext);
+const interop = contractContext.window.MASA.Interoperability;
+assert.equal(interop.schemaVersion,'2.0.0','Interoperability schema version mismatch');
+const envelope = interop.createEnvelope({
+  record_id:'qc-thickness-001', source_site:'qc', created_at:'2026-12-27T00:00:00.000Z',
+  units:{thickness:'micrometre',area:'m2'}, method:'UT thickness survey',
+  assumptions:['Instrument calibration is current'],
+  data:{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[51.4,35.7]},properties:{point:'P-01',thickness:612}}]},
+  provenance:{sources:[{id:'inspection-sheet-001'}]}, validation_status:'pending'
+});
+assert.equal(interop.validateEnvelope(envelope).valid,true,'Valid QC result envelope rejected');
+assert.equal(interop.validateEnvelope({...envelope,created_at:'27 Dec 2026'}).valid,false,'Non-ISO timestamp must be rejected');
+assert.equal(interop.validateEnvelope({...envelope,data:undefined}).valid,false,'Undefined result payload must be rejected');
+assert.equal(interop.validateEnvelope({...envelope,assumptions:[42]}).valid,false,'Non-text assumptions must be rejected');
+
+assert.ok(interop.validateEnvelope(envelope).warnings.length,'Pending result must be explicitly warned');
+const geo = interop.toFeatureCollection(envelope);
+assert.equal(geo.features.length,1,'GeoJSON adapter lost features');
+assert.equal(geo.masa_provenance.units.thickness,'micrometre','GeoJSON adapter lost units');
+assert.equal(geo.masa_provenance.source_site,'qc','GeoJSON adapter lost source identity');
+const roundTrip = interop.fromFeatureCollection(geo,{record_id:'risk-aoi-001',source_site:'risk',method:'AOI feature exchange',units:{area:'km2'},assumptions:[],provenance:{sources:[{uri:'https://example.org/aoi'}]},validation_status:'pending'});
+assert.equal(interop.validateEnvelope(roundTrip).valid,true,'GeoJSON round-trip envelope invalid');
+assert.throws(()=>interop.createEnvelope({record_id:'bad',source_site:'unknown',method:'x',data:{},provenance:{sources:[]}}),/Invalid M.A.S.A. result envelope/,'Unregistered source site must be rejected');
+assert.throws(()=>interop.toFeatureCollection({...envelope,units:{thickness:' '}}),/Cannot adapt invalid envelope/,'Ambiguous units must be rejected');
+assert.doesNotThrow(()=>JSON.parse(interop.serialize(envelope)),'Valid envelope serialization failed');
+const envelopeSchema = JSON.parse(fs.readFileSync('data/schemas/masa-result-envelope-v2.schema.json','utf8'));
+assert.equal(envelopeSchema.properties.schema_version.const,'2.0.0','JSON Schema version mismatch');
+assert.ok(envelopeSchema.required.includes('provenance')&&envelopeSchema.required.includes('units'),'JSON Schema omits provenance or units');
+
+
+const bridgeSource = fs.readFileSync('assets/js/masa-federation-bridge.js','utf8');
+new vm.Script(bridgeSource,{filename:'assets/js/masa-federation-bridge.js'});
+const localValues = new Map(), bridgeListeners = {};
+const fakeStorage = {getItem:key=>localValues.get(key)||null,setItem:(key,value)=>localValues.set(key,value)};
+const bridgeWindow = {
+  MASA:{Interoperability:interop}, localStorage:fakeStorage,
+  addEventListener:(name,fn)=>{(bridgeListeners[name]||(bridgeListeners[name]=[])).push(fn);},
+  dispatchEvent:event=>{(bridgeListeners[event.type]||[]).forEach(fn=>fn(event));return true;}
+};
+const bridgeDocument = {body:null,readyState:'loading',addEventListener(){}};
+const bridgeContext = {window:bridgeWindow,document:bridgeDocument,JSON,Date,Object,Array,Number,String,TypeError,RangeError,Set,CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}}};
+vm.runInNewContext(bridgeSource,bridgeContext);
+const federation=bridgeWindow.MASA.Federation;
+assert.equal(federation.schemaVersion,'2.0.0','Federation bridge schema mismatch');
+const shared=federation.publishResult({
+  record_id:'risk-local-001',source_site:'risk',created_at:'2026-12-27T00:00:00.000Z',
+  units:{annual_loss:'USD million/year'},method:'Risk browser screening',
+  assumptions:['Illustrative user-entered scenario'],
+  data:{aal:1.25},provenance:{sources:[{id:'risk-analysis-local'}]},validation_status:'pending'
+});
+assert.equal(shared.record_id,'risk-local-001','Federation did not return shared record');
+assert.equal(federation.list().length,1,'Federation did not persist a local result');
+assert.equal(federation.get('risk-local-001').source_site,'risk','Federation lookup failed');
+assert.equal(federation.status().persistent,true,'Federation did not use same-origin browser storage');
+assert.ok(localValues.has('masa:singularity:records:v2'),'Federation storage key missing');
+assert.throws(()=>federation.publishResult({...shared,units:{annual_loss:''}}),/Invalid M.A.S.A. result/,'Federation accepted invalid units');
