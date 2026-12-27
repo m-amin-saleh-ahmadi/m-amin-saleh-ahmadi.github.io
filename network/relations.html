@@ -44,16 +44,17 @@ const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 let graph=null,selected='main',registry=null;
 function el(tag,attrs={},text){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
+function svgEl(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
 function title(n){return n.title||n.name||n.id}
 function dedupEdges(edges){const seen=new Set();return edges.filter(e=>{const k=[e.from,e.to].sort().join('|');if(seen.has(k))return false;seen.add(k);return true})}
 function relatedIds(id){return new Set(graph.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from))}
 function drawGraph(){
  const svg=$('graph');svg.replaceChildren();
- const defs=el('defs');const marker=el('marker',{id:'arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});marker.append(el('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#47778a'}));defs.append(marker);svg.append(defs);
+ const defs=svgEl('defs');const marker=svgEl('marker',{id:'arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});marker.append(svgEl('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#47778a'}));defs.append(marker);svg.append(defs);
  const coreEdges=dedupEdges(graph.edges.filter(e=>CORE.includes(e.from)&&CORE.includes(e.to)));
  const related=relatedIds(selected);
- coreEdges.forEach(e=>{const a=POS[e.from],b=POS[e.to];if(!a||!b)return;svg.append(el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'edge'+(e.from===selected||e.to===selected?' active':''),'marker-end':'url(#arrow)'}))});
- CORE.forEach(id=>{const n=graph.nodes.find(x=>x.id===id);if(!n)return;const [x,y]=POS[id],g=el('g',{class:'node'+(id===selected?' selected':related.has(id)?' related':''),tabindex:'0',role:'button','aria-label':'Select '+title(n),'aria-pressed':id===selected?'true':'false'});g.append(el('circle',{cx:x,cy:y,r:id==='main'?54:43}));g.append(el('text',{x,y:y-3},title(n)));g.append(el('text',{x,y:y+15,class:'sub'},id.toUpperCase()));g.addEventListener('click',()=>select(id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(id)}});svg.append(g)});
+ coreEdges.forEach(e=>{const a=POS[e.from],b=POS[e.to];if(!a||!b)return;svg.append(svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'edge'+(e.from===selected||e.to===selected?' active':''),'marker-end':'url(#arrow)'}))});
+ CORE.forEach(id=>{const n=graph.nodes.find(x=>x.id===id);if(!n)return;const [x,y]=POS[id],g=svgEl('g',{class:'node'+(id===selected?' selected':related.has(id)?' related':''),tabindex:'0',role:'button','aria-label':'Select '+title(n),'aria-pressed':id===selected?'true':'false'});g.append(svgEl('circle',{cx:x,cy:y,r:id==='main'?54:43}));g.append(svgEl('text',{x,y:y-3},title(n)));g.append(el('text',{x,y:y+15,class:'sub'},id.toUpperCase()));g.addEventListener('click',()=>select(id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(id)}});svg.append(g)});
 }
 function renderList(){
  const q=$('search').value.trim().toLowerCase(),list=$('node-list');list.replaceChildren();
