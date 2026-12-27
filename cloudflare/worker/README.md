@@ -16,7 +16,7 @@ Configure these repository Actions secrets:
 - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account identifier.
 - `MASA_API_TOKEN`: long random API bearer token consumed by the Worker as the `API_TOKEN` secret.
 
-The workflow deploys only on pushes to `main` affecting `cloudflare/worker/**`, or when manually dispatched. If any required secret is absent, it skips deployment without printing secret values.
+The workflow is manual-dispatch only. To authorize a production deployment, enter `DEPLOY` in the required confirmation input. If any required secret is absent, or the confirmation text differs, it skips deployment without printing secret values.
 
 ## Safety
 - Never expose these values in Git, client-side JavaScript, issues or logs.
