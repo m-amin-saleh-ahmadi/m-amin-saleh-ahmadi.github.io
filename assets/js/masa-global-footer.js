@@ -81,7 +81,8 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'}
  ]}
 ]};
-const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
+const FOOTER_TAGS=new Set(['a','div','footer','h3','li','nav','p','section','small','span','strong','ul']);
+const el=(tag,cls,text)=>{if(!FOOTER_TAGS.has(tag))throw new Error('Unapproved footer element: '+tag);const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
 const anchor=(href,text,cls)=>{const a=el('a',cls,text);a.href=href;return a;};
 function treeNode(n){const li=el('li','mf-tree-node');li.appendChild(anchor(n.url,n.title));if(n.children&&n.children.length){const ul=el('ul');n.children.forEach(c=>ul.appendChild(treeNode(c)));li.appendChild(ul);}return li;}
 function brandIcon(k){const wrap=el('span','mf-icon-wrap');const fallback=el('span','mf-icon-fallback',String(k).slice(0,2).toUpperCase());fallback.setAttribute('aria-hidden','true');wrap.append(fallback);return wrap;}
