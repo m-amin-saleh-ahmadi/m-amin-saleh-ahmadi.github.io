@@ -11,7 +11,7 @@
     "QC",
     "CEE"
   ],
-  "editorial_note": "Curated, source-verified intelligence. No social post was sent. All opportunity entries are restricted to universities in the United States, Australia and New Zealand; eligibility is stated explicitly and is not inferred.",
+  "editorial_note": "Curated, source-verified intelligence. No social post was sent. All opportunity entries are restricted to universities in the United States, Australia and New Zealand; eligibility is stated explicitly and is not inferred. Research papers, software stack and emerging themes are integrated into this existing intelligence feed; no parallel research page is maintained.",
   "items": [
     {
       "site": "R-D",
@@ -63,6 +63,153 @@
       "validation": "Comparative review of 27 frameworks; the source identifies a systematic-review and multi-criteria evaluation design.",
       "limitations": "The scenario emphasis is Mediterranean wildfire-NaTech and EU interoperability; conclusions should not be generalized to all hazard families or operational contexts without local validation. A framework review is not itself proof of predictive performance.",
       "relevance": "Useful for MHRP/Risk knowledge graphs, cascading-risk logic, MCDA governance and auditable decision-support design."
+    },
+    {
+      "site": "MHRP",
+      "related_sites": [
+        "Risk",
+        "R-D"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "Multi-hazard risk assessment and management: pathways for the Sendai Framework and beyond",
+      "authors": "Timothy Tiggeloven et al.",
+      "journal": "Geoscience Communication, 9, 185 (2026)",
+      "published": "2026-04-21",
+      "doi": "10.5194/gc-9-185-2026",
+      "url": "https://doi.org/10.5194/gc-9-185-2026",
+      "source_url": "https://gc.copernicus.org/articles/9/185/2026/",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "Synthesis of research and conference perspectives on risk science, AI-enabled assessment, digital technologies and governance.",
+      "findings": "A research synthesis connecting multi-hazard risk science with the Sendai Framework. It highlights AI and Earth observation for dynamic risk understanding, while stressing interpretability, uncertainty quantification, local knowledge, data quality and co-development with end users.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "A synthesis and agenda-setting paper; it does not validate one universal operational multi-hazard model.",
+      "relevance": "Anchor the MHRP and Risk knowledge architecture in a transparent hazard–exposure–vulnerability–capacity model, with explicit cascading pathways, uncertainty and governance."
+    },
+    {
+      "site": "M.A.S.A.",
+      "related_sites": [
+        "R-D",
+        "Risk"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "Harnessing data-driven methods for climate multi-hazard and multi-risk assessment",
+      "authors": "Davide Mauro Ferrario, Marcello Sanò, Margherita Maraschini, Andrea Critto and Silvia Torresan",
+      "journal": "Natural Hazards and Earth System Sciences, 26, 2975–3024 (2026)",
+      "published": "2026-06-26",
+      "doi": "10.5194/nhess-26-2975-2026",
+      "url": "https://doi.org/10.5194/nhess-26-2975-2026",
+      "source_url": "https://nhess.copernicus.org/articles/26/2975/2026/",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "Review organised around data processing, hazard identification and prediction, risk assessment, and future climate scenarios.",
+      "findings": "Reviews data-driven methods for climate multi-hazard and multi-risk assessment, including Earth-observation processing, deep learning for hazard prediction, ensemble risk assessment and explainable AI. It identifies triggering and cascading interactions, dynamic exposure and vulnerability, and extrapolation uncertainty as priority gaps.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "Operational transfer remains constrained by sparse and inconsistent impact data, limited ground truth and uncertainty when extrapolating beyond training domains.",
+      "relevance": "Use as the methodological backbone for a reproducible GeoAI pipeline: EO preprocessing → hazard features → dynamic exposure/vulnerability → probabilistic multi-risk → uncertainty and explainability."
+    },
+    {
+      "site": "R-D",
+      "related_sites": [
+        "MHRP",
+        "Risk"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "A GeoAI-Driven and Decision-Oriented Methodology for Multi-Hazard Early Warning System Development",
+      "authors": "Qihui Lu, Jiahong Wen, Jianping Yan, Yan Wang et al.",
+      "journal": "International Journal of Disaster Risk Science (2026)",
+      "published": "2026-04-20",
+      "doi": "10.1007/s13753-026-00715-z",
+      "url": "https://doi.org/10.1007/s13753-026-00715-z",
+      "source_url": "https://link.springer.com/article/10.1007/s13753-026-00715-z",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "GeoAI and decision-oriented multi-hazard early-warning system methodology.",
+      "findings": "Presents a GeoAI-driven, decision-oriented methodology for developing multi-hazard early warning systems, linking geospatial intelligence with risk communication and decisions.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "Review the full paper and its case-study evidence before transferring specific thresholds or operational claims.",
+      "relevance": "Inform the separation of hazard detection, impact forecasting, warning thresholds, exposed assets and decision triggers in M.A.S.A.'s event-to-action architecture."
+    },
+    {
+      "site": "M.A.S.A.",
+      "related_sites": [
+        "R-D",
+        "Risk"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "From Multisensor Fusion to Intelligent Geospatial Monitoring: Emerging Architectures for Geotechnical Hazard Assessment",
+      "authors": "Meghdad Bagheri, Thalosang Tshireletso and Seyed Ali Ghorashi",
+      "journal": "Remote Sensing, 18(16), 2669 (2026)",
+      "published": "2026-08-08",
+      "doi": "10.3390/rs18162669",
+      "url": "https://doi.org/10.3390/rs18162669",
+      "source_url": "https://www.mdpi.com/2072-4292/18/16/2669",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "Review of multisensor fusion and intelligent geospatial monitoring architectures.",
+      "findings": "Reviews architectures for combining heterogeneous geotechnical monitoring streams. It identifies multimodal transformers, self-supervised learning and geospatial foundation models as emerging approaches to representation learning, while noting interoperability and transferability challenges.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "Emerging architectures require careful site-specific validation, sensor-quality controls and interoperable data models.",
+      "relevance": "Relevant to sensor + EO + field-observation fusion for landslide, slope, ground deformation and infrastructure monitoring."
+    },
+    {
+      "site": "M.A.S.A.",
+      "related_sites": [
+        "R-D",
+        "Risk"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "Multi-Hazard Assessment of Transportation Infrastructures Using an Integrated GIS–AHP–WLC Approach: Implementation in the CI-RES Platform",
+      "authors": "Maurizio Pollino, Alberto Tofani and Gregorio D’Agostino",
+      "journal": "Infrastructures, 11(7), 244 (2026)",
+      "published": "2026-07-18",
+      "doi": "10.3390/infrastructures11070244",
+      "url": "https://doi.org/10.3390/infrastructures11070244",
+      "source_url": "https://www.mdpi.com/2412-3811/11/7/244",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "GIS, AHP pairwise comparisons, consistency validation and weighted linear combination in the CI-RES platform.",
+      "findings": "Implements a GIS-based multi-hazard assessment for transportation infrastructure using AHP and weighted linear combination across seismic, flood, landslide, volcanic, wildfire and tsunami hazards.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "AHP/WLC results depend on indicator selection, expert weights and scale; sensitivity analysis and independent validation remain essential.",
+      "relevance": "A practical comparator for M.A.S.A.'s infrastructure exposure and MCDA modules; extend with fragility, network criticality, dependencies and probabilistic loss."
+    },
+    {
+      "site": "MHRP",
+      "related_sites": [
+        "Risk",
+        "R-D"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "CIPCast 5.0: A multi-hazard Decision Support System for risk and resilience assessment of buildings and infrastructure",
+      "authors": "Antonio Di Pietro et al.",
+      "journal": "International Journal of Disaster Risk Reduction, 143, 106303 (2026)",
+      "published": "2026-09",
+      "doi": "10.1016/j.ijdrr.2026.106303",
+      "url": "https://doi.org/10.1016/j.ijdrr.2026.106303",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S2212420926003158",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "Multi-scale DSS with hazard-specific models, resilience metrics and a cascading infrastructure module.",
+      "findings": "Describes a multi-hazard DSS combining forecasts, seismic feeds, geospatial exposure and UAV imagery. It links hazard-specific fragility and damage models to infrastructure dependencies, service disruption and recovery dynamics.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "Transfer to another jurisdiction requires local asset inventories, vulnerability functions, service-dependency data and validation.",
+      "relevance": "A high-value architectural benchmark for linking hazard-specific engines to a common infrastructure ontology, network disruption and recovery analysis."
+    },
+    {
+      "site": "M.A.S.A.",
+      "related_sites": [
+        "R-D",
+        "Risk"
+      ],
+      "type": "peer-reviewed research article",
+      "title": "Digital twin modeling with artificial intelligence for reliable structural health monitoring of sustainable smart infrastructure",
+      "authors": "Ankush Manocha, Munish Bhatia and Gaganpreet Kaur",
+      "journal": "Journal of Computational Science, Article 102982 (2026)",
+      "published": "2026-10",
+      "doi": "10.1016/j.jocs.2026.102982",
+      "url": "https://doi.org/10.1016/j.jocs.2026.102982",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S1877750326002000",
+      "source_type": "peer_reviewed_research_article",
+      "methods": "Bayesian inference, sensor reliability weighting, digital-twin updating and benchmark-based validation.",
+      "findings": "Presents an AI-enabled digital-twin SHM workflow combining IoT sensing, adaptive sensor fusion, a weighted Bayesian belief network, structural health indicators and maintenance decision support under uncertain sensor quality.",
+      "validation": "See the publisher's article for the full study design, datasets and validation results.",
+      "limitations": "Reported benchmark performance should not be generalized to other structures without external validation, sensor-drift testing and environmental compensation.",
+      "relevance": "Connects the user's SHM and industrial inspection interests to uncertainty-aware asset-condition assessment and risk-informed maintenance."
     }
   ],
   "opportunities": [
@@ -147,5 +294,171 @@
       "url": "https://www.unisq.edu.au/scholarships/hdr-scholarship-physics-informed-and-explainable-ai-for-water-security"
     }
   ],
-  "publication_state": "Staged for review; no external social publication performed. Telegram destination is restricted to @rehabillation."
+  "publication_state": "Staged for review; no external social publication performed. Telegram destination is restricted to @rehabillation.",
+  "research_software_stack": [
+    {
+      "category": "Geospatial foundation",
+      "tools": [
+        "QGIS",
+        "GRASS GIS",
+        "GDAL/OGR",
+        "PostGIS",
+        "GeoServer",
+        "GeoLibre GL",
+        "CesiumJS"
+      ],
+      "use": "Spatial data engineering, raster/vector processing, web maps, 3D geospatial scenes and interoperable services."
+    },
+    {
+      "category": "Earth observation and data science",
+      "tools": [
+        "Google Earth Engine",
+        "STAC",
+        "Sentinel-1/2",
+        "Copernicus Data Space",
+        "Python",
+        "xarray",
+        "Dask",
+        "Rasterio",
+        "GeoPandas"
+      ],
+      "use": "Satellite time series, SAR flood mapping, land-cover change, gridded climate analysis and scalable geospatial processing."
+    },
+    {
+      "category": "Hydrology and hazard simulation",
+      "tools": [
+        "HEC-RAS",
+        "HEC-HMS",
+        "LISFLOOD-FP",
+        "Delft3D",
+        "OpenQuake",
+        "InaSAFE",
+        "CLIMADA"
+      ],
+      "use": "Flood hydraulics and hydrology, earthquake hazard, impact modelling, exposure analysis and climate-risk assessment. Check each tool's licence and current release before deployment."
+    },
+    {
+      "category": "AI and statistical learning",
+      "tools": [
+        "PyTorch",
+        "scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "PyTorch Geometric",
+        "SHAP",
+        "PyMC"
+      ],
+      "use": "Tabular and spatiotemporal prediction, graph learning, explainability, probabilistic inference and uncertainty quantification."
+    },
+    {
+      "category": "Structural and asset integrity",
+      "tools": [
+        "OpenSees",
+        "Python scientific stack",
+        "Bayesian networks",
+        "IoT/SHM sensor pipelines",
+        "Digital-twin data models"
+      ],
+      "use": "Structural response, condition monitoring, reliability, sensor fusion and lifecycle maintenance decisions."
+    },
+    {
+      "category": "Engineering QC and coatings",
+      "tools": [
+        "ISO 8501/8502/8503 workflows",
+        "AMPP/NACE/SSPC standards references",
+        "DFT/WFT and profile data capture",
+        "NDT reporting systems"
+      ],
+      "use": "Inspection planning, surface preparation, environmental checks, coating thickness, adhesion and traceable ITP records. Standards access and editions must be verified."
+    }
+  ],
+  "research_frontier": [
+    {
+      "name": "Causal and graph-based multi-risk AI",
+      "why": "Represent hazard triggering, infrastructure dependencies, cascading impacts and feedbacks instead of predicting each hazard independently.",
+      "readiness": "Research frontier; operational validation is application-specific."
+    },
+    {
+      "name": "Physics-informed and hybrid ML",
+      "why": "Constrain learned predictions with hydrological, geotechnical or structural governing equations and boundary conditions.",
+      "readiness": "Promising hybrid approach; not a substitute for calibration or physical validation."
+    },
+    {
+      "name": "Geospatial foundation models and multimodal transformers",
+      "why": "Learn transferable representations from EO, maps, sensor streams, text and field observations.",
+      "readiness": "Emerging; domain shift, provenance and uncertainty need explicit controls."
+    },
+    {
+      "name": "Probabilistic ML and explainable AI",
+      "why": "Expose confidence, calibration, sensitivity and decision-relevant uncertainty rather than only point predictions.",
+      "readiness": "Essential for high-consequence decisions; requires proper calibration and independent testing."
+    },
+    {
+      "name": "Digital twins for infrastructure resilience",
+      "why": "Synchronize asset state with sensors and geospatial context, then test disruption, recovery and maintenance scenarios.",
+      "readiness": "Operationally useful when asset data, update frequency and validation are governed."
+    }
+  ],
+  "profile_review": {
+    "source": "Publicly accessible LinkedIn profile page",
+    "profile_url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+    "reviewed_at": "2026-12-27",
+    "scope": "Public profile fields, headline, About, employment and education summaries, and listed skills. The activity/posts subpage was not available to the scraper; no post archive or engagement metrics are claimed.",
+    "professional_positioning": "Civil and natural-disaster engineering combined with quality control, NDT, materials protection, industrial coating inspection, and performance-oriented engineering.",
+    "education": "MSc in Natural Disasters Engineering, University of Tehran; BSc in Civil Engineering, Islamic Azad University.",
+    "content_clusters": [
+      {
+        "name": "Multi-hazard risk and DRR",
+        "topics": [
+          "multi-hazard and multi-risk assessment",
+          "risk-informed planning",
+          "disaster loss and damage",
+          "cascading and NaTech risk",
+          "resilience and critical infrastructure"
+        ]
+      },
+      {
+        "name": "Hydrology and geospatial intelligence",
+        "topics": [
+          "HEC-RAS and HEC-HMS",
+          "flood modelling and drainage",
+          "ArcGIS and remote sensing",
+          "spatial decision support",
+          "earth observation and geospatial data science"
+        ]
+      },
+      {
+        "name": "Structural and civil engineering",
+        "topics": [
+          "structural analysis and seismic design",
+          "base isolation",
+          "structural health monitoring",
+          "instrumentation and condition assessment",
+          "infrastructure performance"
+        ]
+      },
+      {
+        "name": "Industrial QC and asset integrity",
+        "topics": [
+          "NDT and inspection",
+          "material protection and coatings",
+          "tank repair and abrasive blasting",
+          "ITP and standards implementation",
+          "performance and quality verification"
+        ]
+      },
+      {
+        "name": "Data and decision engineering",
+        "topics": [
+          "Python and SQL",
+          "data analysis and big data",
+          "MCDA and decision analysis",
+          "uncertainty and risk analytics",
+          "automation and engineering workflows"
+        ]
+      }
+    ],
+    "editorial_recommendation": "Use a coherent professional narrative connecting hazard/risk science, geospatial analytics and engineering implementation. Keep industrial coating/QC as a distinct specialist stream linked through asset integrity and infrastructure resilience, not merged into general disaster-risk content."
+  },
+  "research_intelligence_updated_at": "2026-12-27"
 }
