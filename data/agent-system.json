@@ -31,6 +31,26 @@
   },
   "specialist_nodes": [
     {
+      "id": "main",
+      "label": "Singular Core",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "domains": [
+        "orchestration",
+        "identity",
+        "governance",
+        "federated-discovery"
+      ],
+      "capabilities": [
+        "task-routing",
+        "policy-gateway",
+        "shared-contract"
+      ],
+      "integration_mode": "canonical-control-plane",
+      "runtime_api": "existing-worker-read-only-tools",
+      "ownership": "central"
+    },
+    {
       "id": "rd",
       "label": "R&D",
       "repository": "m-amin-saleh-ahmadi/R-D",
@@ -45,7 +65,10 @@
         "research-synthesis",
         "geoai",
         "hydraulic-modelling"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     },
     {
       "id": "risk",
@@ -62,7 +85,10 @@
         "probabilistic-risk",
         "fragility",
         "aal"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     },
     {
       "id": "mhrp",
@@ -78,7 +104,10 @@
       "capabilities": [
         "risk-reduction-planning",
         "resilience"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     },
     {
       "id": "qc",
@@ -95,7 +124,10 @@
         "coating-engineering",
         "surface-preparation",
         "inspection-calculators"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     },
     {
       "id": "cee",
@@ -112,7 +144,10 @@
       "capabilities": [
         "exam-tutoring",
         "civil-calculations"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     },
     {
       "id": "fractal",
@@ -128,7 +163,10 @@
         "wbs",
         "dependency-mapping",
         "systems-integration"
-      ]
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
     }
   ],
   "task_contract": {
@@ -226,5 +264,15 @@
     "no_implicit_social_publication": true,
     "no_paid_provider_activation_without_owner_approval": true,
     "specialist_calculators_require_units_assumptions_and_validation": true
+  },
+  "integration_status": {
+    "last_reviewed": "2026-12-28",
+    "canonical_core": "active-in-repository",
+    "agent_ui": "implemented-on-feature-branch",
+    "fractal_planner": "implemented-and-tested",
+    "worker_model_adapter": "implemented-awaiting-owner-configuration",
+    "specialist_runtime_apis": "not-claimed-until-each-site-publishes-a-versioned-endpoint",
+    "cross_site_data_writes": "disabled",
+    "social_publication": "approval-gated"
   }
 }
