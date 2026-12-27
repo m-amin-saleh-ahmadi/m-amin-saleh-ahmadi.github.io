@@ -5,7 +5,7 @@ One governed orchestration surface across the M.A.S.A. engineering network while
 
 ## Logical components
 - UI: `/agent/` on the canonical GitHub Pages site.
-- Orchestrator: deterministic intent classification, bounded recursive WBS decomposition, graph traversal and task-contract validation in the browser.
+- Orchestrator: deterministic intent classification, bounded recursive WBS decomposition with explicit verification branches and acyclic specialist dependencies, graph traversal and task-contract validation in the browser.
 - Specialist roles: Research/RAG, GeoAI/GIS, Risk & Resilience, DRR Planning, Coatings QC, Civil Exam Tutor, Developer and Governance.
 - Federated registries: `data/network-registry.json`, `data/domain-navigation.json`, `data/network-reference-graph.json`, `data/agent-system.json`, `data/source-registry.json` and the research discovery feed.
 - Tool adapters: four server-side read-only search tools over fixed public network, source, research and architecture registries; specialist navigation, GitHub.dev hand-off, prefilled GitHub Issue and JSON export.
@@ -47,6 +47,6 @@ The deterministic browser planner provides bounded fractal decomposition and con
 - `data/agent-system.json` is the versioned source for the singular core, specialist node ownership, task contract, bounded recursion policy and governance invariants.
 - `agent/fractal-core.mjs` generates a recursive task tree with parent/child IDs, levels, owners, phases, inputs, outputs, dependencies, acceptance criteria, evidence slots and approval flags.
 - `agent/fractal-ui.js` renders the task tree and a graph projection from `data/network-reference-graph.json`; it exports the task contract as JSON.
-- Every branch repeats the same lifecycle and contract shape; recursion is bounded by `maxDepth`, `maxNodes` and `maxChildren` to prevent unbounded task explosion.
+- Every branch repeats the same lifecycle and contract shape, including a dedicated verification branch; specialist dependencies are a directed acyclic graph. Recursion is bounded by `maxDepth`, `maxNodes` and `maxChildren` to prevent unbounded task explosion.
 - Specialist sites remain autonomous. The root integrates their identities and dependency edges; graph edges are curated discovery relationships, not claims of live runtime/API connectivity.
 - CI tests specialist routing, recursion limits, graph traversal, parent-child invariants and static UI integration.
