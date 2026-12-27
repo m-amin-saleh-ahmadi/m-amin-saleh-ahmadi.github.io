@@ -77,4 +77,4 @@ assert repo_nodes["m-amin-saleh-ahmadi/masa-engineering-platform"].get("status")
 assert repo_nodes["m-amin-saleh-ahmadi/n8n-automation"].get("status") == "private-template"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi"].get("status") == "empty-reserved"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io"].get("status") == "empty-reserved"
-\nprint(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
+print(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
