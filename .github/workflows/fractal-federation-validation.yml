@@ -6,6 +6,10 @@ on:
       - 'data/fractal-flow-model.json'
       - 'scripts/validate_fractal_federation.py'
       - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
+      - 'data/network-tree.json'
+      - 'assets/js/masa-global-footer.js'
+      - 'assets/css/masa-global-footer.css'
+      - 'network/tree.html'
   pull_request:
     paths:
       - 'data/fractal-flow-model.json'
@@ -22,5 +26,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Validate fractal federation
+      - name: Validate fractal federation and complete repository inventory
         run: python scripts/validate_fractal_federation.py
