@@ -346,6 +346,102 @@
             "description": "Official public profile; social publication remains approval-gated."
           }
         ]
+      },
+      {
+        "id": "social-identity",
+        "label": "Professional identity & social channels",
+        "kind": "domain",
+        "description": "Unified public identity directory with platform-specific destinations and retained brand icons in the shared footer.",
+        "children": [
+          {
+            "id": "github-profile",
+            "label": "GitHub · Source repositories",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://github.com/m-amin-saleh-ahmadi",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "linkedin",
+            "label": "LinkedIn · Professional profile",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "telegram-disaster",
+            "label": "Telegram · Disaster Engineering",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://t.me/disaster_engineering",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "telegram-rehab",
+            "label": "Telegram · Rehabilitation",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://t.me/rehabillation",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "instagram-disasters",
+            "label": "Instagram · Disasters Engineering",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://www.instagram.com/disasters.engineering/",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "instagram-qc",
+            "label": "Instagram · M.A.S.A. QC",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://www.instagram.com/m.a.s.a.qc/",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "tiktok",
+            "label": "TikTok · Disasters Engineering",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://www.tiktok.com/@Disasters_Engineering",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "youtube",
+            "label": "YouTube · Mohammad Amin Saleh Ahmadi",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "mastodon",
+            "label": "Mastodon · Disasters",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://techhub.social/@Disasters",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "substack",
+            "label": "Substack · Disaster Engineering",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://substack.com/profile/121726981",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          },
+          {
+            "id": "bluesky",
+            "label": "Bluesky · Disasters Engineering",
+            "kind": "social-channel",
+            "status": "active",
+            "url": "https://bsky.app/profile/disasters.bsky.social",
+            "description": "Official public profile or channel; content publication remains subject to explicit approval."
+          }
+        ]
       }
     ]
   }
