@@ -1,0 +1,31 @@
+name: Structural and geotechnical engineering QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  structural-engineering-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve M.A.S.A. site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/structural-qa.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/platform/multihazard-performance-engine.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/structural-qa.log
+          exit 1
+      - name: Run numerical and browser regression tests
+        run: node tests/structural-engineering-smoke.cjs
