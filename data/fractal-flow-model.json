@@ -152,6 +152,10 @@
         [
           "identity-domain",
           "bluesky"
+        ],
+        [
+          "knowledge-domain",
+          "autonomous-agent"
         ]
       ]
     },
@@ -738,6 +742,12 @@
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "url": "https://m-amin-saleh-ahmadi.github.io/docs/SINGULAR_FRACTAL_INTEGRATION_CONTRACT.md",
       "scope": "Shared quality and reproducibility contract for specialist engineering calculations; not a shared calculation engine."
+    },
+    {
+      "id": "autonomous-agent",
+      "kind": "control-capability",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "scope": "Bounded fractal task decomposition, specialist routing, validation and governed handoff"
     }
   ],
   "boundaries": {
