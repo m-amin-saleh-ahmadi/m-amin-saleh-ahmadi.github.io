@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const graph=read('data/network-reference-graph.json');
+const registry=read('data/network-registry.json');
+const tree=read('data/network-tree.json');
+const ids=graph.nodes.map(n=>n.id);
+assert.equal(new Set(ids).size,ids.length,'graph node IDs must be unique');
+const idSet=new Set(ids);
+for(const edge of graph.edges){assert.ok(idSet.has(edge.from),'missing edge source: '+edge.from);assert.ok(idSet.has(edge.to),'missing edge target: '+edge.to);assert.notEqual(edge.from,edge.to,'self-edges are not allowed');}
+const edgeKeys=graph.edges.map(e=>e.from+'>'+e.to);
+assert.equal(new Set(edgeKeys).size,edgeKeys.length,'directed edge pairs must be unique');
+for(const id of ['main','rd','risk','mhrp','qc','cee','fractal','social-hub','social-control','network-relations'])assert.ok(idSet.has(id),'required graph node missing: '+id);
+const siteIds=new Set(registry.sites.map(s=>s.id));
+for(const id of ['main','rd','risk','mhrp','qc','cee','fractal'])assert.ok(siteIds.has(id),'registry site missing: '+id);
+const relations=graph.nodes.find(n=>n.id==='network-relations');
+assert.equal(relations.url,'https://m-amin-saleh-ahmadi.github.io/network/relations.html');
+assert.ok(graph.edges.some(e=>e.from==='main'&&e.to==='network-relations'));
+assert.ok(graph.edges.some(e=>e.from==='fractal'&&e.to==='network-relations'));
+function walk(n,found=[]){found.push(n.id);(n.children||[]).forEach(c=>walk(c,found));return found}
+const treeIds=walk(tree.root);
+assert.ok(treeIds.includes('network-relations'),'fractal tree must include the relationship explorer');
+const qc=registry.sites.find(s=>s.id==='qc'),cee=registry.sites.find(s=>s.id==='cee');
+assert.match(qc.scope,/coatings|blasting|corrosion/i,'QC must retain its specialist coatings scope');
+assert.match(cee.scope,/Iranian civil engineering professional examinations/i,'CEE must retain its Iranian examination scope');
+const html=fs.readFileSync(path.join(root,'network/relations.html'),'utf8');
+for(const token of ['network-reference-graph.json','network-registry.json','masa-global-footer.js','aria-label="Interactive relationship graph'])assert.ok(html.includes(token),'relationship explorer missing '+token);
+console.log('PASS: graph IDs, edge integrity, canonical sites, relationship explorer, tree linkage and specialist scope');
+console.log(JSON.stringify({nodes:graph.nodes.length,edges:graph.edges.length,coreSites:7,capabilities:registry.capabilities.length},null,2));
