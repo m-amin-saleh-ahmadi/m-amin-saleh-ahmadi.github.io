@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "principles": [
+    "source-first provenance",
+    "DOI and canonical URL preservation",
+    "temporal validity",
+    "geospatial resolution and CRS metadata",
+    "license and terms compliance",
+    "uncertainty and methodology disclosure",
+    "discovery is not editorial verification"
+  ],
+  "sites": [
+    {
+      "id": "rd",
+      "name": "R&D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "focus": [
+        "hazard science",
+        "hydrology",
+        "GIS/EO",
+        "computational methods"
+      ],
+      "source_categories": [
+        "scholarly",
+        "preprints",
+        "research-data",
+        "eo",
+        "climate",
+        "hazards"
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "focus": [
+        "probabilistic risk",
+        "exposure",
+        "vulnerability",
+        "uncertainty",
+        "cascading impacts"
+      ],
+      "source_categories": [
+        "scholarly",
+        "research-data",
+        "hazards",
+        "climate",
+        "population",
+        "humanitarian"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "name": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "focus": [
+        "DRR",
+        "multi-hazard planning",
+        "resilience",
+        "humanitarian impacts"
+      ],
+      "source_categories": [
+        "hazards",
+        "humanitarian",
+        "population",
+        "climate",
+        "news"
+      ]
+    },
+    {
+      "id": "qc",
+      "name": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "focus": [
+        "protective coatings",
+        "corrosion",
+        "surface preparation",
+        "inspection",
+        "materials testing"
+      ],
+      "source_categories": [
+        "scholarly",
+        "standards",
+        "research-data"
+      ]
+    },
+    {
+      "id": "cee",
+      "name": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "focus": [
+        "civil engineering design",
+        "construction supervision",
+        "execution",
+        "codes and standards"
+      ],
+      "source_categories": [
+        "scholarly",
+        "standards",
+        "research-data"
+      ]
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "focus": [
+        "systems integration",
+        "WBS",
+        "CPM",
+        "data architecture"
+      ],
+      "source_categories": [
+        "scholarly",
+        "research-data",
+        "eo",
+        "hazards",
+        "standards"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "scholarly",
+      "label": "نمایه‌های علمی و کتاب‌شناختی",
+      "topics": [
+        "research",
+        "citations",
+        "systematic-review",
+        "bibliometrics"
+      ],
+      "source_ids": [
+        "src-1",
+        "src-2",
+        "src-3",
+        "src-4",
+        "src-5",
+        "src-6"
+      ]
+    },
+    {
+      "id": "preprints",
+      "label": "پیش‌چاپ‌ها و مخازن باز",
+      "topics": [
+        "preprint",
+        "early-research",
+        "not-peer-reviewed"
+      ],
+      "source_ids": [
+        "src-7"
+      ]
+    },
+    {
+      "id": "research-data",
+      "label": "مخازن داده پژوهشی",
+      "topics": [
+        "dataset",
+        "reproducibility",
+        "research-software",
+        "FAIR"
+      ],
+      "source_ids": [
+        "src-8",
+        "src-9",
+        "src-10",
+        "src-40"
+      ]
+    },
+    {
+      "id": "hazards",
+      "label": "مخاطرات و بلایا",
+      "topics": [
+        "hazard",
+        "disaster-loss",
+        "exposure",
+        "early-warning",
+        "hydrology"
+      ],
+      "source_ids": [
+        "src-11",
+        "src-12",
+        "src-26",
+        "src-27",
+        "src-28",
+        "src-29",
+        "src-30",
+        "src-31",
+        "src-33"
+      ]
+    },
+    {
+      "id": "eo",
+      "label": "سنجش‌ازدور و داده مکانی",
+      "topics": [
+        "GIS",
+        "remote-sensing",
+        "STAC",
+        "land-cover",
+        "DEM",
+        "infrastructure"
+      ],
+      "source_ids": [
+        "src-15",
+        "src-16",
+        "src-34",
+        "src-35",
+        "src-36",
+        "src-37",
+        "src-38",
+        "src-39"
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "اقلیم و هواشناسی",
+      "topics": [
+        "climate-risk",
+        "reanalysis",
+        "forecast",
+        "precipitation",
+        "extremes"
+      ],
+      "source_ids": [
+        "src-19",
+        "src-20",
+        "src-21"
+      ]
+    },
+    {
+      "id": "population",
+      "label": "جمعیت و توسعه",
+      "topics": [
+        "population",
+        "socioeconomic",
+        "development",
+        "labour"
+      ],
+      "source_ids": [
+        "src-17",
+        "src-18",
+        "src-41",
+        "src-42"
+      ]
+    },
+    {
+      "id": "humanitarian",
+      "label": "داده‌های بشردوستانه",
+      "topics": [
+        "humanitarian",
+        "impact",
+        "response",
+        "recovery",
+        "DRR"
+      ],
+      "source_ids": [
+        "src-13",
+        "src-14",
+        "src-32"
+      ]
+    },
+    {
+      "id": "news",
+      "label": "اخبار علمی و فنی معتبر",
+      "topics": [
+        "policy",
+        "technical-news",
+        "agency-publication"
+      ],
+      "source_ids": [
+        "src-22",
+        "src-23",
+        "src-24",
+        "src-25"
+      ]
+    },
+    {
+      "id": "standards",
+      "label": "استانداردها و انتشارات فنی",
+      "topics": [
+        "coatings",
+        "corrosion",
+        "materials",
+        "testing",
+        "concrete",
+        "infrastructure"
+      ],
+      "source_ids": [
+        "src-43",
+        "src-44",
+        "src-45",
+        "src-46",
+        "src-47",
+        "src-48"
+      ]
+    },
+    {
+      "id": "early-warning",
+      "label": "پایش و هشدار زودهنگام",
+      "topics": [
+        "monitoring",
+        "forecast",
+        "alert",
+        "situational-awareness"
+      ],
+      "source_ids": []
+    }
+  ],
+  "quality_gates": [
+    {
+      "id": "identity",
+      "rule": "Each record must retain source, canonical URL, collection timestamp and stable identifier."
+    },
+    {
+      "id": "time",
+      "rule": "Keep publication/event date separate from collection date; exclude undated/future records from recency-ranked feeds."
+    },
+    {
+      "id": "scholarly",
+      "rule": "Distinguish peer-reviewed articles, reviews, conference papers and preprints; never infer peer review from index inclusion."
+    },
+    {
+      "id": "opportunity",
+      "rule": "Verify official institution/employer page, country, international eligibility, stipend, tuition, deadline and status."
+    },
+    {
+      "id": "geospatial",
+      "rule": "Preserve CRS, spatial/temporal resolution, version, processing level, nodata and uncertainty where available."
+    },
+    {
+      "id": "standards",
+      "rule": "Display standard identifier, edition/year, publisher and access/licensing status; do not reproduce copyrighted standards."
+    },
+    {
+      "id": "licensing",
+      "rule": "Respect API rate limits, terms of service, attribution and dataset licenses."
+    }
+  ]
+}
