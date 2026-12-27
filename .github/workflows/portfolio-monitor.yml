@@ -1,5 +1,11 @@
 name: M.A.S.A. Portfolio Monitor
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-monitor.yml'
+      - 'control/**'
+      - 'data/portfolio-status.json'
   workflow_dispatch:
   schedule:
     - cron: "17 */12 * * *"
