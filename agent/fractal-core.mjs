@@ -26,7 +26,7 @@ function expand(task,depth,budget,limits){
  {key:"method",title:"روش و اجرای تخصصی",phase:"execute",objective:"انتخاب روش و تحویل محاسبه، تحلیل یا نمونه اولیه توسط مالک تخصصی.",output:"method-result"},
  {key:"verify",title:"اعتبارسنجی و تحویل",phase:"verify",objective:"آزمون، تحلیل حساسیت، کنترل واحدها و بازبینی مستقل خروجی.",output:"validated-deliverable"}
  ];
- for(const p of (depth===0?patterns:patterns.slice(0,3))){
+ for(const p of patterns){
   if(budget.left<=0||task.children.length>=limits.maxChildren)break;
   budget.left--;
   const child=makeTask({id:task.task_id+"."+p.key,parentId:task.task_id,level:depth+1,title:p.title,objective:p.objective,owner:task.owner,phase:p.phase,inputs:[task.task_id],outputs:[p.output],dependencies:p.key==="verify"?[task.task_id+".method"]:[],criteria:["خروجی مشخص و قابل بازبینی ثبت شود.","فرض‌ها، واحدها و محدودیت‌ها مستند شوند."]});
@@ -43,9 +43,12 @@ export function buildFractalPlan(request,options={}){
  const specialists=classifySpecialists(text,options.specialists||[]);
  const budget={left:limits.maxNodes-1};
  const root=makeTask({id:"masa."+slug(text),parentId:null,level:0,title:"M.A.S.A. · "+text.slice(0,100),objective:text,owner:"main",phase:"define",inputs:["user-request","network-registries"],outputs:["integrated-delivery-package"],criteria:["دامنه و مالکیت تخصصی روشن باشد.","شواهد و مفروضات قابل ردیابی باشند.","معیارهای پذیرش آزمون‌پذیر باشند."]});
+ const specialistIds=new Set(specialists.map(s=>s.id));
+ const dependencyMap={risk:["rd"],mhrp:["rd","risk"],qc:["rd"],fractal:["rd","risk","mhrp","qc","cee"]};
  for(const specialist of specialists){
   if(budget.left<=0)break;budget.left--;
-  const node=makeTask({id:root.task_id+"."+specialist.id,parentId:root.task_id,level:1,title:specialist.label+" · workstream",objective:"تحویل بخش تخصصی مرتبط با درخواست اصلی در چارچوب قرارداد مشترک.",owner:specialist.id,phase:"execute",inputs:[root.task_id],outputs:[specialist.id+"-deliverable"],dependencies:specialists.filter(s=>s.id!==specialist.id).map(s=>root.task_id+"."+s.id),criteria:["روش و خروجی تخصصی مستند شود.","خروجی با قرارداد مشترک سازگار باشد.","بازبینی و اعتبارسنجی ثبت شود."]});
+  const dependencies=(dependencyMap[specialist.id]||[]).filter(id=>specialistIds.has(id)).map(id=>root.task_id+"."+id);
+  const node=makeTask({id:root.task_id+"."+specialist.id,parentId:root.task_id,level:1,title:specialist.label+" · workstream",objective:"تحویل بخش تخصصی مرتبط با درخواست اصلی در چارچوب قرارداد مشترک.",owner:specialist.id,phase:"execute",inputs:[root.task_id],outputs:[specialist.id+"-deliverable"],dependencies,criteria:["روش و خروجی تخصصی مستند شود.","خروجی با قرارداد مشترک سازگار باشد.","بازبینی و اعتبارسنجی ثبت شود."]});
   root.children.push(node);expand(node,1,budget,limits);
  }
  const count=n=>1+n.children.reduce((sum,c)=>sum+count(c),0);
