@@ -1,0 +1,26 @@
+name: Fractal Federation Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/fractal-flow-model.json'
+      - 'scripts/validate_fractal_federation.py'
+      - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
+  pull_request:
+    paths:
+      - 'data/fractal-flow-model.json'
+      - 'scripts/validate_fractal_federation.py'
+      - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate fractal federation
+        run: python scripts/validate_fractal_federation.py
