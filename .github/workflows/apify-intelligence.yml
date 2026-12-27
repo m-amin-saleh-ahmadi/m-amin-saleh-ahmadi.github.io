@@ -52,7 +52,7 @@ jobs:
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
           git switch -C "$BRANCH"
           git commit -m "chore(apify): refresh intelligence metadata"
-          git push --force-with-lease origin "HEAD:refs/heads/$BRANCH"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
           pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$pr" ]; then
             gh pr create --base main --head "$BRANCH" \
