@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "title": "M.A.S.A. · Engineering Intelligence",
+  "subtitle": "One core · autonomous specialist branches · shared knowledge infrastructure",
+  "root": {
+    "id": "masa-core",
+    "label": "M.A.S.A. · Engineering Intelligence",
+    "kind": "core",
+    "status": "active",
+    "description": "Canonical public gateway, identity, registry, website directory, shared network navigation and governance.",
+    "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "url": "https://m-amin-saleh-ahmadi.github.io/",
+    "children": [
+      {
+        "id": "science",
+        "label": "Science, hazards & systems",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "rd",
+            "label": "R&D · Research & Development",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/R-D",
+            "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+            "description": "Multi-hazard science, GIS/EO, hydrology, computational methods and reproducible research."
+          },
+          {
+            "id": "risk",
+            "label": "Risk · Risk & Decision Science",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/Risk",
+            "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+            "description": "Probabilistic and cascading risk, uncertainty, mitigation portfolios and decision support."
+          },
+          {
+            "id": "mhrp",
+            "label": "MHRP · Multi-Hazard Risk Planning",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/MHRP",
+            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+            "description": "Global knowledge, disaster impacts, resilience planning, research and public intelligence."
+          },
+          {
+            "id": "fractal",
+            "label": "Fractal · Systems Engineering",
+            "kind": "workspace",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io · /Fractal/",
+            "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+            "description": "Recursive decomposition, interdisciplinary integration, WBS, CPM and delivery planning."
+          }
+        ]
+      },
+      {
+        "id": "practice",
+        "label": "Applied engineering & professional learning",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "qc",
+            "label": "M.A.S.A. QC · Coatings & Inspection",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/QC",
+            "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+            "description": "Protective coatings, abrasive blasting, corrosion, geometric surface take-off, inspection and industrial asset integrity."
+          },
+          {
+            "id": "cee",
+            "label": "CEE · Civil Engineering Exams",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/CEE",
+            "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+            "description": "Iranian Building Engineering Organization civil track: محاسبات، نظارت، اجرا."
+          }
+        ]
+      },
+      {
+        "id": "knowledge",
+        "label": "Shared knowledge & data infrastructure",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "singular-control-hub",
+            "label": "Singular Control Hub",
+            "kind": "control-plane",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/hub/",
+            "description": "Central dashboard for all specialist sites, the 12-hour research feed, trusted scholarly sources, APIs and data repositories."
+          },
+          {
+            "id": "network-tree",
+            "label": "Fractal Network Tree",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/network/tree.html",
+            "description": "Recursive repository and website topology."
+          },
+          {
+            "id": "network-map",
+            "label": "Interactive Network Map",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/network/",
+            "description": "Searchable registry of sites, brands and social branches."
+          },
+          {
+            "id": "social",
+            "label": "Social Intelligence Hub",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/social/",
+            "description": "Canonical content governance and platform-specific adapters; no automatic publication permission."
+          },
+          {
+            "id": "research",
+            "label": "Research Intelligence Search",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
+            "description": "Public-source research, news and opportunities discovery."
+          },
+          {
+            "id": "data",
+            "label": "Open Data & API Hub",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+            "description": "Public data sources, APIs and reproducible integration references."
+          }
+        ]
+      },
+      {
+        "id": "automation",
+        "label": "Automation & repository infrastructure",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "github-actions",
+            "label": "GitHub Actions · validation & scheduled workflows",
+            "kind": "platform",
+            "status": "active",
+            "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/actions",
+            "description": "Build, test, scheduled collection, PR staging and GitHub Pages deployment."
+          },
+          {
+            "id": "platform-prototype",
+            "label": "M.A.S.A. Engineering Platform · private prototype",
+            "kind": "repository",
+            "status": "prototype-private",
+            "repository": "m-amin-saleh-ahmadi/masa-engineering-platform",
+            "url": "https://github.com/m-amin-saleh-ahmadi/masa-engineering-platform",
+            "description": "Private scaffold only; not a live website and not an approved external deployment."
+          },
+          {
+            "id": "n8n-template",
+            "label": "n8n Automation · private template",
+            "kind": "repository",
+            "status": "private-template",
+            "repository": "m-amin-saleh-ahmadi/n8n-automation",
+            "url": "https://github.com/m-amin-saleh-ahmadi/n8n-automation",
+            "description": "Private deployment template; excluded from public Pages architecture."
+          }
+        ]
+      },
+      {
+        "id": "reserved",
+        "label": "Reserved / empty repositories · not live sites",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "empty-profile",
+            "label": "m-amin-saleh-ahmadi · empty repository",
+            "kind": "repository",
+            "status": "empty-reserved",
+            "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi",
+            "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi",
+            "description": "Empty at inventory time; preserved, not treated as an active website."
+          },
+          {
+            "id": "empty-legacy",
+            "label": "m-amin-saleh-ahmadi-github.io · empty repository",
+            "kind": "repository",
+            "status": "empty-reserved",
+            "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io",
+            "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io",
+            "description": "Empty hyphenated repository; distinct from the canonical dotted GitHub Pages repository."
+          }
+        ]
+      }
+    ]
+  }
+}

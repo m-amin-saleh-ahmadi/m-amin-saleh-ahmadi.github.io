@@ -15,14 +15,27 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
+## Singular Control Hub
+
+- Central control dashboard: https://m-amin-saleh-ahmadi.github.io/hub/
+- Scientific/API/data source registry: `data/source-registry.json`
+- Research taxonomy and site-to-domain mapping: `data/research-taxonomy.json`
+- Public API availability snapshot (HTTP-only): `data/source-health.json`
+- Scheduled low-volume API probe: `intelligence/validate_sources.py`
+- Architecture and governance: `docs/SINGULAR_CONTROL_HUB.md`
+- Dashboard aggregates the scheduled discovery feed; indexed items and news leads require source verification.
+
 ## Fractal network operations
 
 - Interactive website, brand and social-channel map: https://m-amin-saleh-ahmadi.github.io/network/
+- Fractal repository and website tree: https://m-amin-saleh-ahmadi.github.io/network/tree.html
 - Fractal Social Intelligence Hub: https://m-amin-saleh-ahmadi.github.io/social/
 - Unified Social & Network Control Center: https://m-amin-saleh-ahmadi.github.io/social/control-center.html
 - Research Intelligence Digest: https://m-amin-saleh-ahmadi.github.io/social/intelligence.html
 - Live Research & Opportunity Search (12-hour collection): https://m-amin-saleh-ahmadi.github.io/intelligence/
 - Canonical machine-readable registry: `data/network-registry.json`
+- Full repository inventory (including private prototypes and empty reserved repos): `repository_catalog` in the canonical registry
+- Fractal tree source: `data/network-tree.json`
 - Directed cross-reference graph: `data/network-reference-graph.json`
 - Social destination registry: `content/social/platform-registry.json`
 - Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
@@ -66,3 +79,5 @@ Fractal is a subdirectory of the root repository, not a separate GitHub reposito
 The public Data Hub catalogs authoritative disaster, climate, geospatial, population, humanitarian, research and engineering-standard sources. Browser-side API demonstrations test public endpoint connectivity; they are not scientific validation or an operational early-warning service.
 
 Authenticated providers may require credentials, token scopes, license acceptance or dataset-specific approval. Never commit secrets to this public repository. GitHub Pages is static hosting; protected integrations, scheduled ingestion, durable databases, server-side processing and private credentials require an explicitly authorized backend or managed database.
+
+- The discovery feed normalizes DOI, authors, publisher and work type; peer-review status is never inferred from index inclusion. Offline quality tests run in the harvester workflow.

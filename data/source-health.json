@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": null,
+  "check_scope": "availability_only",
+  "quality_note": "No scheduled API availability sample has been recorded yet. HTTP availability does not establish scientific validity, data quality, freshness, completeness, license compliance or operational SLA.",
+  "total": 0,
+  "healthy": 0,
+  "degraded": 0,
+  "unavailable": 0,
+  "checks": []
+}

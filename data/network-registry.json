@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "network_name": "M.A.S.A. Engineering Intelligence",
   "sites": [
     {
@@ -446,5 +446,112 @@
     "academic_geography": "University news, funded postgraduate opportunities and academic vacancies are restricted to USA, Australia and New Zealand.",
     "publishing_safety": "No social write without live identity, permission, media rights, quota, schedule and timezone checks. No paid upgrades.",
     "hosting": "GitHub Pages only."
+  },
+  "repository_catalog": [
+    {
+      "id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "visibility": "public",
+      "role": "canonical-pages-root",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+      "status": "active",
+      "note": "Canonical portal and shared network assets; contains Fractal workspace as /Fractal/."
+    },
+    {
+      "id": "rd",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "visibility": "public",
+      "role": "specialist-pages-site",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "status": "active",
+      "note": "Research and development."
+    },
+    {
+      "id": "risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "visibility": "public",
+      "role": "specialist-pages-site",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "status": "active",
+      "note": "Risk analysis and decision support."
+    },
+    {
+      "id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "visibility": "public",
+      "role": "specialist-pages-site",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "status": "active",
+      "note": "Coatings, blasting and quality control; remains a specialist site."
+    },
+    {
+      "id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "visibility": "public",
+      "role": "specialist-pages-site",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "status": "active",
+      "note": "Iranian civil engineering professional examination learning."
+    },
+    {
+      "id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "visibility": "public",
+      "role": "specialist-pages-site",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "status": "active",
+      "note": "Next.js static export deployed by GitHub Actions to GitHub Pages."
+    },
+    {
+      "id": "masa-platform",
+      "repository": "m-amin-saleh-ahmadi/masa-engineering-platform",
+      "visibility": "private",
+      "role": "private-prototype",
+      "site_url": null,
+      "status": "prototype-private",
+      "note": "Private scaffold; repository metadata currently contains a Vercel homepage value. Not part of public Pages delivery; do not deploy externally."
+    },
+    {
+      "id": "n8n-template",
+      "repository": "m-amin-saleh-ahmadi/n8n-automation",
+      "visibility": "private",
+      "role": "private-automation-template",
+      "site_url": null,
+      "status": "private-template",
+      "note": "Private n8n deployment template containing Render-oriented configuration; not a public website and not part of the GitHub Pages runtime."
+    },
+    {
+      "id": "empty-profile-repo",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi",
+      "visibility": "public",
+      "role": "empty-reserved-repository",
+      "site_url": null,
+      "status": "empty-reserved",
+      "note": "Repository returned an empty root; retained without deletion or migration."
+    },
+    {
+      "id": "empty-legacy-pages-repo",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io",
+      "visibility": "public",
+      "role": "empty-reserved-repository",
+      "site_url": null,
+      "status": "empty-reserved",
+      "note": "Hyphenated legacy-looking repository returned an empty root; canonical Pages repository is the dotted m-amin-saleh-ahmadi.github.io repository."
+    }
+  ],
+  "architecture": {
+    "model": "single-core-fractal-tree",
+    "hosting": "GitHub Pages only",
+    "source_of_truth": "data/network-registry.json",
+    "reference_graph": "data/network-reference-graph.json",
+    "tree_view": "network/tree.html",
+    "principles": [
+      "One canonical identity and directory; autonomous specialist repositories.",
+      "Shared navigation and discovery do not merge engineering scopes or create runtime dependencies.",
+      "The root repository owns the public registry, tree view and shared network shell.",
+      "Specialist sites retain their own content, tests, release workflows and scientific governance.",
+      "Private prototypes and empty repositories are catalogued but never represented as live public websites.",
+      "Cross-site links are discovery edges, not data synchronization or API guarantees."
+    ]
   }
 }
