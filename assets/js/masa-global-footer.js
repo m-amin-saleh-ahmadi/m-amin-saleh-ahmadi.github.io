@@ -83,7 +83,8 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
 ]};
 const FOOTER_TAGS=new Set(['a','div','footer','h3','li','nav','p','section','small','span','strong','ul']);
 const el=(tag,cls,text)=>{if(!FOOTER_TAGS.has(tag))throw new Error('Unapproved footer element: '+tag);const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};
-const anchor=(href,text,cls)=>{const a=el('a',cls,text);a.href=href;return a;};
+const ALLOWED_LINK_HOSTS=new Set(['m-amin-saleh-ahmadi.github.io','instagram.com','www.instagram.com','t.me','bsky.app','youtube.com','www.youtube.com','linkedin.com','ir.linkedin.com','techhub.social','substack.com','www.substack.com','github.com','tiktok.com','www.tiktok.com','researchgate.net','tehran.academia.edu','es.slideshare.net']);
+const anchor=(href,text,cls)=>{const a=el('a',cls,text);try{const u=new URL(String(href),root);if(u.protocol==='https:'&&ALLOWED_LINK_HOSTS.has(u.hostname.toLowerCase()))a.href=u.href;else a.href=root;}catch{a.href=root;}return a;};
 function treeNode(n){const li=el('li','mf-tree-node');li.appendChild(anchor(n.url,n.title));if(n.children&&n.children.length){const ul=el('ul');n.children.forEach(c=>ul.appendChild(treeNode(c)));li.appendChild(ul);}return li;}
 function brandIcon(k){const wrap=el('span','mf-icon-wrap');const fallback=el('span','mf-icon-fallback',String(k).slice(0,2).toUpperCase());fallback.setAttribute('aria-hidden','true');wrap.append(fallback);return wrap;}
 function siteCard(x){const a=anchor(x.url,'','mf-site-card');a.append(el('span','mf-site-symbol',x.icon));const copy=el('span','mf-site-copy');copy.append(el('strong','',x.title),el('small','',x.desc));a.append(copy,el('span','mf-site-arrow','↗'));return a;}
@@ -255,15 +256,13 @@ function ensureNetworkBar(){
  for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=anchor(url,label);if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
 }
 function loadRuntimeScript(file){
- let src='';
- if(file==='masa-singularity-contracts.js')src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-contracts.js';
- else if(file==='masa-singularity-core.js')src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-core.js';
- else if(file==='masa-federation-bridge.js')src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-federation-bridge.js';
- else if(file==='masa-dynamic-network.js')src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js';
- if(!src)return Promise.reject(new Error('Unapproved M.A.S.A. runtime asset: '+file));
  return new Promise((resolve,reject)=>{
   const script=document.createElement('script');
-  script.src=src;
+  if(file==='masa-singularity-contracts.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-contracts.js';
+  else if(file==='masa-singularity-core.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-core.js';
+  else if(file==='masa-federation-bridge.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-federation-bridge.js';
+  else if(file==='masa-dynamic-network.js')script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js';
+  else {reject(new Error('Unapproved M.A.S.A. runtime asset: '+file));return;}
   script.async=false;
   script.dataset.masaRuntime=file;
   script.onload=()=>resolve(file);
