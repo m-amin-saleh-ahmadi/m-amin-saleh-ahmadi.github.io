@@ -132,6 +132,14 @@
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
             "description": "Public data sources, APIs and reproducible integration references."
+          },
+          {
+            "id": "network-relations",
+            "label": "Fractal Relationship Explorer",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/network/relations.html",
+            "description": "Interactive relationship graph connecting specialist websites, shared capabilities and knowledge branches."
           }
         ]
       },
