@@ -225,8 +225,8 @@ function ensureNetworkBar(){
  const primary=[
   ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
  ];
- const fractal=[
-  ['Fractal Workspace',root+'Fractal/'],
+ const rdModules=[
+  ['R&D Overview',root+'R-D/'],
   ['Control Hub',root+'hub/'],
   ['Network Map',root+'network/'],
   ['Network Tree',root+'network/tree.html'],
@@ -249,11 +249,11 @@ function ensureNetworkBar(){
  const path=window.location.pathname||'/';
  const isActive=url=>{const p=new URL(url,root).pathname;return p==='/'?path==='/':path===p||path.startsWith(p);};
  for(const [label,url] of primary){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');nav.appendChild(a);}
- const menu=document.createElement('details');menu.className='masa-fractal-menu';
- const summary=document.createElement('summary');summary.textContent='Fractal';if(path.startsWith('/Fractal/'))summary.setAttribute('aria-current','page');menu.appendChild(summary);
- const panel=document.createElement('div');panel.className='masa-fractal-panel';panel.setAttribute('aria-label','Fractal integrated modules');
- const heading=document.createElement('span');heading.className='masa-fractal-heading';heading.textContent='FRACTAL · UNIFIED SYSTEM';panel.appendChild(heading);
- for(const [label,url] of fractal){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
+ const menu=document.createElement('details');menu.className='masa-rd-menu';
+ const summary=document.createElement('summary');summary.textContent='R&D';if(path.startsWith('/R-D/'))summary.setAttribute('aria-current','page');menu.appendChild(summary);
+ const panel=document.createElement('div');panel.className='masa-rd-panel';panel.setAttribute('aria-label','R&D integrated modules');
+ const heading=document.createElement('span');heading.className='masa-rd-heading';heading.textContent='R&D · UNIFIED SYSTEMS WORKSPACE';panel.appendChild(heading);
+ for(const [label,url] of rdModules){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
  menu.appendChild(panel);nav.appendChild(menu);
 }
 let runtimePromise=null;
