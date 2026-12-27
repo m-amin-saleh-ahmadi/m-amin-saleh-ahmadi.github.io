@@ -23,3 +23,16 @@ The workflow is manual-dispatch only. To authorize a production deployment, ente
 - The API requires an allowed Origin and a bearer token for protected routes.
 - Review D1 schema/migrations and run health checks before production use.
 - No paid Cloudflare plan or resource upgrade is authorized by this workflow.
+
+
+## Agent inference endpoint
+
+POST /api/agent/run is an authenticated, CORS-restricted OpenAI-compatible chat-completions adapter. Configure these Worker values server-side:
+
+- MODEL_API_URL: HTTPS chat-completions endpoint.
+- MODEL_NAME: model identifier accepted by that endpoint.
+- MODEL_API_KEY: provider API key, set as a Worker secret; never add it to GitHub Pages or browser code.
+
+The endpoint accepts at most 12 user/assistant messages (24,000 total characters), enforces a 45-second upstream timeout, does not accept caller-supplied system messages or tool definitions, and does not execute tool calls. The UI asks for the existing API_TOKEN interactively and keeps it in page memory only. Model-provider credentials remain on the Worker.
+
+Set MODEL_API_KEY with `npx wrangler secret put MODEL_API_KEY` from cloudflare/worker. Set non-secret MODEL_API_URL and MODEL_NAME in wrangler.toml or the Worker dashboard. A model provider may incur usage charges; check current pricing and obtain account-owner approval before enabling one. Production deployment remains manual and requires the explicit DEPLOY confirmation.
