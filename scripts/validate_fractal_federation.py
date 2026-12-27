@@ -10,7 +10,7 @@ ids = [n.get("id") for n in nodes]
 assert len(ids) == len(set(ids)), "Duplicate node IDs"
 known = set(ids)
 patterns = {p["id"]: p for p in model.get("patterns", [])}
-required = {"branching-tree", "capillary-mesh", "river-pipeline", "respiratory-loop", "leaf-venation", "mycelial-mesh", "neural-control-plane", "delta-branching"}
+required = {"branching-tree", "capillary-mesh", "river-pipeline", "respiratory-loop", "leaf-venation", "mycelial-mesh", "neural-control-plane", "delta-branching", "recursive-navigation", "engineering-calculation-contract"}
 assert required.issubset(patterns), f"Missing patterns: {required - set(patterns)}"
 tree = patterns["branching-tree"]["parent_child_edges"]
 parents = {}
@@ -86,6 +86,17 @@ assert repo_nodes["m-amin-saleh-ahmadi/n8n-automation"].get("status") == "privat
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi"].get("status") == "empty-reserved"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io"].get("status") == "empty-reserved"
 print(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
+
+
+nav_pattern = patterns["recursive-navigation"]
+assert nav_pattern.get("registry") == "data/domain-navigation.json"
+assert nav_pattern.get("levels") == ["federation", "specialist-site", "domain-section", "page-or-route"]
+assert nav_pattern.get("rules") and len(nav_pattern["rules"]) >= 4
+calc_pattern = patterns["engineering-calculation-contract"]
+required_calc_fields = {"calculation_id", "node_id", "method_version", "equations", "input_definitions", "units", "assumptions", "outputs", "uncertainty", "reference_cases", "dimensional_checks", "regression_tests", "limitations", "provenance"}
+assert required_calc_fields.issubset(set(calc_pattern.get("fields", []))), "Engineering calculation contract is incomplete"
+assert calc_pattern.get("rules") and len(calc_pattern["rules"]) >= 5
+assert "domain-navigation-registry" in known and "engineering-calculation-contract" in known
 
 # Validate the canonical domain-navigation registry.
 nav = json.loads(Path("data/domain-navigation.json").read_text(encoding="utf-8"))
