@@ -110,6 +110,7 @@ const groups=[
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
   ['Substack','https://substack.com/profile/121726981','substack'],
+  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky'],
   ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky']
  ]},
  {title:'Professional profiles',links:[
@@ -221,7 +222,7 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
  let bar=document.querySelector('.masa-networkbar');
  if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
  let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
