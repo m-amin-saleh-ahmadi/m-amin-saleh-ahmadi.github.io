@@ -7,7 +7,7 @@ const input={currency:'USD',price_year:2025,event_classes_disjoint:true,threshol
 ]};
 const r=calculateEventSetRisk(input);
 assert.equal(r.aal,9);
-assert.equal(r.annual_event_rate,0.12);
+assert.ok(Math.abs(r.annual_event_rate-0.12)<1e-12);
 assert.equal(r.loss_exceedance[0].annual_exceedance_rate,0.07);
 assert.equal(r.loss_exceedance[1].annual_exceedance_rate,0.07);
 assert.equal(r.loss_exceedance[2].annual_exceedance_rate,0.02);
