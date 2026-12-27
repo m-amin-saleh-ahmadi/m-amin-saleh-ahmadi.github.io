@@ -4,9 +4,11 @@ on:
   pull_request:
     paths:
       - "scripts/telegram_publish.py"
+      - "scripts/telegram_issue_request.py"
       - "tests/test_telegram_publish.py"
       - ".github/workflows/telegram-publish.yml"
       - ".github/workflows/telegram-publisher-tests.yml"
+      - ".github/workflows/telegram-issue-relay.yml"
   push:
     branches:
       - main
@@ -29,4 +31,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Telegram publisher tests
-        run: python -m unittest discover -s tests -p 'test_telegram_publish.py' -v
+        run: python -m unittest discover -s tests -p 'test_telegram_*.py' -v
