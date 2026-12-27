@@ -85,6 +85,7 @@ const treeNode=n=>'<li class="mf-tree-node"><a href="'+esc(n.url)+'">'+esc(n.tit
 
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
+ {title:'Engineering Calculators · Structural, hydraulic, QC & SHM',url:root+'engineering-calculators.html',icon:'∑',desc:'Twelve SI-first calculation families with numerical QA, transparent equations and method limits.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
  {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'Economic appraisal of risk reduction and scenarios.'},
  {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'Coating consumption, WFT/DFT and dew-point calculations.'},
