@@ -19,15 +19,18 @@ Version 1.1.0 · SI-first · deterministic formula engines
 15. Axial member response: σ=P/A, ε=σ/E, ΔL=εL; concentric axial force, prismatic member and linear-elastic material only.
 16. Elastic bending stress: σmax=M/Z; elastic section modulus and linear-elastic homogeneous section assumptions; no lateral-torsional/local buckling or code resistance checks.
 17. Coating volume requirement: Vtheoretical=A×DFT/(1000×VSfraction), Vpractical=Vtheoretical/transfer efficiency; excludes unmodelled losses and geometry-specific allowances.
-18. Pipe coating geometry: external area πDoL and internal area πDiL for a straight cylindrical pipe; annular end area is reported separately. Fittings, flanges, valves, supports and surface-profile allowances are excluded.
-19. Rectangular prism: six-face external area 2(ab+bc+ac) and volume abc; openings, contact faces and internal surfaces are not deducted.
-20. Sphere: surface area 4πr² and volume 4πr³/3; coating exclusions and nozzle deductions are not included.
-21. Manning trapezoidal channel: A=y(b+zy), P=b+2y√(1+z²), R=A/P, Q=AR^(2/3)S^(1/2)/n; steady uniform flow.
-22. Darcy discharge: Q=kiA; linear Darcy regime and representative homogeneous isotropic hydraulic conductivity.
-23. Orifice discharge: Q=Cd A√(2gH); free-discharge idealization with user-supplied coefficient; submergence and approach-velocity corrections are not modelled.
+18. I-section paintable perimeter: sharp-corner symmetric I-section perimeter P=4bf+4tf+2hw−2tw and area P×L; excludes welds, clips, attachments and local details.
+19. Plate coating area: total area of six rectangular faces; the edge area is separately reported.
+20. Rectangular hollow section: outer and inner perimeter × length; cut-end annular area is separate. Uniform thickness and square-corner geometry only.
+21. Pipe coating geometry: external area πDoL and internal area πDiL for a straight cylindrical pipe; annular end area is reported separately. Fittings, flanges, valves, supports and surface-profile allowances are excluded.
+22. Rectangular prism: six-face external area 2(ab+bc+ac) and volume abc; openings, contact faces and internal surfaces are not deducted.
+23. Sphere: surface area 4πr² and volume 4πr³/3; coating exclusions and nozzle deductions are not included.
+24. Manning trapezoidal channel: A=y(b+zy), P=b+2y√(1+z²), R=A/P, Q=AR^(2/3)S^(1/2)/n; steady uniform flow.
+25. Darcy discharge: Q=kiA; linear Darcy regime and representative homogeneous isotropic hydraulic conductivity.
+26. Orifice discharge: Q=Cd A√(2gH); free-discharge idealization with user-supplied coefficient; submergence and approach-velocity corrections are not modelled.
 
 ## Quality and verification
-- All public functions validate finite inputs and physical ranges. The engine exposes 20 deterministic functions; 21 are currently surfaced as interactive calculator cards.
+- All public functions validate finite inputs and physical ranges. The engine exposes 20 deterministic functions; 24 are currently surfaced as interactive calculator cards.
 - Automated Node.js regression tests include numerical benchmarks and invalid-input tests.
 - CI tests verify implementation and selected numerical identities only. They are not empirical validation, code certification, peer review or approval for construction.
 - Each project must record units, source, timestamp, parameter provenance, model version, assumptions, uncertainty, applicable code edition and independent review.
