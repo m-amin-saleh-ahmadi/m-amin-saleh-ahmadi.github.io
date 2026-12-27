@@ -4,6 +4,7 @@
   "updated": "2026-12-28",
   "operating_mode": "federated-static-sites-with-explicit-adapters",
   "notes": [
+    "The canonical repository tree is data/network-tree.json; its parent-child edges are mirrored exactly by the branching-tree pattern in this flow model and checked by CI.",
     "Navigation and registry edges are discovery/routing relationships unless an adapter is explicitly identified.",
     "No shared database or authenticated cross-site write path is implied.",
     "Specialist repositories retain independent deployment and validation."
@@ -19,14 +20,6 @@
           "research-domain"
         ],
         [
-          "fractal-core",
-          "applied-domain"
-        ],
-        [
-          "fractal-core",
-          "knowledge-domain"
-        ],
-        [
           "research-domain",
           "rd"
         ],
@@ -39,6 +32,14 @@
           "mhrp"
         ],
         [
+          "research-domain",
+          "fractal-workspace"
+        ],
+        [
+          "fractal-core",
+          "applied-domain"
+        ],
+        [
           "applied-domain",
           "qc"
         ],
@@ -47,12 +48,16 @@
           "cee"
         ],
         [
+          "fractal-core",
+          "knowledge-domain"
+        ],
+        [
           "knowledge-domain",
           "control-hub"
         ],
         [
           "knowledge-domain",
-          "data-hub"
+          "network-tree"
         ],
         [
           "knowledge-domain",
@@ -65,6 +70,86 @@
         [
           "knowledge-domain",
           "research-intelligence"
+        ],
+        [
+          "knowledge-domain",
+          "data-hub"
+        ],
+        [
+          "fractal-core",
+          "automation-domain"
+        ],
+        [
+          "automation-domain",
+          "github-actions"
+        ],
+        [
+          "automation-domain",
+          "platform-prototype"
+        ],
+        [
+          "automation-domain",
+          "n8n-template"
+        ],
+        [
+          "fractal-core",
+          "reserved-domain"
+        ],
+        [
+          "reserved-domain",
+          "empty-profile"
+        ],
+        [
+          "reserved-domain",
+          "empty-legacy"
+        ],
+        [
+          "fractal-core",
+          "identity-domain"
+        ],
+        [
+          "identity-domain",
+          "github-profile"
+        ],
+        [
+          "identity-domain",
+          "linkedin"
+        ],
+        [
+          "identity-domain",
+          "telegram-disaster"
+        ],
+        [
+          "identity-domain",
+          "telegram-rehab"
+        ],
+        [
+          "identity-domain",
+          "instagram-disasters"
+        ],
+        [
+          "identity-domain",
+          "instagram-qc"
+        ],
+        [
+          "identity-domain",
+          "tiktok"
+        ],
+        [
+          "identity-domain",
+          "youtube"
+        ],
+        [
+          "identity-domain",
+          "mastodon"
+        ],
+        [
+          "identity-domain",
+          "substack"
+        ],
+        [
+          "identity-domain",
+          "bluesky"
         ]
       ]
     },
@@ -481,6 +566,111 @@
       "id": "quality-confluence",
       "kind": "quality-gate",
       "scope": "Converged data-quality gates before specialist routing"
+    },
+    {
+      "id": "fractal-workspace",
+      "kind": "workspace",
+      "scope": "Recursive decomposition, interdisciplinary integration, WBS, CPM and delivery planning."
+    },
+    {
+      "id": "network-tree",
+      "kind": "capability",
+      "scope": "Recursive repository and website topology."
+    },
+    {
+      "id": "automation-domain",
+      "kind": "domain",
+      "scope": "Automation & repository infrastructure"
+    },
+    {
+      "id": "github-actions",
+      "kind": "platform",
+      "scope": "Build, test, scheduled collection, PR staging and GitHub Pages deployment."
+    },
+    {
+      "id": "platform-prototype",
+      "kind": "repository",
+      "scope": "Private scaffold only; not a live website and not an approved external deployment."
+    },
+    {
+      "id": "n8n-template",
+      "kind": "repository",
+      "scope": "Private deployment template; excluded from public Pages architecture."
+    },
+    {
+      "id": "reserved-domain",
+      "kind": "domain",
+      "scope": "Reserved / empty repositories · not live sites"
+    },
+    {
+      "id": "empty-profile",
+      "kind": "repository",
+      "scope": "Empty at inventory time; preserved, not treated as an active website."
+    },
+    {
+      "id": "empty-legacy",
+      "kind": "repository",
+      "scope": "Empty hyphenated repository; distinct from the canonical dotted GitHub Pages repository."
+    },
+    {
+      "id": "identity-domain",
+      "kind": "domain",
+      "scope": "Professional identity & social channels"
+    },
+    {
+      "id": "github-profile",
+      "kind": "profile",
+      "scope": "Canonical GitHub profile and repository index; each repository is represented once in its owning website or infrastructure branch."
+    },
+    {
+      "id": "linkedin",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "telegram-disaster",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "telegram-rehab",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "instagram-disasters",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "instagram-qc",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "tiktok",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "youtube",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "mastodon",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "substack",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "bluesky",
+      "kind": "social-channel",
+      "scope": "Official public profile; social publication remains approval-gated."
     }
   ],
   "boundaries": {

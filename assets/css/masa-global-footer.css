@@ -79,3 +79,14 @@
 .masa-network-footer .mf-related-chip>span:last-child{display:flex;flex-direction:column;gap:4px}
 .masa-network-footer .mf-related-chip strong{font-size:10px;color:#dce9f2}
 .masa-network-footer .mf-related-chip small{font-size:9px;line-height:1.45;color:#91aaa9}
+
+/* Canonical singular repository tree: all pages render the same registry */
+.masa-network-footer .mf-tree-details{border:1px solid #31566b;border-radius:10px;padding:10px;background:#091b2a}
+.masa-network-footer .mf-tree-details>summary{cursor:pointer;color:#a8e8e4;font-size:10px;font-weight:800;letter-spacing:.03em;padding:7px;list-style-position:inside}
+.masa-network-footer .mf-tree-details[open]>summary{margin-bottom:12px;border-bottom:1px solid #29495e}
+.masa-network-footer .mf-tree-node>a,.masa-network-footer .mf-tree-node>.mf-tree-label{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:8px 12px;border:1px solid #4b8190;border-radius:9px;background:linear-gradient(145deg,#17465a,#102a40);color:#eafaff;text-align:center;text-decoration:none;font-size:10px;font-weight:750;box-shadow:0 4px 14px #0003;overflow-wrap:anywhere}
+.masa-network-footer .mf-tree-node>.mf-tree-label{cursor:default}
+.masa-network-footer .mf-tree-node>small{display:block;color:#9bb7c8;font-size:8px;line-height:1.35;text-align:center;overflow-wrap:anywhere;margin-top:3px}
+.masa-network-footer .mf-tree-node>.mf-tree-status{display:inline-block;border:1px solid #365c70;border-radius:99px;padding:2px 6px;margin:3px auto 0;color:#a9d8bd}
+.masa-network-footer .mf-tree-node>.mf-status-prototype-private,.masa-network-footer .mf-tree-node>.mf-status-private-template,.masa-network-footer .mf-tree-node>.mf-status-empty-reserved{color:#f0d08b;border-color:#816b42}
+.masa-network-footer .mf-tree-node>ul>.mf-tree-node>.mf-tree-label{justify-content:flex-start;width:100%;text-align:left}
