@@ -889,11 +889,6 @@
               "label": "Engineering Handbook",
               "path": "engineering-handbook.html",
               "kind": "page"
-            },
-            {
-              "label": "Tools",
-              "path": "tools/",
-              "kind": "route"
             }
           ]
         },
@@ -925,6 +920,17 @@
             {
               "label": "Social Intelligence",
               "path": "social-intelligence/",
+              "kind": "route"
+            }
+          ]
+        },
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Scientific calculation hub",
+              "path": "tools/",
               "kind": "route"
             }
           ]
