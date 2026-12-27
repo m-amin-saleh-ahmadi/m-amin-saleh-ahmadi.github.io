@@ -222,12 +222,39 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ const primary=[
+  ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
+ ];
+ const fractal=[
+  ['Fractal Workspace',root+'Fractal/'],
+  ['Control Hub',root+'hub/'],
+  ['Network Map',root+'network/'],
+  ['Network Tree',root+'network/tree.html'],
+  ['Social Hub',root+'social/'],
+  ['Control Center',root+'social/control-center.html'],
+  ['Research Digest',root+'social/intelligence.html'],
+  ['Live Intelligence',root+'intelligence/'],
+  ['Data Hub',root+'data-hub.html'],
+  ['All Websites',root+'sites.html']
+ ];
  let bar=document.querySelector('.masa-networkbar');
- if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
- let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
- const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
- for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
+ if(!bar){
+  bar=document.createElement('div');bar.className='masa-networkbar';
+  bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · one connected system</span><nav class="masa-network-links" aria-label="M.A.S.A. primary navigation"></nav></div>';
+  document.body.insertBefore(bar,document.body.firstChild);
+ }
+ let nav=bar.querySelector('.masa-network-links');
+ if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. primary navigation');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
+ nav.replaceChildren();
+ const path=window.location.pathname||'/';
+ const isActive=url=>{const p=new URL(url,root).pathname;return p==='/'?path==='/':path===p||path.startsWith(p);};
+ for(const [label,url] of primary){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');nav.appendChild(a);}
+ const menu=document.createElement('details');menu.className='masa-fractal-menu';
+ const summary=document.createElement('summary');summary.textContent='Fractal';if(path.startsWith('/Fractal/'))summary.setAttribute('aria-current','page');menu.appendChild(summary);
+ const panel=document.createElement('div');panel.className='masa-fractal-panel';panel.setAttribute('aria-label','Fractal integrated modules');
+ const heading=document.createElement('span');heading.className='masa-fractal-heading';heading.textContent='FRACTAL · UNIFIED SYSTEM';panel.appendChild(heading);
+ for(const [label,url] of fractal){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
+ menu.appendChild(panel);nav.appendChild(menu);
 }
 let runtimePromise=null;
 function loadRuntimeScript(file){
