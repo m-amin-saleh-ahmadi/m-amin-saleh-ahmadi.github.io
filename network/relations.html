@@ -46,8 +46,46 @@ const NODE_URLS=Object.freeze({
 });
 const $=id=>document.getElementById(id);
 let graph=null,selected='main',registry=null;
-function el(tag,attrs={},text){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
-function svgEl(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
+function el(tag,attrs={},text){
+ const n=document.createElement(tag);
+ if(attrs.class!==undefined)n.className=String(attrs.class);
+ if(attrs.type!==undefined)n.type=String(attrs.type);
+ if(attrs.href!==undefined)n.href=String(attrs.href);
+ if(attrs.role!==undefined)n.setAttribute('role',String(attrs.role));
+ if(attrs.tabindex!==undefined)n.tabIndex=Number(attrs.tabindex);
+ if(attrs['aria-label']!==undefined)n.setAttribute('aria-label',String(attrs['aria-label']));
+ if(attrs['aria-pressed']!==undefined)n.setAttribute('aria-pressed',String(attrs['aria-pressed']));
+ if(text!==undefined)n.textContent=String(text);
+ return n;
+}
+function svgEl(tag,attrs={},text){
+ const n=document.createElementNS(NS,tag);
+ if(attrs.viewBox!==undefined)n.setAttribute('viewBox',String(attrs.viewBox));
+ if(attrs.refX!==undefined)n.setAttribute('refX',String(attrs.refX));
+ if(attrs.refY!==undefined)n.setAttribute('refY',String(attrs.refY));
+ if(attrs.markerWidth!==undefined)n.setAttribute('markerWidth',String(attrs.markerWidth));
+ if(attrs.markerHeight!==undefined)n.setAttribute('markerHeight',String(attrs.markerHeight));
+ if(attrs.orient!==undefined)n.setAttribute('orient',String(attrs.orient));
+ if(attrs.d!==undefined)n.setAttribute('d',String(attrs.d));
+ if(attrs.fill!==undefined)n.setAttribute('fill',String(attrs.fill));
+ if(attrs.x1!==undefined)n.setAttribute('x1',String(attrs.x1));
+ if(attrs.y1!==undefined)n.setAttribute('y1',String(attrs.y1));
+ if(attrs.x2!==undefined)n.setAttribute('x2',String(attrs.x2));
+ if(attrs.y2!==undefined)n.setAttribute('y2',String(attrs.y2));
+ if(attrs.class!==undefined)n.setAttribute('class',String(attrs.class));
+ if(attrs['marker-end']!==undefined)n.setAttribute('marker-end',String(attrs['marker-end']));
+ if(attrs.cx!==undefined)n.setAttribute('cx',String(attrs.cx));
+ if(attrs.cy!==undefined)n.setAttribute('cy',String(attrs.cy));
+ if(attrs.r!==undefined)n.setAttribute('r',String(attrs.r));
+ if(attrs.x!==undefined)n.setAttribute('x',String(attrs.x));
+ if(attrs.y!==undefined)n.setAttribute('y',String(attrs.y));
+ if(attrs.tabindex!==undefined)n.setAttribute('tabindex',String(attrs.tabindex));
+ if(attrs.role!==undefined)n.setAttribute('role',String(attrs.role));
+ if(attrs['aria-label']!==undefined)n.setAttribute('aria-label',String(attrs['aria-label']));
+ if(attrs['aria-pressed']!==undefined)n.setAttribute('aria-pressed',String(attrs['aria-pressed']));
+ if(text!==undefined)n.textContent=String(text);
+ return n;
+}
 function title(n){return n.title||n.name||n.id}
 function dedupEdges(edges){const seen=new Set();return edges.filter(e=>{const k=[e.from,e.to].sort().join('|');if(seen.has(k))return false;seen.add(k);return true})}
 function relatedIds(id){return new Set(graph.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from))}
