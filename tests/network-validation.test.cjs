@@ -29,9 +29,10 @@ for (const term of ['Interoperability contract','GitHub Pages is the only websit
 const directory = fs.readFileSync('sites.html', 'utf8');
 const footer = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
 assert.ok(footer.includes('masa-singularity-core.js'),'Shared footer does not load Singularity core');
-assert.ok(footer.includes('ensureSingularityCore();'),'Shared footer does not initialize Singularity core');
-assert.ok(footer.includes('masa-singularity-contracts.js'),'Shared footer does not load the interoperability contract');
-assert.ok(footer.includes('ensureSingularityContracts();'),'Shared footer does not initialize the interoperability contract');
+assert.ok(footer.includes('ensureSingularityRuntime().catch(error=>console.error(error));'),'Shared footer does not initialize the ordered Singularity runtime');
+assert.ok(footer.includes("['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js']"),'Runtime dependency order is missing or incorrect');
+assert.ok(footer.includes('script.async=false'),'Runtime scripts must execute in deterministic insertion order');
+assert.ok(footer.includes('masa:runtime:ready') && footer.includes('masa:runtime:error'),'Runtime lifecycle events are missing');
 for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
