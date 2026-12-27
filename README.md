@@ -90,3 +90,8 @@ Authenticated providers may require credentials, token scopes, license acceptanc
 - [Machine-readable network and flow model](data/fractal-flow-model.json) records typed nodes, parent-child branches, cross-domain hand-offs, evidence pipelines and feedback loops.
 - [Fractal federation validator](scripts/validate_fractal_federation.py) and `.github/workflows/fractal-federation-validation.yml` check topology integrity on pushes and pull requests.
 - Specialist sites remain autonomous; shared navigation is not a shared database or automatic write permission. Every transfer must use a documented adapter or a reviewed hand-off.
+
+
+## Canonical repository tree
+
+All specialist sites, private infrastructure and reserved repositories are indexed in [`data/network-tree.json`](data/network-tree.json). The same versioned tree is rendered in the [interactive tree explorer](network/tree.html) and the shared website footer. See the [singular fractal federation architecture](docs/FRACTAL_FEDERATION_ARCHITECTURE.md) for boundaries, integration contracts and validation rules.
