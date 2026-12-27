@@ -110,7 +110,7 @@
             },
             {
               "label": "Autonomous Fractal Agent",
-              "path": "agent/",
+              "path": "https://m-amin-saleh-ahmadi.github.io/agent/",
               "kind": "route"
             }
           ]
