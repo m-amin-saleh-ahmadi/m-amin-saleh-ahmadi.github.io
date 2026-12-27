@@ -27,6 +27,9 @@ const qc=registry.sites.find(s=>s.id==='qc'),cee=registry.sites.find(s=>s.id==='
 assert.match(qc.scope,/coatings|blasting|corrosion/i,'QC must retain its specialist coatings scope');
 assert.match(cee.scope,/Iranian civil engineering professional examinations/i,'CEE must retain its Iranian examination scope');
 const html=fs.readFileSync(path.join(root,'network/relations.html'),'utf8');
-for(const token of ['network-reference-graph.json','network-registry.json','masa-global-footer.js','aria-label="Interactive relationship graph'])assert.ok(html.includes(token),'relationship explorer missing '+token);
+for(const token of ['network-reference-graph.json','network-registry.json','masa-global-footer.js','aria-label="Interactive relationship graph','createElementNS'])assert.ok(html.includes(token),'relationship explorer missing '+token);
+const appScript=html.match(/<script>\s*([\s\S]*?)<\/script>/);
+assert.ok(appScript,'inline application script must exist');
+new Function(appScript[1]);
 console.log('PASS: graph IDs, edge integrity, canonical sites, relationship explorer, tree linkage and specialist scope');
 console.log(JSON.stringify({nodes:graph.nodes.length,edges:graph.edges.length,coreSites:7,capabilities:registry.capabilities.length},null,2));
