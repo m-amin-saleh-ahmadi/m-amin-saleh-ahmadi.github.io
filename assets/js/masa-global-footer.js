@@ -217,33 +217,42 @@ function ensureNetworkBar(){
  const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
  for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
 }
-function ensureSingularityContracts(){
- const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-singularity-contracts.js'));
- if(loaded)return;
- const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-contracts.js';script.defer=true;script.dataset.masaSingularityContracts='';document.head.appendChild(script);
+let runtimePromise=null;
+function loadRuntimeScript(file){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=root+'assets/js/'+file;
+  script.async=false;
+  script.dataset.masaRuntime=file;
+  script.onload=()=>resolve(file);
+  script.onerror=()=>reject(new Error('M.A.S.A. runtime failed to load: '+file));
+  document.head.appendChild(script);
+ });
 }
-function ensureSingularityCore(){
- const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-singularity-core.js'));
- if(!loaded){const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';document.head.appendChild(script);}
- ensureSingularityContracts();
-}
-function ensureFederationBridge(){
- const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-federation-bridge.js'));
- if(loaded)return;
- const script=document.createElement('script');script.src=root+'assets/js/masa-federation-bridge.js';script.defer=true;script.dataset.masaFederationBridge='';document.head.appendChild(script);
-}
-function ensureDynamicSearch(){
- const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
- if(loaded)return;
- const script=document.createElement('script');script.src=root+'assets/js/masa-dynamic-network.js';script.defer=true;script.dataset.masaDynamicNetwork='';document.head.appendChild(script);
+function ensureSingularityRuntime(){
+ if(runtimePromise)return runtimePromise;
+ runtimePromise=(async()=>{
+  for(const file of ['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js']){
+   await loadRuntimeScript(file);
+  }
+  window.dispatchEvent(new CustomEvent('masa:runtime:ready',{detail:{
+   contracts:!!window.MASA?.Interoperability,
+   core:!!window.MASA?.Singularity,
+   federation:!!window.MASA?.Federation
+  }}));
+  return window.MASA;
+ })().catch(error=>{
+  runtimePromise=null;
+  window.dispatchEvent(new CustomEvent('masa:runtime:error',{detail:{message:error.message}}));
+  throw error;
+ });
+ return runtimePromise;
 }
 function build(){
  if(!document.body)return;
  ensureNetworkStyles();
  ensureNetworkBar();
- ensureSingularityCore();
- ensureFederationBridge();
- ensureDynamicSearch();
+ ensureSingularityRuntime().catch(error=>console.error(error));
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
