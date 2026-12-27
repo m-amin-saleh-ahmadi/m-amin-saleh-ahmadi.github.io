@@ -2,12 +2,11 @@ name: Deploy M.A.S.A. Cloudflare Worker
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "cloudflare/worker/**"
-      - ".github/workflows/deploy-masa-cloudflare-worker.yml"
+    inputs:
+      confirm_production:
+        description: "Type DEPLOY to authorize this production Worker deployment"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,7 +17,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy Worker when credentials are configured
+    name: Guarded manual production deployment
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,7 +38,7 @@ jobs:
           fi
 
       - name: Deploy Worker and bind API_TOKEN secret
-        if: steps.credentials.outputs.configured == 'true'
+        if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
         env:
           API_TOKEN: ${{ secrets.MASA_API_TOKEN }}
@@ -51,7 +50,7 @@ jobs:
           secrets: |
             API_TOKEN
 
-      - name: Report deployment not configured
-        if: steps.credentials.outputs.configured != 'true'
+      - name: Report deployment not authorized or not configured
+        if: inputs.confirm_production != 'DEPLOY' || steps.credentials.outputs.configured != 'true'
         run: |
-          echo "::notice::Cloudflare deployment skipped. Configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and MASA_API_TOKEN as repository Actions secrets. No secret values were read or printed."
+          echo "::notice::Deployment skipped. Enter DEPLOY and configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and MASA_API_TOKEN as repository Actions secrets. No secret values were read or printed."
