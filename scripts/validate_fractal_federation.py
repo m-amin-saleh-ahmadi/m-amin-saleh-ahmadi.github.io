@@ -39,4 +39,42 @@ assert all(n in known for s in river for n in s["nodes"]), "Unknown river-stage 
 resp = patterns["respiratory-loop"]
 assert resp.get("inhalation") and resp.get("exhalation") and resp.get("renewal"), "Respiratory loop requires inhale, exhale and renewal"
 assert all(n in known for n in resp["inhalation"] + resp["exhalation"] + resp["renewal"]), "Unknown respiratory-loop node"
-print(f"Fractal federation valid: {len(nodes)} nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns.")
+
+# Validate the single canonical repository tree and complete GitHub inventory.
+tree_doc = json.loads(Path("data/network-tree.json").read_text(encoding="utf-8"))
+assert tree_doc.get("schema_version") == "1.0.0"
+assert tree_doc["root"]["id"] == "masa-core"
+repo_nodes = {}
+tree_ids = set()
+def walk_tree(node):
+    node_id = node.get("id")
+    assert node_id and node_id not in tree_ids, f"Missing or duplicate repository-tree node ID: {node_id}"
+    tree_ids.add(node_id)
+    repository = node.get("repository")
+    if repository:
+        assert repository not in repo_nodes, f"Repository appears more than once in canonical tree: {repository}"
+        repo_nodes[repository] = node
+    for child in node.get("children", []):
+        walk_tree(child)
+walk_tree(tree_doc["root"])
+required_repositories = {
+    "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "m-amin-saleh-ahmadi/R-D",
+    "m-amin-saleh-ahmadi/Risk",
+    "m-amin-saleh-ahmadi/MHRP",
+    "m-amin-saleh-ahmadi/QC",
+    "m-amin-saleh-ahmadi/CEE",
+    "m-amin-saleh-ahmadi/masa-engineering-platform",
+    "m-amin-saleh-ahmadi/n8n-automation",
+    "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi",
+    "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io",
+}
+assert set(repo_nodes) == required_repositories, (
+    f"GitHub repository inventory mismatch. Missing={required_repositories - set(repo_nodes)}, "
+    f"unexpected={set(repo_nodes) - required_repositories}"
+)
+assert repo_nodes["m-amin-saleh-ahmadi/masa-engineering-platform"].get("status") == "prototype-private"
+assert repo_nodes["m-amin-saleh-ahmadi/n8n-automation"].get("status") == "private-template"
+assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi"].get("status") == "empty-reserved"
+assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io"].get("status") == "empty-reserved"
+\nprint(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
