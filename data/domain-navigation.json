@@ -111,7 +111,7 @@
             {
               "label": "Autonomous Fractal Agent",
               "path": "agent/index.html",
-              "kind": "application",
+              "kind": "page",
               "keywords": [
                 "agent",
                 "orchestrator",
