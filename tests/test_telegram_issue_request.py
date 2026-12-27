@@ -48,6 +48,7 @@ class TelegramIssueRelayTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn(f"content_id={CONTENT_ID}", output)
         self.assertIn("content_format=html", output)
+        self.assertIn("media_path=content/social/assets/flood-da-ml-workflow.svg", output)
         self.assertIn("message<<MASA_", output)
         self.assertIn("REQUEST_VALIDATED", result.stdout)
 
