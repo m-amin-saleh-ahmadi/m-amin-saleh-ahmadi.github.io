@@ -15,6 +15,13 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
+## Singular Control Hub
+
+- Central control dashboard: https://m-amin-saleh-ahmadi.github.io/hub/
+- Scientific/API/data source registry: `data/source-registry.json`
+- Architecture and governance: `docs/SINGULAR_CONTROL_HUB.md`
+- Dashboard aggregates the scheduled discovery feed; indexed items and news leads require source verification.
+
 ## Fractal network operations
 
 - Interactive website, brand and social-channel map: https://m-amin-saleh-ahmadi.github.io/network/
