@@ -1,0 +1,941 @@
+{
+  "schema_version": "1.1.0",
+  "updated": "2026-12-28",
+  "title": "M.A.S.A. Singular Fractal Navigation Registry",
+  "principles": [
+    "One canonical root identity; autonomous specialist sites.",
+    "Every static page and application route is listed once under its owning site.",
+    "Navigation is discovery-only; it does not grant data-write or publication permissions.",
+    "Engineering calculators remain owned by the specialist node and must expose method, units, assumptions and validation state."
+  ],
+  "sites": [
+    {
+      "id": "portal",
+      "label": "Fractal · M.A.S.A. Engineering Intelligence",
+      "base_path": "/",
+      "sections": [
+        {
+          "id": "network-governance-integration",
+          "label": "Network, governance & integration",
+          "children": [
+            {
+              "label": "404",
+              "path": "404.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "Fractal/singular-control-center/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "apify/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "control/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Data Hub Calculators",
+              "path": "data-hub-calculators.html",
+              "kind": "page"
+            },
+            {
+              "label": "Data Hub Science",
+              "path": "data-hub-science.html",
+              "kind": "page"
+            },
+            {
+              "label": "Data Hub",
+              "path": "data-hub.html",
+              "kind": "page"
+            },
+            {
+              "label": "Github Platform",
+              "path": "github-platform.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "hub/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "network/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Tree",
+              "path": "network/tree.html",
+              "kind": "page"
+            },
+            {
+              "label": "Operator Workspace",
+              "path": "operator-workspace.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geospatial Ai Hub",
+              "path": "platform/geospatial-ai-hub.html",
+              "kind": "page"
+            },
+            {
+              "label": "Sites",
+              "path": "sites.html",
+              "kind": "page"
+            },
+            {
+              "label": "Control Center",
+              "path": "social/control-center.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "social/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Intelligence",
+              "path": "social/intelligence.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "telegram/index.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Advanced Systems Lab",
+              "path": "Fractal/advanced-systems-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "Fractal/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Systems Lab",
+              "path": "Fractal/systems-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Handbook",
+              "path": "engineering-handbook.html",
+              "kind": "page"
+            },
+            {
+              "label": "Free Toolchain",
+              "path": "free-toolchain.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "masa/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "platform/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Sharepoint Workflow",
+              "path": "platform/sharepoint-workflow.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "sharepoint/templates/index.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Science Library",
+              "path": "Fractal/science-library.html",
+              "kind": "page"
+            },
+            {
+              "label": "Systems Thinking Manual",
+              "path": "Fractal/systems-thinking-manual.html",
+              "kind": "page"
+            },
+            {
+              "label": "Daily Research Brief 2026 12 25",
+              "path": "daily-research-brief-2026-12-25.html",
+              "kind": "page"
+            },
+            {
+              "label": "Daily Research News",
+              "path": "daily-research-news.html",
+              "kind": "page"
+            },
+            {
+              "label": "Learning Path",
+              "path": "platform/learning-path.html",
+              "kind": "page"
+            },
+            {
+              "label": "Methodology",
+              "path": "platform/methodology.html",
+              "kind": "page"
+            },
+            {
+              "label": "Operations",
+              "path": "platform/operations.html",
+              "kind": "page"
+            },
+            {
+              "label": "Private Thesis Research",
+              "path": "platform/private-thesis-research.html",
+              "kind": "page"
+            },
+            {
+              "label": "Research Evidence Visual Atlas",
+              "path": "platform/research-evidence-visual-atlas.html",
+              "kind": "page"
+            },
+            {
+              "label": "Scientific Methods",
+              "path": "platform/scientific-methods.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Advanced Engineering Lab",
+              "path": "advanced-engineering-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Calculators",
+              "path": "calculators.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Lab",
+              "path": "engineering-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Meyerhof Bearing Capacity",
+              "path": "platform/meyerhof-bearing-capacity.html",
+              "kind": "page"
+            },
+            {
+              "label": "Primary Consolidation",
+              "path": "platform/primary-consolidation.html",
+              "kind": "page"
+            },
+            {
+              "label": "Structural Design",
+              "path": "platform/structural-design.html",
+              "kind": "page"
+            },
+            {
+              "label": "Systems Workbench",
+              "path": "systems-workbench.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "geospatial-data-intelligence",
+          "label": "Geospatial, data & intelligence",
+          "children": [
+            {
+              "label": "Index",
+              "path": "intelligence/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Open Data Api Lab",
+              "path": "open-data-api-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Catalog",
+              "path": "platform/catalog.html",
+              "kind": "page"
+            },
+            {
+              "label": "Digital Twin",
+              "path": "platform/digital-twin.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geospatial Data Fusion",
+              "path": "platform/geospatial-data-fusion.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geospatial Engine",
+              "path": "platform/geospatial-engine.html",
+              "kind": "page"
+            },
+            {
+              "label": "Multihazard Gisbim Mcdm",
+              "path": "platform/multihazard-gisbim-mcdm.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "hazard-risk-resilience",
+          "label": "Hazard, risk & resilience",
+          "children": [
+            {
+              "label": "Elastic Settlement",
+              "path": "platform/elastic-settlement.html",
+              "kind": "page"
+            },
+            {
+              "label": "Event Risk Engine",
+              "path": "platform/event-risk-engine.html",
+              "kind": "page"
+            },
+            {
+              "label": "Fragility Fitting",
+              "path": "platform/fragility-fitting.html",
+              "kind": "page"
+            },
+            {
+              "label": "Fragility Functions",
+              "path": "platform/fragility-functions.html",
+              "kind": "page"
+            },
+            {
+              "label": "Global Multihazard Model",
+              "path": "platform/global-multihazard-model.html",
+              "kind": "page"
+            },
+            {
+              "label": "Loss Recovery Analysis",
+              "path": "platform/loss-recovery-analysis.html",
+              "kind": "page"
+            },
+            {
+              "label": "Multihazard Performance Engine",
+              "path": "platform/multihazard-performance-engine.html",
+              "kind": "page"
+            },
+            {
+              "label": "Performance Based Multihazard",
+              "path": "platform/performance-based-multihazard.html",
+              "kind": "page"
+            },
+            {
+              "label": "Reliability Analysis",
+              "path": "platform/reliability-analysis.html",
+              "kind": "page"
+            },
+            {
+              "label": "Van Westen Integrated Risk Studio",
+              "path": "platform/van-westen-integrated-risk-studio.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Risk Resilience",
+              "path": "riskchanges/engineering-risk-resilience.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "riskchanges/index.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd",
+      "label": "R&D · Research & Development",
+      "base_path": "/R-D/",
+      "sections": [
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Advanced Research Lab",
+              "path": "advanced-research-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Dynamic Lab",
+              "path": "dynamic-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Field Methods",
+              "path": "field-methods.html",
+              "kind": "page"
+            },
+            {
+              "label": "Framework",
+              "path": "framework.html",
+              "kind": "page"
+            },
+            {
+              "label": "Poldokhtar Research Lab",
+              "path": "poldokhtar-research-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Research Briefs 2026 12 25",
+              "path": "research-briefs-2026-12-25.html",
+              "kind": "page"
+            },
+            {
+              "label": "Research Knowledge Base",
+              "path": "research-knowledge-base.html",
+              "kind": "page"
+            },
+            {
+              "label": "Research Methods Handbook",
+              "path": "research-methods-handbook.html",
+              "kind": "page"
+            },
+            {
+              "label": "Research Operations",
+              "path": "research-operations.html",
+              "kind": "page"
+            },
+            {
+              "label": "Daily Research Engineering Brief",
+              "path": "research/2026-12-25-daily-research-engineering-brief.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Computational Workbench",
+              "path": "computational-workbench.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Index",
+              "path": "engine/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "index.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "geospatial-data-intelligence",
+          "label": "Geospatial, data & intelligence",
+          "children": [
+            {
+              "label": "Geospatial",
+              "path": "geospatial.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "open-source-gis/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Lab",
+              "path": "open-source-gis/lab.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Risk · Probabilistic Risk & Decision Science",
+      "base_path": "/Risk/",
+      "sections": [
+        {
+          "id": "hazard-risk-resilience",
+          "label": "Hazard, risk & resilience",
+          "children": [
+            {
+              "label": "Advanced Risk Lab",
+              "path": "advanced-risk-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Risk Engineering Manual",
+              "path": "risk-engineering-manual.html",
+              "kind": "page"
+            },
+            {
+              "label": "Risk Knowledge Base",
+              "path": "risk-knowledge-base.html",
+              "kind": "page"
+            },
+            {
+              "label": "Risk Operations",
+              "path": "risk-operations.html",
+              "kind": "page"
+            },
+            {
+              "label": "Van Westen Risk Studio",
+              "path": "van-westen-risk-studio.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Decision Lab",
+              "path": "decision-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "index.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Dynamic Lab",
+              "path": "dynamic-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Compound Flood Methods",
+              "path": "research/2026-12-25-compound-flood-methods.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Spatial Decision Workbench",
+              "path": "spatial-decision-workbench.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qc",
+      "label": "QC · Coatings, Blasting & Inspection",
+      "base_path": "/QC/",
+      "sections": [
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Advanced Coatings Lab",
+              "path": "advanced-coatings-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coating Field Manual",
+              "path": "coating-field-manual.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coating Inspection Manual",
+              "path": "coating-inspection-manual.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coating Lab",
+              "path": "coating-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coating Qa Knowledge Base",
+              "path": "coating-qa-knowledge-base.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coating Science Lab",
+              "path": "coating-science-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Coatings Computational Workbench",
+              "path": "coatings-computational-workbench.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Calculators",
+              "path": "engineering-calculators.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Schematics",
+              "path": "engineering-schematics.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geometry Coating",
+              "path": "geometry-coating.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geometry Components",
+              "path": "geometry-components.html",
+              "kind": "page"
+            },
+            {
+              "label": "Geometry",
+              "path": "geometry.html",
+              "kind": "page"
+            },
+            {
+              "label": "Material Traceability",
+              "path": "material-traceability.html",
+              "kind": "page"
+            },
+            {
+              "label": "Materials",
+              "path": "materials.html",
+              "kind": "page"
+            },
+            {
+              "label": "Advanced Mcda",
+              "path": "materials/advanced-mcda.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "materials/index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Material Selection Workbench",
+              "path": "materials/material-selection-workbench.html",
+              "kind": "page"
+            },
+            {
+              "label": "Steel Tables",
+              "path": "steel-tables.html",
+              "kind": "page"
+            },
+            {
+              "label": "Surface Area",
+              "path": "surface-area.html",
+              "kind": "page"
+            },
+            {
+              "label": "Thickness Mapping",
+              "path": "thickness-mapping.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Cad Bim Takeoff",
+              "path": "cad-bim-takeoff.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Workspace",
+              "path": "engineering-workspace.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering",
+              "path": "engineering.html",
+              "kind": "page"
+            },
+            {
+              "label": "Index",
+              "path": "index.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Dynamic Lab",
+              "path": "dynamic-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Fractal Qms",
+              "path": "fractal-qms.html",
+              "kind": "page"
+            },
+            {
+              "label": "Quality Management",
+              "path": "quality-management.html",
+              "kind": "page"
+            },
+            {
+              "label": "Iso 22500 2026 Mfl",
+              "path": "research/iso-22500-2026-mfl.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "network-governance-integration",
+          "label": "Network, governance & integration",
+          "children": [
+            {
+              "label": "Quality Control Library",
+              "path": "quality-control-library.html",
+              "kind": "page"
+            },
+            {
+              "label": "Quality Control",
+              "path": "quality-control.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cee",
+      "label": "CEE · Civil Engineering Exams",
+      "base_path": "/CEE/",
+      "sections": [
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Advanced Civil Lab",
+              "path": "advanced-civil-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Calculators",
+              "path": "calculators.html",
+              "kind": "page"
+            },
+            {
+              "label": "Civil Computational Workbench",
+              "path": "civil-computational-workbench.html",
+              "kind": "page"
+            },
+            {
+              "label": "Civil Engineering Knowledge Base",
+              "path": "civil-engineering-knowledge-base.html",
+              "kind": "page"
+            },
+            {
+              "label": "Civil Engineering Manual",
+              "path": "civil-engineering-manual.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Advanced Methodology",
+              "path": "advanced-methodology.html",
+              "kind": "page"
+            },
+            {
+              "label": "Dynamic Lab",
+              "path": "dynamic-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Library",
+              "path": "engineering-library.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Problem Manual",
+              "path": "engineering-problem-manual.html",
+              "kind": "page"
+            },
+            {
+              "label": "Guide",
+              "path": "guide.html",
+              "kind": "page"
+            },
+            {
+              "label": "Resources",
+              "path": "resources.html",
+              "kind": "page"
+            },
+            {
+              "label": "Worked Examples",
+              "path": "worked-examples.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Index",
+              "path": "index.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mhrp",
+      "label": "MHRP · Multi-Hazard Risk Planning",
+      "base_path": "/MHRP/",
+      "sections": [
+        {
+          "id": "research-methods-learning",
+          "label": "Research, methods & learning",
+          "children": [
+            {
+              "label": "Mhrp Knowledge Base",
+              "path": "mhrp-knowledge-base.html",
+              "kind": "page"
+            },
+            {
+              "label": "Methodology Lab",
+              "path": "methodology-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Mhrp Planning Guide",
+              "path": "mhrp-planning-guide.html",
+              "kind": "page"
+            },
+            {
+              "label": "Learning",
+              "path": "learning/",
+              "kind": "route"
+            },
+            {
+              "label": "Library",
+              "path": "library/",
+              "kind": "route"
+            }
+          ]
+        },
+        {
+          "id": "core-pages-specialist-operations",
+          "label": "Core pages & specialist operations",
+          "children": [
+            {
+              "label": "Advanced Resilience Lab",
+              "path": "advanced-resilience-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "Natech Kbs 2026",
+              "path": "articles/natech-kbs-2026.html",
+              "kind": "page"
+            },
+            {
+              "label": "Engineering Handbook",
+              "path": "engineering-handbook.html",
+              "kind": "page"
+            }
+          ]
+        },
+        {
+          "id": "geospatial-data-intelligence",
+          "label": "Geospatial, data & intelligence",
+          "children": [
+            {
+              "label": "Intelligence Systems Workbench",
+              "path": "intelligence-systems-workbench.html",
+              "kind": "page"
+            },
+            {
+              "label": "Intelligence",
+              "path": "intelligence/",
+              "kind": "route"
+            }
+          ]
+        },
+        {
+          "id": "network-governance-integration",
+          "label": "Network, governance & integration",
+          "children": [
+            {
+              "label": "Network Intelligence",
+              "path": "network-intelligence/",
+              "kind": "route"
+            },
+            {
+              "label": "Social Intelligence",
+              "path": "social-intelligence/",
+              "kind": "route"
+            }
+          ]
+        },
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Scientific calculation hub",
+              "path": "tools/",
+              "kind": "route"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

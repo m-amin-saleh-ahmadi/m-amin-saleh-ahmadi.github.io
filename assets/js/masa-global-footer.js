@@ -1,5 +1,7 @@
 (()=>{'use strict';
 const root='https://m-amin-saleh-ahmadi.github.io/';
+function loadFractalExplorer(){if(document.getElementById('masa-fractal-explorer')||document.querySelector('script[data-masa-fractal-explorer]'))return;const script=document.createElement('script');script.src=root+'assets/js/masa-domain-explorer.js';script.defer=true;script.dataset.masaFractalExplorer='true';document.head.appendChild(script);}
+
 const websites=[
  {title:'Fractal Core · Canonical Portal',url:root,icon:'⌘',desc:'Single identity, singular control plane and canonical tree for every GitHub website and repository.'},
  {title:'Singular Control Hub',url:root+'hub/',icon:'◎',desc:'Central control plane for all specialist sites, scientific sources, API health and research intelligence.'},
@@ -302,6 +304,7 @@ function build(){
  footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><details class="mf-tree-details"><summary>Expand the complete fractal website & repository tree</summary><ul class="mf-tree-root" id="mf-tree-root">'+treeNode(fractalTree)+'</ul></details></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
  loadCanonicalFooterTree();
+ loadFractalExplorer();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();

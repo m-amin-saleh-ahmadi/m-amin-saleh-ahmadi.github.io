@@ -86,3 +86,27 @@ assert repo_nodes["m-amin-saleh-ahmadi/n8n-automation"].get("status") == "privat
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi"].get("status") == "empty-reserved"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io"].get("status") == "empty-reserved"
 print(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
+
+# Validate the canonical domain-navigation registry.
+nav = json.loads(Path("data/domain-navigation.json").read_text(encoding="utf-8"))
+assert nav.get("schema_version") == "1.1.0"
+expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/"}
+sites = nav.get("sites", [])
+assert {s.get("id") for s in sites} == set(expected_sites), "Expected six canonical sites"
+route_count = 0
+for site in sites:
+    sid = site["id"]
+    assert site.get("base_path") == expected_sites[sid], f"Wrong base path: {sid}"
+    seen = set()
+    for section in site.get("sections", []):
+        assert section.get("id") and section.get("label") and section.get("children"), f"Empty section: {sid}"
+        for page in section["children"]:
+            path = page.get("path", "")
+            assert path and not path.startswith("/") and ".." not in Path(path).parts, f"Unsafe route: {sid}/{path}"
+            assert path not in seen, f"Duplicate route: {sid}/{path}"
+            assert page.get("kind") in {"page", "route"}
+            seen.add(path)
+    assert len(seen) >= 5, f"Sparse route registry: {sid}"
+    route_count += len(seen)
+assert all(any(s["label"] == "Engineering computation & calculators" for s in site["sections"]) for site in sites), "Missing calculator branch"
+print(f"Domain navigation valid: {len(sites)} sites, {route_count} registered routes.")
