@@ -44,7 +44,10 @@ const NS='http://www.w3.org/2000/svg';
 
 const $=id=>document.getElementById(id);
 let graph=null,selected='main',registry=null;
+const HTML_TAGS=new Set(['div','span','button','p','strong','small','a','b']);
+const SVG_TAGS=new Set(['defs','marker','path','line','g','circle','text']);
 function el(tag,attrs={},text){
+ if(!HTML_TAGS.has(tag))throw new Error('Unapproved HTML element: '+tag);
  const n=document.createElement(tag);
  if(attrs.class!==undefined)n.className=String(attrs.class);
  if(attrs.type!==undefined)n.type=String(attrs.type);
@@ -56,6 +59,7 @@ function el(tag,attrs={},text){
  return n;
 }
 function svgEl(tag,attrs={},text){
+ if(!SVG_TAGS.has(tag))throw new Error('Unapproved SVG element: '+tag);
  const n=document.createElementNS(NS,tag);
  if(attrs.viewBox!==undefined)n.setAttribute('viewBox',String(attrs.viewBox));
  if(attrs.refX!==undefined)n.setAttribute('refX',String(attrs.refX));
