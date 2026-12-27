@@ -65,7 +65,7 @@ jobs:
           python-version: "3.12"
       - name: Run publisher security tests
         run: python -m unittest discover -s tests -p 'test_telegram_*.py' -v
-      - name: Restore and preflight persistent publication ledger
+      - name: Restore and preflight persistent publication ledger from non-Pages branch
         shell: bash
         run: |
           set -euo pipefail
