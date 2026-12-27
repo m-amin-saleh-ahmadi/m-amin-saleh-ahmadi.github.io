@@ -227,6 +227,11 @@ function ensureSingularityCore(){
  if(!loaded){const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';document.head.appendChild(script);}
  ensureSingularityContracts();
 }
+function ensureFederationBridge(){
+ const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-federation-bridge.js'));
+ if(loaded)return;
+ const script=document.createElement('script');script.src=root+'assets/js/masa-federation-bridge.js';script.defer=true;script.dataset.masaFederationBridge='';document.head.appendChild(script);
+}
 function ensureDynamicSearch(){
  const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
  if(loaded)return;
@@ -237,6 +242,7 @@ function build(){
  ensureNetworkStyles();
  ensureNetworkBar();
  ensureSingularityCore();
+ ensureFederationBridge();
  ensureDynamicSearch();
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
