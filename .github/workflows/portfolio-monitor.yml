@@ -64,5 +64,6 @@ jobs:
           commit_message: "chore: refresh portfolio monitoring snapshot"
           file_pattern: data/portfolio-status.json
           branch: automation/portfolio-status
+          create_branch: true
           commit_user_name: github-actions[bot]
           commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
