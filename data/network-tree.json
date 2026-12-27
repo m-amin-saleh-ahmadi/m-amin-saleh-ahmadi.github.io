@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-27",
-  "title": "M.A.S.A. · Fractal Engineering Intelligence",
-  "subtitle": "One fractal core · autonomous specialist branches · capillary knowledge links · governed data flows",
+  "updated": "2026-12-28",
+  "title": "M.A.S.A. · Singular Fractal Federation",
+  "subtitle": "One canonical core · five autonomous specialist websites · shared root capabilities · complete repository and infrastructure inventory",
   "root": {
     "id": "masa-core",
-    "label": "M.A.S.A. · Fractal Core",
+    "label": "M.A.S.A. · Singular Fractal Core",
     "kind": "core",
     "status": "active",
-    "description": "Canonical public gateway, identity, registry, website directory, shared network navigation and governance.",
+    "description": "Single canonical identity, registry, navigation, governance and orchestration core. Every active website, private infrastructure repository and reserved empty repository is represented exactly once in the repository topology.",
     "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
     "url": "https://m-amin-saleh-ahmadi.github.io/",
     "children": [
@@ -206,14 +206,6 @@
             "url": "https://github.com/m-amin-saleh-ahmadi",
             "children": [
               {
-                "id": "repo-portal",
-                "label": "M.A.S.A. Main Portal · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
                 "id": "repo-rd",
                 "label": "R&D · source repository",
                 "kind": "repository",
@@ -344,102 +336,6 @@
             "status": "public-profile",
             "url": "https://bsky.app/profile/disasters.bsky.social",
             "description": "Official public profile; social publication remains approval-gated."
-          }
-        ]
-      },
-      {
-        "id": "social-identity",
-        "label": "Professional identity & social channels",
-        "kind": "domain",
-        "description": "Unified public identity directory with platform-specific destinations and retained brand icons in the shared footer.",
-        "children": [
-          {
-            "id": "github-profile",
-            "label": "GitHub · Source repositories",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://github.com/m-amin-saleh-ahmadi",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "linkedin",
-            "label": "LinkedIn · Professional profile",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "telegram-disaster",
-            "label": "Telegram · Disaster Engineering",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://t.me/disaster_engineering",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "telegram-rehab",
-            "label": "Telegram · Rehabilitation",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://t.me/rehabillation",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "instagram-disasters",
-            "label": "Instagram · Disasters Engineering",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://www.instagram.com/disasters.engineering/",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "instagram-qc",
-            "label": "Instagram · M.A.S.A. QC",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://www.instagram.com/m.a.s.a.qc/",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "tiktok",
-            "label": "TikTok · Disasters Engineering",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://www.tiktok.com/@Disasters_Engineering",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "youtube",
-            "label": "YouTube · Mohammad Amin Saleh Ahmadi",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "mastodon",
-            "label": "Mastodon · Disasters",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://techhub.social/@Disasters",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "substack",
-            "label": "Substack · Disaster Engineering",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://substack.com/profile/121726981",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
-          },
-          {
-            "id": "bluesky",
-            "label": "Bluesky · Disasters Engineering",
-            "kind": "social-channel",
-            "status": "active",
-            "url": "https://bsky.app/profile/disasters.bsky.social",
-            "description": "Official public profile or channel; publication remains subject to explicit approval."
           }
         ]
       }
