@@ -10,7 +10,7 @@ r=c.coating(400,60,75,10);near(r.theoretical_coverage_m2_L,.015);near(r.covered_
 near(c.dewPoint(30,60).dew_point_C,21.39,.01);
 r=c.tankCylinder(10,12,true,true);near(r.total_area_m2,Math.PI*10*12+Math.PI*100/2);
 r=c.naturalFrequency(10000,100);near(r.frequency_Hz,Math.sqrt(100)/(2*Math.PI));
-r=c.conduction(10,2,20,.1);near(r.heat_rate_W,40000);
+r=c.conduction(10,2,20,.1);near(r.heat_rate_W,4000);
 near(c.poissonAEP(.1).AEP,1-Math.exp(-.1));
 near(c.presentValue(1000,5,10).PV,1000/1.05**10);
 for(const fn of [()=>c.rectangle(0,1),()=>c.rational(1.2,10,2),()=>c.manningRect(2,1,0,.1),()=>c.coating(100,0,50,1),()=>c.dewPoint(20,0),()=>c.eulerBuckling(200,10,0)])assert.throws(fn);
