@@ -5,6 +5,7 @@ function loadFractalExplorer(){if(document.getElementById('masa-fractal-explorer
 const websites=[
  {title:'Fractal Core · Canonical Portal',url:root,icon:'⌘',desc:'Single identity, singular control plane and canonical tree for every GitHub website and repository.'},
  {title:'Singular Control Hub',url:root+'hub/',icon:'◎',desc:'Central control plane for all specialist sites, scientific sources, API health and research intelligence.'},
+ {title:'Autonomous Fractal Engineering Agent',url:root+'agent/',icon:'✧',desc:'Bounded recursive planning, specialist routing, verification and governed handoff.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, platform adapters, brand routing and publication governance.'},
  {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
@@ -93,6 +94,8 @@ const tools=[
  {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'Risk-reduction indicators and the pathway from knowledge to impact.'},
  {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'Turning risk assessment into action.'},
  {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},
+ {title:'Bilingual Intelligent Site Search',url:root+'hub/#search',icon:'⌕',desc:'Ranked search across page content, research records and public data/API catalogues.'},
+ {title:'Autonomous Fractal Agent',url:root+'agent/',icon:'✧',desc:'Agent workspace for task decomposition, recursive work plans and specialist handoff.'},
  {title:'Fractal Federation Architecture',url:root+'docs/FRACTAL_FEDERATION_ARCHITECTURE.md',icon:'⌘',desc:'Tree, capillary, river, respiratory, leaf-vein and mycelial network patterns.'},
  {title:'Machine-readable Fractal Flow Model',url:root+'data/fractal-flow-model.json',icon:'⌘',desc:'Typed node relationships, data pathways, feedback loops and validation endpoints.'},
  {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'Geospatial workspace for risk-change analysis.'},
