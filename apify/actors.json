@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Apify Actor registry for M.A.S.A. public intelligence. All Actors are disabled until a valid input and publication policy are reviewed.",
+  "defaults": {
+    "max_total_charge_usd": 0.25,
+    "max_items": 25,
+    "run_timeout_seconds": 300,
+    "dataset_limit": 100
+  },
+  "actors": [
+    {
+      "actor_id": "apify/google-search-scraper",
+      "category": "web_search",
+      "enabled": false,
+      "review_required": false,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "description",
+        "displayedUrl",
+        "publishedAt"
+      ]
+    },
+    {
+      "actor_id": "apify/website-content-crawler",
+      "category": "web_content",
+      "enabled": false,
+      "review_required": false,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "description"
+      ]
+    },
+    {
+      "actor_id": "apify/web-search",
+      "category": "web_search",
+      "enabled": false,
+      "review_required": false,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "description",
+        "source",
+        "publishedAt"
+      ]
+    },
+    {
+      "actor_id": "apify/web-fetch",
+      "category": "web_content",
+      "enabled": false,
+      "review_required": false,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "description"
+      ]
+    },
+    {
+      "actor_id": "streamers/youtube-scraper",
+      "category": "video_intelligence",
+      "enabled": false,
+      "review_required": false,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "channelName",
+        "viewCount",
+        "date"
+      ]
+    },
+    {
+      "actor_id": "compass/crawler-google-places",
+      "category": "places",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "title",
+        "url",
+        "name",
+        "address",
+        "category"
+      ]
+    },
+    {
+      "actor_id": "clockworks/tiktok-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "apify/instagram-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "apify/instagram-post-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "apidojo/tweet-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "apify/instagram-reel-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "harvestapi/linkedin-profile-scraper",
+      "category": "professional_profiles",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": []
+    },
+    {
+      "actor_id": "harvestapi/linkedin-profile-search",
+      "category": "professional_profiles",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": []
+    },
+    {
+      "actor_id": "apify/facebook-posts-scraper",
+      "category": "social_media",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": [
+        "url"
+      ]
+    },
+    {
+      "actor_id": "harvestapi/linkedin-company-employees",
+      "category": "professional_profiles",
+      "enabled": false,
+      "review_required": true,
+      "input": {},
+      "public_fields": []
+    }
+  ]
+}
