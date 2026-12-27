@@ -18,11 +18,14 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 ## Fractal network operations
 
 - Interactive website, brand and social-channel map: https://m-amin-saleh-ahmadi.github.io/network/
+- Fractal repository and website tree: https://m-amin-saleh-ahmadi.github.io/network/tree.html
 - Fractal Social Intelligence Hub: https://m-amin-saleh-ahmadi.github.io/social/
 - Unified Social & Network Control Center: https://m-amin-saleh-ahmadi.github.io/social/control-center.html
 - Research Intelligence Digest: https://m-amin-saleh-ahmadi.github.io/social/intelligence.html
 - Live Research & Opportunity Search (12-hour collection): https://m-amin-saleh-ahmadi.github.io/intelligence/
 - Canonical machine-readable registry: `data/network-registry.json`
+- Full repository inventory (including private prototypes and empty reserved repos): `repository_catalog` in the canonical registry
+- Fractal tree source: `data/network-tree.json`
 - Directed cross-reference graph: `data/network-reference-graph.json`
 - Social destination registry: `content/social/platform-registry.json`
 - Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
