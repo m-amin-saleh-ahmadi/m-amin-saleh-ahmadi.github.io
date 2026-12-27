@@ -227,7 +227,7 @@ test("agent executes only allowlisted public registry search", async () => {
 });
 
 
-test("agent architecture tool reads only the canonical versioned system contract", async () => {
+test("agent architecture tool reads only fixed public architecture registries", async () => {
   const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
   const originalFetch = globalThis.fetch;
   let providerCalls = 0;
@@ -248,8 +248,8 @@ test("agent architecture tool reads only the canonical versioned system contract
         status: 200, headers: { "content-type": "application/json" }
       });
     }
-    assert.equal(String(url), "https://m-amin-saleh-ahmadi.github.io/data/agent-system.json");
-    return new Response(JSON.stringify({ system_id: "masa-singular-fractal-agent", fractal_rules: { maxDepth: 4 } }), {
+    assert.ok(["https://m-amin-saleh-ahmadi.github.io/data/agent-system.json","https://m-amin-saleh-ahmadi.github.io/data/network-reference-graph.json"].includes(String(url)));
+    return new Response(JSON.stringify({ system_id: "masa-singular-fractal-agent", fractal_rules: { maxDepth: 4 }, edges: [] }), {
       status: 200, headers: { "content-type": "application/json" }
     });
   };
