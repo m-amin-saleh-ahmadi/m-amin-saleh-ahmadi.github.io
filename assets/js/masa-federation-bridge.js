@@ -20,7 +20,7 @@ function persist(records){
  const trimmed=records.slice(-MAX_RECORDS),serialized=JSON.stringify(trimmed);
  if(serialized.length>MAX_BYTES)throw new RangeError('M.A.S.A. local exchange storage limit exceeded');
  const s=storage();
- if(s){try{s.setItem(KEY,serialized);persistent=true;}catch(e){persistent=false;memory=trimmed;throw new Error('Local browser storage unavailable: '+e.message);}}
+ if(s){try{s.setItem(KEY,serialized);persistent=true;}catch(_){persistent=false;memory=trimmed;}}
  else memory=trimmed;
 }
 function publishResult(input){
@@ -86,11 +86,20 @@ function render(){
   const empty=el('p',{},'No results have been shared in this browser yet.');empty.style.color='#9db3c1';body.append(empty);
  }
 }
-NS.Federation={schemaVersion:VERSION,publishResult,list,get,subscribe,status,prepare};
-window.addEventListener('storage',event=>{if(event.key===KEY){emit('masa:federation:records-updated',{records:list()});render();}});
-window.addEventListener('masa:result-ready',event=>prepare(event.detail));
-window.addEventListener('masa:federation:record-shared',()=>render());
-function mount(){if(document.body)render();}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-emit('masa:federation:ready',status());
+function start(){
+ NS.Federation={schemaVersion:VERSION,publishResult,list,get,subscribe,status,prepare};
+ window.addEventListener('storage',event=>{if(event.key===KEY){emit('masa:federation:records-updated',{records:list()});render();}});
+ window.addEventListener('masa:result-ready',event=>prepare(event.detail));
+ window.addEventListener('masa:federation:record-shared',()=>render());
+ function mount(){if(document.body)render();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+ emit('masa:federation:ready',status());
+}
+if(NS.Interoperability)start();
+else{
+ let script=document.querySelector('script[src*="masa-singularity-contracts.js"]');
+ if(!script){script=document.createElement('script');script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/masa-singularity-contracts.js';script.async=true;document.head.appendChild(script);}
+ script.addEventListener('load',start,{once:true});
+ script.addEventListener('error',()=>{NS.Federation={schemaVersion:VERSION,status:()=>({persistent:false,recordCount:0,storage:'contract unavailable'})};}, {once:true});
+}
 })();
