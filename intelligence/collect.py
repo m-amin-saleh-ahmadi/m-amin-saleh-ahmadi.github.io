@@ -64,12 +64,16 @@ def allowed_country(value):
  for name,country in ALLOWED_INSTITUTIONS.items():
   if name in text:return country
  return None
-def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country=None,publisher_url=None):
+def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country=None,publisher_url=None,doi=None,publisher=None,authors=None,publication_type=None,peer_review_status="not_assessed"):
  if not title or not url or not str(url).startswith("https://"):return None
  item={"id":hashlib.sha256(str(url).encode()).hexdigest()[:16],"title":clean(title)[:500],"url":url,
        "category":cat,"source":source,"published":pub,"summary":clean(summary)[:1000],
-       "verification_status":status,"collected_at":NOW.isoformat()}
+       "verification_status":status,"peer_review_status":peer_review_status,"collected_at":NOW.isoformat()}
  if country:item["country"]=country
+ if doi:item["doi"]=str(doi).replace("https://doi.org/","").strip()
+ if publisher:item["publisher"]=clean(publisher)[:250]
+ if authors:item["authors"]=authors if isinstance(authors,list) else [clean(a) for a in str(authors).split(";") if clean(a)]
+ if publication_type:item["publication_type"]=clean(publication_type)[:100]
  if publisher_url and str(publisher_url).startswith("https://"):item["publisher_url"]=publisher_url
  return item
 def get(url,params=None):
@@ -78,7 +82,7 @@ def get(url,params=None):
  except Exception as e:
   print("WARN",url,str(e)[:160]);return None
 def openalex(q):
- out=[];r=get("https://api.openalex.org/works",{"search":q,"filter":f"from_publication_date:{SINCE},type:article|preprint|review","sort":"publication_date:desc","per-page":MAX,"select":"doi,title,publication_date,authorships,primary_location,abstract_inverted_index"})
+ out=[];r=get("https://api.openalex.org/works",{"search":q,"filter":f"from_publication_date:{SINCE},type:article|preprint|review","sort":"publication_date:desc","per-page":MAX,"select":"doi,title,publication_date,type,authorships,primary_location,abstract_inverted_index"})
  if not r:return out
  for x in r.json().get("results",[]):
   loc=(x.get("primary_location") or {}).get("landing_page_url") or ("https://doi.org/"+x["doi"].replace("https://doi.org/","") if x.get("doi") else x.get("id"))
@@ -87,7 +91,13 @@ def openalex(q):
   for w,ps in inv.items():
    for p in ps:words[p]=w
   abstract=" ".join(words[k] for k in sorted(words)) if words else ""
-  z=rec(x.get("title"),loc,"article","OpenAlex",x.get("publication_date",""),(authors+". " if authors else "")+abstract[:850])
+  work_type=x.get("type","article")
+  category="preprint" if work_type=="preprint" else "article"
+  source_obj=(x.get("primary_location") or {}).get("source") or {}
+  author_list=[(a.get("author") or {}).get("display_name","") for a in x.get("authorships",[])[:12]]
+  z=rec(x.get("title"),loc,category,"OpenAlex",x.get("publication_date",""),abstract[:850],
+        doi=x.get("doi"),publisher=source_obj.get("display_name"),authors=author_list,
+        publication_type=work_type,peer_review_status="not_assessed")
   if z:out.append(z)
  return out
 def crossref(q):
@@ -98,7 +108,12 @@ def crossref(q):
   d=x.get("published-print") or x.get("published-online") or {};parts=d.get("date-parts",[[]])[0]
   pub="-".join(str(v).zfill(2) for v in parts) if parts else ""
   authors=", ".join(" ".join(filter(None,[a.get("given"),a.get("family")])) for a in x.get("author",[])[:5])
-  z=rec((x.get("title") or [""])[0],url,"article","Crossref",pub,authors)
+  work_type=x.get("type","")
+  category="preprint" if work_type in {"posted-content","preprint"} else "article"
+  author_list=[" ".join(filter(None,[a.get("given"),a.get("family")])) for a in x.get("author",[])[:12]]
+  z=rec((x.get("title") or [""])[0],url,category,"Crossref",pub,"",
+        doi=doi,publisher=x.get("publisher"),authors=author_list,
+        publication_type=work_type,peer_review_status="not_assessed")
   if z:out.append(z)
  return out
 def arxiv(q):
@@ -106,7 +121,8 @@ def arxiv(q):
  r=get("https://export.arxiv.org/api/query",{"search_query":query,"start":0,"max_results":15,"sortBy":"submittedDate","sortOrder":"descending"})
  if not r:return out
  for e in feedparser.parse(r.content).entries:
-  z=rec(e.get("title"),e.get("link"),"preprint","arXiv",e.get("published",""),e.get("summary",""))
+  z=rec(e.get("title"),e.get("link"),"preprint","arXiv",e.get("published",""),e.get("summary",""),
+        publication_type="arXiv preprint",peer_review_status="not_assessed")
   if z:out.append(z)
  return out
 def news(q,cat):
@@ -120,7 +136,7 @@ def news(q,cat):
   academic=bool(ACADEMIC.search(title+" "+source))
   if cat in ("opportunity","career") and not country:continue
   if cat=="news" and academic and not country:continue
-  z=rec(title,e.get("link"),cat,source,e.get("published",""),summary,"unverified-lead",country,source_obj.get("href"))
+  z=rec(title,e.get("link"),cat,source,e.get("published",""),summary,"unverified-lead",country,source_obj.get("href"),publisher=source,peer_review_status="not_applicable")
   if z:out.append(z)
  return out
 def main():
@@ -138,9 +154,10 @@ def main():
  filtered.sort(key=lambda x:parse_date(x.get("published")) or NOW,reverse=True)
  counts={}
  for x in filtered:counts[x["category"]]=counts.get(x["category"],0)+1
- payload={"schema_version":"1.1.0","generated_at":NOW.isoformat(),"refresh_interval_hours":12,
+ payload={"schema_version":"1.2.0","generated_at":NOW.isoformat(),"refresh_interval_hours":12,
           "coverage_window_days":45,"stage":"discovery_only","publication_ready":False,
           "total":len(filtered),"category_counts":counts,"records":filtered,
+          "methodology":{"lookback_days":45,"sources":["OpenAlex","Crossref","arXiv","Google News RSS"],"deduplication":"SHA-256 of record URL (first 16 hex characters)","ranking":"publication date descending","peer_review":"Never inferred from index inclusion; status remains not_assessed unless explicitly known."},
           "quality_note":"Discovery index only, not an editorially verified or publication-ready feed. Metadata-indexed papers require publisher/DOI verification before citation. Google News items are unverified leads. University-related news, academic jobs and postgraduate opportunities are retained only when a named institution is identified in the United States, Australia or New Zealand. Verify official university pages, funding, international eligibility, tuition and deadlines before any application or publication."}
  OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
  print("Wrote",len(filtered),"recent discovery records; excluded",len(candidates)-len(filtered),"future, undated or out-of-policy records")
