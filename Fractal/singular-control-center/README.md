@@ -31,3 +31,6 @@ Static Fractal control surface for the M.A.S.A. network.
 
 ## Verify after merge
 `https://m-amin-saleh-ahmadi.github.io/Fractal/singular-control-center/`
+
+## Cloudflare Worker deployment
+An existing Worker and D1 binding configuration is maintained in `cloudflare/worker/`. A guarded GitHub Actions workflow at `.github/workflows/deploy-masa-cloudflare-worker.yml` deploys on main-branch changes or manual dispatch only when `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `MASA_API_TOKEN` are configured as repository Actions secrets. Actual deployment and D1 health are not asserted by this dashboard.
