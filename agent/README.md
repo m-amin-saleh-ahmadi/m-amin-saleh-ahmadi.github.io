@@ -2,7 +2,7 @@
 
 Entry point: https://m-amin-saleh-ahmadi.github.io/agent/
 
-This GitHub Pages workspace provides natural-language task intake, keyword-based specialist routing, deterministic workflow decomposition, federated search over the existing network/navigation/source/research registries, hand-offs to specialist sites and GitHub.dev, prefilled GitHub Issues, JSON export and in-session task history.
+This GitHub Pages workspace provides natural-language task intake, keyword-based specialist routing, deterministic workflow decomposition, ranked bilingual federated search over indexed same-origin pages, navigation/source/research registries, hand-offs to specialist sites and GitHub.dev, prefilled GitHub Issues, JSON export and in-session task history.
 
 ## Runtime boundary
 The dashboard combines a deterministic planner with an optional live model adapter through the existing M.A.S.A. Cloudflare Worker. When configured, the model can answer and call four allowlisted, read-only search tools for public site, source, research and architecture registries. It cannot execute arbitrary shell commands, make repository commits, change settings, or publish social content. A generated plan or model response is not evidence that an external task has been executed. All external side effects require user review.
@@ -21,3 +21,7 @@ Concepts are adapted from [addyosmani/agent-engineer](https://github.com/addyosm
 - The same lifecycle repeats at each level: define → discover → execute → verify → handoff.
 - `maxDepth`, `maxNodes` and `maxChildren` prevent unbounded recursion. `validateFractalPlan` checks tree invariants before export.
 - `network-reference-graph.json` is a curated discovery graph, not proof that every site exposes a live API.
+
+## Intelligent internal search
+
+The central Hub and Agent share `assets/js/masa-search-core.mjs`. It normalizes Persian/Arabic glyph variants, expands curated Persian/English engineering synonyms, scores title/label/tag/section/site/body fields, supports bounded one-character fuzzy matching, and ranks up to 80 results. `assets/js/masa-fractal-search.js` builds the Hub index from canonical registries and crawls at most 180 same-origin pages with five concurrent requests and a 4.5-second timeout. The Agent's `agent-search.js` uses the same ranking engine against the canonical registries. No query is sent to an external search service, and no search API key is required.
