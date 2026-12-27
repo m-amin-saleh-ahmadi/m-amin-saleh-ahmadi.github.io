@@ -89,3 +89,31 @@ const check = window.MASA.Interoperability.validateEnvelope(record);
 ```
 
 Engineering rule: structural validity is not engineering approval. Each specialist application must apply its own standards, calibration, uncertainty and domain-specific acceptance criteria before changing validation_status to validated. Units are metadata, never silently converted. GeoJSON geometry is preserved; the adapter does not invent coordinates or infer spatial reference systems.
+
+
+## Browser-local cross-site result exchange
+The shared shell loads `assets/js/masa-federation-bridge.js` after the v2 contract. It exposes `window.MASA.Federation`:
+
+- `publishResult(envelopeOrInput)`: validates and stores an explicitly submitted result.
+- `list({source_site?, limit?})` and `get(record_id)`: retrieve recent records.
+- `subscribe(callback)`: observe same-tab events.
+- `status()`: reports persistence state and the storage scope.
+- `prepare(input)`: queues a result for the visible confirmation control.
+
+Specialist modules raise `window.dispatchEvent(new CustomEvent('masa:result-ready', {detail: input}))`. The bridge displays a confirmation action; it does not share automatically. A successful share is stored in same-origin browser `localStorage`, so it is available across the M.A.S.A. GitHub Pages paths in the same browser profile. A storage event notifies other open tabs. No record is uploaded to a server, synchronized across devices, or sent to a third party. Private or sensitive inputs should not be shared. The local exchange is bounded to 50 records and 500 KB.
+
+Example:
+```js
+window.dispatchEvent(new CustomEvent('masa:result-ready', { detail: {
+  record_id: 'risk-case-001',
+  source_site: 'risk',
+  units: { aal: 'USD million/year' },
+  method: 'Risk screening model v1',
+  assumptions: ['User-entered scenario; not calibrated'],
+  data: { aal: 1.25 },
+  provenance: { sources: [{ id: 'risk-analysis-local' }] },
+  validation_status: 'pending'
+}}));
+```
+
+This is a browser-local exchange bus, not a shared database or remote API. For cross-user or cross-device collaboration, a separately governed backend would be required; that is deliberately outside this GitHub Pages-only implementation.
