@@ -77,7 +77,7 @@ def parse_date(value):
  return dt.astimezone(timezone.utc)
 def in_window(value):
  d=parse_date(value)
- return bool(d and SINCE_DT<=d<=NOW+timedelta(hours=12))
+ return bool(d and SINCE_DT<=d<=NOW)
 def allowed_country(value):
  text=clean(value).lower()
  for name,country in ALLOWED_INSTITUTIONS.items():
