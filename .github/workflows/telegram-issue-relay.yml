@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: telegram-shm-issue-relay
+  group: telegram-publisher-shm
   cancel-in-progress: false
 
 jobs:
