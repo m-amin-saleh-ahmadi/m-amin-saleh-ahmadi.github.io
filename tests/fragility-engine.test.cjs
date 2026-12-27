@@ -8,7 +8,7 @@ const ev=evaluateFragility(model,.5);
 assert.ok(Math.abs(ev.exceedance_probabilities[1].probability-.5)<1e-7);
 assert.ok(ev.exceedance_probabilities[0].probability>ev.exceedance_probabilities[1].probability);
 assert.ok(ev.exceedance_probabilities[1].probability>ev.exceedance_probabilities[2].probability);
-const r=integrateHazardBins({occurrence_bins_mutually_exclusive:true,fragility_models:[model],occurrence_bins:[{id:'low',annual_rate:.08,intensity_measures:{Sa_1s:.2}},{id:'moderate',annual_rate:.02,intensity_measures:{Sa_1s:.5}}]});
+const crossing=evaluateFragility({id:'crossing',intensity_measure:'IM',damage_states:[{name:'DS1',median:.2,beta:.1},{name:'DS2',median:.5,beta:2}]},.02);\nassert.ok(crossing.exceedance_probabilities[0].probability>=crossing.exceedance_probabilities[1].probability);\nassert.ok(crossing.exceedance_probabilities[0].probability_adjusted_for_nested_damage_states);\nassert.ok(Math.abs(crossing.probability_no_damage+crossing.exact_damage_state_probabilities.reduce((s,x)=>s+x.probability,0)-1)<1e-12);\nconst r=integrateHazardBins({occurrence_bins_mutually_exclusive:true,fragility_models:[model],occurrence_bins:[{id:'low',annual_rate:.08,intensity_measures:{Sa_1s:.2}},{id:'moderate',annual_rate:.02,intensity_measures:{Sa_1s:.5}}]});
 const ds2=r.results[0].damage_state_results[1];
 const expected=.08*exceedanceProbability(.2,.5,.45)+.02*.5;
 assert.ok(Math.abs(ds2.annual_exceedance_frequency-expected)<1e-12);
