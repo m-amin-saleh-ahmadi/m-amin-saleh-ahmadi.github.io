@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:v
 <div class="eyebrow">M.A.S.A. · ENGINEERING INTELLIGENCE</div>
 <h1>مرکز هوشمندی پژوهش، فناوری و فرصت‌ها</h1>
 <p class="lead">گردآوری و سازمان‌دهی منابع علمی، اخبار تخصصی، نرم‌افزارها و فرصت‌های تحصیلات تکمیلی. داده‌های این صفحه برای بررسی و تصمیم‌گیری هستند؛ هیچ محتوایی از این داشبورد به شبکه اجتماعی ارسال نمی‌شود.</p>
-<div class="actions"><a href="../research-technology.html">Research & Technology Intelligence</a><a href="./index.html">هاب شبکه‌های اجتماعی</a><a href="./control-center.html">مرکز فرمان</a><a href="https://m-amin-saleh-ahmadi.github.io/intelligence/">جست‌وجوی زنده و فید ۱۲ ساعته</a></div>
+<div class="actions"><a href="../platform/scientific-methods.html">روش‌شناسی و مدل‌های علمی</a><a href="./index.html">هاب شبکه‌های اجتماعی</a><a href="./control-center.html">مرکز فرمان</a><a href="https://m-amin-saleh-ahmadi.github.io/intelligence/">جست‌وجوی زنده و فید ۱۲ ساعته</a></div>
 </header>
 <div class="notice"><strong>سیاست فرصت‌های دانشگاهی:</strong> فقط دانشگاه‌های آمریکا، استرالیا و نیوزیلند نمایش داده می‌شوند. تأمین مالی، مهلت و واجدشرایط بودن متقاضی بین‌المللی باید از صفحه رسمی دانشگاه یا استاد راهنما دوباره تأیید شود.</div>
 <section class="grid" aria-label="خلاصه">
@@ -33,6 +33,9 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:v
 <article class="card"><div class="muted">تاریخ آخرین به‌روزرسانی</div><div class="kpi" id="updated-at">—</div></article>
 </section>
 <h2>پژوهش‌ها، گزارش‌ها و فناوری</h2><section id="items" class="grid" aria-live="polite"><article class="card">در حال بارگذاری فید…</article></section>
+<h2>نرم‌افزارها و زیرساخت علمی</h2><section id="software-stack" class="grid" aria-live="polite"><article class="card">در حال بارگذاری پشته نرم‌افزاری…</article></section>
+<h2>جبهه‌های پژوهشی نوظهور</h2><section id="research-frontier" class="grid" aria-live="polite"><article class="card">در حال بارگذاری روندهای پژوهشی…</article></section>
+<h2>هم‌راستاسازی پژوهش با سوابق حرفه‌ای</h2><section id="profile-review" class="grid" aria-live="polite"><article class="card">در حال بارگذاری مرور پروفایل…</article></section>
 <h2>فرصت‌های تحصیلات تکمیلی</h2><section id="opportunities" class="grid" aria-live="polite"><article class="card">در حال بارگذاری فرصت‌ها…</article></section>
 <h2>موارد نیازمند تأیید تکمیلی</h2><section id="leads" class="grid"></section>
 <p class="meta">منبع داده: <a href="../content/social/intelligence/2026-12-27.json">فید ساختاریافته ۲۷ دسامبر ۲۰۲۶</a>. اطلاعات discovery lead به‌معنی پذیرش، فاند قطعی یا باز بودن فعلی موقعیت نیست.</p>
@@ -65,6 +68,20 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:v
    const meta=[x.authors,x.journal,x.published||x.date,x.doi].filter(Boolean).join(' · ');
    $('items').append(card(title,(x.site||'M.A.S.A.')+' · '+(x.type||'Research'),description,x.url||x.source_url,meta));
   });
+  const software=Array.isArray(data.research_software_stack)?data.research_software_stack:[];
+  $('software-stack').replaceChildren();
+  software.forEach(x=>$('software-stack').append(card((x.tools||[]).join(' · '),x.category,x.use,null,'Software ecosystem')));
+  if(!software.length)$('software-stack').append(node('article','card','داده نرم‌افزاری ثبت نشده است.'));
+  const frontier=Array.isArray(data.research_frontier)?data.research_frontier:[];
+  $('research-frontier').replaceChildren();
+  frontier.forEach(x=>$('research-frontier').append(card(x.name,'Research frontier',x.why,null,x.readiness)));
+  if(!frontier.length)$('research-frontier').append(node('article','card','روند پژوهشی ثبت نشده است.'));
+  const profile=data.profile_review||{};
+  $('profile-review').replaceChildren();
+  if(profile.professional_positioning)$('profile-review').append(card('Professional positioning','Public LinkedIn profile',profile.professional_positioning,profile.profile_url,profile.education||''));
+  if(profile.scope)$('profile-review').append(card('Scope and limitation','Source transparency',profile.scope,profile.profile_url,'Reviewed: '+(profile.reviewed_at||'—')));
+  (profile.content_clusters||[]).forEach(x=>$('profile-review').append(card(x.name,'Professional content cluster',(x.topics||[]).join(' · '),null,'')));
+  if(!profile.professional_positioning)$('profile-review').append(node('article','card','اطلاعات پروفایل در فید موجود نیست.'));
   $('opportunities').replaceChildren();
   opportunities.forEach(x=>{
    const description=[x.topic,x.funding,x.eligibility].filter(Boolean).join(' — ');
