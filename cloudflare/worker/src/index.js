@@ -275,7 +275,8 @@ export default {
         const toolDefinitions = [
           { type: "function", function: { name: "search_masa_network", description: "Search the public M.A.S.A. site and specialist network registry for pages, sites and routes.", parameters: { type: "object", properties: { query: { type: "string", minLength: 2, maxLength: 120 } }, required: ["query"], additionalProperties: false } } },
           { type: "function", function: { name: "search_masa_sources", description: "Search the public M.A.S.A. source registry for datasets, APIs and technical sources.", parameters: { type: "object", properties: { query: { type: "string", minLength: 2, maxLength: 120 } }, required: ["query"], additionalProperties: false } } },
-          { type: "function", function: { name: "search_masa_research", description: "Search the public M.A.S.A. research feed for articles and research records.", parameters: { type: "object", properties: { query: { type: "string", minLength: 2, maxLength: 120 } }, required: ["query"], additionalProperties: false } } }
+          { type: "function", function: { name: "search_masa_research", description: "Search the public M.A.S.A. research feed for articles and research records.", parameters: { type: "object", properties: { query: { type: "string", minLength: 2, maxLength: 120 } }, required: ["query"], additionalProperties: false } } },
+          { type: "function", function: { name: "search_masa_architecture", description: "Search the versioned singular/fractal system contract and curated network reference graph.", parameters: { type: "object", properties: { query: { type: "string", minLength: 2, maxLength: 120 } }, required: ["query"], additionalProperties: false } } }
         ];
         async function runReadOnlyTool(name, args) {
           const query = typeof args?.query === "string" ? args.query.trim().toLowerCase() : "";
@@ -283,7 +284,8 @@ export default {
           const paths = {
             search_masa_network: ["data/network-registry.json", "data/domain-navigation.json"],
             search_masa_sources: ["data/source-registry.json"],
-            search_masa_research: ["intelligence/data/latest.json"]
+            search_masa_research: ["intelligence/data/latest.json"],
+            search_masa_architecture: ["data/agent-system.json", "data/network-reference-graph.json"]
           }[name];
           if (!paths) return { error: "Tool is not allowlisted." };
           const records = [];
@@ -380,7 +382,7 @@ export default {
           model: usedModel,
           usage,
           request_id: requestId,
-          tools_available: ["search_masa_network","search_masa_sources","search_masa_research"]
+          tools_available: ["search_masa_network","search_masa_sources","search_masa_research","search_masa_architecture"]
         }, 200, cors);
       }
 
