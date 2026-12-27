@@ -30,6 +30,8 @@ const directory = fs.readFileSync('sites.html', 'utf8');
 const footer = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
 assert.ok(footer.includes('masa-singularity-core.js'),'Shared footer does not load Singularity core');
 assert.ok(footer.includes('ensureSingularityCore();'),'Shared footer does not initialize Singularity core');
+assert.ok(footer.includes('masa-singularity-contracts.js'),'Shared footer does not load the interoperability contract');
+assert.ok(footer.includes('ensureSingularityContracts();'),'Shared footer does not initialize the interoperability contract');
 for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
