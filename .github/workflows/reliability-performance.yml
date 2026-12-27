@@ -1,0 +1,40 @@
+name: PB-MHED reliability performance benchmark
+on:
+  push:
+    paths:
+      - 'assets/js/masa-reliability-engine.js'
+      - 'tests/reliability-engine.test.cjs'
+      - 'tests/reliability-performance.bench.cjs'
+      - '.github/workflows/reliability-performance.yml'
+  pull_request:
+    paths:
+      - 'assets/js/masa-reliability-engine.js'
+      - 'tests/reliability-engine.test.cjs'
+      - 'tests/reliability-performance.bench.cjs'
+      - '.github/workflows/reliability-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reliability-performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit and numerical regression tests
+        run: node tests/reliability-engine.test.cjs
+      - name: Run deterministic performance workloads
+        run: node tests/reliability-performance.bench.cjs | tee performance-report.json
+      - name: Publish benchmark summary
+        if: always()
+        run: |
+          if [ -f performance-report.json ]; then
+            echo '## PB-MHED reliability benchmark' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Benchmark output is attached below.' >> "$GITHUB_STEP_SUMMARY"
+            cat performance-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify architecture documentation exists
+        run: test -s docs/architecture/pb-mhed-software-architecture.md
