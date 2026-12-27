@@ -252,7 +252,7 @@
       "scope": "Ranked search across same-origin site pages, route metadata, research records and public data/API catalogues.",
       "tags": [
         "search",
-        "semantic ranking",
+        "weighted relevance ranking",
         "Persian",
         "English",
         "fuzzy search",
