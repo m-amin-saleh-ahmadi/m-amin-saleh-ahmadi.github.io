@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Per-platform delivery ledger. Empty initial state; never infer delivery from content queue or GitHub commit.",
+  "records": {}
+}
