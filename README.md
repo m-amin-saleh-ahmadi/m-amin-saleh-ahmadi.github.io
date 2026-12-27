@@ -86,6 +86,7 @@ Authenticated providers may require credentials, token scopes, license acceptanc
 ## Fractal federation architecture
 
 - [Fractal federation architecture](docs/FRACTAL_FEDERATION_ARCHITECTURE.md) defines the branching-tree, capillary, river, respiratory, leaf-venation, mycelial, control-plane and delta patterns across all specialist websites.
+- [Root fractal node contract](data/masa-node.json) defines the core's scope, interfaces and governance.
 - [Machine-readable network and flow model](data/fractal-flow-model.json) records typed nodes, parent-child branches, cross-domain hand-offs, evidence pipelines and feedback loops.
 - [Fractal federation validator](scripts/validate_fractal_federation.py) and `.github/workflows/fractal-federation-validation.yml` check topology integrity on pushes and pull requests.
 - Specialist sites remain autonomous; shared navigation is not a shared database or automatic write permission. Every transfer must use a documented adapter or a reviewed hand-off.
