@@ -217,10 +217,15 @@ function ensureNetworkBar(){
  const existing=new Set(Array.from(nav.querySelectorAll('a')).map(a=>a.href));const path=window.location.pathname||'/';
  for(const [label,url] of links){if(existing.has(new URL(url,root).href))continue;const u=new URL(url,root),active=(u.pathname==='/'?path==='/':path===u.pathname||path.startsWith(u.pathname));const a=document.createElement('a');a.href=url;a.textContent=label;if(active)a.setAttribute('aria-current','page');if(label==='All Websites')a.className='masa-network-all';nav.appendChild(a);}
 }
-function ensureSingularityCore(){
- const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-singularity-core.js'));
+function ensureSingularityContracts(){
+ const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-singularity-contracts.js'));
  if(loaded)return;
- const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';document.head.appendChild(script);
+ const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-contracts.js';script.defer=true;script.dataset.masaSingularityContracts='';document.head.appendChild(script);
+}
+function ensureSingularityCore(){
+ const existing=Array.from(document.scripts).find(s=>(s.src||'').includes('masa-singularity-core.js'));
+ if(existing){if(existing.dataset.loaded==='true')ensureSingularityContracts();else existing.addEventListener('load',ensureSingularityContracts,{once:true});return;}
+ const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';script.addEventListener('load',()=>{script.dataset.loaded='true';ensureSingularityContracts();},{once:true});document.head.appendChild(script);
 }
 function ensureDynamicSearch(){
  const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
