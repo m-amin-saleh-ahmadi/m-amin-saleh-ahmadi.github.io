@@ -99,16 +99,15 @@ def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country
 def get(url,params=None):
  try:
   if url=="https://api.openalex.org/works":
-   endpoint="https://api.openalex.org/works"
+   r=requests.get("https://api.openalex.org/works",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   elif url=="https://api.crossref.org/works":
-   endpoint="https://api.crossref.org/works"
+   r=requests.get("https://api.crossref.org/works",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   elif url=="https://export.arxiv.org/api/query":
-   endpoint="https://export.arxiv.org/api/query"
+   r=requests.get("https://export.arxiv.org/api/query",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   elif url=="https://news.google.com/rss/search":
-   endpoint="https://news.google.com/rss/search"
+   r=requests.get("https://news.google.com/rss/search",params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   else:
    raise ValueError("Source endpoint is not allowlisted")
-  r=requests.get(endpoint,params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   if 300<=r.status_code<400:
    raise ValueError("Redirects are disabled for source requests")
   r.raise_for_status();return r
