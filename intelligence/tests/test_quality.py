@@ -20,6 +20,12 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertEqual(dt.tzinfo, collect.timezone.utc)
         self.assertEqual(dt.hour, 15)
 
+    def test_future_dated_records_are_excluded(self):
+        future = (collect.NOW + collect.timedelta(hours=1)).isoformat()
+        recent = (collect.NOW - collect.timedelta(hours=1)).isoformat()
+        self.assertFalse(collect.in_window(future))
+        self.assertTrue(collect.in_window(recent))
+
     def test_record_preserves_doi_authors_publisher_and_type(self):
         item = collect.rec(
             "Example paper",
