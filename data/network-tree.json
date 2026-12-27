@@ -4,7 +4,7 @@
   "title": "M.A.S.A. · Singular Fractal Federation",
   "subtitle": "One canonical core · five autonomous specialist websites · shared root capabilities · complete repository and infrastructure inventory",
   "root": {
-    "id": "masa-core",
+    "id": "fractal-core",
     "label": "M.A.S.A. · Singular Fractal Core",
     "kind": "core",
     "status": "active",
@@ -13,7 +13,7 @@
     "url": "https://m-amin-saleh-ahmadi.github.io/",
     "children": [
       {
-        "id": "science",
+        "id": "research-domain",
         "label": "Science, hazards & systems",
         "kind": "domain",
         "children": [
@@ -45,7 +45,7 @@
             "description": "Global knowledge, disaster impacts, resilience planning, research and public intelligence."
           },
           {
-            "id": "fractal",
+            "id": "fractal-workspace",
             "label": "Fractal · Systems Engineering",
             "kind": "workspace",
             "status": "active",
@@ -56,7 +56,7 @@
         ]
       },
       {
-        "id": "practice",
+        "id": "applied-domain",
         "label": "Applied engineering & professional learning",
         "kind": "domain",
         "children": [
@@ -81,12 +81,12 @@
         ]
       },
       {
-        "id": "knowledge",
+        "id": "knowledge-domain",
         "label": "Shared knowledge & data infrastructure",
         "kind": "domain",
         "children": [
           {
-            "id": "singular-control-hub",
+            "id": "control-hub",
             "label": "Singular Control Hub",
             "kind": "control-plane",
             "status": "active",
@@ -110,7 +110,7 @@
             "description": "Searchable registry of sites, brands and social branches."
           },
           {
-            "id": "social",
+            "id": "social-hub",
             "label": "Social Intelligence Hub",
             "kind": "capability",
             "status": "active",
@@ -118,7 +118,7 @@
             "description": "Canonical content governance and platform-specific adapters; no automatic publication permission."
           },
           {
-            "id": "research",
+            "id": "research-intelligence",
             "label": "Research Intelligence Search",
             "kind": "capability",
             "status": "active",
@@ -126,7 +126,7 @@
             "description": "Public-source research, news and opportunities discovery."
           },
           {
-            "id": "data",
+            "id": "data-hub",
             "label": "Open Data & API Hub",
             "kind": "capability",
             "status": "active",
@@ -136,7 +136,7 @@
         ]
       },
       {
-        "id": "automation",
+        "id": "automation-domain",
         "label": "Automation & repository infrastructure",
         "kind": "domain",
         "children": [
@@ -169,7 +169,7 @@
         ]
       },
       {
-        "id": "reserved",
+        "id": "reserved-domain",
         "label": "Reserved / empty repositories · not live sites",
         "kind": "domain",
         "children": [
@@ -194,7 +194,7 @@
         ]
       },
       {
-        "id": "identity-social",
+        "id": "identity-domain",
         "label": "Professional identity & social channels",
         "kind": "domain",
         "children": [
