@@ -47,6 +47,14 @@
     {
       "id": "news",
       "label": "اخبار علمی و فنی معتبر"
+    },
+    {
+      "id": "standards",
+      "label": "استانداردها و انتشارات فنی"
+    },
+    {
+      "id": "early-warning",
+      "label": "پایش و هشدار زودهنگام"
     }
   ],
   "sources": [
@@ -324,6 +332,259 @@
       "access": "official-web-publications",
       "coverage": "اطلاعیه‌های رسمی اقلیم و محیط‌زیست",
       "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-26",
+      "name": "NASA FIRMS",
+      "category": "hazards",
+      "organization": "NASA",
+      "url": "https://firms.modaps.eosdis.nasa.gov/",
+      "api": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "access": "api-key-or-registration",
+      "coverage": "نقاط داغ آتش‌سوزی و رخدادهای حرارتی؛ مناسب پایش آتش‌سوزی جنگل و مواجهه",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-27",
+      "name": "USGS Water Services",
+      "category": "hazards",
+      "organization": "U.S. Geological Survey",
+      "url": "https://waterdata.usgs.gov/",
+      "api": "https://waterservices.usgs.gov/",
+      "access": "open-api",
+      "coverage": "داده‌های هیدرومتری و جریان رودخانه در ایالات متحده",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-28",
+      "name": "Copernicus Emergency Management Service",
+      "category": "hazards",
+      "organization": "European Commission / Copernicus",
+      "url": "https://emergency.copernicus.eu/",
+      "api": "https://mapping.emergency.copernicus.eu/",
+      "access": "official-web-publications",
+      "coverage": "نقشه‌های سریع‌الاثر و محصولات ارزیابی خسارت بلایا",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-29",
+      "name": "Global Flood Awareness System",
+      "category": "hazards",
+      "organization": "Copernicus Emergency Management Service",
+      "url": "https://global-flood.emergency.copernicus.eu/",
+      "api": "https://cds.climate.copernicus.eu/",
+      "access": "account-or-token",
+      "coverage": "پیش‌بینی و آگاهی سیلاب جهانی؛ دسترسی داده از مسیر CDS",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-30",
+      "name": "FEMA OpenFEMA",
+      "category": "hazards",
+      "organization": "Federal Emergency Management Agency",
+      "url": "https://www.fema.gov/about/openfema/api",
+      "api": "https://www.fema.gov/about/openfema/api",
+      "access": "open-api",
+      "coverage": "داده‌های عمومی برنامه‌ها، بلایا، کمک‌ها و ارزیابی ریسک در آمریکا",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-31",
+      "name": "EM-DAT International Disaster Database",
+      "category": "hazards",
+      "organization": "Centre for Research on the Epidemiology of Disasters",
+      "url": "https://www.emdat.be/",
+      "api": "https://www.emdat.be/",
+      "access": "account-or-token",
+      "coverage": "پایگاه جهانی رخدادهای بلایا؛ دسترسی و استفاده تابع شرایط ثبت‌نام و مجوز",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-32",
+      "name": "UNDRR PreventionWeb",
+      "category": "humanitarian",
+      "organization": "UNDRR",
+      "url": "https://www.preventionweb.net/",
+      "api": "https://www.preventionweb.net/",
+      "access": "official-web-publications",
+      "coverage": "دانش، سیاست، گزارش و خبر کاهش ریسک بلایا",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-33",
+      "name": "DesInventar Sendai",
+      "category": "hazards",
+      "organization": "UNDRR / partner institutions",
+      "url": "https://www.desinventar.net/",
+      "api": "https://www.desinventar.net/",
+      "access": "official-web-publications",
+      "coverage": "پایگاه‌های ملی و محلی رخداد و خسارت بلایا؛ پوشش کشورها متفاوت است",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-34",
+      "name": "OpenStreetMap Overpass API",
+      "category": "eo",
+      "organization": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/",
+      "api": "https://overpass-api.de/",
+      "access": "open-api-with-terms",
+      "coverage": "استخراج عوارض مکانی و زیرساختی؛ رعایت ODbL و محدودیت سرویس الزامی است",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-35",
+      "name": "OpenTopography",
+      "category": "eo",
+      "organization": "OpenTopography Facility",
+      "url": "https://opentopography.org/",
+      "api": "https://opentopography.org/developers",
+      "access": "api-key-or-registration",
+      "coverage": "داده‌های LiDAR، DEM و توپوگرافی؛ پوشش و دسترسی وابسته به مجموعه داده",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-36",
+      "name": "Microsoft Planetary Computer",
+      "category": "eo",
+      "organization": "Microsoft",
+      "url": "https://planetarycomputer.microsoft.com/",
+      "api": "https://planetarycomputer.microsoft.com/docs/reference/stac-api/",
+      "access": "open-api-with-terms",
+      "coverage": "کاتالوگ STAC برای داده‌های ماهواره‌ای و محیط‌زیستی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-37",
+      "name": "STAC Specification",
+      "category": "eo",
+      "organization": "Radiant Earth Foundation / STAC community",
+      "url": "https://stacspec.org/",
+      "api": "https://github.com/radiantearth/stac-spec",
+      "access": "open-api",
+      "coverage": "استاندارد باز فراداده و جست‌وجوی کاتالوگ داده‌های مکانی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-38",
+      "name": "ESA WorldCover",
+      "category": "eo",
+      "organization": "European Space Agency",
+      "url": "https://esa-worldcover.org/",
+      "api": "https://esa-worldcover.org/en/data-access",
+      "access": "official-web-publications",
+      "coverage": "پوشش زمین جهانی با تفکیک مکانی ۱۰ متر؛ کنترل نسخه و دقت طبقه‌بندی لازم است",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-39",
+      "name": "Google Earth Engine",
+      "category": "eo",
+      "organization": "Google",
+      "url": "https://earthengine.google.com/",
+      "api": "https://developers.google.com/earth-engine",
+      "access": "account-or-token",
+      "coverage": "تحلیل ابری داده‌های سنجش‌ازدور؛ نیازمند حساب و رعایت شرایط استفاده",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-40",
+      "name": "HydroShare",
+      "category": "research-data",
+      "organization": "Consortium of Universities for the Advancement of Hydrologic Science",
+      "url": "https://www.hydroshare.org/",
+      "api": "https://www.hydroshare.org/developer/",
+      "access": "public-api-limits",
+      "coverage": "مخزن اشتراک‌گذاری داده و مدل‌های هیدرولوژی و منابع آب",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-41",
+      "name": "FAOSTAT",
+      "category": "population",
+      "organization": "Food and Agriculture Organization of the United Nations",
+      "url": "https://www.fao.org/faostat/",
+      "api": "https://fenixservices.fao.org/faostat/api/v1/en/data",
+      "access": "open-api",
+      "coverage": "آمار غذا، کشاورزی، زمین و منابع طبیعی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-42",
+      "name": "ILO Data Explorer",
+      "category": "population",
+      "organization": "International Labour Organization",
+      "url": "https://ilostat.ilo.org/data/",
+      "api": "https://rplumber.ilo.org/data/indicator/",
+      "access": "open-api",
+      "coverage": "شاخص‌های بازار کار و اشتغال؛ کنترل تعاریف و دوره آماری لازم است",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-43",
+      "name": "NIST Publications",
+      "category": "standards",
+      "organization": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/publications",
+      "api": "https://www.nist.gov/publications",
+      "access": "official-web-publications",
+      "coverage": "انتشارات فنی، روش‌های آزمون، مواد و استانداردهای اندازه‌شناسی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-44",
+      "name": "ISO Online Browsing Platform",
+      "category": "standards",
+      "organization": "International Organization for Standardization",
+      "url": "https://www.iso.org/obp/ui/",
+      "api": "https://www.iso.org/standards.html",
+      "access": "official-web-publications",
+      "coverage": "کاتالوگ استانداردهای ISO؛ متن کامل غالباً نیازمند خرید یا دسترسی سازمانی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-45",
+      "name": "ASTM International Standards",
+      "category": "standards",
+      "organization": "ASTM International",
+      "url": "https://www.astm.org/",
+      "api": "https://www.astm.org/products-services/standards-and-publications.html",
+      "access": "official-web-publications",
+      "coverage": "استانداردهای مواد، آزمون، خوردگی و پوشش؛ متن استاندارد مشمول مجوز است",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-46",
+      "name": "AMPP Standards & Publications",
+      "category": "standards",
+      "organization": "Association for Materials Protection and Performance",
+      "url": "https://www.ampp.org/",
+      "api": "https://www.ampp.org/standards",
+      "access": "official-web-publications",
+      "coverage": "استانداردها و منابع تخصصی خوردگی، آماده‌سازی سطح و پوشش‌های حفاظتی",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-47",
+      "name": "FHWA Research & Publications",
+      "category": "standards",
+      "organization": "Federal Highway Administration",
+      "url": "https://www.fhwa.dot.gov/",
+      "api": "https://www.fhwa.dot.gov/publications/",
+      "access": "official-web-publications",
+      "coverage": "گزارش‌ها و راهنماهای فنی راه، پل، مصالح و زیرساخت",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
+    },
+    {
+      "id": "src-48",
+      "name": "ACI Concrete Knowledge",
+      "category": "standards",
+      "organization": "American Concrete Institute",
+      "url": "https://www.concrete.org/",
+      "api": "https://www.concrete.org/store.aspx",
+      "access": "official-web-publications",
+      "coverage": "استانداردها و راهنماهای بتن؛ دسترسی به متن تابع عضویت و خرید",
+      "verification": "منبع اولیه، محدوده جغرافیایی، نسخه، تاریخ، مجوز، روش تولید داده و محدودیت‌های استفاده را بررسی کنید."
     }
   ]
 }
