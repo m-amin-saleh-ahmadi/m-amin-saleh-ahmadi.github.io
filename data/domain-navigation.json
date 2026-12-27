@@ -110,7 +110,7 @@
             },
             {
               "label": "Autonomous Fractal Agent",
-              "path": "agent/index.html",
+              "path": "agent/",
               "kind": "page",
               "keywords": [
                 "agent",
