@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apify Intelligence | M.A.S.A.</title>
+<meta name="description" content="Curated public discovery metadata collected through Apify and reviewed through GitHub.">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--muted:#a9b8cb;--ink:#eef4fb;--accent:#70d6a5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#111d2c);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 20px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:var(--accent)}.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-size:.76rem}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:.3rem 0}.muted{color:var(--muted)}
+.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.stat strong{display:block;font-size:1.6rem}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{background:#0b1220;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px;min-width:190px}
+#records{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.item h3{margin:0 0 8px;font-size:1.05rem;overflow-wrap:anywhere}.item p{color:var(--muted);font-size:.88rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted);font-size:.75rem}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.85rem}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">M.A.S.A. · Data Intelligence</div><h1>Apify Intelligence</h1><p class="muted">Public discovery metadata · provenance-aware · review-gated</p></div><a href="../">← Main M.A.S.A.</a></header>
+<section class="stats">
+<div class="panel stat"><span class="muted">Records</span><strong id="count">—</strong></div>
+<div class="panel stat"><span class="muted">Actor runs</span><strong id="runs">—</strong></div>
+<div class="panel stat"><span class="muted">Last refresh</span><strong id="updated" style="font-size:1rem">—</strong></div>
+<div class="panel stat"><span class="muted">Publication</span><strong style="font-size:1rem">Review-gated</strong></div>
+</section>
+<div class="panel"><strong>Data governance</strong><p class="muted">This dashboard displays only allowlisted metadata from the repository feed. Raw datasets and profile-level personal data are not published. Discovery records are leads, not verified scientific evidence or engineering recommendations.</p></div>
+<div class="toolbar"><input id="q" type="search" placeholder="Search title or URL" aria-label="Search records"><select id="category" aria-label="Filter by actor"><option value="">All sources</option></select></div>
+<div id="records" aria-live="polite"><div class="panel">Loading intelligence feed…</div></div>
+<footer>Source: Apify API · Automated collection schedule: every 12 hours after configuration · <a href="README.md">Setup and governance</a></footer>
+</main>
+<script>
+(async()=>{
+const el=id=>document.getElementById(id);
+try{
+ const res=await fetch('./data/latest.json',{cache:'no-store'});
+ if(!res.ok) throw new Error('Feed not published yet. Merge the first reviewed data pull request after configuring Apify.');
+ const data=await res.json(), rows=Array.isArray(data.records)?data.records:[];
+ el('count').textContent=rows.length;
+ el('runs').textContent=(data.actors||[]).length;
+ el('updated').textContent=data.generated_at?new Date(data.generated_at).toLocaleString():'—';
+ const sources=[...new Set(rows.map(x=>x.actor_id).filter(Boolean))];
+ for(const source of sources){const o=document.createElement('option');o.value=source;o.textContent=source;el('category').append(o);}
+ function render(){
+  const q=el('q').value.toLowerCase(), source=el('category').value;
+  const found=rows.filter(x=>(!source||x.actor_id===source)&&JSON.stringify(x).toLowerCase().includes(q));
+  el('records').replaceChildren();
+  if(!found.length){el('records').textContent='No matching records.';return;}
+  for(const item of found){
+   const card=document.createElement('article');card.className='item';
+   const heading=document.createElement('h3');heading.textContent=item.title||item.name||item.url||'Untitled record';card.append(heading);
+   const tag=document.createElement('span');tag.className='pill';tag.textContent=item.actor_id||'Apify';card.append(tag);
+   if(item.description){const p=document.createElement('p');p.textContent=item.description;card.append(p);}
+   if(item.url&&/^https?:\/\//i.test(item.url)){const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open source';card.append(a);}
+   el('records').append(card);
+  }
+ }
+ el('q').addEventListener('input',render);el('category').addEventListener('change',render);render();
+}catch(err){el('records').textContent=err.message;el('count').textContent='0';el('runs').textContent='0';}
+})();
+</script></body></html>
