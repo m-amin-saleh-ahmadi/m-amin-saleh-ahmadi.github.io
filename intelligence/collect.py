@@ -4,7 +4,7 @@ import json,re,hashlib,html
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus,urlparse
 import requests,feedparser
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"intelligence/data/latest.json"
@@ -14,6 +14,7 @@ SINCE=SINCE_DT.strftime("%Y-%m-%d")
 HEADERS={"User-Agent":"MASA-Research-Intelligence/1.1 (GitHub Pages)"}
 TIMEOUT=25
 MAX=25
+ALLOWED_API_HOSTS={'api.openalex.org','api.crossref.org','export.arxiv.org','news.google.com'}
 ALLOWED_INSTITUTIONS={
  "monash university":"Australia","university of queensland":"Australia","griffith university":"Australia",
  "university of technology sydney":"Australia","university of melbourne":"Australia","deakin university":"Australia",
@@ -95,9 +96,20 @@ def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country
  if publication_type:item["publication_type"]=clean(publication_type)[:100]
  if publisher_url and str(publisher_url).startswith("https://"):item["publisher_url"]=publisher_url
  return item
+def is_allowed_source_url(url):
+ try:
+  parsed=urlparse(str(url))
+  return parsed.scheme=="https" and parsed.hostname in ALLOWED_API_HOSTS and parsed.username is None and parsed.password is None and parsed.port in (None,443)
+ except ValueError:
+  return False
 def get(url,params=None):
  try:
-  r=requests.get(url,params=params,headers=HEADERS,timeout=TIMEOUT);r.raise_for_status();return r
+  if not is_allowed_source_url(url):
+   raise ValueError("Source URL is not on the HTTPS allowlist")
+  r=requests.get(url,params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  if 300<=r.status_code<400:
+   raise ValueError("Redirects are disabled for source requests")
+  r.raise_for_status();return r
  except Exception as e:
   print("WARN",url,str(e)[:160]);return None
 def openalex(q):
