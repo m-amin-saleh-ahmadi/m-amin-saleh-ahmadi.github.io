@@ -25,7 +25,7 @@ One governed orchestration surface across the M.A.S.A. engineering network while
 Conceptually adapts planning, explicit tool contracts, specialist delegation, retrieval with provenance, human-in-the-loop approvals, evaluation, auditability and MCP/A2A-ready adapter boundaries from Agent Engineer.
 
 ## Production requirements
-GitHub Pages is static and cannot safely host private model credentials or trusted server-side tools. A production runtime requires an authenticated backend with server-side secrets, role-based authorization, per-tool allowlists and schema validation, read/write separation, approval tokens, rate limits, immutable audit events, redaction, prompt-injection isolation, evaluation suites and rollback. No provider, paid service or external hosting dependency is enabled by this implementation.
+GitHub Pages is static and cannot safely host private model credentials or trusted server-side tools. This implementation extends the existing authenticated `masa-api` Cloudflare Worker as the optional model/tool backend; it does not provision a new service. The Worker has bearer authorization, origin restrictions, bounded input validation, server-side provider secrets, an allowlist of read-only tools and an upstream timeout. Production hardening still requires durable audit events, rate limiting, key rotation, redaction, provider-specific evaluation and rollback. No model provider is configured and no paid plan or new resource is provisioned by this change.
 
 ## Specialist boundaries
 R&D owns GIS/EO/hydrology/research; Risk owns probabilistic and cascading risk; MHRP owns DRR planning; QC owns coatings/blasting/inspection; CEE owns Iranian civil-engineering exam content; the root owns registries, routing and governance.
