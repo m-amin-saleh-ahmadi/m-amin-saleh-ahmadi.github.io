@@ -19,7 +19,7 @@ const websites=[
  {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
 ];
 
-const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,children:[
+const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
  {title:'Research & systems science',url:root+'R-D/',children:[
   {title:'R&D · Research & Development',url:root+'R-D/'},
   {title:'Risk · Risk & decision science',url:root+'Risk/'},
@@ -89,7 +89,7 @@ const tools=[
  {title:'CEE Worked Examples',url:root+'CEE/worked-examples.html',icon:'▤',desc:'Beam analysis, support reactions, bending moments and deflection.'},
  {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'Risk-reduction indicators and the pathway from knowledge to impact.'},
  {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'Turning risk assessment into action.'},
- {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},
+ {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},\n {title:'Fractal Federation Architecture',url:root+'docs/FRACTAL_FEDERATION_ARCHITECTURE.md',icon:'⌘',desc:'Tree, capillary, river, respiratory, leaf-vein and mycelial network patterns.'},\n {title:'Machine-readable Fractal Flow Model',url:root+'data/fractal-flow-model.json',icon:'⌘',desc:'Typed node relationships, data pathways, feedback loops and validation endpoints.'},
  {title:'RiskChanges GIS',url:root+'riskchanges/',icon:'⌖',desc:'Geospatial workspace for risk-change analysis.'},
  {title:'Scientific Data Hub',url:root+'data-hub-science.html',icon:'∑',desc:'Scientific methods, equations and worked examples.'},
  {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Latest peer-reviewed research, standards and academic opportunities.'},
