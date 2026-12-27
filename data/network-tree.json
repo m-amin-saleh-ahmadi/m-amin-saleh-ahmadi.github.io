@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "updated": "2026-12-28",
   "title": "M.A.S.A. · Singular Fractal Federation",
-  "subtitle": "One canonical core · five autonomous specialist websites · shared root capabilities · complete repository and infrastructure inventory",
+  "subtitle": "One canonical core · five autonomous specialist websites · recursive agent and search services · shared root capabilities",
   "root": {
     "id": "fractal-core",
     "label": "M.A.S.A. · Singular Fractal Core",
@@ -85,6 +85,14 @@
         "label": "Shared knowledge & data infrastructure",
         "kind": "domain",
         "children": [
+          {
+            "id": "autonomous-agent",
+            "label": "Autonomous Fractal Agent & Intelligent Search",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+            "description": "Bounded recursive orchestration, specialist routing, task-contract validation and bilingual federated search over indexed site pages, research records and data/API catalogues."
+          },
           {
             "id": "control-hub",
             "label": "Singular Control Hub",
