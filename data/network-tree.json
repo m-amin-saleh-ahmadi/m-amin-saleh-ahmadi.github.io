@@ -49,9 +49,9 @@
             "label": "Fractal · Systems Engineering",
             "kind": "workspace",
             "status": "active",
-            "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io · /Fractal/",
             "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
-            "description": "Recursive decomposition, interdisciplinary integration, WBS, CPM and delivery planning."
+            "description": "Recursive decomposition, interdisciplinary integration, WBS, CPM and delivery planning.",
+            "source_path": "m-amin-saleh-ahmadi.github.io/Fractal/"
           }
         ]
       },
@@ -204,48 +204,7 @@
             "kind": "profile",
             "status": "active",
             "url": "https://github.com/m-amin-saleh-ahmadi",
-            "children": [
-              {
-                "id": "repo-rd",
-                "label": "R&D · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/R-D",
-                "url": "https://github.com/m-amin-saleh-ahmadi/R-D"
-              },
-              {
-                "id": "repo-risk",
-                "label": "Risk · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/Risk",
-                "url": "https://github.com/m-amin-saleh-ahmadi/Risk"
-              },
-              {
-                "id": "repo-mhrp",
-                "label": "MHRP · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/MHRP",
-                "url": "https://github.com/m-amin-saleh-ahmadi/MHRP"
-              },
-              {
-                "id": "repo-qc",
-                "label": "QC · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/QC",
-                "url": "https://github.com/m-amin-saleh-ahmadi/QC"
-              },
-              {
-                "id": "repo-cee",
-                "label": "CEE · source repository",
-                "kind": "repository",
-                "status": "active",
-                "repository": "m-amin-saleh-ahmadi/CEE",
-                "url": "https://github.com/m-amin-saleh-ahmadi/CEE"
-              }
-            ]
+            "description": "Canonical GitHub profile and repository index; each repository is represented once in its owning website or infrastructure branch."
           },
           {
             "id": "linkedin",
