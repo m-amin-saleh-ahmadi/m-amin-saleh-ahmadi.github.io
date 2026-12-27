@@ -183,3 +183,46 @@ test("agent endpoint calls only the configured model endpoint and returns assist
     assert.equal(JSON.parse(captured.init.body).messages[0].role, "system");
   } finally { globalThis.fetch = originalFetch; }
 });
+
+
+test("agent executes only allowlisted public registry search", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://provider.example/")) {
+      providerCalls++;
+      if (providerCalls === 1) {
+        return new Response(JSON.stringify({
+          model: "test-model",
+          choices: [{ message: { role: "assistant", content: null, tool_calls: [{
+            id: "call_1", type: "function",
+            function: { name: "search_masa_sources", arguments: JSON.stringify({ query: "flood" }) }
+          }] } }]
+        }), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      const payload = JSON.parse(init.body);
+      assert.equal(payload.messages.some(m => m.role === "tool" && m.tool_call_id === "call_1"), true);
+      return new Response(JSON.stringify({
+        model: "test-model",
+        choices: [{ message: { content: "The registry lists a flood dataset source." } }]
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    assert.equal(String(url), "https://m-amin-saleh-ahmadi.github.io/data/source-registry.json");
+    return new Response(JSON.stringify({ sources: [{ name: "Flood Data", organization: "Public Agency", url: "https://example.org/flood" }] }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Find flood data sources." }] })
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(body.reply, /flood dataset source/);
+    assert.equal(providerCalls, 2);
+    assert.deepEqual(body.tools_available, ["search_masa_network","search_masa_sources","search_masa_research"]);
+  } finally { globalThis.fetch = originalFetch; }
+});
