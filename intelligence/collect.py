@@ -4,7 +4,7 @@ import json,re,hashlib,html
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import quote_plus,urlparse
+from urllib.parse import quote_plus
 import requests,feedparser
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"intelligence/data/latest.json"
@@ -14,7 +14,7 @@ SINCE=SINCE_DT.strftime("%Y-%m-%d")
 HEADERS={"User-Agent":"MASA-Research-Intelligence/1.1 (GitHub Pages)"}
 TIMEOUT=25
 MAX=25
-ALLOWED_API_HOSTS={'api.openalex.org','api.crossref.org','export.arxiv.org','news.google.com'}
+ALLOWED_SOURCE_ENDPOINTS=('https://api.openalex.org/works','https://api.crossref.org/works','https://export.arxiv.org/api/query','https://news.google.com/rss/search')
 ALLOWED_INSTITUTIONS={
  "monash university":"Australia","university of queensland":"Australia","griffith university":"Australia",
  "university of technology sydney":"Australia","university of melbourne":"Australia","deakin university":"Australia",
@@ -96,17 +96,19 @@ def rec(title,url,cat,source,pub="",summary="",status="metadata-indexed",country
  if publication_type:item["publication_type"]=clean(publication_type)[:100]
  if publisher_url and str(publisher_url).startswith("https://"):item["publisher_url"]=publisher_url
  return item
-def is_allowed_source_url(url):
- try:
-  parsed=urlparse(str(url))
-  return parsed.scheme=="https" and parsed.hostname in ALLOWED_API_HOSTS and parsed.username is None and parsed.password is None and parsed.port in (None,443)
- except ValueError:
-  return False
 def get(url,params=None):
  try:
-  if not is_allowed_source_url(url):
-   raise ValueError("Source URL is not on the HTTPS allowlist")
-  r=requests.get(url,params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
+  if url=="https://api.openalex.org/works":
+   endpoint="https://api.openalex.org/works"
+  elif url=="https://api.crossref.org/works":
+   endpoint="https://api.crossref.org/works"
+  elif url=="https://export.arxiv.org/api/query":
+   endpoint="https://export.arxiv.org/api/query"
+  elif url=="https://news.google.com/rss/search":
+   endpoint="https://news.google.com/rss/search"
+  else:
+   raise ValueError("Source endpoint is not allowlisted")
+  r=requests.get(endpoint,params=params,headers=HEADERS,timeout=TIMEOUT,allow_redirects=False)
   if 300<=r.status_code<400:
    raise ValueError("Redirects are disabled for source requests")
   r.raise_for_status();return r
@@ -157,7 +159,7 @@ def arxiv(q):
   if z:out.append(z)
  return out
 def news(q,cat,locale="US"):
- url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl="+locale+"&ceid="+locale+":en";r=get(url)
+ url="https://news.google.com/rss/search";r=get(url,{"q":q,"hl":"en-US","gl":locale,"ceid":locale+":en"})
  if not r:return []
  out=[]
  for e in feedparser.parse(r.content).entries[:MAX]:
