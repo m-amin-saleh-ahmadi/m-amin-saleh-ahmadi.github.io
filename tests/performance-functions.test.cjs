@@ -11,7 +11,7 @@ const input={scenario_classes_mutually_exclusive:true,scenarios:[
 {id:'LS',performance_level:'Life Safety',demand_samples:[1,3,5,7],capacity_samples:[4,4,8,9]}]},
 {id:'earthquake_then_flood',annual_rate:.01,limit_states:[
 {id:'IO',performance_level:'Operational',demand_samples:[4,7,9,11],capacity_samples:[3,8,8,12]},
-{id:'LS',performance_level:'Life Safety',demand_samples:[4,7,9,11],capacity_samples:[6,9,10,12]}]}
+{id:'LS',performance_level:'Life Safety',demand_samples:[4,7,9,11],capacity_samples:[6,9,8,12]}]}
 ]};
 const r=calculateMultiHazardPerformance(input);
 const op=r.performance_results.find(x=>x.performance_level==='Operational');
