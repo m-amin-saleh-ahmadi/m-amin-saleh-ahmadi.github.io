@@ -50,6 +50,17 @@ jobs:
           GITHUB_EVENT_PATH: ${{ github.event_path }}
           GITHUB_ACTOR: ${{ github.actor }}
         run: python scripts/telegram_issue_request.py
+      - name: Verify live bot identity and posting permission for @rehabillation
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: shm
+          CONTENT_ID: ${{ steps.request.outputs.content_id }}
+          MESSAGE: ${{ steps.request.outputs.message }}
+          CONTENT_FORMAT: ${{ steps.request.outputs.content_format }}
+          DRY_RUN: "true"
+          CONFIRM_PUBLISH: "false"
+          VERIFY_CONNECTION: "true"
+        run: python scripts/telegram_publish.py
       - name: Rasterize the original diagram for Telegram photo delivery
         id: media
         if: ${{ steps.request.outputs.media_path != '' }}
