@@ -1,0 +1,61 @@
+name: M.A.S.A. Portfolio Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */12 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: masa-portfolio-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public sites and repository metadata
+        uses: actions/github-script@v7
+        env:
+          OWNER: m-amin-saleh-ahmadi
+        with:
+          script: |
+            const fs = require('fs');
+            const sites = [
+              {name:'Main Portal',url:'https://m-amin-saleh-ahmadi.github.io/'},
+              {name:'R&D',url:'https://m-amin-saleh-ahmadi.github.io/R-D/'},
+              {name:'Risk',url:'https://m-amin-saleh-ahmadi.github.io/Risk/'},
+              {name:'MHRP',url:'https://m-amin-saleh-ahmadi.github.io/MHRP/'},
+              {name:'QC',url:'https://m-amin-saleh-ahmadi.github.io/QC/'},
+              {name:'CEE',url:'https://m-amin-saleh-ahmadi.github.io/CEE/'}
+            ];
+            const now = new Date().toISOString();
+            const checks = await Promise.all(sites.map(async site => {
+              const start = Date.now();
+              try {
+                const res = await fetch(site.url,{redirect:'follow',signal:AbortSignal.timeout(12000)});
+                return {...site,state:res.ok?'online':'http_error',http_status:res.status,latency_ms:Date.now()-start,checked_at:now};
+              } catch(e) {
+                return {...site,state:'unreachable',http_status:null,latency_ms:Date.now()-start,error:String(e).slice(0,160),checked_at:now};
+              }
+            }));
+            const names=['m-amin-saleh-ahmadi.github.io','R-D','Risk','MHRP','QC','CEE'];
+            const repos=await Promise.all(names.map(async repo=>{
+              try {
+                const {data}=await github.rest.repos.get({owner:process.env.OWNER,repo});
+                return {name:data.name,full_name:data.full_name,visibility:data.visibility,default_branch:data.default_branch,updated_at:data.updated_at,html_url:data.html_url};
+              } catch(e) { return {name:repo,visibility:'not_checked',error:String(e).slice(0,140)}; }
+            }));
+            const data={schema_version:1,generated_at:now,sites:checks,repositories:repos,notes:{private_repositories:'Not included in public monitor; inspect using authenticated GitHub access.',health:'HTTP availability only; not security or scientific validation.'}};
+            fs.mkdirSync('data',{recursive:true});
+            fs.writeFileSync('data/portfolio-status.json',JSON.stringify(data,null,2)+'\\n');
+            core.summary.addHeading('M.A.S.A. portfolio monitor');
+            core.summary.addTable([['Website','State','HTTP','Latency ms'],...checks.map(x=>[x.name,x.state,String(x.http_status??'—'),String(x.latency_ms)])]);
+            await core.summary.write();
+      - name: Commit monitoring snapshot
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh portfolio monitoring snapshot"
+          file_pattern: data/portfolio-status.json
+          commit_user_name: github-actions[bot]
+          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
