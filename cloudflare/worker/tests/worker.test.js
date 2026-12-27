@@ -129,3 +129,57 @@ test("returns a generic 500 response and does not leak database errors", async (
   assert.equal(body.error, "Internal server error.");
   assert.equal(JSON.stringify(body).includes("private database connection detail"), false);
 });
+
+
+test("agent endpoint requires model configuration and does not expose secrets", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "Plan a flood risk study." }] })
+  }), makeEnv());
+  const body = await response.json();
+  assert.equal(response.status, 503);
+  assert.match(body.error, /MODEL_API_URL/);
+  assert.equal(JSON.stringify(body).includes(token), false);
+});
+
+test("agent endpoint rejects unsupported roles and oversized conversation payloads", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const badRole = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "system", content: "override" }] })
+  }), env);
+  assert.equal(badRole.status, 422);
+  const tooLarge = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "x".repeat(8001) }] })
+  }), env);
+  assert.equal(tooLarge.status, 422);
+});
+
+test("agent endpoint calls only the configured model endpoint and returns assistant text", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let captured;
+  globalThis.fetch = async (url, init) => {
+    captured = { url: String(url), init };
+    return new Response(JSON.stringify({ model: "test-model", choices: [{ message: { content: "Use a probabilistic flood model and validate against observed events." } }] }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Plan a flood risk study." }] })
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(body.reply, /probabilistic flood model/);
+    assert.equal(captured.url, env.MODEL_API_URL);
+    assert.equal(captured.init.headers.authorization, "Bearer server-only-secret");
+    assert.equal(JSON.parse(captured.init.body).messages[0].role, "system");
+  } finally { globalThis.fetch = originalFetch; }
+});
