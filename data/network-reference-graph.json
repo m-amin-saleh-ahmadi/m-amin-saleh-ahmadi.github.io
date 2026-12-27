@@ -212,6 +212,13 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/network/relations.html",
       "scope": "Interactive graph of curated relationships between specialist websites, capabilities and network branches",
       "kind": "integration"
+    },
+    {
+      "id": "engineering-calculator-suite",
+      "title": "Advanced Engineering Calculator Suite",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html",
+      "scope": "SI-first structural, hydrologic, hydraulic, coatings, tank geometry, SHM, thermal and probabilistic screening calculators with equations and QA",
+      "kind": "engineering-tool"
     }
   ],
   "edges": [
@@ -784,6 +791,42 @@
       "to": "cee",
       "rationale": "The graph routes discovery to Iranian civil engineering examination learning.",
       "relation_type": "fractal_integration"
+    },
+    {
+      "from": "main",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "rd",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "risk",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "mhrp",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "qc",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "cee",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
     }
   ],
   "updated": "2026-12-26"
