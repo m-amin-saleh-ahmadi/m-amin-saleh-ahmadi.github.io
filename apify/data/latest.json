@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "status": "awaiting_first_run",
+  "generated_at": null,
+  "provider": "Apify",
+  "publication_policy": "allowlisted_metadata_only",
+  "raw_datasets_published": false,
+  "actors": [],
+  "records": [],
+  "note": "No public records have been approved yet. Configure APIFY_TOKEN and reviewed Actor inputs, run the harvester, then review and merge the generated pull request."
+}
