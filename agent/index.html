@@ -29,4 +29,4 @@ $('clear').onclick=()=>{$('task').value='';$('plan').innerHTML='<p class="muted"
 async function init(){try{[reg,nav,src,feed]=await Promise.all(['../data/network-registry.json','../data/domain-navigation.json','../data/source-registry.json','../intelligence/data/latest.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status+' '+u);return r.json()})));$('sites').textContent=sites().length;$('routes').textContent=(nav.sites||[]).reduce((n,s)=>n+(function c(a){return(a||[]).reduce((z,x)=>z+(x.path?1:0)+c(x.children),0)})(s.sections),0);$('sources').textContent=(src.sources||[]).length;$('filter').innerHTML='<option value="">همه گره‌ها</option>'+sites().map(s=>'<option value="'+esc(s.id)+'">'+esc(s.short||s.name||s.id)+'</option>').join('');$('registry').textContent='رجیستری‌ها بارگذاری شدند'}catch(e){$('registry').textContent='خطا در رجیستری: '+e.message}}
 init();
 })();
-</script></body></html>
+</script><script src="./runtime.js" defer></script></body></html>
