@@ -8,6 +8,7 @@ const websites=[
  {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
  {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
  {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
+ {title:'Fractal Relationship Explorer',url:root+'network/relations.html',icon:'⤳',desc:'Interactive graph of curated relationships between specialist websites and shared capabilities.'},
  {title:'Fractal Website & Repository Tree',url:root+'network/tree.html',icon:'⌘',desc:'Recursive tree of public sites, private infrastructure and reserved repositories.'},
  {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
@@ -36,6 +37,7 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Singular Control Hub · site and source orchestration',url:root+'hub/'},
   {title:'Research updates · Atom feed',url:root+'daily-research-feed.xml'},
   {title:'Open Data & API Hub',url:root+'data-hub.html'},
+  {title:'Fractal Relationship Explorer',url:root+'network/relations.html'},
   {title:'Integrated Engineering Lab',url:root+'engineering-lab.html'},
   {title:'Scientific Data Hub',url:root+'data-hub-science.html'},
   {title:'Open Scientific API Lab',url:root+'open-data-api-lab.html'}
@@ -98,7 +100,8 @@ const tools=[
  {title:'Social Intelligence & Publishing Hub',url:root+'social/',icon:'◎',desc:'Platform-neutral editorial core and content routing.'},
  {title:'Unified Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Operational controls and platform readiness.'},
  {title:'Research Intelligence Digest',url:root+'social/intelligence.html',icon:'◷',desc:'Daily research, software, hardware and opportunities.'},
- {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Fractal graph of sites, brands and channels.'}
+ {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Fractal graph of sites, brands and channels.'},
+ {title:'Fractal Relationship Explorer',url:root+'network/relations.html',icon:'⤳',desc:'Curated cross-site relationships and specialist pathways.'}
 ];
 const groups=[
  {title:'Social channels',links:[
@@ -222,7 +225,7 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
+ const links=[['Main',root],['Control Hub',root+'hub/'],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/'],['Fractal',root+'Fractal/'],['Network Map',root+'network/'],['Network Tree',root+'network/tree.html'],['Relations',root+'network/relations.html'],['Social Hub',root+'social/'],['Control Center',root+'social/control-center.html'],['Research Digest',root+'social/intelligence.html'],['Live Intelligence',root+'intelligence/'],['Data Hub',root+'data-hub.html'],['All Websites',root+'sites.html']];
  let bar=document.querySelector('.masa-networkbar');
  if(!bar){const hasNetworkDirectory=Array.from(document.querySelectorAll('nav')).some(node=>{const labels=(node.textContent||'').replace(/\s+/g,' ');return ['R&D','Risk','QC','CEE','MHRP','Fractal'].every(label=>labels.includes(label));});if(hasNetworkDirectory)return;bar=document.createElement('div');bar.className='masa-networkbar';bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive digital network</span><nav class="masa-network-links" aria-label="M.A.S.A. website and social network"></nav></div>';document.body.insertBefore(bar,document.body.firstChild);}
  let nav=bar.querySelector('.masa-network-links');if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. website and social network');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
