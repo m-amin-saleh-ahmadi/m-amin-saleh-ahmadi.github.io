@@ -27,7 +27,26 @@ ALLOWED_INSTITUTIONS={
  "stanford university":"United States","massachusetts institute of technology":"United States","harvard university":"United States",
  "cornell university":"United States","university of michigan":"United States","university of texas":"United States",
  "university of washington":"United States","university of florida":"United States","georgia tech":"United States",
- "university of california":"United States","south dakota state university":"United States","henry ford college":"United States"
+ "university of california":"United States","south dakota state university":"United States","henry ford college":"United States",
+ "university of adelaide":"Australia","queensland university of technology":"Australia","rmit university":"Australia",
+ "macquarie university":"Australia","curtin university":"Australia","flinders university":"Australia","la trobe university":"Australia",
+ "university of newcastle":"Australia","university of wollongong":"Australia","university of tasmania":"Australia",
+ "james cook university":"Australia","edith cowan university":"Australia","swinburne university":"Australia",
+ "charles sturt university":"Australia","bond university":"Australia","university of notre dame australia":"Australia",
+ "university of waikato":"New Zealand","massey university":"New Zealand","lincoln university":"New Zealand",
+ "auckland university of technology":"New Zealand","aut university":"New Zealand",
+ "university of california berkeley":"United States","uc berkeley":"United States","ucla":"United States",
+ "uc san diego":"United States","uc davis":"United States","uc irvine":"United States","uc santa barbara":"United States",
+ "uc santa cruz":"United States","uc riverside":"United States","johns hopkins university":"United States",
+ "columbia university":"United States","princeton university":"United States","yale university":"United States",
+ "duke university":"United States","ohio state university":"United States","pennsylvania state university":"United States",
+ "virginia tech":"United States","north carolina state university":"United States","university of illinois":"United States",
+ "northwestern university":"United States","carnegie mellon university":"United States","rice university":"United States",
+ "arizona state university":"United States","university of arizona":"United States","colorado state university":"United States",
+ "iowa state university":"United States","rutgers university":"United States","boston university":"United States",
+ "new york university":"United States","university of georgia":"United States","university of virginia":"United States",
+ "university of maryland":"United States","university of minnesota":"United States","university of pennsylvania":"United States",
+ "university of southern california":"United States"
 }
 ACADEMIC=re.compile(r"\b(universit(?:y|ies)|college|faculty|campus|scholarship|phd|doctoral|postdoctoral|graduate|academic)\b",re.I)
 QUERIES=[
@@ -125,8 +144,8 @@ def arxiv(q):
         publication_type="arXiv preprint",peer_review_status="not_assessed")
   if z:out.append(z)
  return out
-def news(q,cat):
- url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl=US&ceid=US:en";r=get(url)
+def news(q,cat,locale="US"):
+ url="https://news.google.com/rss/search?q="+quote_plus(q)+"&hl=en-US&gl="+locale+"&ceid="+locale+":en";r=get(url)
  if not r:return []
  out=[]
  for e in feedparser.parse(r.content).entries[:MAX]:
@@ -143,7 +162,10 @@ def main():
  rows=[]
  for _,q in QUERIES:rows+=openalex(q)+crossref(q)
  for q in ["cat:cs.CV OR cat:cs.LG OR cat:physics.geo-ph","all:flood inundation","all:remote sensing disaster"]:rows+=arxiv(q)
- for cat,q in NEWS:rows+=news(q,cat)
+ for cat,q in NEWS:rows+=news(q,cat,"US")
+ for locale in ("US","AU","NZ"):
+  rows+=news('"fully funded PhD" OR "doctoral scholarship" OR "graduate research scholarship"','opportunity',locale)
+  rows+=news('"postdoctoral researcher" OR "research engineer" OR "research scientist" geospatial OR hydrology OR resilience OR coatings','career',locale)
  unique={x["id"]:x for x in rows if x};candidates=list(unique.values())
  recent=[x for x in candidates if in_window(x.get("published"))]
  filtered=[]
