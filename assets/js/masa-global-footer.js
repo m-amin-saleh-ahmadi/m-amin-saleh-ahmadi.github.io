@@ -223,7 +223,7 @@ function ensureNetworkStyles(){
 function ensureNetworkBar(){
  if(!document.body)return;
  const primary=[
-  ['Main',root],['R&D',root+'R-D/'],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
+  ['Main',root],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
  ];
  const rdModules=[
   ['R&D Overview',root+'R-D/'],
@@ -248,13 +248,14 @@ function ensureNetworkBar(){
  nav.replaceChildren();
  const path=window.location.pathname||'/';
  const isActive=url=>{const p=new URL(url,root).pathname;return p==='/'?path==='/':path===p||path.startsWith(p);};
- for(const [label,url] of primary){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');nav.appendChild(a);}
  const menu=document.createElement('details');menu.className='masa-rd-menu';
  const summary=document.createElement('summary');summary.textContent='R&D';if(path.startsWith('/R-D/'))summary.setAttribute('aria-current','page');menu.appendChild(summary);
  const panel=document.createElement('div');panel.className='masa-rd-panel';panel.setAttribute('aria-label','R&D integrated modules');
  const heading=document.createElement('span');heading.className='masa-rd-heading';heading.textContent='R&D · UNIFIED SYSTEMS WORKSPACE';panel.appendChild(heading);
  for(const [label,url] of rdModules){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
- menu.appendChild(panel);nav.appendChild(menu);
+ menu.appendChild(panel);
+ for(const [label,url] of primary){if(label==='Risk')nav.appendChild(menu);const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');nav.appendChild(a);}
+ if(!menu.isConnected)nav.appendChild(menu);
 }
 let runtimePromise=null;
 function loadRuntimeScript(file){
