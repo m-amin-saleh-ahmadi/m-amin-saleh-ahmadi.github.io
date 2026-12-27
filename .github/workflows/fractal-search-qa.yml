@@ -21,4 +21,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --check assets/js/masa-search-core.mjs && node --check assets/js/masa-fractal-search.js && node --check assets/js/masa-domain-explorer.js
       - run: node --test tests/fractal-search.test.mjs
