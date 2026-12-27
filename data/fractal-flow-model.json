@@ -7,7 +7,9 @@
     "The canonical repository tree is data/network-tree.json; its parent-child edges are mirrored exactly by the branching-tree pattern in this flow model and checked by CI.",
     "Navigation and registry edges are discovery/routing relationships unless an adapter is explicitly identified.",
     "No shared database or authenticated cross-site write path is implied.",
-    "Specialist repositories retain independent deployment and validation."
+    "Specialist repositories retain independent deployment and validation.",
+    "The canonical route registry is data/domain-navigation.json; it recursively maps each website to domain sections and verified page/application routes.",
+    "Every specialist calculator is governed by a common calculation contract, while its numerical engine remains owned by its specialist repository."
   ],
   "patterns": [
     {
@@ -348,7 +350,8 @@
         "control-hub",
         "network-registry",
         "workflow-status",
-        "validation-gates"
+        "validation-gates",
+        "domain-navigation-registry"
       ],
       "rules": [
         "Status is evidence-based and timestamped.",
@@ -366,6 +369,56 @@
         "research-briefs",
         "learning-content",
         "csv-json-exports"
+      ]
+    },
+    {
+      "id": "recursive-navigation",
+      "purpose": "federation-to-site-to-section-to-route-recursion",
+      "registry": "data/domain-navigation.json",
+      "levels": [
+        "federation",
+        "specialist-site",
+        "domain-section",
+        "page-or-route"
+      ],
+      "rules": [
+        "Every route belongs to exactly one canonical site entry.",
+        "Each site declares an explicit base path; paths are relative to that base.",
+        "Every website exposes a specialist engineering/computation branch where applicable.",
+        "Navigation is a read-only discovery surface and does not imply authorization or data transfer.",
+        "Route inventory changes require registry and structural validation."
+      ]
+    },
+    {
+      "id": "engineering-calculation-contract",
+      "purpose": "repeatable-scientific-computation-and-quality-assurance",
+      "fields": [
+        "calculation_id",
+        "node_id",
+        "method_name",
+        "method_version",
+        "equations",
+        "input_definitions",
+        "units",
+        "assumptions",
+        "applicability",
+        "numerical_method",
+        "intermediate_results",
+        "outputs",
+        "uncertainty",
+        "reference_cases",
+        "dimensional_checks",
+        "regression_tests",
+        "limitations",
+        "provenance"
+      ],
+      "rules": [
+        "Separate calculation UI from the specialist numerical engine.",
+        "Reject invalid ranges and incompatible units before computation.",
+        "Expose equations, symbols, assumptions and method references.",
+        "Record deterministic inputs, engine version and output units.",
+        "Verify reference cases, dimensional consistency and limiting behaviour.",
+        "Do not equate software tests with scientific validation or professional certification."
       ]
     }
   ],
@@ -671,6 +724,20 @@
       "id": "bluesky",
       "kind": "social-channel",
       "scope": "Official public profile; social publication remains approval-gated."
+    },
+    {
+      "id": "domain-navigation-registry",
+      "kind": "registry",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/domain-navigation.json",
+      "scope": "Canonical recursive inventory of all six website destinations and their registered page/application routes."
+    },
+    {
+      "id": "engineering-calculation-contract",
+      "kind": "quality-contract",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/docs/SINGULAR_FRACTAL_INTEGRATION_CONTRACT.md",
+      "scope": "Shared quality and reproducibility contract for specialist engineering calculations; not a shared calculation engine."
     }
   ],
   "boundaries": {
