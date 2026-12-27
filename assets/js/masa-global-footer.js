@@ -223,9 +223,9 @@ function ensureSingularityContracts(){
  const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-contracts.js';script.defer=true;script.dataset.masaSingularityContracts='';document.head.appendChild(script);
 }
 function ensureSingularityCore(){
- const existing=Array.from(document.scripts).find(s=>(s.src||'').includes('masa-singularity-core.js'));
- if(existing){if(existing.dataset.loaded==='true')ensureSingularityContracts();else existing.addEventListener('load',ensureSingularityContracts,{once:true});return;}
- const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';script.addEventListener('load',()=>{script.dataset.loaded='true';ensureSingularityContracts();},{once:true});document.head.appendChild(script);
+ const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-singularity-core.js'));
+ if(!loaded){const script=document.createElement('script');script.src=root+'assets/js/masa-singularity-core.js';script.defer=true;script.dataset.masaSingularityCore='';document.head.appendChild(script);}
+ ensureSingularityContracts();
 }
 function ensureDynamicSearch(){
  const loaded=Array.from(document.scripts).some(s=>(s.src||'').includes('masa-dynamic-network.js'));
