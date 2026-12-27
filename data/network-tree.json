@@ -192,6 +192,160 @@
             "description": "Empty hyphenated repository; distinct from the canonical dotted GitHub Pages repository."
           }
         ]
+      },
+      {
+        "id": "identity-social",
+        "label": "Professional identity & social channels",
+        "kind": "domain",
+        "children": [
+          {
+            "id": "github-profile",
+            "label": "GitHub · Source repositories",
+            "kind": "profile",
+            "status": "active",
+            "url": "https://github.com/m-amin-saleh-ahmadi",
+            "children": [
+              {
+                "id": "repo-portal",
+                "label": "M.A.S.A. Main Portal · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+              },
+              {
+                "id": "repo-rd",
+                "label": "R&D · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/R-D",
+                "url": "https://github.com/m-amin-saleh-ahmadi/R-D"
+              },
+              {
+                "id": "repo-risk",
+                "label": "Risk · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/Risk",
+                "url": "https://github.com/m-amin-saleh-ahmadi/Risk"
+              },
+              {
+                "id": "repo-mhrp",
+                "label": "MHRP · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/MHRP",
+                "url": "https://github.com/m-amin-saleh-ahmadi/MHRP"
+              },
+              {
+                "id": "repo-qc",
+                "label": "QC · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/QC",
+                "url": "https://github.com/m-amin-saleh-ahmadi/QC"
+              },
+              {
+                "id": "repo-cee",
+                "label": "CEE · source repository",
+                "kind": "repository",
+                "status": "active",
+                "repository": "m-amin-saleh-ahmadi/CEE",
+                "url": "https://github.com/m-amin-saleh-ahmadi/CEE"
+              }
+            ]
+          },
+          {
+            "id": "linkedin",
+            "label": "LinkedIn · Professional profile",
+            "kind": "social-channel",
+            "platform": "linkedin",
+            "status": "public-profile",
+            "url": "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "telegram-disaster",
+            "label": "Telegram · Disaster Engineering",
+            "kind": "social-channel",
+            "platform": "telegram",
+            "status": "public-profile",
+            "url": "https://t.me/disaster_engineering",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "telegram-rehab",
+            "label": "Telegram · Rehabilitation / SHM",
+            "kind": "social-channel",
+            "platform": "telegram",
+            "status": "public-profile",
+            "url": "https://t.me/rehabillation",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "instagram-disasters",
+            "label": "Instagram · Disasters Engineering",
+            "kind": "social-channel",
+            "platform": "instagram",
+            "status": "public-profile",
+            "url": "https://www.instagram.com/disasters.engineering/",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "instagram-qc",
+            "label": "Instagram · M.A.S.A. QC",
+            "kind": "social-channel",
+            "platform": "instagram",
+            "status": "public-profile",
+            "url": "https://www.instagram.com/m.a.s.a.qc/",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "tiktok",
+            "label": "TikTok · Disasters Engineering",
+            "kind": "social-channel",
+            "platform": "tiktok",
+            "status": "public-profile",
+            "url": "https://www.tiktok.com/@Disasters_Engineering",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "youtube",
+            "label": "YouTube · Mohammad Amin Saleh Ahmadi",
+            "kind": "social-channel",
+            "platform": "youtube",
+            "status": "public-profile",
+            "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "mastodon",
+            "label": "Mastodon · Disasters",
+            "kind": "social-channel",
+            "platform": "mastodon",
+            "status": "public-profile",
+            "url": "https://techhub.social/@Disasters",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "substack",
+            "label": "Substack · Disaster Engineering",
+            "kind": "social-channel",
+            "platform": "substack",
+            "status": "public-profile",
+            "url": "https://substack.com/profile/121726981",
+            "description": "Official public profile; social publication remains approval-gated."
+          },
+          {
+            "id": "bluesky",
+            "label": "Bluesky · Disasters Engineering",
+            "kind": "social-channel",
+            "platform": "bluesky",
+            "status": "public-profile",
+            "url": "https://bsky.app/profile/disasters.bsky.social",
+            "description": "Official public profile; social publication remains approval-gated."
+          }
+        ]
       }
     ]
   }
