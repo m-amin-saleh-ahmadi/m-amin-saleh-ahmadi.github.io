@@ -97,9 +97,11 @@ def main() -> int:
         "media_url": "",
         "media_path": media_path,
     }
+    delimiter = "MASA_" + hashlib.sha256(safe.encode("utf-8")).hexdigest()[:24]
     with Path(output_path).open("a", encoding="utf-8") as out:
-        for key, value in values.items():
-            out.write(f"{key}={value}\n")
+        for key in ("content_id", "content_format", "media_url", "media_path"):
+            out.write(f"{key}={values[key]}\n")
+        out.write(f"message<<{delimiter}\n{safe}\n{delimiter}\n")
     print(f"REQUEST_VALIDATED: {content_id}; destination=@rehabillation; manual approval confirmed.")
     return 0
 
