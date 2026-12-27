@@ -140,6 +140,14 @@
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/network/relations.html",
             "description": "Interactive relationship graph connecting specialist websites, shared capabilities and knowledge branches."
+          },
+          {
+            "id": "engineering-calculator-suite",
+            "label": "Advanced Engineering Calculator Suite",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html",
+            "description": "Twelve transparent SI-first calculation families spanning structural response, stability, hydrology, hydraulics, coatings, tank geometry, SHM, thermal conduction and probabilistic exceedance."
           }
         ]
       },
