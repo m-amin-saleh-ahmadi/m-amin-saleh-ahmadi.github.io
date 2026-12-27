@@ -8,10 +8,10 @@
 
 ## Research intelligence pipeline
 1. GitHub Actions runs every 12 hours (UTC).
-2. The collector queries public scholarly metadata sources (OpenAlex, Crossref and arXiv) and Google News RSS discovery feeds.
+2. The collector queries public scholarly metadata sources (OpenAlex, Crossref and arXiv) and region-localized Google News RSS discovery feeds (US/AU/NZ for academic opportunities and careers).
 3. Academic opportunity and university-related job/news leads are constrained to the United States, Australia and New Zealand; a named eligible institution is required by the current allowlist.
-4. The API health probe sends low-volume unauthenticated requests to selected public endpoints and writes `data/source-health.json`.
-5. Generated records are marked discovery-only and publication_ready=false. The workflow validates temporal, geographic and schema constraints.
+4. Offline unit tests cover country allowlisting, date normalization, DOI/provenance fields and HTTPS-only records. The API health probe sends low-volume unauthenticated requests to selected public endpoints and writes `data/source-health.json`.
+5. Generated records are marked discovery-only and publication_ready=false. Scholarly records preserve DOI, authors, publisher and publication type; peer-review status remains not_assessed unless independently verified. OpenAlex preprints and Crossref posted-content are classified as preprints, not journal articles. The workflow validates temporal, geographic and schema constraints.
 6. Updates are staged on a dedicated branch and proposed through a pull request; the workflow does not merge a PR or publish social content.
 
 ## Curated source catalogue
