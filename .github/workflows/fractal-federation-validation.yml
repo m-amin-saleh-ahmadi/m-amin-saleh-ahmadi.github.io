@@ -15,7 +15,7 @@ on:
       - 'schemas/domain-navigation.schema.json'
       - 'assets/js/masa-global-footer.js'
       - 'assets/css/masa-global-footer.css'
-      - 'network/tree.html'
+      - 'network/tree.html'\n      - 'sitemap.xml'\n      - 'hub/index.html'\n      - 'assets/js/masa-singular-hub.js'\n      - 'assets/css/masa-singular-hub.css'\n      - 'data/domain-navigation.json'
   pull_request:
     paths:
       - 'data/fractal-flow-model.json'
