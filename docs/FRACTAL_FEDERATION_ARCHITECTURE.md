@@ -132,3 +132,17 @@ A federation change is acceptable only when:
 9. deployment is checked independently from merge status.
 
 A successful merge is not proof of a successful Pages deployment. A green structural test is not scientific validation or design certification.
+
+## 8. Singular source of truth and complete repository tree
+
+`data/network-tree.json` is the canonical, versioned inventory for the public website tree and all repositories in the connected GitHub account. The dedicated tree explorer and the shared footer on the root portal and specialist websites render from this same registry. The MHRP Next.js footer fetches the same JSON after hydration; it does not maintain a separate authoritative tree.
+
+The inventory currently classifies:
+- Six public GitHub Pages website destinations: the Fractal root portal and the five specialist sites R&D, Risk, QC, CEE and MHRP.
+- The Fractal Systems Engineering workspace as a module inside the root repository, not a separate repository.
+- Two private infrastructure repositories: `masa-engineering-platform` and `n8n-automation`; neither is represented as a public website.
+- Two empty reserved repositories; neither is represented as a live website.
+
+Every actual repository identifier appears once in the canonical tree. Website and infrastructure branches remain separate, while each specialist site keeps its own scope and deployment workflow. The footer tree is expandable to preserve page usability on mobile.
+
+The federation validator checks the complete repository inventory, unique tree-node IDs, unique repository references, private/empty classifications, tree connectivity, typed lateral edges and data-flow endpoints. The architecture is singular at the identity, registry and navigation layer—not a monolithic codebase or shared database. Actual cross-site data exchange remains limited to explicit, tested adapters with provenance and access controls.
