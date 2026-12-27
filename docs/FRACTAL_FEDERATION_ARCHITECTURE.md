@@ -1,0 +1,134 @@
+# M.A.S.A. Fractal Federation Architecture
+
+**Status:** architecture contract for the existing GitHub Pages network  
+**Principle:** one federated system, autonomous specialist nodes, explicit interfaces.
+
+## 1. Topology: several fractal forms, one governed network
+
+The network uses complementary patterns rather than forcing every relationship into a single tree.
+
+| Pattern | Engineering meaning | Network implementation |
+|---|---|---|
+| Branching tree | Parent–child decomposition and ownership | Root portal → domains → specialist sites → local modules |
+| Capillary network | Fine-grained lateral exchange | Typed cross-site references and domain hand-offs |
+| River system | Convergent data and evidence flow | Sources → intake → quality gates → specialist analysis → deliverables |
+| Respiratory system | Inbound/outbound exchange and renewal | Ingestion, publication, feedback, correction and re-validation |
+| Leaf venation | Distribution of shared context to local functions | Provenance, units, identifiers and method metadata travel with each result |
+| Mycelial mesh | Resilient peer-to-peer discovery | Multiple valid routes to related methods; no single page is a hard dependency |
+| Neural/control plane | Coordination and health monitoring | Singular Control Hub, registry, workflow status and validation gates |
+| Delta | One validated result branches into fit-for-purpose outputs | Maps, tables, reports, research briefs, learning resources and exports |
+
+These are software and information-architecture analogies. They do not imply biological simulation or automatic data exchange where no connector exists.
+
+## 2. Root, domains and specialist branches
+
+- **Fractal core / root portal** — identity, directory, canonical registry, navigation, governance and orchestration.
+- **Research and systems science** — R&D, Risk and MHRP.
+- **Applied engineering and professional practice** — QC and CEE.
+- **Shared knowledge infrastructure** — Data Hub, Research Intelligence, Network Map/Tree, Social Hub and Control Center.
+- **Engineering platform research** — `masa-engineering-platform` is a development scaffold, not a separately deployed public website.
+- **Automation template** — `n8n-automation` is not a M.A.S.A. website node and is not included in the public site topology.
+
+Each specialist branch retains its own purpose, calculations, source files, tests, release workflow and technical limitations. Shared identity and navigation must not merge their scientific or professional scopes.
+
+## 3. Capillary cross-links
+
+Cross-links are typed, purposeful relationships—not a mesh of arbitrary hyperlinks.
+
+- R&D ↔ Risk: methods, hazard evidence, uncertainty and model-validation pathways.
+- R&D ↔ MHRP: hazard science, geospatial evidence, impact and resilience planning.
+- Risk ↔ MHRP: risk prioritisation, mitigation portfolios and knowledge-to-action.
+- Risk ↔ QC: risk-based inspection, asset criticality and industrial integrity; QC remains the coatings/inspection authority.
+- R&D ↔ QC: materials, exposure and asset-integrity research; project QC records remain within QC.
+- R&D ↔ CEE: civil-engineering methods and worked educational examples; CEE remains an exam-learning system.
+- CEE ↔ QC: shared civil/materials concepts only where technically relevant; no transfer of project inspection records into exam content.
+- Every specialist node ↔ Fractal core: discovery, navigation, release status and governed metadata.
+
+A link does not grant data-write access, publication authority, account access or engineering approval.
+
+## 4. River model: evidence-to-decision pipeline
+
+1. **Headwaters / sources:** authoritative public datasets, scholarly metadata, standards references and operator-supplied project inputs.
+2. **Intake:** identify source, licence, timestamp, geometry/CRS, units, temporal coverage and access conditions.
+3. **Tributaries:** normalize only compatible data; preserve original records and source identifiers.
+4. **Confluence / quality gates:** schema validation, duplicate detection, unit checks, provenance checks, uncertainty and applicability review.
+5. **Specialist channels:** route each validated input to the correct R&D, Risk, MHRP, QC or CEE function.
+6. **Main channel:** deterministic calculations and documented methods produce traceable results.
+7. **Delta:** distribute fit-for-purpose outputs—maps, charts, tables, calculation manifests, technical reports, learning content or public research briefs.
+8. **Sediment / audit trail:** retain method version, input references, assumptions, tests, review state and known limitations.
+
+Only explicitly implemented adapters move data automatically. Otherwise the route is a documented hand-off or human-reviewed link.
+
+## 5. Respiratory model: bidirectional exchange
+
+**Inhalation:** external source → intake adapter → validation → local specialist workspace.
+
+**Exhalation:** validated local result → output contract → approved public artifact or user-controlled export.
+
+**Renewal loop:** result → review/measurement feedback → issue or correction record → revalidation → versioned result.
+
+Each node must expose its supported inputs and outputs, identify unsupported pathways, and fail visibly when a source is unavailable. A failed upstream source must not silently produce a fabricated or stale result.
+
+## 6. Node contract
+
+Every specialist node should document:
+
+- stable node ID, repository, canonical Pages URL and parent domain;
+- scope and explicit non-scope;
+- local child modules and capabilities;
+- accepted input types, units, CRS and provenance requirements;
+- output types and machine-readable metadata;
+- lateral routes to other nodes and the rationale for each route;
+- validation tests, known limitations and deployment workflow;
+- data classification, write permissions and approval boundaries.
+
+The machine-readable descriptors live at `data/masa-node.json` in the specialist repositories. The root `data/fractal-flow-model.json` describes the network-wide topology and typed flows.
+
+## 7. Interoperability and provenance contract
+
+A transferable result should carry, where applicable:
+
+```json
+{
+  "schema_version": "1.0.0",
+  "node_id": "risk",
+  "artifact_id": "stable-id",
+  "created_at": "ISO-8601",
+  "source_refs": [],
+  "method": {"name": "method-name", "version": "version"},
+  "units": {},
+  "crs": null,
+  "assumptions": [],
+  "uncertainty": {},
+  "validation": {"status": "not-run", "tests": []},
+  "limitations": [],
+  "approval": {"status": "not-approved"}
+}
+```
+
+The example is a contract template, not a claim that every existing page currently emits this object. Never infer units, CRS, calibration, peer review or approval from a missing field.
+
+## 8. Runtime and deployment boundaries
+
+- GitHub Pages remains the website hosting target.
+- Each repository deploys independently through its own GitHub Actions workflow.
+- Shared navigation and the root registry provide discovery; they are not a shared database or authenticated API.
+- Static pages must remain useful if the root network scripts or an external data source fail.
+- No secrets, private records, access tokens or unpublished sensitive project data belong in public repositories.
+- Social publication remains approval-gated and destination-specific.
+- No paid infrastructure or service upgrade is implied by this architecture.
+
+## 9. Validation gates
+
+A federation change is acceptable only when:
+1. node IDs and repository references are unique and resolve;
+2. tree edges have valid parents and no parent-cycle;
+3. capillary edges have a declared relation and rationale;
+4. river paths are ordered and connect declared nodes;
+5. respiratory intake and output paths are explicit;
+6. specialist boundaries are preserved;
+7. all JSON parses and automated structural tests pass;
+8. the repository's own build/test workflow passes;
+9. deployment is checked independently from merge status.
+
+A successful merge is not proof of a successful Pages deployment. A green structural test is not scientific validation or design certification.

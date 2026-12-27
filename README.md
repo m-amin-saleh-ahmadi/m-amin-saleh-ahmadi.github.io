@@ -46,7 +46,7 @@ The network has one core, six autonomous specialist websites, the Fractal system
 
 | Website | URL | Canonical repository | Scope |
 |---|---|---|---|
-| Main | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
+| Fractal | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
 | R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ | `R-D` | Research, multi-hazard science, resilience and GIS |
 | Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | `Risk` | Multi-hazard risk modelling and decision support |
 | QC | https://m-amin-saleh-ahmadi.github.io/QC/ | `QC` | Coating, corrosion, inspection and engineering QC |
@@ -81,3 +81,12 @@ The public Data Hub catalogs authoritative disaster, climate, geospatial, popula
 Authenticated providers may require credentials, token scopes, license acceptance or dataset-specific approval. Never commit secrets to this public repository. GitHub Pages is static hosting; protected integrations, scheduled ingestion, durable databases, server-side processing and private credentials require an explicitly authorized backend or managed database.
 
 - The discovery feed normalizes DOI, authors, publisher and work type; peer-review status is never inferred from index inclusion. Offline quality tests run in the harvester workflow.
+
+
+## Fractal federation architecture
+
+- [Fractal federation architecture](docs/FRACTAL_FEDERATION_ARCHITECTURE.md) defines the branching-tree, capillary, river, respiratory, leaf-venation, mycelial, control-plane and delta patterns across all specialist websites.
+- [Root fractal node contract](data/masa-node.json) defines the core's scope, interfaces and governance.
+- [Machine-readable network and flow model](data/fractal-flow-model.json) records typed nodes, parent-child branches, cross-domain hand-offs, evidence pipelines and feedback loops.
+- [Fractal federation validator](scripts/validate_fractal_federation.py) and `.github/workflows/fractal-federation-validation.yml` check topology integrity on pushes and pull requests.
+- Specialist sites remain autonomous; shared navigation is not a shared database or automatic write permission. Every transfer must use a documented adapter or a reviewed hand-off.

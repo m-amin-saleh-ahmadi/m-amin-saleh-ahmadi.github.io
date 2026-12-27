@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "node_id": "fractal-core",
+  "kind": "root-and-control-plane",
+  "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+  "url": "https://m-amin-saleh-ahmadi.github.io/",
+  "parent": null,
+  "scope": "Canonical identity, website directory, network registry, fractal topology, governance, discovery and orchestration.",
+  "capabilities": [
+    "canonical network registry",
+    "fractal tree and typed cross-reference graph",
+    "shared navigation and discovery",
+    "Singular Control Hub",
+    "Data Hub and source catalogue",
+    "research intelligence",
+    "social content governance",
+    "workflow and deployment status visibility"
+  ],
+  "children": [
+    "rd",
+    "risk",
+    "mhrp",
+    "qc",
+    "cee",
+    "control-hub",
+    "data-hub",
+    "network-map",
+    "social-hub",
+    "research-intelligence"
+  ],
+  "inputs": [
+    "specialist node descriptors",
+    "public-source metadata",
+    "workflow and validation status",
+    "reviewed specialist outputs"
+  ],
+  "outputs": [
+    "network navigation",
+    "typed routing relationships",
+    "governance rules",
+    "cross-site discovery",
+    "approved public directories"
+  ],
+  "lateral_routes": [
+    {
+      "target": "rd",
+      "rationale": "canonical discovery, metadata and governance",
+      "mode": "registry-and-curated-reference"
+    },
+    {
+      "target": "risk",
+      "rationale": "canonical discovery, metadata and governance",
+      "mode": "registry-and-curated-reference"
+    },
+    {
+      "target": "mhrp",
+      "rationale": "canonical discovery, metadata and governance",
+      "mode": "registry-and-curated-reference"
+    },
+    {
+      "target": "qc",
+      "rationale": "canonical discovery, metadata and governance",
+      "mode": "registry-and-curated-reference"
+    },
+    {
+      "target": "cee",
+      "rationale": "canonical discovery, metadata and governance",
+      "mode": "registry-and-curated-reference"
+    }
+  ],
+  "flow_roles": {
+    "inbound": [
+      "node registrations",
+      "source metadata",
+      "workflow status"
+    ],
+    "outbound": [
+      "navigation and topology",
+      "routing metadata",
+      "approved public directory"
+    ],
+    "feedback": [
+      "node contract updates",
+      "validation results",
+      "deployment state reconciliation"
+    ]
+  },
+  "governance": {
+    "hosting": "GitHub Pages",
+    "specialist_autonomy": true,
+    "shared_navigation": "discovery-only",
+    "cross_site_writes": "disabled-by-default",
+    "social_publication": "explicit approval required",
+    "secrets": "never commit credentials or tokens"
+  }
+}
