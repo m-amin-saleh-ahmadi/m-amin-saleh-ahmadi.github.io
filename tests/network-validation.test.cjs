@@ -51,3 +51,32 @@ for (const source of ['ssd-api.jpl.nasa.gov','earthquake.usgs.gov','api.gbif.org
 assert.ok(apiLab.includes('Cross-API research designs'),'Cross-API integration guidance missing');
 assert.ok(fs.readFileSync('assets/css/masa-design-system.css','utf8').includes('@media(max-width:620px)'),'Shared mobile design breakpoint missing');
 console.log('M.A.S.A. network validation passed: 5 central HTML pages, inline JavaScript syntax, unique IDs, all 7 public sites, shared footer, Fractal scripts and 6 API modules.');
+
+
+const contractSource = fs.readFileSync('assets/js/masa-singularity-contracts.js','utf8');
+new vm.Script(contractSource,{filename:'assets/js/masa-singularity-contracts.js'});
+const contractContext = { window: { MASA: {} }, Date, JSON, Set, TypeError, Object, Array, Number, String };
+vm.runInNewContext(contractSource,contractContext);
+const interop = contractContext.window.MASA.Interoperability;
+assert.equal(interop.schemaVersion,'2.0.0','Interoperability schema version mismatch');
+const envelope = interop.createEnvelope({
+  record_id:'qc-thickness-001', source_site:'qc', created_at:'2026-12-27T00:00:00.000Z',
+  units:{thickness:'micrometre',area:'m2'}, method:'UT thickness survey',
+  assumptions:['Instrument calibration is current'],
+  data:{type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[51.4,35.7]},properties:{point:'P-01',thickness:612}}]},
+  provenance:{sources:[{id:'inspection-sheet-001'}]}, validation_status:'pending'
+});
+assert.equal(interop.validateEnvelope(envelope).valid,true,'Valid QC result envelope rejected');
+assert.ok(interop.validateEnvelope(envelope).warnings.length,'Pending result must be explicitly warned');
+const geo = interop.toFeatureCollection(envelope);
+assert.equal(geo.features.length,1,'GeoJSON adapter lost features');
+assert.equal(geo.masa_provenance.units.thickness,'micrometre','GeoJSON adapter lost units');
+assert.equal(geo.masa_provenance.source_site,'qc','GeoJSON adapter lost source identity');
+const roundTrip = interop.fromFeatureCollection(geo,{record_id:'risk-aoi-001',source_site:'risk',method:'AOI feature exchange',units:{area:'km2'},assumptions:[],provenance:{sources:[{uri:'https://example.org/aoi'}]},validation_status:'pending'});
+assert.equal(interop.validateEnvelope(roundTrip).valid,true,'GeoJSON round-trip envelope invalid');
+assert.throws(()=>interop.createEnvelope({record_id:'bad',source_site:'unknown',method:'x',data:{},provenance:{sources:[]}}),/Invalid M.A.S.A. result envelope/,'Unregistered source site must be rejected');
+assert.throws(()=>interop.toFeatureCollection({...envelope,units:{thickness:' '}}),/Cannot adapt invalid envelope/,'Ambiguous units must be rejected');
+assert.doesNotThrow(()=>JSON.parse(interop.serialize(envelope)),'Valid envelope serialization failed');
+const envelopeSchema = JSON.parse(fs.readFileSync('data/schemas/masa-result-envelope-v2.schema.json','utf8'));
+assert.equal(envelopeSchema.properties.schema_version.const,'2.0.0','JSON Schema version mismatch');
+assert.ok(envelopeSchema.required.includes('provenance')&&envelopeSchema.required.includes('units'),'JSON Schema omits provenance or units');
