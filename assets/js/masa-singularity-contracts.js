@@ -12,16 +12,16 @@ function validateEnvelope(value){
  if(value.schema_version!==VERSION)errors.push('schema_version must equal '+VERSION);
  if(typeof value.record_id!=='string'||!value.record_id.trim())errors.push('record_id is required');
  if(!SOURCES.has(value.source_site))errors.push('source_site must be a registered specialist site');
- if(typeof value.created_at!=='string'||!Number.isFinite(Date.parse(value.created_at)))errors.push('created_at must be a valid ISO-8601 timestamp');
+ if(typeof value.created_at!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value.created_at)||!Number.isFinite(Date.parse(value.created_at)))errors.push('created_at must be a valid ISO-8601 timestamp');
  if(!isObject(value.units))errors.push('units must be an object');
  else for(const [key,unit] of Object.entries(value.units))if(typeof unit!=='string'||!unit.trim())errors.push('units.'+key+' must be a non-empty string');
  if(typeof value.method!=='string'||!value.method.trim())errors.push('method is required');
- if(!Array.isArray(value.assumptions))errors.push('assumptions must be an array');
+ if(!Array.isArray(value.assumptions))errors.push('assumptions must be an array');else value.assumptions.forEach((item,index)=>{if(typeof item!=='string')errors.push('assumptions['+index+'] must be a string');});
  if(!isObject(value.provenance)||!Array.isArray(value.provenance.sources))errors.push('provenance.sources must be an array');
  else value.provenance.sources.forEach((source,index)=>{if(!isObject(source)||!['uri','url','id'].some(k=>typeof source[k]==='string'&&source[k].trim()))errors.push('provenance.sources['+index+'] must contain uri, url or id');});
  if(!STATUSES.has(value.validation_status))errors.push('validation_status must be pending, validated or rejected');
- if(!Object.prototype.hasOwnProperty.call(value,'data'))errors.push('data is required');
- else try{JSON.stringify(value.data)}catch(_){errors.push('data must be JSON-serializable');}
+ if(!Object.prototype.hasOwnProperty.call(value,'data')||value.data===undefined)errors.push('data is required');
+ else try{const serialized=JSON.stringify(value.data);if(serialized===undefined)errors.push('data must be JSON-serializable');}catch(_){errors.push('data must be JSON-serializable');}
  if(value.uncertainty!==undefined&&!isObject(value.uncertainty))errors.push('uncertainty must be an object when supplied');
  if(value.validation_status==='validated'&&(!value.provenance||!Array.isArray(value.provenance.sources)||!value.provenance.sources.length))errors.push('validated records require at least one provenance source');
  if(value.validation_status==='pending')warnings.push('Record has not passed domain-specific validation');
