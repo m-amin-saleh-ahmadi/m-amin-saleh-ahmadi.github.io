@@ -38,5 +38,5 @@ assert len(river) >= 5 and all(s.get("nodes") for s in river), "River pipeline s
 assert all(n in known for s in river for n in s["nodes"]), "Unknown river-stage node"
 resp = patterns["respiratory-loop"]
 assert resp.get("inhalation") and resp.get("exhalation") and resp.get("renewal"), "Respiratory loop requires inhale, exhale and renewal"
-assert resp["inhalation"][0] in known and resp["exhalation"][-1] in known
+assert all(n in known for n in resp["inhalation"] + resp["exhalation"] + resp["renewal"]), "Unknown respiratory-loop node"
 print(f"Fractal federation valid: {len(nodes)} nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns.")
