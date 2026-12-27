@@ -86,7 +86,6 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
           VERIFY_CONNECTION: ${{ inputs.verify_connection }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
         run: python scripts/telegram_publish.py
       - name: Persist delivery ledger without changing protected main
         if: ${{ inputs.confirm_publish == true && inputs.dry_run == false && inputs.verify_connection == false }}
