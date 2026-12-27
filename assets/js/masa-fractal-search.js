@@ -1,6 +1,7 @@
 import {searchDocuments,normalizeSearchText} from "./masa-search-core.mjs";
 (()=>{"use strict";
 const $=id=>document.getElementById(id),ROOT=location.origin+"/";
+const routeUrl=(site,path)=>{if(/^https?:/i.test(path||""))return path;const base=String(site.base_path||"/").replace(/^\\/+|\\/+$/g,"");return ROOT+(base?base+"/":"")+String(path||"").replace(/^\\/+/, "");};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let docs=[],indexedPages=0,ready=false,timer=null;
 async function json(path){const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json();}
@@ -13,6 +14,6 @@ function search(){const input=$("global-query"),host=$("global-results");if(!inp
  const kindMatch=d=>!kind||(kind==="route"?d.kind==="page":d.kind===kind);const filtered=docs.filter(d=>kindMatch(d)&&(!site||d.siteId===site||d.site===site));const hits=searchDocuments(q,filtered,80);if($("search-status"))$("search-status").textContent=hits.length+" نتیجه مرتبط · "+indexedPages+" صفحه نمایه‌شده"+(ready?"":" · نمایه‌سازی در جریان است");host.innerHTML=hits.map(d=>'<article class="result"><div class="row"><span class="tag">'+esc(d.kind==="page"?"صفحه":d.kind==="research"?"پژوهش":"داده/API")+'</span><span class="status">'+esc(d.site||"M.A.S.A.")+'</span></div><h3><a href="'+esc(d.url||"#")+'" target="_blank" rel="noopener">'+esc(d.title)+'</a></h3><p>'+esc((d.description||d.content||d.section||"").slice(0,260))+'</p></article>').join("")||'<div class="empty">نتیجه‌ای یافت نشد. واژهٔ جایگزین یا حوزهٔ تخصصی دیگری را امتحان کنید.</div>';
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(search,120);}
-$("global-query")?.addEventListener("input",schedule);$("global-kind")?.addEventListener("change",search);$("global-site")?.addEventListener("change",search);$("clear-search")?.addEventListener("click",()=>{const q=$("global-query");if(q)q.value="";search();});
+const capture=(fn)=>(e)=>{e.stopImmediatePropagation();fn(e);};$("global-query")?.addEventListener("input",capture(schedule),true);$("global-kind")?.addEventListener("change",capture(search),true);$("global-site")?.addEventListener("change",capture(search),true);$("clear-search")?.addEventListener("click",capture(()=>{const q=$("global-query");if(q)q.value="";search();}),true);
 buildIndex().catch(e=>{if($("search-status"))$("search-status").textContent="نمایه‌سازی محتوا ناموفق بود: "+e.message;});
 })();
