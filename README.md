@@ -19,6 +19,9 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 
 - Central control dashboard: https://m-amin-saleh-ahmadi.github.io/hub/
 - Scientific/API/data source registry: `data/source-registry.json`
+- Research taxonomy and site-to-domain mapping: `data/research-taxonomy.json`
+- Public API availability snapshot (HTTP-only): `data/source-health.json`
+- Scheduled low-volume API probe: `intelligence/validate_sources.py`
 - Architecture and governance: `docs/SINGULAR_CONTROL_HUB.md`
 - Dashboard aggregates the scheduled discovery feed; indexed items and news leads require source verification.
 
