@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-27",
+  "policy": {
+    "hosting": "GitHub Pages only",
+    "verification": "Discovery is not peer-review or factual verification; verify canonical publisher/agency pages, DOI, license, date and methods.",
+    "academic_opportunities_regions": [
+      "United States",
+      "Australia",
+      "New Zealand"
+    ],
+    "secrets": "Never expose credentials in static pages, JSON or logs."
+  },
+  "categories": [
+    {
+      "id": "scholarly",
+      "label": "نمایه‌های علمی و کتاب‌شناختی"
+    },
+    {
+      "id": "preprints",
+      "label": "پیش‌چاپ‌ها و مخازن باز"
+    },
+    {
+      "id": "research-data",
+      "label": "مخازن داده پژوهشی"
+    },
+    {
+      "id": "hazards",
+      "label": "مخاطرات و بلایا"
+    },
+    {
+      "id": "eo",
+      "label": "سنجش‌ازدور و داده مکانی"
+    },
+    {
+      "id": "climate",
+      "label": "اقلیم و هواشناسی"
+    },
+    {
+      "id": "population",
+      "label": "جمعیت و توسعه"
+    },
+    {
+      "id": "humanitarian",
+      "label": "داده‌های بشردوستانه"
+    },
+    {
+      "id": "news",
+      "label": "اخبار علمی و فنی معتبر"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "name": "OpenAlex",
+      "category": "scholarly",
+      "organization": "OurResearch",
+      "url": "https://openalex.org/",
+      "api": "https://api.openalex.org/",
+      "access": "open-api",
+      "coverage": "مقالات، نویسندگان، مؤسسات و استنادات",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-2",
+      "name": "Crossref",
+      "category": "scholarly",
+      "organization": "Crossref",
+      "url": "https://www.crossref.org/",
+      "api": "https://api.crossref.org/",
+      "access": "open-api",
+      "coverage": "فراداده DOI و انتشارات",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-3",
+      "name": "PubMed",
+      "category": "scholarly",
+      "organization": "U.S. National Library of Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "api": "https://www.ncbi.nlm.nih.gov/books/NBK25501/",
+      "access": "open-api",
+      "coverage": "پژوهش‌های پزشکی و سلامت عمومی",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-4",
+      "name": "Europe PMC",
+      "category": "scholarly",
+      "organization": "EMBL-EBI",
+      "url": "https://europepmc.org/",
+      "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+      "access": "open-api",
+      "coverage": "مقالات و متن کامل با مجوز مربوط",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-5",
+      "name": "Semantic Scholar",
+      "category": "scholarly",
+      "organization": "Allen Institute for AI",
+      "url": "https://www.semanticscholar.org/",
+      "api": "https://api.semanticscholar.org/",
+      "access": "public-api-limits",
+      "coverage": "جست‌وجو و گراف استنادات",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-6",
+      "name": "DOAJ",
+      "category": "scholarly",
+      "organization": "DOAJ",
+      "url": "https://doaj.org/",
+      "api": "https://doaj.org/api/v2/",
+      "access": "open-api",
+      "coverage": "مجلات و مقالات دسترسی آزاد",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-7",
+      "name": "arXiv",
+      "category": "preprints",
+      "organization": "Cornell University",
+      "url": "https://arxiv.org/",
+      "api": "https://export.arxiv.org/api/",
+      "access": "open-api",
+      "coverage": "پیش‌چاپ‌های علوم و مهندسی؛ ممکن است داوری نشده باشند",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-8",
+      "name": "Zenodo",
+      "category": "research-data",
+      "organization": "CERN / OpenAIRE",
+      "url": "https://zenodo.org/",
+      "api": "https://zenodo.org/api/",
+      "access": "open-api",
+      "coverage": "داده، نرم‌افزار و خروجی پژوهش",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-9",
+      "name": "DataCite Commons",
+      "category": "research-data",
+      "organization": "DataCite",
+      "url": "https://commons.datacite.org/",
+      "api": "https://api.datacite.org/",
+      "access": "open-api",
+      "coverage": "فراداده DOI برای داده و خروجی پژوهش",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-10",
+      "name": "OSF",
+      "category": "research-data",
+      "organization": "Center for Open Science",
+      "url": "https://osf.io/",
+      "api": "https://developer.osf.io/",
+      "access": "public-api-limits",
+      "coverage": "پروژه‌ها و ثبت‌نام‌های پژوهشی",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-11",
+      "name": "USGS Earthquake Hazards",
+      "category": "hazards",
+      "organization": "U.S. Geological Survey",
+      "url": "https://earthquake.usgs.gov/",
+      "api": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "access": "open-api",
+      "coverage": "کاتالوگ زلزله و فیدهای رخداد",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-12",
+      "name": "GDACS",
+      "category": "hazards",
+      "organization": "European Commission / UN partners",
+      "url": "https://www.gdacs.org/",
+      "api": "https://www.gdacs.org/gdacsapi/",
+      "access": "open-api",
+      "coverage": "هشدارهای جهانی بلایا",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-13",
+      "name": "ReliefWeb",
+      "category": "humanitarian",
+      "organization": "UN OCHA",
+      "url": "https://reliefweb.int/",
+      "api": "https://apidoc.reliefweb.int/",
+      "access": "open-api",
+      "coverage": "گزارش‌ها و اطلاعات بشردوستانه",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-14",
+      "name": "Humanitarian Data Exchange",
+      "category": "humanitarian",
+      "organization": "UN OCHA",
+      "url": "https://data.humdata.org/",
+      "api": "https://docs.humdata.org/",
+      "access": "open-api",
+      "coverage": "مجموعه‌داده‌های بشردوستانه",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-15",
+      "name": "NASA Earthdata",
+      "category": "eo",
+      "organization": "NASA",
+      "url": "https://www.earthdata.nasa.gov/",
+      "api": "https://search.earthdata.nasa.gov/",
+      "access": "account-or-token",
+      "coverage": "ماهواره و داده‌های زمین؛ برخی سرویس‌ها نیازمند حساب",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-16",
+      "name": "Copernicus Data Space",
+      "category": "eo",
+      "organization": "European Commission / ESA",
+      "url": "https://dataspace.copernicus.eu/",
+      "api": "https://documentation.dataspace.copernicus.eu/",
+      "access": "account-or-token",
+      "coverage": "Sentinel و سرویس‌های سنجش‌ازدور",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-17",
+      "name": "WorldPop",
+      "category": "population",
+      "organization": "University of Southampton",
+      "url": "https://www.worldpop.org/",
+      "api": "https://www.worldpop.org/sdi/introapi/",
+      "access": "open-api",
+      "coverage": "داده‌های شبکه‌ای جمعیت",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-18",
+      "name": "World Bank Open Data",
+      "category": "population",
+      "organization": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "api": "https://api.worldbank.org/",
+      "access": "open-api",
+      "coverage": "شاخص‌های جمعیت و توسعه",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-19",
+      "name": "NOAA NCEI",
+      "category": "climate",
+      "organization": "NOAA",
+      "url": "https://www.ncei.noaa.gov/",
+      "api": "https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation",
+      "access": "api-key-or-registration",
+      "coverage": "آرشیو اقلیم و هواشناسی",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-20",
+      "name": "Copernicus Climate Data Store",
+      "category": "climate",
+      "organization": "ECMWF / Copernicus",
+      "url": "https://cds.climate.copernicus.eu/",
+      "api": "https://cds.climate.copernicus.eu/api-how-to",
+      "access": "account-or-token",
+      "coverage": "ERA5 و داده‌های اقلیمی",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-21",
+      "name": "Open-Meteo",
+      "category": "climate",
+      "organization": "Open-Meteo",
+      "url": "https://open-meteo.com/",
+      "api": "https://open-meteo.com/en/docs",
+      "access": "open-api-with-terms",
+      "coverage": "پیش‌بینی و داده‌های هواشناسی",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-22",
+      "name": "UNDRR",
+      "category": "news",
+      "organization": "United Nations Office for Disaster Risk Reduction",
+      "url": "https://www.undrr.org/",
+      "api": null,
+      "access": "official-web-publications",
+      "coverage": "سیاست و گزارش‌های کاهش ریسک بلایا",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-23",
+      "name": "WMO",
+      "category": "news",
+      "organization": "World Meteorological Organization",
+      "url": "https://wmo.int/",
+      "api": null,
+      "access": "official-web-publications",
+      "coverage": "اقلیم، هواشناسی، هیدرولوژی و هشدار زودهنگام",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-24",
+      "name": "NASA Earth Observatory",
+      "category": "news",
+      "organization": "NASA",
+      "url": "https://earthobservatory.nasa.gov/",
+      "api": null,
+      "access": "official-web-publications",
+      "coverage": "اخبار و تحلیل‌های علوم زمین",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    },
+    {
+      "id": "src-25",
+      "name": "NOAA News",
+      "category": "news",
+      "organization": "NOAA",
+      "url": "https://www.noaa.gov/news",
+      "api": null,
+      "access": "official-web-publications",
+      "coverage": "اطلاعیه‌های رسمی اقلیم و محیط‌زیست",
+      "verification": "منبع اولیه، تاریخ، نسخه، مجوز، روش و محدودیت داده را بررسی کنید."
+    }
+  ]
+}
