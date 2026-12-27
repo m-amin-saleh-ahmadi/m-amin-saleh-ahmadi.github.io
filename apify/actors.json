@@ -95,9 +95,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "text",
-        "createTime"
+        "url"
       ]
     },
     {
@@ -107,9 +105,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "caption",
-        "timestamp"
+        "url"
       ]
     },
     {
@@ -119,9 +115,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "caption",
-        "timestamp"
+        "url"
       ]
     },
     {
@@ -131,9 +125,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "text",
-        "createdAt"
+        "url"
       ]
     },
     {
@@ -143,9 +135,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "caption",
-        "timestamp"
+        "url"
       ]
     },
     {
@@ -171,9 +161,7 @@
       "review_required": true,
       "input": {},
       "public_fields": [
-        "url",
-        "text",
-        "timestamp"
+        "url"
       ]
     },
     {
