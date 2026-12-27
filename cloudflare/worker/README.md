@@ -18,6 +18,12 @@ Configure these repository Actions secrets:
 
 The workflow is manual-dispatch only. To authorize a production deployment, enter `DEPLOY` in the required confirmation input. If any required secret is absent, or the confirmation text differs, it skips deployment without printing secret values.
 
+## Autonomous agent runtime
+- `POST /api/agent/run` is bearer-authenticated and origin-restricted.
+- Configure `MODEL_API_URL`, `MODEL_NAME` and `MODEL_API_KEY` as Worker secrets/variables only; never place them in the browser or repository.
+- The model receives four fixed, read-only tools over public M.A.S.A. registries. It cannot run arbitrary code, write D1 records, commit, deploy or publish social content.
+- If model configuration is absent, the route returns a controlled `503`; no model is called. No paid provider or deployment is enabled by this repository change.
+
 ## Safety
 - Never expose these values in Git, client-side JavaScript, issues or logs.
 - The API requires an allowed Origin and a bearer token for protected routes.
