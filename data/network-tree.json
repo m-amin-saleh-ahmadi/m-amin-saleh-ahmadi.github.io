@@ -86,6 +86,14 @@
         "kind": "domain",
         "children": [
           {
+            "id": "singular-control-hub",
+            "label": "Singular Control Hub",
+            "kind": "control-plane",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/hub/",
+            "description": "Central dashboard for all specialist sites, the 12-hour research feed, trusted scholarly sources, APIs and data repositories."
+          },
+          {
             "id": "network-tree",
             "label": "Fractal Network Tree",
             "kind": "capability",
