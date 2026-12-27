@@ -32,7 +32,7 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0}h2{font-size:19
 <div class="toolbar"><input id="search" type="search" placeholder="Search a site, method, domain or capability…" aria-label="Search network nodes"><button id="reset" type="button">Reset selection</button><button id="tree" type="button">Open fractal tree ↗</button></div>
 <div class="layout">
 <section class="panel"><h2>Core engineering relationship graph</h2><div class="graph-wrap"><svg id="graph" viewBox="0 0 960 560" role="img" aria-label="Interactive relationship graph of the seven core M.A.S.A. websites"></svg></div><p class="hint">Select a node in the diagram or directory. Lines represent curated discovery relationships, not data replication or automatic publishing.</p><h2 style="margin-top:22px">All network branches</h2><div class="node-list" id="node-list"></div></section>
-<aside class="panel" aria-live="polite"><div class="detail-head"><div><div class="eyebrow">SELECTED BRANCH</div><h2 id="detail-title">M.A.S.A. Core</h2></div><a id="detail-open" href="../">Open ↗</a></div><p class="scope" id="detail-scope"></p><div class="eyebrow">DIRECT RELATIONSHIPS</div><div id="relations"><p class="empty">Loading relationship data…</p></div><div class="note">Architecture boundary: specialist sites retain independent repositories, domain scope and release cycles. The graph provides reciprocal discovery and explicit relationships; it does not imply a shared live database, unified computation runtime or automatic content publishing.</div></aside>
+<aside class="panel" aria-live="polite"><div class="detail-head"><div><div class="eyebrow">SELECTED BRANCH</div><h2 id="detail-title">M.A.S.A. Core</h2></div></div><p class="scope" id="detail-scope"></p><div class="eyebrow">DIRECT RELATIONSHIPS</div><div id="relations"><p class="empty">Loading relationship data…</p></div><div class="note">Architecture boundary: specialist sites retain independent repositories, domain scope and release cycles. The graph provides reciprocal discovery and explicit relationships; it does not imply a shared live database, unified computation runtime or automatic content publishing.</div></aside>
 </div>
 </main>
 <script>
@@ -41,16 +41,13 @@ const ROOT='https://m-amin-saleh-ahmadi.github.io/';
 const CORE=['main','rd','risk','mhrp','fractal','qc','cee'];
 const POS={main:[480,70],rd:[225,210],risk:[480,210],mhrp:[735,210],fractal:[480,365],qc:[235,465],cee:[725,465]};
 const NS='http://www.w3.org/2000/svg';
-const NODE_URLS=Object.freeze({
- main:'https://m-amin-saleh-ahmadi.github.io/',rd:'https://m-amin-saleh-ahmadi.github.io/R-D/',risk:'https://m-amin-saleh-ahmadi.github.io/Risk/',mhrp:'https://m-amin-saleh-ahmadi.github.io/MHRP/',qc:'https://m-amin-saleh-ahmadi.github.io/QC/',cee:'https://m-amin-saleh-ahmadi.github.io/CEE/',fractal:'https://m-amin-saleh-ahmadi.github.io/Fractal/','social-hub':'https://m-amin-saleh-ahmadi.github.io/social/','social-control':'https://m-amin-saleh-ahmadi.github.io/social/control-center.html','research-digest':'https://m-amin-saleh-ahmadi.github.io/social/intelligence.html','brand-disasters':'https://m-amin-saleh-ahmadi.github.io/social/','brand-masa-qc':'https://www.instagram.com/m.a.s.a.qc/','brand-cee':'https://m-amin-saleh-ahmadi.github.io/CEE/','channel-linkedin':'https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','channel-mastodon':'https://techhub.social/@Disasters','channel-substack':'https://substack.com/profile/121726981','channel-bluesky':'https://bsky.app/profile/disasters.bsky.social','channel-instagram-disasters':'https://www.instagram.com/disasters.engineering/','channel-instagram-qc':'https://www.instagram.com/m.a.s.a.qc/','channel-tiktok':'https://www.tiktok.com/@Disasters_Engineering','channel-youtube':'https://www.youtube.com/@mohammad.amin.saleh.ahmadi','channel-telegram-drr':'https://t.me/disaster_engineering','channel-telegram-shm':'https://t.me/rehabillation','channel-github-pages':'https://m-amin-saleh-ahmadi.github.io/','channel-researchgate':'https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','channel-academia':'https://tehran.academia.edu/aminsalehahmadiutacir','channel-slideshare':'https://es.slideshare.net/aminsalehahmadi','channel-github-profile':'https://github.com/m-amin-saleh-ahmadi','intelligence-search':'https://m-amin-saleh-ahmadi.github.io/intelligence/','network-relations':'https://m-amin-saleh-ahmadi.github.io/network/relations.html','engineering-calculator-suite':'https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html'
-});
+
 const $=id=>document.getElementById(id);
 let graph=null,selected='main',registry=null;
 function el(tag,attrs={},text){
  const n=document.createElement(tag);
  if(attrs.class!==undefined)n.className=String(attrs.class);
  if(attrs.type!==undefined)n.type=String(attrs.type);
- if(attrs.href!==undefined)n.href=String(attrs.href);
  if(attrs.role!==undefined)n.setAttribute('role',String(attrs.role));
  if(attrs.tabindex!==undefined)n.tabIndex=Number(attrs.tabindex);
  if(attrs['aria-label']!==undefined)n.setAttribute('aria-label',String(attrs['aria-label']));
@@ -105,11 +102,10 @@ function renderList(){
 function renderDetails(){
  const n=graph.nodes.find(x=>x.id===selected);if(!n)return;
  $('detail-title').textContent=title(n);$('detail-scope').textContent=n.scope||'Network node';
- const detailUrl=NODE_URLS[n.id]||'';$('detail-open').href=detailUrl||'#';$('detail-open').hidden=!detailUrl;
  const host=$('relations');host.replaceChildren();
  const edges=graph.edges.filter(e=>e.from===selected||e.to===selected);
  if(!edges.length){host.append(el('p',{class:'empty'},'No direct relationships are registered for this node.'));return}
- edges.forEach(e=>{const outgoing=e.from===selected,other=graph.nodes.find(x=>x.id===(outgoing?e.to:e.from));if(!other)return;const box=el('div',{class:'relation'});const direction=outgoing?'→ outgoing':'← incoming';const h=el('b',{},direction+' · '+title(other));box.append(h);box.append(el('small',{},e.rationale||e.relation_type||'Curated relationship'));const otherUrl=NODE_URLS[other.id]||'';if(otherUrl){const a=el('a',{href:otherUrl},'Open '+title(other)+' ↗');a.style.fontSize='10px';box.append(a)}host.append(box)});
+ edges.forEach(e=>{const outgoing=e.from===selected,other=graph.nodes.find(x=>x.id===(outgoing?e.to:e.from));if(!other)return;const box=el('div',{class:'relation'});const direction=outgoing?'→ outgoing':'← incoming';const h=el('b',{},direction+' · '+title(other));box.append(h);box.append(el('small',{},e.rationale||e.relation_type||'Curated relationship'));host.append(box)});
 }
 function select(id){if(!graph.nodes.some(n=>n.id===id))return;selected=id;drawGraph();renderList();renderDetails()}
 async function init(){
