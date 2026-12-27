@@ -33,19 +33,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run offline projection tests
+        run: python -m unittest discover -s tests -p "test_apify_collect.py" -v
+
       - name: Validate configuration and connect to Apify
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python scripts/apify_collect.py
 
-      - name: Publish latest public dataset snapshot
+      - name: Publish latest public feed snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/apify/latest.json data/apify/status.json
+          git add apify/data/latest.json apify/data/status.json
           if git diff --cached --quiet; then
             echo "No data changes to publish."
           else
-            git commit -m "Update Apify collection snapshot"
+            git commit -m "Update Apify public intelligence feed"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
