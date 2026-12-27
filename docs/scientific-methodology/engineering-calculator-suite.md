@@ -16,15 +16,18 @@ Version 1.1.0 · SI-first · deterministic formula engines
 12. Fourier one-dimensional steady conduction: Qdot=kAΔT/L; constant properties and no contact/convection resistance.
 13. Stationary Poisson annual exceedance: AEP=1−exp(−ν), return period 1/ν. Stationarity and Poisson assumptions required.
 14. Single cash-flow present value: PV=FV/(1+r)^n; nominal/real consistency and timing conventions remain user responsibility.
-15. Pipe coating geometry: external area πDoL and internal area πDiL for a straight cylindrical pipe; annular end area is reported separately. Fittings, flanges, valves, supports and surface-profile allowances are excluded.
-16. Rectangular prism: six-face external area 2(ab+bc+ac) and volume abc; openings, contact faces and internal surfaces are not deducted.
-17. Sphere: surface area 4πr² and volume 4πr³/3; coating exclusions and nozzle deductions are not included.
-18. Manning trapezoidal channel: A=y(b+zy), P=b+2y√(1+z²), R=A/P, Q=AR^(2/3)S^(1/2)/n; steady uniform flow.
-19. Darcy discharge: Q=kiA; linear Darcy regime and representative homogeneous isotropic hydraulic conductivity.
-20. Orifice discharge: Q=Cd A√(2gH); free-discharge idealization with user-supplied coefficient; submergence and approach-velocity corrections are not modelled.
+15. Axial member response: σ=P/A, ε=σ/E, ΔL=εL; concentric axial force, prismatic member and linear-elastic material only.
+16. Elastic bending stress: σmax=M/Z; elastic section modulus and linear-elastic homogeneous section assumptions; no lateral-torsional/local buckling or code resistance checks.
+17. Coating volume requirement: Vtheoretical=A×DFT/(10×VSfraction), Vpractical=Vtheoretical/transfer efficiency; excludes unmodelled losses and geometry-specific allowances.
+18. Pipe coating geometry: external area πDoL and internal area πDiL for a straight cylindrical pipe; annular end area is reported separately. Fittings, flanges, valves, supports and surface-profile allowances are excluded.
+19. Rectangular prism: six-face external area 2(ab+bc+ac) and volume abc; openings, contact faces and internal surfaces are not deducted.
+20. Sphere: surface area 4πr² and volume 4πr³/3; coating exclusions and nozzle deductions are not included.
+21. Manning trapezoidal channel: A=y(b+zy), P=b+2y√(1+z²), R=A/P, Q=AR^(2/3)S^(1/2)/n; steady uniform flow.
+22. Darcy discharge: Q=kiA; linear Darcy regime and representative homogeneous isotropic hydraulic conductivity.
+23. Orifice discharge: Q=Cd A√(2gH); free-discharge idealization with user-supplied coefficient; submergence and approach-velocity corrections are not modelled.
 
 ## Quality and verification
-- All public functions validate finite inputs and physical ranges. The engine exposes 20 deterministic functions; 18 are currently surfaced as interactive calculator cards.
+- All public functions validate finite inputs and physical ranges. The engine exposes 20 deterministic functions; 21 are currently surfaced as interactive calculator cards.
 - Automated Node.js regression tests include numerical benchmarks and invalid-input tests.
 - CI tests verify implementation and selected numerical identities only. They are not empirical validation, code certification, peer review or approval for construction.
 - Each project must record units, source, timestamp, parameter provenance, model version, assumptions, uncertainty, applicable code edition and independent review.
