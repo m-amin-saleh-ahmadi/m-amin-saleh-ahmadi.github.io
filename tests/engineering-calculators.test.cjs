@@ -31,7 +31,7 @@ near(c.orificeFlow(.6,.01,2).Q_m3_s,.6*.01*Math.sqrt(2*9.80665*2));
 for(const fn of [()=>c.rhsCoatingArea(.1,.1,.05,2),()=>c.axialMember(100,0,200,3),()=>c.elasticBendingStress(10,0),()=>c.coatingVolumeRequirement(100,400,80,0),()=>c.iSection(.1,.02,.2,.3),()=>c.pipeCoatingArea(.4,2,.4),()=>c.manningTrapezoid(2,1,-1,.03,.001),()=>c.orificeFlow(1.2,.1,2),()=>c.rectangle(0,1),()=>c.rational(1.2,10,2),()=>c.manningRect(2,1,0,.1),()=>c.coating(100,0,50,1),()=>c.dewPoint(20,0),()=>c.eulerBuckling(200,10,0)])assert.throws(fn);
 
 assert.ok(page.includes('/assets/js/masa-engineering-calculators.js'));
-for(const action of ["rect","beam","buck","rat","man","coat","dew","tank","freq","heat","pois","pv","isection","point","pipe","prism","trapezoid","darcy","axial","bend","volume"])assert.ok(page.includes('data-action="'+action+'"'),"Missing UI action "+action);
-for(const id of ["rect-out","beam-out","buck-out","rat-out","man-out","coat-out","dew-out","tank-out","freq-out","heat-out","pois-out","pv-out","is-out","point-out","pipe-out","prism-out","trapezoid-out","darcy-out","axial-out","bend-out","volume-out"])assert.ok(page.includes('id="'+id+'"'),"Missing result target "+id);
-assert.equal((page.match(/data-action="/g)||[]).length,21,"Expected 21 interactive UI cards");
-console.log("Engineering calculator QA passed: 26 engine functions, 21 UI cards, numerical benchmarks, UI linkage and validation guards.");
+for(const action of ["rect","beam","buck","rat","man","coat","dew","tank","freq","heat","pois","pv","isection","point","pipe","prism","trapezoid","darcy","axial","bend","volume","iscoat","plate","rhs"])assert.ok(page.includes('data-action="'+action+'"'),"Missing UI action "+action);
+for(const id of ["rect-out","beam-out","buck-out","rat-out","man-out","coat-out","dew-out","tank-out","freq-out","heat-out","pois-out","pv-out","is-out","point-out","pipe-out","prism-out","trapezoid-out","darcy-out","axial-out","bend-out","volume-out","iscoat-out","plate-out","rhs-out"])assert.ok(page.includes('id="'+id+'"'),"Missing result target "+id);
+assert.equal((page.match(/data-action="/g)||[]).length,24,"Expected 24 interactive UI cards");
+console.log("Engineering calculator QA passed: 26 engine functions, 24 UI cards, numerical benchmarks, UI linkage and validation guards.");
