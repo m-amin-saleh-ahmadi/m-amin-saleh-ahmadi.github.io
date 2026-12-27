@@ -79,3 +79,5 @@ Fractal is a subdirectory of the root repository, not a separate GitHub reposito
 The public Data Hub catalogs authoritative disaster, climate, geospatial, population, humanitarian, research and engineering-standard sources. Browser-side API demonstrations test public endpoint connectivity; they are not scientific validation or an operational early-warning service.
 
 Authenticated providers may require credentials, token scopes, license acceptance or dataset-specific approval. Never commit secrets to this public repository. GitHub Pages is static hosting; protected integrations, scheduled ingestion, durable databases, server-side processing and private credentials require an explicitly authorized backend or managed database.
+
+- The discovery feed normalizes DOI, authors, publisher and work type; peer-review status is never inferred from index inclusion. Offline quality tests run in the harvester workflow.
