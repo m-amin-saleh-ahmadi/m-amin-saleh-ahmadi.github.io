@@ -141,7 +141,7 @@ for site in sites:
                 if route.startswith(("https://", "http://")):
                     expected_urls.add(route)
                 else:
-                    expected_urls.add(canonical_root + ("" if base == "/" else base.rstrip("/") + "/") + route.lstrip("/"))
+                    expected_urls.add(canonical_root + ("/" if base == "/" else base.rstrip("/") + "/") + route.lstrip("/"))
             collect_sitemap_routes(item.get("children", []))
     for section in site.get("sections", []):
         collect_sitemap_routes(section.get("children", []))
