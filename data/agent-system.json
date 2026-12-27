@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "system_id": "masa-singular-fractal-agent",
+  "updated": "2026-12-28",
+  "principles": {
+    "singular_core": "One canonical control plane, shared identity, registries, task contract, policy and audit envelope.",
+    "fractal_decomposition": "Every work item recursively follows define, discover, execute, verify and handoff.",
+    "federated_specialists": "Specialist sites own their domain data, calculations, methods, tests and releases.",
+    "integration": "Cross-site integration uses versioned contracts, registry IDs, provenance and stable URLs.",
+    "human_control": "External writes, commits, deployments, account changes and social publication require explicit human approval."
+  },
+  "core": {
+    "id": "main",
+    "url": "https://m-amin-saleh-ahmadi.github.io/",
+    "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "registries": [
+      "data/network-registry.json",
+      "data/domain-navigation.json",
+      "data/network-reference-graph.json",
+      "data/source-registry.json",
+      "intelligence/data/latest.json"
+    ],
+    "services": [
+      "agent-ui",
+      "orchestrator",
+      "policy-gateway",
+      "task-contract",
+      "audit-envelope",
+      "federated-search"
+    ]
+  },
+  "specialist_nodes": [
+    {
+      "id": "rd",
+      "label": "R&D",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "domains": [
+        "research",
+        "hydrology",
+        "geospatial",
+        "remote sensing"
+      ],
+      "capabilities": [
+        "research-synthesis",
+        "geoai",
+        "hydraulic-modelling"
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "domains": [
+        "risk",
+        "probability",
+        "uncertainty",
+        "cascading hazards"
+      ],
+      "capabilities": [
+        "probabilistic-risk",
+        "fragility",
+        "aal"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "label": "MHRP",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "domains": [
+        "drr",
+        "resilience",
+        "multi-hazard",
+        "recovery"
+      ],
+      "capabilities": [
+        "risk-reduction-planning",
+        "resilience"
+      ]
+    },
+    {
+      "id": "qc",
+      "label": "QC",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "domains": [
+        "coatings",
+        "corrosion",
+        "blasting",
+        "inspection"
+      ],
+      "capabilities": [
+        "coating-engineering",
+        "surface-preparation",
+        "inspection-calculators"
+      ]
+    },
+    {
+      "id": "cee",
+      "label": "CEE",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "domains": [
+        "civil engineering",
+        "building regulations",
+        "design",
+        "supervision",
+        "execution"
+      ],
+      "capabilities": [
+        "exam-tutoring",
+        "civil-calculations"
+      ]
+    },
+    {
+      "id": "fractal",
+      "label": "Fractal",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "domains": [
+        "systems engineering",
+        "project decomposition",
+        "integration"
+      ],
+      "capabilities": [
+        "wbs",
+        "dependency-mapping",
+        "systems-integration"
+      ]
+    }
+  ],
+  "task_contract": {
+    "version": "1.0.0",
+    "required": [
+      "task_id",
+      "parent_id",
+      "level",
+      "title",
+      "objective",
+      "owner",
+      "inputs",
+      "outputs",
+      "acceptance_criteria",
+      "dependencies",
+      "evidence",
+      "status",
+      "approval_required"
+    ],
+    "statuses": [
+      "proposed",
+      "ready",
+      "in_progress",
+      "blocked",
+      "review",
+      "approved",
+      "done",
+      "rejected"
+    ],
+    "lifecycle": [
+      "define",
+      "discover",
+      "execute",
+      "verify",
+      "handoff"
+    ],
+    "evidence_fields": [
+      "source_id",
+      "url",
+      "retrieved_at",
+      "method",
+      "limitations"
+    ]
+  },
+  "fractal_rules": {
+    "maxDepth": 4,
+    "maxNodes": 180,
+    "maxChildren": 8,
+    "recursive_template": [
+      "scope-and-acceptance",
+      "evidence-and-inputs",
+      "method-and-execution",
+      "validation-and-handoff"
+    ],
+    "invariants": [
+      "Every leaf has an owner and acceptance criteria.",
+      "Every external dependency is named.",
+      "Every result records assumptions and evidence.",
+      "Every write-capable operation is approval-gated.",
+      "Specialist ownership is preserved."
+    ]
+  },
+  "integration_contracts": [
+    {
+      "id": "network-registry-v1",
+      "owner": "main",
+      "purpose": "canonical site, repository and node identities"
+    },
+    {
+      "id": "domain-navigation-v1",
+      "owner": "main",
+      "purpose": "page and route catalogue"
+    },
+    {
+      "id": "network-reference-graph-v1",
+      "owner": "main",
+      "purpose": "curated cross-reference edges"
+    },
+    {
+      "id": "source-registry-v1",
+      "owner": "main",
+      "purpose": "public data/API and standards discovery"
+    },
+    {
+      "id": "research-feed-v1",
+      "owner": "main",
+      "purpose": "research discovery only"
+    }
+  ],
+  "governance": {
+    "no_secret_in_browser": true,
+    "no_arbitrary_shell": true,
+    "no_implicit_repository_writes": true,
+    "no_implicit_deployments": true,
+    "no_implicit_social_publication": true,
+    "no_paid_provider_activation_without_owner_approval": true,
+    "specialist_calculators_require_units_assumptions_and_validation": true
+  }
+}
