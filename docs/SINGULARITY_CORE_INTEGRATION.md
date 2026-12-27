@@ -61,3 +61,31 @@ Specialist tools remain authoritative for their own calculations. Cross-site exc
 5. Evidence and quality: provenance, source verification, unit tests, schema checks and engineering-domain review gates.
 
 A phase is complete only after CI and deployed behavior are verified. A pull request or commit is not itself a deployment.
+
+
+## Executable result contract (v2)
+
+The canonical JSON Schema is data/schemas/masa-result-envelope-v2.schema.json. The browser module assets/js/masa-singularity-contracts.js exposes window.MASA.Interoperability:
+
+- createEnvelope(input) builds a versioned result record and rejects missing provenance, ambiguous units or unregistered source modules.
+- validateEnvelope(record) returns {valid, errors, warnings}; a pending record is explicitly not represented as validated.
+- toFeatureCollection(record) adapts a GeoJSON Feature or FeatureCollection while preserving source, method, units, assumptions, uncertainty and validation metadata in the masa_provenance foreign member.
+- fromFeatureCollection(geojson, metadata) wraps spatial features in the common envelope.
+- serialize(record) serializes only records that pass structural validation.
+
+Example:
+```js
+const record = window.MASA.Interoperability.createEnvelope({
+  record_id: 'qc-inspection-2026-001',
+  source_site: 'qc',
+  units: { thickness: 'micrometre', area: 'm2' },
+  method: 'UT thickness survey; project inspection procedure',
+  assumptions: ['Calibration certificate current at survey date'],
+  data: { readings: [{ point: 'P-01', thickness: 612 }] },
+  provenance: { sources: [{ id: 'inspection-sheet-001' }] },
+  validation_status: 'pending'
+});
+const check = window.MASA.Interoperability.validateEnvelope(record);
+```
+
+Engineering rule: structural validity is not engineering approval. Each specialist application must apply its own standards, calibration, uncertainty and domain-specific acceptance criteria before changing validation_status to validated. Units are metadata, never silently converted. GeoJSON geometry is preserved; the adapter does not invent coordinates or infer spatial reference systems.
