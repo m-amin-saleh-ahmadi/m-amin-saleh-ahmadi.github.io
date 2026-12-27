@@ -244,6 +244,25 @@
         "graph",
         "websites"
       ]
+    },
+    {
+      "id": "engineering-calculator-suite",
+      "name": "Advanced Engineering Calculator Suite",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html",
+      "scope": "SI-first structural, hydrologic, hydraulic, coatings, tank geometry, SHM, thermal and probabilistic screening calculations with documented equations and automated numerical QA",
+      "tags": [
+        "engineering",
+        "calculators",
+        "structural",
+        "hydrology",
+        "hydraulics",
+        "coatings",
+        "SHM",
+        "thermal",
+        "probability",
+        "SI",
+        "QA"
+      ]
     }
   ],
   "social_channels": [
