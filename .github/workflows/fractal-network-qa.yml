@@ -1,0 +1,35 @@
+name: Fractal Network Integration QA
+on:
+  push:
+    paths:
+      - 'data/network-reference-graph.json'
+      - 'data/network-registry.json'
+      - 'data/network-tree.json'
+      - 'network/relations.html'
+      - 'assets/js/masa-global-footer.js'
+      - 'tests/fractal-network-graph.test.cjs'
+      - '.github/workflows/fractal-network-qa.yml'
+  pull_request:
+    paths:
+      - 'data/network-reference-graph.json'
+      - 'data/network-registry.json'
+      - 'data/network-tree.json'
+      - 'network/relations.html'
+      - 'assets/js/masa-global-footer.js'
+      - 'tests/fractal-network-graph.test.cjs'
+      - '.github/workflows/fractal-network-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  graph-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate fractal network topology
+        run: node tests/fractal-network-graph.test.cjs
+      - name: Validate relationship explorer syntax
+        run: node --check <(sed -n '/^(()=>/,/^})();/p' network/relations.html)
