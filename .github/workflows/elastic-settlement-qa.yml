@@ -1,0 +1,31 @@
+name: Immediate elastic settlement verification
+on:
+  push:
+    branches: [main, structural-engineering-qa-20261227]
+    paths:
+      - 'assets/js/masa-elastic-settlement.js'
+      - 'tests/elastic-settlement.test.cjs'
+      - 'platform/elastic-settlement.html'
+      - '.github/workflows/elastic-settlement-qa.yml'
+  pull_request:
+    paths:
+      - 'assets/js/masa-elastic-settlement.js'
+      - 'tests/elastic-settlement.test.cjs'
+      - 'platform/elastic-settlement.html'
+      - '.github/workflows/elastic-settlement-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerical-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/elastic-settlement.test.cjs
+      - name: Verify browser module linkage
+        run: |
+          grep -q 'masa-elastic-settlement.js' platform/elastic-settlement.html
+          grep -q 'calculateCircularElasticSettlement' assets/js/masa-elastic-settlement.js
