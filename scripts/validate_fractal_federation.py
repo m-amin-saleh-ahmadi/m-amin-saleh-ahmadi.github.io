@@ -43,13 +43,14 @@ assert all(n in known for n in resp["inhalation"] + resp["exhalation"] + resp["r
 # Validate the single canonical repository tree and complete GitHub inventory.
 tree_doc = json.loads(Path("data/network-tree.json").read_text(encoding="utf-8"))
 assert tree_doc.get("schema_version") == "1.0.0"
-assert tree_doc["root"]["id"] == "masa-core"
+assert tree_doc["root"]["id"] == root, "Canonical repository tree and flow model must share the same singular root ID"
 repo_nodes = {}
 tree_ids = set()
 def walk_tree(node):
     node_id = node.get("id")
     assert node_id and node_id not in tree_ids, f"Missing or duplicate repository-tree node ID: {node_id}"
     tree_ids.add(node_id)
+    assert node_id in known, f"Canonical tree node is missing from flow model: {node_id}"
     repository = node.get("repository")
     if repository:
         assert repository not in repo_nodes, f"Repository appears more than once in canonical tree: {repository}"
@@ -57,6 +58,13 @@ def walk_tree(node):
     for child in node.get("children", []):
         walk_tree(child)
 walk_tree(tree_doc["root"])
+canonical_edges = set()
+def collect_canonical_edges(node):
+    for child in node.get("children", []):
+        canonical_edges.add((node["id"], child["id"]))
+        collect_canonical_edges(child)
+collect_canonical_edges(tree_doc["root"])
+assert canonical_edges == set(map(tuple, tree)), "Canonical website tree and flow-model branching edges must match exactly"
 required_repositories = {
     "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
     "m-amin-saleh-ahmadi/R-D",
