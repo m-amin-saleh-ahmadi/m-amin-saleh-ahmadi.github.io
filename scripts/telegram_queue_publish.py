@@ -108,6 +108,21 @@ def main() -> int:
         "VERIFY_CONNECTION": "false",
         "BOT_TOKEN": token,
     })
+    verify_env = env.copy()
+    verify_env.update({
+        "DRY_RUN": "true",
+        "CONFIRM_PUBLISH": "false",
+        "VERIFY_CONNECTION": "true",
+    })
+    verification = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "telegram_publish.py")],
+        cwd=ROOT,
+        env=verify_env,
+        check=False,
+    )
+    if verification.returncode != 0:
+        return verification.returncode
+
     result = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "telegram_publish.py")],
         cwd=ROOT,
