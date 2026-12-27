@@ -26,7 +26,10 @@
       "policy-gateway",
       "task-contract",
       "audit-envelope",
-      "federated-search"
+      "federated-search",
+      "fractal-search-index",
+      "bilingual-ranking",
+      "same-origin-page-crawler"
     ]
   },
   "specialist_nodes": [
@@ -274,5 +277,40 @@
     "specialist_runtime_apis": "not-claimed-until-each-site-publishes-a-versioned-endpoint",
     "cross_site_data_writes": "disabled",
     "social_publication": "approval-gated"
+  },
+  "search_engine": {
+    "id": "masa-federated-search",
+    "version": "1.0.0",
+    "entry_points": [
+      "/hub/#search",
+      "/agent/"
+    ],
+    "index_sources": [
+      "data/domain-navigation.json",
+      "intelligence/data/latest.json",
+      "data/source-registry.json",
+      "same-origin route page title/meta/headings/body text"
+    ],
+    "retrieval": [
+      "weighted-field ranking",
+      "Persian/English normalization",
+      "curated bilingual synonym expansion",
+      "single-edit fuzzy matching",
+      "site and content-type filters"
+    ],
+    "limits": {
+      "max_crawled_pages": 180,
+      "concurrency": 5,
+      "page_timeout_ms": 4500,
+      "max_content_chars_per_page": 12000,
+      "max_results": 80
+    },
+    "privacy": {
+      "same_origin_only": true,
+      "credentials": "same-origin",
+      "no_query_persistence": true,
+      "no_external_search_proxy": true
+    },
+    "runtime": "client-side static index; no API key or paid search service required"
   }
 }
