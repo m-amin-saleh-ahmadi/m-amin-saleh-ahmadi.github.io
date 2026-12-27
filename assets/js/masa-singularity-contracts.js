@@ -12,7 +12,7 @@ function validateEnvelope(value){
  if(value.schema_version!==VERSION)errors.push('schema_version must equal '+VERSION);
  if(typeof value.record_id!=='string'||!value.record_id.trim())errors.push('record_id is required');
  if(!SOURCES.has(value.source_site))errors.push('source_site must be a registered specialist site');
- if(typeof value.created_at!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(value.created_at)||!Number.isFinite(Date.parse(value.created_at)))errors.push('created_at must be a valid ISO-8601 timestamp');
+ if(typeof value.created_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value.created_at)||!Number.isFinite(Date.parse(value.created_at)))errors.push('created_at must be a valid ISO-8601 timestamp');
  if(!isObject(value.units))errors.push('units must be an object');
  else for(const [key,unit] of Object.entries(value.units))if(typeof unit!=='string'||!unit.trim())errors.push('units.'+key+' must be a non-empty string');
  if(typeof value.method!=='string'||!value.method.trim())errors.push('method is required');
