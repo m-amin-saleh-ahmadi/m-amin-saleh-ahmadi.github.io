@@ -223,7 +223,7 @@ function ensureNetworkStyles(){
 function ensureNetworkBar(){
  if(!document.body)return;
  const primary=[
-  ['Main',root],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
+  ['Fractal',root],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
  ];
  const rdModules=[
   ['R&D Overview',root+'R-D/'],
