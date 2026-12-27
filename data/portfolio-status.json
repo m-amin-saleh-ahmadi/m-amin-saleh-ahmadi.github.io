@@ -1,9 +1,108 @@
 {
   "schema_version": 1,
-  "generated_at": null,
-  "sites": [],
-  "repositories": [],
+  "generated_at": "2026-12-27T13:55:05.959Z",
+  "sites": [
+    {
+      "name": "Main Portal",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 82,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    },
+    {
+      "name": "R&D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 61,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    },
+    {
+      "name": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 119,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    },
+    {
+      "name": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 61,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    },
+    {
+      "name": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 56,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    },
+    {
+      "name": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "state": "online",
+      "http_status": 200,
+      "latency_ms": 95,
+      "checked_at": "2026-12-27T13:55:05.959Z"
+    }
+  ],
+  "repositories": [
+    {
+      "name": "m-amin-saleh-ahmadi.github.io",
+      "full_name": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-22T22:06:35Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+    },
+    {
+      "name": "R-D",
+      "full_name": "m-amin-saleh-ahmadi/R-D",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-23T10:53:30Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/R-D"
+    },
+    {
+      "name": "Risk",
+      "full_name": "m-amin-saleh-ahmadi/Risk",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-23T10:52:50Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/Risk"
+    },
+    {
+      "name": "MHRP",
+      "full_name": "m-amin-saleh-ahmadi/MHRP",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-24T06:50:41Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "name": "QC",
+      "full_name": "m-amin-saleh-ahmadi/QC",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-21T20:48:33Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/QC"
+    },
+    {
+      "name": "CEE",
+      "full_name": "m-amin-saleh-ahmadi/CEE",
+      "visibility": "public",
+      "default_branch": "main",
+      "updated_at": "2026-12-23T17:11:04Z",
+      "html_url": "https://github.com/m-amin-saleh-ahmadi/CEE"
+    }
+  ],
   "notes": {
-    "status": "Awaiting first scheduled or manual monitor run."
+    "private_repositories": "Not included in public monitor; inspect using authenticated GitHub access.",
+    "health": "HTTP availability only; not security or scientific validation."
   }
-}
+}\n
