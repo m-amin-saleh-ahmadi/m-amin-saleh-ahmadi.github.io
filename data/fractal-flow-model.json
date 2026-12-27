@@ -406,6 +406,76 @@
       "id": "uncertainty-review",
       "kind": "quality-gate",
       "scope": "Uncertainty, applicability and validation review"
+    },
+    {
+      "id": "specialist-nodes",
+      "kind": "group",
+      "scope": "Specialist execution branches"
+    },
+    {
+      "id": "maps-and-layers",
+      "kind": "output",
+      "scope": "GIS and visualisation outputs"
+    },
+    {
+      "id": "calculation-manifests",
+      "kind": "output",
+      "scope": "Reproducible calculation records"
+    },
+    {
+      "id": "technical-reports",
+      "kind": "output",
+      "scope": "Technical reports and audit-ready summaries"
+    },
+    {
+      "id": "research-briefs",
+      "kind": "output",
+      "scope": "Research and intelligence briefs"
+    },
+    {
+      "id": "learning-resources",
+      "kind": "output",
+      "scope": "Educational and professional learning outputs"
+    },
+    {
+      "id": "user-controlled-exports",
+      "kind": "output",
+      "scope": "User-controlled CSV, JSON and document exports"
+    },
+    {
+      "id": "validated-artifact",
+      "kind": "artifact",
+      "scope": "Versioned artifact with provenance and validation state"
+    },
+    {
+      "id": "approved-output",
+      "kind": "approval-gate",
+      "scope": "Output approved for its declared destination"
+    },
+    {
+      "id": "user-or-public-destination",
+      "kind": "destination",
+      "scope": "User-selected or explicitly approved destination"
+    },
+    {
+      "id": "review",
+      "kind": "feedback",
+      "scope": "Human or technical review"
+    },
+    {
+      "id": "correction-or-measurement",
+      "kind": "feedback",
+      "scope": "Corrective evidence, new measurement or source correction"
+    },
+    {
+      "id": "revalidation",
+      "kind": "quality-gate",
+      "scope": "Repeat validation against the corrected or updated input"
+    },
+    {
+      "id": "versioned-artifact",
+      "kind": "artifact",
+      "scope": "New immutable artifact version"
     }
   ],
   "boundaries": {
