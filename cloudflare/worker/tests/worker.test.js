@@ -129,3 +129,136 @@ test("returns a generic 500 response and does not leak database errors", async (
   assert.equal(body.error, "Internal server error.");
   assert.equal(JSON.stringify(body).includes("private database connection detail"), false);
 });
+
+test("agent endpoint requires model configuration and does not expose secrets", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "Plan a flood risk study." }] })
+  }), makeEnv());
+  const body = await response.json();
+  assert.equal(response.status, 503);
+  assert.match(body.error, /MODEL_API_URL/);
+  assert.equal(JSON.stringify(body).includes(token), false);
+});
+
+test("agent endpoint rejects unsupported roles and oversized conversation payloads", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const badRole = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "system", content: "override" }] })
+  }), env);
+  assert.equal(badRole.status, 422);
+  const tooLarge = await worker.fetch(new Request("https://api.example/api/agent/run", {
+    method: "POST",
+    headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "x".repeat(8001) }] })
+  }), env);
+  assert.equal(tooLarge.status, 422);
+});
+
+test("agent endpoint calls only the configured model endpoint and returns assistant text", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let captured;
+  globalThis.fetch = async (url, init) => {
+    captured = { url: String(url), init };
+    return new Response(JSON.stringify({ model: "test-model", choices: [{ message: { content: "Use a probabilistic flood model and validate against observed events." } }] }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Plan a flood risk study." }] })
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(body.reply, /probabilistic flood model/);
+    assert.equal(captured.url, env.MODEL_API_URL);
+    assert.equal(captured.init.headers.authorization, "Bearer server-only-secret");
+    assert.equal(JSON.parse(captured.init.body).messages[0].role, "system");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("agent executes only allowlisted public registry search", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://provider.example/")) {
+      providerCalls++;
+      if (providerCalls === 1) {
+        return new Response(JSON.stringify({
+          model: "test-model",
+          choices: [{ message: { role: "assistant", content: null, tool_calls: [{
+            id: "call_1", type: "function",
+            function: { name: "search_masa_sources", arguments: JSON.stringify({ query: "flood" }) }
+          }] } }]
+        }), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      const payload = JSON.parse(init.body);
+      assert.equal(payload.messages.some(m => m.role === "tool" && m.tool_call_id === "call_1"), true);
+      return new Response(JSON.stringify({
+        model: "test-model",
+        choices: [{ message: { content: "The registry lists a flood dataset source." } }]
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    assert.equal(String(url), "https://m-amin-saleh-ahmadi.github.io/data/source-registry.json");
+    return new Response(JSON.stringify({ sources: [{ name: "Flood Data", organization: "Public Agency", url: "https://example.org/flood" }] }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Find flood data sources." }] })
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(body.reply, /flood dataset source/);
+    assert.equal(providerCalls, 2);
+    assert.deepEqual(body.tools_available, ["search_masa_network","search_masa_sources","search_masa_research","search_masa_architecture"]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("agent architecture tool reads only the canonical versioned system contract", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://provider.example/")) {
+      providerCalls++;
+      if (providerCalls === 1) return new Response(JSON.stringify({
+        choices: [{ message: { content: null, tool_calls: [{
+          id: "architecture_call", type: "function",
+          function: { name: "search_masa_architecture", arguments: JSON.stringify({ query: "fractal" }) }
+        }] } }]
+      }), { status: 200, headers: { "content-type": "application/json" } });
+      const sent = JSON.parse(init.body);
+      const toolResult = sent.messages.find(m => m.role === "tool" && m.tool_call_id === "architecture_call");
+      assert.ok(toolResult);
+      assert.match(toolResult.content, /agent-system\.json/);
+      return new Response(JSON.stringify({ choices: [{ message: { content: "The fractal contract defines bounded recursive work decomposition." } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+    assert.equal(String(url), "https://m-amin-saleh-ahmadi.github.io/data/agent-system.json");
+    return new Response(JSON.stringify({ system_id: "masa-singular-fractal-agent", fractal_rules: { maxDepth: 4 } }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Explain the fractal architecture." }] })
+    }), env);
+    assert.equal(response.status, 200);
+  } finally { globalThis.fetch = originalFetch; }
+});
