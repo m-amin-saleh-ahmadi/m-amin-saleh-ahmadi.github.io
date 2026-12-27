@@ -12,19 +12,29 @@ on:
       - 'docs/SINGULAR_FRACTAL_INTEGRATION_CONTRACT.md'
       - 'schemas/domain-navigation.schema.json'
       - 'data/domain-navigation.json'
-      - 'schemas/domain-navigation.schema.json'
-      - 'assets/js/masa-global-footer.js'
       - 'assets/css/masa-global-footer.css'
       - 'network/tree.html'
+      - 'sitemap.xml'
+      - 'hub/index.html'
+      - 'assets/js/masa-singular-hub.js'
+      - 'assets/css/masa-singular-hub.css'
   pull_request:
     paths:
       - 'data/fractal-flow-model.json'
       - 'scripts/validate_fractal_federation.py'
       - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
       - 'data/network-tree.json'
+      - 'assets/js/masa-domain-explorer.js'
       - 'assets/js/masa-global-footer.js'
+      - 'docs/SINGULAR_FRACTAL_INTEGRATION_CONTRACT.md'
+      - 'schemas/domain-navigation.schema.json'
+      - 'data/domain-navigation.json'
       - 'assets/css/masa-global-footer.css'
       - 'network/tree.html'
+      - 'sitemap.xml'
+      - 'hub/index.html'
+      - 'assets/js/masa-singular-hub.js'
+      - 'assets/css/masa-singular-hub.css'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,5 +46,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Validate fractal federation and complete repository inventory
+      - name: Validate fractal federation, route registry and XML sitemap
         run: python scripts/validate_fractal_federation.py

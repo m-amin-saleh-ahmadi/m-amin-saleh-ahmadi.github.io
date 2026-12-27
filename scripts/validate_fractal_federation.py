@@ -121,3 +121,32 @@ for site in sites:
     route_count += len(seen)
 assert all(any(s["label"] == "Engineering computation & calculators" for s in site["sections"]) for site in sites), "Missing calculator branch"
 print(f"Domain navigation valid: {len(sites)} sites, {route_count} registered routes.")
+
+
+# Validate the generated XML sitemap against every route in the canonical registry.
+import xml.etree.ElementTree as ET
+sitemap_root = ET.parse("sitemap.xml").getroot()
+ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+actual_urls = [node.text for node in sitemap_root.findall("sm:url/sm:loc", ns)]
+assert len(actual_urls) == len(set(actual_urls)), "Duplicate sitemap URLs"
+expected_urls = set()
+canonical_root = "https://m-amin-saleh-ahmadi.github.io"
+for site in sites:
+    base = site["base_path"]
+    expected_urls.add(canonical_root + ("/" if base == "/" else base))
+    def collect_sitemap_routes(items):
+        for item in items:
+            route = item.get("path")
+            if route:
+                if route.startswith(("https://", "http://")):
+                    expected_urls.add(route)
+                else:
+                    expected_urls.add(canonical_root + ("" if base == "/" else base.rstrip("/") + "/") + route.lstrip("/"))
+            collect_sitemap_routes(item.get("children", []))
+    for section in site.get("sections", []):
+        collect_sitemap_routes(section.get("children", []))
+assert set(actual_urls) == expected_urls, (
+    f"Sitemap and route registry differ. Missing={expected_urls - set(actual_urls)}, "
+    f"extra={set(actual_urls) - expected_urls}"
+)
+print(f"XML sitemap valid: {len(actual_urls)} unique URLs match the six-site canonical route registry.")
