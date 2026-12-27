@@ -40,7 +40,7 @@ jobs:
           from datetime import datetime, timezone
           from email.utils import parsedate_to_datetime
           p=json.load(open("intelligence/data/latest.json",encoding="utf-8"))
-          assert p["schema_version"] == "1.1.0"
+          assert p["schema_version"] == "1.2.0"
           assert p["stage"] == "discovery_only" and p["publication_ready"] is False
           assert p["refresh_interval_hours"] == 12 and isinstance(p["records"],list)
           h=json.load(open("data/source-health.json",encoding="utf-8"))
@@ -51,7 +51,10 @@ jobs:
           academic=re.compile(r"\b(university|universities|college|faculty|campus|scholarship|phd|doctoral|postdoctoral|graduate|academic)\b",re.I)
           for x in p["records"]:
               assert x.get("title") and x.get("url","").startswith("https://")
-              assert x.get("verification_status")
+              assert x.get("verification_status") and x.get("peer_review_status")
+              if x["category"] in {"article","preprint"}:
+                  assert x.get("publication_type")
+                  if x.get("doi"): assert x["doi"].strip()
               if x["category"] in {"opportunity","career"}: assert x.get("country") in allow, x.get("title")
               if x["category"]=="news" and academic.search(x["title"]+" "+x.get("source","")): assert x.get("country") in allow, x.get("title")
               value=x.get("published","")
