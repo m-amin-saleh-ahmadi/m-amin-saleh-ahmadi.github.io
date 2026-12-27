@@ -311,7 +311,9 @@
       "no_query_persistence": true,
       "no_external_search_proxy": true
     },
-    "runtime": "client-side static index; no API key or paid search service required"
+    "runtime": "client-side static index; no API key or paid search service required",
+    "method": "weighted lexical retrieval with curated synonym expansion and typo tolerance; no vector embeddings in this static release",
+    "semantic_embeddings": false
   },
   "deployment": {
     "site_pages": "pending-merge-and-github-pages-deploy",
