@@ -112,8 +112,10 @@ def main() -> int:
         return 1
     key = ledger_key(content_id)
     prior = ledger["records"].get(key)
-    if prior and prior.get("status") == "published":
+    if prior and prior.get("status") == "published" and not verify_connection:
         print(f"DUPLICATE SUPPRESSED: {content_id} was already published to @rehabillation; message_id={prior.get('message_id')}.")
+        if dry_run:
+            print("No Telegram API request was made.")
         return 0
 
     if verify_connection:
