@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Approval-gated Telegram publisher for the M.A.S.A. channels."""
+"""Approval-gated Telegram publisher locked to the M.A.S.A. SHM channel."""
 from __future__ import annotations
 
 import json
@@ -9,15 +9,8 @@ import urllib.parse
 import urllib.request
 from urllib.error import HTTPError, URLError
 
-CHANNELS = {
-    "drr": ("@disaster_engineering", "DRR Planning"),
-    "shm": ("@rehabillation", "Structural Health Monitoring"),
-}
-
-
-def verification_channels(channel: str) -> list[str]:
-    """Verify only selected destinations; verify both only for an explicit both selection."""
-    return list(CHANNELS) if channel == "both" else [channel]
+# Deliberately no DRR destination or multi-channel mode in this publisher.
+DESTINATION = ("@rehabillation", "Structural Health Monitoring")
 
 
 def fail(message: str) -> None:
@@ -32,7 +25,7 @@ def telegram_call(token: str, method: str, fields: dict[str, str]) -> dict:
         with urllib.request.urlopen(request, timeout=25) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except HTTPError as exc:
-        # Do not print request URLs: they contain the bot token.
+        # Never print request URLs: they contain the bot token.
         try:
             detail = json.loads(exc.read().decode("utf-8")).get("description", "HTTP error")
         except Exception:
@@ -46,7 +39,8 @@ def telegram_call(token: str, method: str, fields: dict[str, str]) -> dict:
 
 
 def main() -> int:
-    channel = os.environ.get("CHANNEL", "")
+    # Destination is fixed in the workflow and independently enforced here.
+    channel = os.environ.get("CHANNEL", "shm")
     message = os.environ.get("MESSAGE", "")
     content_format = os.environ.get("CONTENT_FORMAT", "plain")
     media_url = os.environ.get("MEDIA_URL", "").strip()
@@ -54,8 +48,8 @@ def main() -> int:
     token = os.environ.get("BOT_TOKEN", "")
     verify_connection = os.environ.get("VERIFY_CONNECTION", "false").lower() == "true"
 
-    if channel not in {"drr", "shm", "both"}:
-        fail("Invalid channel selection.")
+    if channel != "shm":
+        fail("Destination is locked to @rehabillation; all other channel selections are rejected.")
         return 2
     if not message.strip():
         fail("Message/caption cannot be empty.")
@@ -81,56 +75,43 @@ def main() -> int:
             bot = telegram_call(token, "getMe", {})
             bot_id = str(bot.get("id"))
             print(f"CONNECTION OK: Telegram bot @{bot.get('username', '(no username)')}; bot_id={bot_id}")
-            readiness_failures = 0
-            for key in verification_channels(channel):
-                chat_id, label = CHANNELS[key]
-                try:
-                    member = telegram_call(token, "getChatMember", {"chat_id": chat_id, "user_id": bot_id})
-                    status = member.get("status", "unknown")
-                    can_post = status == "creator" or (status == "administrator" and member.get("can_post_messages") is True)
-                    if can_post:
-                        print(f"READY: {label}; bot status={status}; can_post_messages=true")
-                    else:
-                        readiness_failures += 1
-                        print(f"NOT READY: {label}; bot status={status}; posting permission is missing", file=sys.stderr)
-                except Exception as exc:
-                    readiness_failures += 1
-                    print(f"NOT READY: {label}; {exc}", file=sys.stderr)
+            chat_id, label = DESTINATION
+            member = telegram_call(token, "getChatMember", {"chat_id": chat_id, "user_id": bot_id})
+            status = member.get("status", "unknown")
+            can_post = status == "creator" or (status == "administrator" and member.get("can_post_messages") is True)
+            if not can_post:
+                fail(f"NOT READY: {label}; bot status={status}; posting permission is missing.")
+                return 1
+            print(f"READY: {label}; bot status={status}; can_post_messages=true")
             print("No channel message was sent.")
-            return 1 if readiness_failures else 0
+            return 0
         except Exception as exc:
             fail(str(exc))
             return 1
 
     if dry_run:
         print("DRY RUN: validation passed; no Telegram API request was made.")
-        print(f"Validated destination selection: {channel}; content type: {'photo' if is_photo else 'text'}.")
+        print("Validated fixed destination: @rehabillation; content type: " + ("photo" if is_photo else "text") + ".")
         return 0
 
     if not token:
         fail("Missing TELEGRAM_BOT_TOKEN secret.")
         return 2
 
-    destinations = [channel] if channel != "both" else ["drr", "shm"]
-    failures = 0
-    for key in destinations:
-        chat_id, label = CHANNELS[key]
-        fields = {"chat_id": chat_id, "caption" if is_photo else "text": message}
-        if is_photo:
-            fields["photo"] = media_url
-        if content_format == "html":
-            fields["parse_mode"] = "HTML"
-        try:
-            result = telegram_call(token, "sendPhoto" if is_photo else "sendMessage", fields)
-            print(f"SUCCESS: {label}; message_id={result.get('message_id')}")
-        except Exception as exc:
-            failures += 1
-            print(f"FAILED: {label}; {exc}", file=sys.stderr)
-
-    if failures:
-        fail(f"Publishing finished with {failures} destination failure(s). Check each channel result above.")
+    chat_id, label = DESTINATION
+    fields = {"chat_id": chat_id, "caption" if is_photo else "text": message}
+    if is_photo:
+        fields["photo"] = media_url
+    if content_format == "html":
+        fields["parse_mode"] = "HTML"
+    try:
+        result = telegram_call(token, "sendPhoto" if is_photo else "sendMessage", fields)
+        print(f"SUCCESS: {label}; message_id={result.get('message_id')}")
+    except Exception as exc:
+        fail(f"{label}; {exc}")
         return 1
-    print("Publishing completed successfully for every selected destination.")
+
+    print("Publishing completed successfully to @rehabillation only.")
     return 0
 
 

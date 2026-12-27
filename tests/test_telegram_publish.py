@@ -14,7 +14,7 @@ SPEC.loader.exec_module(PUBLISHER)
 def run_publisher(**overrides):
     env = os.environ.copy()
     env.update({
-        "CHANNEL": "drr",
+        "CHANNEL": "shm",
         "MESSAGE": "Test message",
         "CONTENT_FORMAT": "plain",
         "MEDIA_URL": "",
@@ -32,20 +32,29 @@ def run_publisher(**overrides):
 
 
 class TelegramPublisherTests(unittest.TestCase):
-    def test_verification_checks_only_selected_channel_unless_both(self):
-        self.assertEqual(PUBLISHER.verification_channels("shm"), ["shm"])
-        self.assertEqual(PUBLISHER.verification_channels("drr"), ["drr"])
-        self.assertEqual(PUBLISHER.verification_channels("both"), ["drr", "shm"])
+    def test_destination_is_fixed_to_rehabillation(self):
+        self.assertEqual(PUBLISHER.DESTINATION, ("@rehabillation", "Structural Health Monitoring"))
 
     def test_dry_run_validates_without_token_or_network(self):
         result = run_publisher()
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("@rehabillation", result.stdout)
         self.assertIn("DRY RUN", result.stdout)
 
-    def test_invalid_channel_is_rejected(self):
+    def test_drr_destination_is_rejected(self):
+        result = run_publisher(CHANNEL="drr")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("locked to @rehabillation", result.stderr)
+
+    def test_both_destination_is_rejected(self):
+        result = run_publisher(CHANNEL="both")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("locked to @rehabillation", result.stderr)
+
+    def test_unknown_destination_is_rejected(self):
         result = run_publisher(CHANNEL="unknown")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Invalid channel", result.stderr)
+        self.assertIn("locked to @rehabillation", result.stderr)
 
     def test_empty_message_is_rejected(self):
         result = run_publisher(MESSAGE="   ")
