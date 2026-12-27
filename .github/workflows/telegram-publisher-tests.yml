@@ -4,9 +4,11 @@ on:
   pull_request:
     paths:
       - "scripts/telegram_publish.py"
+      - "scripts/telegram_issue_request.py"
       - "tests/test_telegram_publish.py"
       - ".github/workflows/telegram-publish.yml"
       - ".github/workflows/telegram-publisher-tests.yml"
+      - ".github/workflows/telegram-issue-relay.yml"
   push:
     branches:
       - main
@@ -29,4 +31,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Telegram publisher tests
-        run: python -m unittest discover -s tests -p 'test_telegram_publish.py' -v
+        run: python -m unittest discover -s tests -p 'test_telegram_*.py' -v
+      - name: Smoke-test SVG to PNG conversion for Telegram media
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(
+              url="content/social/assets/flood-da-ml-workflow.svg",
+              write_to="/tmp/masa-telegram-smoke.png",
+              output_width=1600,
+          )
+          from pathlib import Path
+          image = Path("/tmp/masa-telegram-smoke.png")
+          assert image.is_file() and image.stat().st_size > 1000
+          print("SVG rasterization OK:", image.stat().st_size, "bytes")
+          PY

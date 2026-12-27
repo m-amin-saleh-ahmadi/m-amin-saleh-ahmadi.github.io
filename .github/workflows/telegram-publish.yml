@@ -3,6 +3,10 @@ name: Telegram channel publisher
 on:
   workflow_dispatch:
     inputs:
+      content_id:
+        description: "Unique canonical content ID; reused IDs are suppressed after successful delivery"
+        required: true
+        type: string
       message:
         description: "Final message or photo caption for @rehabillation only"
         required: true
@@ -16,7 +20,7 @@ on:
           - html
         default: plain
       media_url:
-        description: "Optional HTTPS image URL; leave blank for text-only"
+        description: "Optional HTTPS JPG/JPEG/PNG URL; SVG is not accepted by Telegram photo delivery"
         required: false
         type: string
       verify_connection:
@@ -44,25 +48,70 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ inputs.confirm_publish == true }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.verify_connection == true || inputs.dry_run == true || inputs.confirm_publish == true) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
+    permissions:
+      contents: write
     steps:
-      - name: Check out repository
+      - name: Check out protected default branch
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run publisher validation tests
-        run: python -m unittest discover -s tests -p 'test_telegram_publish.py' -v
-      - name: Validate and publish to the fixed SHM destination
+      - name: Run publisher security tests
+        run: python -m unittest discover -s tests -p 'test_telegram_*.py' -v
+      - name: Restore and preflight persistent publication ledger from non-Pages branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          ledger_branch="automation/telegram-publication-ledger"
+          if git fetch origin "refs/heads/$ledger_branch:refs/remotes/origin/$ledger_branch"; then
+            git show "origin/$ledger_branch:state/social-publication-ledger.json" > state/social-publication-ledger.json
+            remote_sha="$(git rev-parse "origin/$ledger_branch")"
+            git push --dry-run --force-with-lease="refs/heads/$ledger_branch:$remote_sha" origin "HEAD:refs/heads/$ledger_branch"
+            echo "Restored and preflighted persistent Telegram delivery ledger."
+          else
+            git push --dry-run origin "HEAD:refs/heads/$ledger_branch"
+            echo "No prior Telegram ledger branch; starting with the repository's empty ledger."
+          fi
+      - name: Validate, verify, or publish to the fixed SHM destination
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHANNEL: shm
+          CONTENT_ID: ${{ inputs.content_id }}
           MESSAGE: ${{ inputs.message }}
           CONTENT_FORMAT: ${{ inputs.content_format }}
           MEDIA_URL: ${{ inputs.media_url }}
           DRY_RUN: ${{ inputs.dry_run }}
+          CONFIRM_PUBLISH: ${{ inputs.confirm_publish }}
           VERIFY_CONNECTION: ${{ inputs.verify_connection }}
         run: python scripts/telegram_publish.py
+      - name: Persist delivery ledger without changing protected main
+        if: ${{ inputs.confirm_publish == true && inputs.dry_run == false && inputs.verify_connection == false }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add state/social-publication-ledger.json
+          if git diff --cached --quiet; then
+            echo "No new publication record to persist."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ledger_branch="automation/telegram-publication-ledger"
+          remote_sha="$(git ls-remote origin "refs/heads/$ledger_branch" | awk '{print $1}')"
+          git switch -c "$ledger_branch"
+          git commit -m "chore(telegram): record SHM delivery outcome"
+          if [ -n "$remote_sha" ]; then
+            git push --force-with-lease="refs/heads/$ledger_branch:$remote_sha" origin "HEAD:refs/heads/$ledger_branch"
+          else
+            git push origin "HEAD:refs/heads/$ledger_branch"
+          fi
+          echo "Persistent Telegram publication ledger updated."
