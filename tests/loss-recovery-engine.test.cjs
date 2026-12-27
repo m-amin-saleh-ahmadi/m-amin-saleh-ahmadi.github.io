@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {evaluateFragility}=require('../assets/js/masa-fragility-engine.js');
+const {recoveryTrajectory,evaluateRiskChain}=require('../assets/js/masa-loss-recovery-engine.js');
+const model={id:'frame-A',intensity_measure:'Sa1',unit:'g',damage_states:[{name:'DS1',median:.5,beta:.4},{name:'DS2',median:1,beta:.5}]};
+const start=recoveryTrajectory({functionality_loss_fraction:.6,recovery_time_days:20,time_days:0});
+assert.equal(start.functionality_level,.4);
+const end=recoveryTrajectory({functionality_loss_fraction:.6,recovery_time_days:20,time_days:20});
+assert.ok(end.functionality_level>.4&&end.functionality_level<1);
+assert.ok(Math.abs(end.asymptotic_equivalent_downtime_days-12)<1e-12);
+const result=evaluateRiskChain({fragilityEngine:{evaluateFragility},fragility_models:[model],occurrence_bins_mutually_exclusive:true,occurrence_bins:[{id:'event-low',annual_rate:.1,intensity_measures:{Sa1:.5}},{id:'event-high',annual_rate:.02,intensity_measures:{Sa1:1}}],replacement_cost:1000000,currency_unit:'USD',consequence_models:[{model_id:'frame-A',damage_states:[{damage_state:'DS1',repair_cost_fraction:.1,downtime_days:10,functionality_loss_fraction:.25,recovery_time_days:12},{damage_state:'DS2',repair_cost_fraction:.5,downtime_days:60,functionality_loss_fraction:.8,recovery_time_days:40}]}]});
+assert.ok(result.expected_annual_loss>0&&result.expected_annual_downtime_days>0&&result.expected_annual_functionality_loss_days>0);
+const expected=result.model_results[0].bins.reduce((s,b)=>s+b.annualized_expected_loss,0);
+assert.ok(Math.abs(result.expected_annual_loss-expected)<1e-8);
+assert.throws(()=>evaluateRiskChain({fragilityEngine:{evaluateFragility},fragility_models:[model],occurrence_bins_mutually_exclusive:false,occurrence_bins:[],replacement_cost:1}),/disjoint incremental/);
+assert.throws(()=>recoveryTrajectory({functionality_loss_fraction:1.2,recovery_time_days:2,time_days:1}),/Require/);
+console.log('Loss/recovery engine tests passed.');
