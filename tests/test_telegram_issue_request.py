@@ -49,7 +49,7 @@ class TelegramIssueRelayTests(unittest.TestCase):
         self.assertIn(f"content_id={CONTENT_ID}", output)
         self.assertIn("content_format=html", output)
         self.assertIn("message<<MASA_", output)
-        self.assertIn("APPROVE", result.stdout)
+        self.assertIn("REQUEST_VALIDATED", result.stdout)
 
     def test_non_owner_actor_is_rejected(self):
         result, _ = run_request(actor="someone-else")
