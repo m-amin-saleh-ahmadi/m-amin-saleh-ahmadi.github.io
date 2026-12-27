@@ -6,7 +6,7 @@ r=c.beamUDL(10,6,200,8000);near(r.max_moment_kNm,45);near(r.reaction_each_kN,30)
 r=c.eulerBuckling(200,8000,3,1);near(r.Pcr_kN,Math.PI**2*200e6*8000e-8/9);
 near(c.rational(.7,50,10).Q_m3_s,.9722222222222223);
 r=c.manningRect(3,1,.015,.001);near(r.area_m2,3);assert.ok(r.Q_m3_s>0&&r.velocity_m_s>0);
-r=c.coating(400,60,75,10);near(r.theoretical_coverage_m2_L,.015);near(r.covered_area_m2,.1125);
+r=c.coating(400,60,75,10);near(r.theoretical_coverage_m2_L,1.5);near(r.covered_area_m2,11.25);
 near(c.dewPoint(30,60).dew_point_C,21.39,.01);near(c.dewPoint(30,60).minimum_surface_temperature_for_3C_margin_C,24.39,.01);
 r=c.tankCylinder(10,12,true,true);near(r.total_area_m2,Math.PI*10*12+Math.PI*100/2);
 r=c.naturalFrequency(10000,100);near(r.frequency_Hz,Math.sqrt(100)/(2*Math.PI));
@@ -17,7 +17,7 @@ near(c.beamPointLoad(20,6,200,8000).max_moment_kNm,30);
 near(c.axialMember(100,1000,200,3).stress_MPa,100);
 near(c.axialMember(100,1000,200,3).elongation_mm,1.5);
 near(c.elasticBendingStress(10,100).extreme_fibre_stress_MPa,100);
-r=c.coatingVolumeRequirement(100,400,80,80);near(r.theoretical_paint_volume_L,5);near(r.practical_paint_volume_L,6.25);near(r.wet_film_thickness_um,500);
+r=c.coatingVolumeRequirement(100,400,80,80);near(r.theoretical_paint_volume_L,50);near(r.practical_paint_volume_L,62.5);near(r.wet_film_thickness_um,500);
 r=c.iSection(.2,.02,.01,.3);near(r.area_m2,.011);assert.ok(r.Ix_m4>r.Iy_m4);
 r=c.pipeCoatingArea(.5,10,.45);near(r.external_area_m2,Math.PI*5);near(r.internal_area_m2,Math.PI*4.5);
 r=c.rectangularPrismArea(2,3,4);near(r.surface_area_m2,52);near(r.volume_m3,24);
