@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "content_id": "multi-hazard-natech-kbs-2026-12-27",
+  "state": "drafted",
+  "title": "Knowledge-based decision support for multi-hazard and cascading NaTech risk",
+  "brand": "MHRP",
+  "site": "mhrp",
+  "topic_pillars": [
+    "multi-hazard",
+    "natech",
+    "cascading-risk",
+    "knowledge-engineering",
+    "mcda"
+  ],
+  "language": "en",
+  "created_at": "2026-12-27",
+  "updated_at": "2026-12-27",
+  "claim_summary": "A 2026 peer-reviewed systematic review evaluates 27 multi-hazard and NaTech frameworks using MCDA across scientific robustness, EU geospatial interoperability and operational readiness.",
+  "risk_class": "low",
+  "academic_or_university_related": false,
+  "institution_country": null,
+  "auto_publish": false,
+  "image_required": true,
+  "duplicate_fingerprint": "doi:10.1016/j.ijdrr.2026.106402",
+  "sources": [
+    {
+      "source_type": "peer_reviewed_article",
+      "title": "A knowledge-based decision support framework for multi-hazard and cascading NaTech risk assessment: Systematic review and multi-criteria evaluation",
+      "url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "published_at": "2026-10-01",
+      "evidence_note": "Publisher metadata identifies the peer-reviewed open-access article, authors, journal and DOI; abstract and indexed article summary describe the review of 27 frameworks and MCDA dimensions."
+    }
+  ],
+  "evidence": {
+    "methods": "Structured knowledge-engineering review of 27 frameworks; MCDA comparison of scientific robustness, EU geospatial interoperability and operational readiness; focus on cascading wildfire-NaTech scenarios.",
+    "results": "The framework combines declarative hazard taxonomies, procedural cascade logic and heuristic expert elicitation in a knowledge-based inference architecture; MCDA is used as an explicit evaluation mechanism.",
+    "limitations": "Mediterranean wildfire-NaTech emphasis and EU interoperability context; review findings are not universal proof of predictive performance and require local hazard-specific validation."
+  },
+  "variants": {
+    "github-pages": {
+      "state": "drafted",
+      "profile_id": "network",
+      "format": "research_article",
+      "text": "Research brief: Modarres et al. (2026), International Journal of Disaster Risk Reduction. A knowledge-based review compares 27 multi-hazard/NaTech frameworks through MCDA, focusing on scientific robustness, geospatial interoperability and operational readiness. DOI: https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "UTC",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "linkedin": {
+      "state": "drafted",
+      "profile_id": "professional",
+      "format": "single_image_post",
+      "text": "Multi-hazard risk models need more than a catalogue of hazards.\n\nA 2026 systematic review in the International Journal of Disaster Risk Reduction examines 27 multi-hazard and NaTech frameworks. It brings together three knowledge components—hazard taxonomies, cascade logic and expert elicitation—and compares frameworks using MCDA across scientific robustness, EU geospatial interoperability and operational readiness.\n\nThe useful design lesson is architectural: make hazard relationships, cascade assumptions and expert judgements explicit and auditable. The study's Mediterranean wildfire-NaTech emphasis means local validation is still essential before transferring the framework to other hazard systems.\n\nDOI: https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "Asia/Tehran",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "mastodon": {
+      "state": "drafted",
+      "profile_id": "main",
+      "format": "image_post",
+      "text": "A 2026 IJDRR review compares 27 multi-hazard/NaTech frameworks using MCDA. It highlights the need to represent hazard taxonomies, cascade logic and expert elicitation explicitly—and to test scientific robustness, interoperability and operational readiness. Mediterranean wildfire-NaTech focus; local validation remains essential. https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "America/Chicago",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "substack": {
+      "state": "drafted",
+      "profile_id": "publication",
+      "format": "short_research_note",
+      "text": "A short note on knowledge-based architecture for cascading multi-hazard and NaTech risk assessment, based on a 2026 peer-reviewed systematic review of 27 frameworks. The central contribution is an explicit combination of hazard taxonomies, cascade logic, expert elicitation and MCDA comparison. DOI: https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "America/Chicago",
+      "approval": "pending",
+      "idempotency_version": 1
+    },
+    "bluesky": {
+      "state": "blocked",
+      "profile_id": "main",
+      "format": "short_post",
+      "text": "A 2026 review compares 27 multi-hazard/NaTech frameworks using MCDA. Key architecture: hazard taxonomies + cascade logic + expert elicitation. Local validation remains essential. https://doi.org/10.1016/j.ijdrr.2026.106402",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "blocker": "Connected Bluesky handle does not match the supplied profile; draft only.",
+      "approval": "pending"
+    },
+    "instagram": {
+      "state": "blocked",
+      "profile_id": "engineering",
+      "format": "carousel",
+      "text": "Visual explainer of knowledge-based multi-hazard and cascading NaTech risk architecture. Account Disasters.engineering is not present in the current connected Metricool brand data; draft only.",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/feat/fractal-social-network-v2/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks."
+        }
+      ],
+      "blocker": "The connected Metricool Instagram identity is M.A.S.A.QC, not Disasters.engineering.",
+      "approval": "pending"
+    },
+    "telegram": {
+      "state": "drafted",
+      "profile_id": "shm",
+      "format": "photo_caption",
+      "text": "**چارچوب تصمیم‌یار برای مخاطرات چندگانه و زنجیره‌ای NaTech**\n\nیک مقاله داوری‌شده در International Journal of Disaster Risk Reduction (۲۰۲۶) تعداد ۲۷ چارچوب مدل‌سازی چندمخاطره و NaTech را مرور و با MCDA مقایسه کرده است.\n\nسه جزء اصلی معماری عبارت‌اند از: طبقه‌بندی صریح مخاطرات، منطق فرایندی زنجیره اثرات و اخذ قضاوت خبرگان. معیارهای مقایسه شامل استحکام علمی، قابلیت تعامل‌پذیری ژئواسپیشال در اتحادیه اروپا و آمادگی عملیاتی است.\n\nمحدودیت: تمرکز مطالعه بر سناریوهای wildfire–NaTech در محیط مدیترانه‌ای است؛ تعمیم به سایر ترکیب مخاطرات به اعتبارسنجی محلی نیاز دارد.\n\nمنبع: https://doi.org/10.1016/j.ijdrr.2026.106402\n\nتصویر: نمودار مفهومی اصیل M.A.S.A. بر پایه مقاله؛ CC BY 4.0.",
+      "media": [
+        {
+          "path": "content/social/assets/natech-kbs-mcda-framework.svg",
+          "url": "https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/content/social/assets/natech-kbs-mcda-framework.svg",
+          "media_type": "image/svg+xml",
+          "creator": "M.A.S.A. Engineering Intelligence",
+          "source_url": "https://doi.org/10.1016/j.ijdrr.2026.106402",
+          "license": "CC BY 4.0",
+          "attribution": "Original explanatory graphic by M.A.S.A. Engineering Intelligence, based on Modarres et al. (2026), International Journal of Disaster Risk Reduction, DOI 10.1016/j.ijdrr.2026.106402; CC BY 4.0.",
+          "alt_text": "Conceptual diagram linking declarative hazard taxonomies, procedural cascade logic and expert elicitation to a knowledge-based inference architecture and MCDA comparison of 27 frameworks.",
+          "delivery_note": "SVG is for the website; rasterize to PNG before Telegram photo delivery."
+        }
+      ],
+      "planned_at": null,
+      "timezone": "UTC",
+      "approval": "pending",
+      "idempotency_version": 1,
+      "delivery_note": "Draft only. Exclusive destination @rehabillation (SHM). Do not publish without fresh permission check and explicit approval."
+    },
+    "tiktok": {
+      "state": "blocked",
+      "profile_id": "engineering",
+      "format": "vertical_video",
+      "text": "Video storyboard not created; no publishing permission verified.",
+      "blocker": "A video asset and live writable account confirmation are required."
+    },
+    "youtube": {
+      "state": "blocked",
+      "profile_id": "main",
+      "format": "video",
+      "text": "Video package not created; channel identity remains unreconciled.",
+      "blocker": "Connected channel ID has not been reconciled with the supplied public handle."
+    }
+  }
+}
