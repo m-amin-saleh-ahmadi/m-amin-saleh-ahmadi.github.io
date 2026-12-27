@@ -53,20 +53,20 @@ def telegram_call(token: str, method: str, fields: dict[str, str], file_path: Pa
         chunks = []
         for name, value in fields.items():
             chunks.extend([
-                f"--{boundary}\\r\\n".encode(),
-                f'Content-Disposition: form-data; name="{name}"\\r\\n\\r\\n'.encode(),
+                f"--{boundary}\r\n".encode(),
+                f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode(),
                 str(value).encode("utf-8"),
-                b"\\r\\n",
+                b"\r\n",
             ])
         filename = file_path.name
         content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
         chunks.extend([
-            f"--{boundary}\\r\\n".encode(),
-            f'Content-Disposition: form-data; name="photo"; filename="{filename}"\\r\\n'.encode(),
-            f"Content-Type: {content_type}\\r\\n\\r\\n".encode(),
+            f"--{boundary}\r\n".encode(),
+            f'Content-Disposition: form-data; name="photo"; filename="{filename}"\r\n'.encode(),
+            f"Content-Type: {content_type}\r\n\r\n".encode(),
             file_path.read_bytes(),
-            b"\\r\\n",
-            f"--{boundary}--\\r\\n".encode(),
+            b"\r\n",
+            f"--{boundary}--\r\n".encode(),
         ])
         body = b"".join(chunks)
         headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
