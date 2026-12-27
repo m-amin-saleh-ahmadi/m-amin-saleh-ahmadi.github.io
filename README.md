@@ -13,6 +13,8 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Geospatial integration architecture: [docs/OPEN_GEOSPATIAL_ARCHITECTURE.md](docs/OPEN_GEOSPATIAL_ARCHITECTURE.md)
 - Scientific methods, diagrams, equations and worked examples: https://m-amin-saleh-ahmadi.github.io/data-hub-science.html
 - Interactive risk/hydrology calculators: https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html
+- Advanced engineering calculator suite (18 UI modules; 20 deterministic engine functions): https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html
+- Engineering calculator methodology, numerical scope and limits: [docs/scientific-methodology/engineering-calculator-suite.md](docs/scientific-methodology/engineering-calculator-suite.md)
 - GitHub operating model: [docs/GITHUB_PLATFORM_OPERATING_MODEL.md](docs/GITHUB_PLATFORM_OPERATING_MODEL.md)
 
 ## Singular Control Hub

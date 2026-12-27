@@ -205,6 +205,20 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
       "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
       "kind": "knowledge"
+    },
+    {
+      "id": "network-relations",
+      "title": "Fractal Relationship Explorer",
+      "url": "https://m-amin-saleh-ahmadi.github.io/network/relations.html",
+      "scope": "Interactive graph of curated relationships between specialist websites, capabilities and network branches",
+      "kind": "integration"
+    },
+    {
+      "id": "engineering-calculator-suite",
+      "title": "Advanced Engineering Calculator Suite",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-calculators-advanced.html",
+      "scope": "SI-first structural, hydrologic, hydraulic, coatings, tank geometry, SHM, thermal and probabilistic screening calculators with equations and QA",
+      "kind": "engineering-tool"
     }
   ],
   "edges": [
@@ -735,6 +749,84 @@
       "to": "intelligence-search",
       "rationale": "Research discoveries become source-verified canonical content candidates.",
       "relation_type": "knowledge_service"
+    },
+    {
+      "from": "main",
+      "to": "network-relations",
+      "rationale": "Central portal exposes the interactive relationship graph.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "fractal",
+      "to": "network-relations",
+      "rationale": "Fractal systems workspace provides the recursive integration view.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "network-relations",
+      "to": "rd",
+      "rationale": "The graph routes discovery to research and geospatial methods.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "network-relations",
+      "to": "risk",
+      "rationale": "The graph routes discovery to probabilistic risk and decision science.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "network-relations",
+      "to": "mhrp",
+      "rationale": "The graph routes discovery to multi-hazard planning.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "network-relations",
+      "to": "qc",
+      "rationale": "The graph routes discovery to coatings and industrial asset integrity.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "network-relations",
+      "to": "cee",
+      "rationale": "The graph routes discovery to Iranian civil engineering examination learning.",
+      "relation_type": "fractal_integration"
+    },
+    {
+      "from": "main",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "rd",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "risk",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "mhrp",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "qc",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
+    },
+    {
+      "from": "cee",
+      "to": "engineering-calculator-suite",
+      "rationale": "Cross-disciplinary calculation workspace routes to transparent formula engines and documented engineering assumptions",
+      "relation_type": "curated_tool_capability"
     }
   ],
   "updated": "2026-12-26"

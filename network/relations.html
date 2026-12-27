@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<meta name="description" content="Interactive M.A.S.A. fractal relationship explorer: map specialist engineering websites, reciprocal links, data capabilities and social branches.">
+<title>M.A.S.A. · Fractal Relationship Explorer</title>
+<link rel="stylesheet" href="../assets/css/masa-network-shell.css">
+<link rel="stylesheet" href="../assets/css/masa-global-footer.css">
+<style>
+:root{color-scheme:dark;--bg:#081522;--panel:#102438;--line:#29465c;--text:#eaf2f8;--muted:#a9bdcc;--accent:#79d5df;--green:#9ad9b6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c5266 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.65 Inter,system-ui,sans-serif}
+main{width:min(1360px,calc(100% - 32px));margin:auto;padding:28px 0 70px}
+.hero,.panel,.node-card{border:1px solid var(--line);background:linear-gradient(145deg,#122b40f5,#0e2031f5);border-radius:16px}
+.hero{padding:clamp(22px,4vw,40px);margin:18px 0}.eyebrow{color:var(--accent);font:700 10px ui-monospace,monospace;letter-spacing:.16em}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted)}.lead{max-width:950px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.stat{padding:13px;border:1px solid var(--line);border-radius:11px;background:#0d2032}.stat strong{display:block;color:var(--accent);font:700 23px ui-monospace,monospace}.stat small{color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:220px;background:#081727;border:1px solid #35536b;border-radius:9px;color:var(--text);padding:11px;font:inherit}.toolbar button,.node-card button{background:#17445a;border:1px solid #5bafc0;border-radius:8px;color:white;padding:9px 12px;font-weight:700;cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;align-items:start}.panel{padding:16px;min-width:0}
+.graph-wrap{overflow:auto;border:1px solid #29465c;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#14364a,#091a29 75%)}svg{display:block;width:100%;min-width:650px;height:auto;min-height:440px}
+.edge{stroke:#47778a;stroke-width:1.5;opacity:.65}.edge.active{stroke:#79d5df;stroke-width:2.8;opacity:1}.node circle{fill:#153c51;stroke:#5a9cac;stroke-width:2;cursor:pointer}.node text{fill:#eaf5fa;font-size:12px;font-weight:700;text-anchor:middle;pointer-events:none}.node .sub{fill:#9db6c6;font-size:9px;font-weight:500}.node.selected circle{fill:#1d6a70;stroke:#a4f0dc;stroke-width:3}.node.related circle{stroke:#9ad9b6;stroke-width:2.5}.node:focus{outline:none}.node:focus circle{stroke:#fff;stroke-width:4}
+.hint{font-size:10px;color:#8da8b9;margin-top:8px}.node-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:430px;overflow:auto}.node-card{padding:10px;text-align:left;cursor:pointer;color:var(--text);min-width:0}.node-card strong{display:block;font-size:11px}.node-card small{display:block;color:var(--muted);font-size:9px;line-height:1.45;margin-top:4px}.node-card[aria-pressed=true]{border-color:#82dfd3;background:#15394a}
+.detail-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.detail-head a{color:var(--accent);font-size:11px}.scope{font-size:11px;color:var(--muted);margin:8px 0 13px}.relation{border:1px solid #29465c;border-radius:9px;padding:10px;margin:8px 0;background:#0d2030}.relation b{font-size:11px}.relation small{display:block;color:#9eb4c3;font-size:10px;margin-top:4px}.relation a{color:#8de1d6;text-decoration:none}.relation a:hover{text-decoration:underline}.empty{color:var(--muted);font-size:11px;padding:12px}
+.note{border-left:3px solid var(--accent);padding:12px 15px;background:#10242c;border-radius:8px;color:#d8e9ef;margin-top:16px;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){main{width:calc(100% - 20px)}.node-list{grid-template-columns:1fr}.panel{padding:11px}}
+</style>
+</head>
+<body>
+<div class="masa-networkbar"><div class="masa-networkbar-inner"><a class="masa-network-brand" href="../">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · recursive relationship graph</span><nav class="masa-network-links" aria-label="M.A.S.A. websites"><a href="../">Main</a><a href="../R-D/">R&amp;D</a><a href="../Risk/">Risk</a><a href="../MHRP/">MHRP</a><a href="../QC/">QC</a><a href="../CEE/">CEE</a><a href="../Fractal/">Fractal</a><a href="./tree.html">Network Tree</a><a aria-current="page" href="./relations.html">Relations</a><a class="masa-network-all" href="../sites.html">All Websites</a></nav></div></div>
+<main>
+<section class="hero"><div class="eyebrow">SINGULARITY CORE · FRACTAL SPECIALIST NETWORK</div><h1>Fractal Relationship Explorer</h1><p class="lead">Explore how the M.A.S.A. specialist websites connect through research methods, risk analysis, multi-hazard planning, applied engineering and shared knowledge infrastructure. Select a node to inspect its direct incoming and outgoing relationships.</p><div class="stats" id="stats"><div class="stat"><strong>—</strong><small>Nodes</small></div><div class="stat"><strong>—</strong><small>Relationships</small></div><div class="stat"><strong>—</strong><small>Specialist sites</small></div><div class="stat"><strong>—</strong><small>Capabilities</small></div></div></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Search a site, method, domain or capability…" aria-label="Search network nodes"><button id="reset" type="button">Reset selection</button><button id="tree" type="button">Open fractal tree ↗</button></div>
+<div class="layout">
+<section class="panel"><h2>Core engineering relationship graph</h2><div class="graph-wrap"><svg id="graph" viewBox="0 0 960 560" role="img" aria-label="Interactive relationship graph of the seven core M.A.S.A. websites"></svg></div><p class="hint">Select a node in the diagram or directory. Lines represent curated discovery relationships, not data replication or automatic publishing.</p><h2 style="margin-top:22px">All network branches</h2><div class="node-list" id="node-list"></div></section>
+<aside class="panel" aria-live="polite"><div class="detail-head"><div><div class="eyebrow">SELECTED BRANCH</div><h2 id="detail-title">M.A.S.A. Core</h2></div><a id="detail-open" href="../">Open ↗</a></div><p class="scope" id="detail-scope"></p><div class="eyebrow">DIRECT RELATIONSHIPS</div><div id="relations"><p class="empty">Loading relationship data…</p></div><div class="note">Architecture boundary: specialist sites retain independent repositories, domain scope and release cycles. The graph provides reciprocal discovery and explicit relationships; it does not imply a shared live database, unified computation runtime or automatic content publishing.</div></aside>
+</div>
+</main>
+<script>
+(()=>{'use strict';
+const ROOT='https://m-amin-saleh-ahmadi.github.io/';
+const CORE=['main','rd','risk','mhrp','fractal','qc','cee'];
+const POS={main:[480,70],rd:[225,210],risk:[480,210],mhrp:[735,210],fractal:[480,365],qc:[235,465],cee:[725,465]};
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+let graph=null,selected='main',registry=null;
+function el(tag,attrs={},text){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
+function svgEl(tag,attrs={},text){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;return n}
+function title(n){return n.title||n.name||n.id}
+function dedupEdges(edges){const seen=new Set();return edges.filter(e=>{const k=[e.from,e.to].sort().join('|');if(seen.has(k))return false;seen.add(k);return true})}
+function relatedIds(id){return new Set(graph.edges.filter(e=>e.from===id||e.to===id).map(e=>e.from===id?e.to:e.from))}
+function drawGraph(){
+ const svg=$('graph');svg.replaceChildren();
+ const defs=svgEl('defs');const marker=svgEl('marker',{id:'arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});marker.append(svgEl('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#47778a'}));defs.append(marker);svg.append(defs);
+ const coreEdges=dedupEdges(graph.edges.filter(e=>CORE.includes(e.from)&&CORE.includes(e.to)));
+ const related=relatedIds(selected);
+ coreEdges.forEach(e=>{const a=POS[e.from],b=POS[e.to];if(!a||!b)return;svg.append(svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:'edge'+(e.from===selected||e.to===selected?' active':''),'marker-end':'url(#arrow)'}))});
+ CORE.forEach(id=>{const n=graph.nodes.find(x=>x.id===id);if(!n)return;const [x,y]=POS[id],g=svgEl('g',{class:'node'+(id===selected?' selected':related.has(id)?' related':''),tabindex:'0',role:'button','aria-label':'Select '+title(n),'aria-pressed':id===selected?'true':'false'});g.append(svgEl('circle',{cx:x,cy:y,r:id==='main'?54:43}));g.append(svgEl('text',{x,y:y-3},title(n)));g.append(el('text',{x,y:y+15,class:'sub'},id.toUpperCase()));g.addEventListener('click',()=>select(id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(id)}});svg.append(g)});
+}
+function renderList(){
+ const q=$('search').value.trim().toLowerCase(),list=$('node-list');list.replaceChildren();
+ graph.nodes.filter(n=>!q||[n.id,title(n),n.scope,n.kind].join(' ').toLowerCase().includes(q)).forEach(n=>{const b=el('button',{type:'button',class:'node-card','aria-pressed':n.id===selected?'true':'false'});b.append(el('strong',{},title(n)),el('small',{},n.scope||n.kind||'Network branch'));b.addEventListener('click',()=>select(n.id));list.append(b)});
+ if(!list.children.length)list.append(el('p',{class:'empty'},'No matching network nodes.'));
+}
+function renderDetails(){
+ const n=graph.nodes.find(x=>x.id===selected);if(!n)return;
+ $('detail-title').textContent=title(n);$('detail-scope').textContent=n.scope||'Network node';
+ $('detail-open').href=n.url||'#';$('detail-open').hidden=!n.url;
+ const host=$('relations');host.replaceChildren();
+ const edges=graph.edges.filter(e=>e.from===selected||e.to===selected);
+ if(!edges.length){host.append(el('p',{class:'empty'},'No direct relationships are registered for this node.'));return}
+ edges.forEach(e=>{const outgoing=e.from===selected,other=graph.nodes.find(x=>x.id===(outgoing?e.to:e.from));if(!other)return;const box=el('div',{class:'relation'});const direction=outgoing?'→ outgoing':'← incoming';const h=el('b',{},direction+' · '+title(other));box.append(h);box.append(el('small',{},e.rationale||e.relation_type||'Curated relationship'));if(other.url){const a=el('a',{href:other.url},'Open '+title(other)+' ↗');a.style.fontSize='10px';box.append(a)}host.append(box)});
+}
+function select(id){if(!graph.nodes.some(n=>n.id===id))return;selected=id;drawGraph();renderList();renderDetails()}
+async function init(){
+ const [g,r]=await Promise.all([fetch('../data/network-reference-graph.json',{cache:'no-cache'}),fetch('../data/network-registry.json',{cache:'no-cache'})]);
+ if(!g.ok||!r.ok)throw Error('Network registry unavailable ('+g.status+'/'+r.status+').');
+ graph=await g.json();registry=await r.json();
+ const core=graph.nodes.filter(n=>CORE.includes(n.id)).length;
+ $('stats').innerHTML='';[[''+graph.nodes.length,'Network nodes'],[''+graph.edges.length,'Relationships'],[''+core,'Core specialist sites'],[''+(registry.capabilities||[]).length,'Shared capabilities']].forEach(([v,l])=>{const d=el('div',{class:'stat'});d.append(el('strong',{},v),el('small',{},l));$('stats').append(d)});
+ drawGraph();renderList();renderDetails();
+}
+$('search').addEventListener('input',renderList);$('reset').addEventListener('click',()=>{$('search').value='';select('main')});$('tree').addEventListener('click',()=>location.href='./tree.html');
+init().catch(err=>{$('relations').textContent=err.message;$('node-list').textContent='Network graph could not be loaded.'});
+})();
+</script>
+<script src="../assets/js/masa-global-footer.js" defer></script>
+</body></html>
