@@ -15,6 +15,10 @@ on:
       - 'data/fractal-flow-model.json'
       - 'scripts/validate_fractal_federation.py'
       - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
+      - 'data/network-tree.json'
+      - 'assets/js/masa-global-footer.js'
+      - 'assets/css/masa-global-footer.css'
+      - 'network/tree.html'
   workflow_dispatch:
 permissions:
   contents: read
