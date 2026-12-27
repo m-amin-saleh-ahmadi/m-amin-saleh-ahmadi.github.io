@@ -149,7 +149,7 @@
 <p class="note">Before a formal report cites a research article, record its exact title, author list, year, journal, volume/pages, DOI, study region, data, method and limitations. Author-name search pages are discovery aids, not bibliographic citations. Software documentation is a method reference, not empirical validation.</p>
 </section>
 <footer class="foot">M.A.S.A. · SCIENTIFIC REFERENCE PAGE · SYNTHETIC EXAMPLE DATA ONLY · REVIEWED 2026-12-22</footer>
-</main>
+<section class="panel"><h2>Fragility MLE calibration</h2><p>Fit lognormal fragility parameters from grouped nonlinear response-history / IDA outcomes.</p><p><a href="fragility-fitting.html">Open fragility fitting →</a></p></section><section class="panel"><h2>Loss and recovery integration</h2><p>Translate damage-state probabilities into expected annual loss, downtime and functionality recovery.</p><p><a href="loss-recovery-analysis.html">Open loss and recovery analysis →</a></p></section></main>
 <script>
 (function(){
 const bar=(id,labels,values,title)=>{const c=document.getElementById(id),ctx=c.getContext('2d'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=260*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);const W=c.clientWidth,H=260,p=38;ctx.clearRect(0,0,W,H);ctx.strokeStyle='#35536a';ctx.fillStyle='#abc1d0';ctx.font='11px system-ui';for(let i=0;i<=4;i++){const y=p+(H-2*p)*i/4;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-10,y);ctx.stroke();}const max=Math.max(...values,1);const bw=(W-2*p)/values.length;ctx.fillStyle='#64c8d8';values.forEach((v,i)=>{const bh=v/max*(H-2*p);ctx.fillRect(p+i*bw+2,H-p-bh,Math.max(1,bw-4),bh);ctx.fillStyle='#d8e7f1';ctx.fillText(labels[i],p+i*bw+2,H-12);ctx.fillStyle='#64c8d8';});ctx.fillStyle='#e8f1f8';ctx.fillText(title,p,18);};
