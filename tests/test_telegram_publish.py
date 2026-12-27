@@ -88,6 +88,22 @@ class TelegramPublisherTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("JPG/JPEG/PNG", result.stderr)
 
+    def test_local_svg_is_rejected_for_photo_upload(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            svg = Path(tmp) / "image.svg"
+            svg.write_text("<svg/>", encoding="utf-8")
+            result = run_publisher(MEDIA_PATH=str(svg))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("JPG/JPEG/PNG", result.stderr)
+
+    def test_local_png_is_accepted_by_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            png = Path(tmp) / "image.png"
+            png.write_bytes(b"not-a-real-png-but-a-raster-file")
+            result = run_publisher(MEDIA_PATH=str(png))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("photo", result.stdout)
+
     def test_photo_caption_limit_is_1024(self):
         result = run_publisher(MEDIA_URL="https://example.com/image.png", MESSAGE="x" * 1025)
         self.assertNotEqual(result.returncode, 0)
