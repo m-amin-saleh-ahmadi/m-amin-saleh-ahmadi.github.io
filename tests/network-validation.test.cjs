@@ -86,3 +86,31 @@ assert.doesNotThrow(()=>JSON.parse(interop.serialize(envelope)),'Valid envelope 
 const envelopeSchema = JSON.parse(fs.readFileSync('data/schemas/masa-result-envelope-v2.schema.json','utf8'));
 assert.equal(envelopeSchema.properties.schema_version.const,'2.0.0','JSON Schema version mismatch');
 assert.ok(envelopeSchema.required.includes('provenance')&&envelopeSchema.required.includes('units'),'JSON Schema omits provenance or units');
+
+
+const bridgeSource = fs.readFileSync('assets/js/masa-federation-bridge.js','utf8');
+new vm.Script(bridgeSource,{filename:'assets/js/masa-federation-bridge.js'});
+const localValues = new Map(), bridgeListeners = {};
+const fakeStorage = {getItem:key=>localValues.get(key)||null,setItem:(key,value)=>localValues.set(key,value)};
+const bridgeWindow = {
+  MASA:{Interoperability:interop}, localStorage:fakeStorage,
+  addEventListener:(name,fn)=>{(bridgeListeners[name]||(bridgeListeners[name]=[])).push(fn);},
+  dispatchEvent:event=>{(bridgeListeners[event.type]||[]).forEach(fn=>fn(event));return true;}
+};
+const bridgeDocument = {body:null,readyState:'loading',addEventListener(){}};
+const bridgeContext = {window:bridgeWindow,document:bridgeDocument,JSON,Date,Object,Array,Number,String,TypeError,RangeError,Set,CustomEvent:class{constructor(type,options={}){this.type=type;this.detail=options.detail;}}};
+vm.runInNewContext(bridgeSource,bridgeContext);
+const federation=bridgeWindow.MASA.Federation;
+assert.equal(federation.schemaVersion,'2.0.0','Federation bridge schema mismatch');
+const shared=federation.publishResult({
+  record_id:'risk-local-001',source_site:'risk',created_at:'2026-12-27T00:00:00.000Z',
+  units:{annual_loss:'USD million/year'},method:'Risk browser screening',
+  assumptions:['Illustrative user-entered scenario'],
+  data:{aal:1.25},provenance:{sources:[{id:'risk-analysis-local'}]},validation_status:'pending'
+});
+assert.equal(shared.record_id,'risk-local-001','Federation did not return shared record');
+assert.equal(federation.list().length,1,'Federation did not persist a local result');
+assert.equal(federation.get('risk-local-001').source_site,'risk','Federation lookup failed');
+assert.equal(federation.status().persistent,true,'Federation did not use same-origin browser storage');
+assert.ok(localValues.has('masa:singularity:records:v2'),'Federation storage key missing');
+assert.throws(()=>federation.publishResult({...shared,units:{annual_loss:''}}),/Invalid M.A.S.A. result/,'Federation accepted invalid units');
