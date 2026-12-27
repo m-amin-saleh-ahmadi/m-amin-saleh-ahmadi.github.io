@@ -205,6 +205,14 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/",
       "scope": "12-hour public-source collection and searchable research, news, funded postgraduate leads and career discovery",
       "kind": "knowledge"
+    },
+    {
+      "id": "agent",
+      "title": "M.A.S.A. Autonomous Fractal Agent",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Recursive orchestration, task decomposition, federated retrieval and governed specialist routing",
+      "kind": "orchestration"
     }
   ],
   "edges": [
@@ -735,7 +743,55 @@
       "to": "intelligence-search",
       "rationale": "Research discoveries become source-verified canonical content candidates.",
       "relation_type": "knowledge_service"
+    },
+    {
+      "from": "main",
+      "to": "agent",
+      "rationale": "The singular core delegates natural-language work to the governed fractal orchestrator.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "rd",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "risk",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "mhrp",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "qc",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "cee",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "fractal",
+      "rationale": "The orchestrator routes bounded work packages to the specialist owner.",
+      "relation_type": "orchestration"
+    },
+    {
+      "from": "agent",
+      "to": "intelligence-search",
+      "rationale": "Agent retrieval uses the canonical research intelligence index.",
+      "relation_type": "knowledge_service"
     }
   ],
-  "updated": "2026-12-26"
+  "updated": "2026-12-28"
 }
