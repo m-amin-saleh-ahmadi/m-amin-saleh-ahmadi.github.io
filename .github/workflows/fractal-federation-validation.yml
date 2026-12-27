@@ -7,6 +7,8 @@ on:
       - 'scripts/validate_fractal_federation.py'
       - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
       - 'data/network-tree.json'
+      - 'data/domain-navigation.json'
+      - 'schemas/domain-navigation.schema.json'
       - 'assets/js/masa-global-footer.js'
       - 'assets/css/masa-global-footer.css'
       - 'network/tree.html'
