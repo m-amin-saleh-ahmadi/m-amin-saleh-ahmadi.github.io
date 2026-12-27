@@ -785,6 +785,42 @@
       "to": "cee",
       "rationale": "Delegation to civil engineering education specialist",
       "relation_type": "agent_orchestration"
+    },
+    {
+      "from": "rd",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
+    },
+    {
+      "from": "risk",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
+    },
+    {
+      "from": "mhrp",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
+    },
+    {
+      "from": "qc",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
+    },
+    {
+      "from": "cee",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
+    },
+    {
+      "from": "fractal",
+      "to": "agent",
+      "rationale": "Return path to the canonical orchestration and task-contract workspace",
+      "relation_type": "agent_feedback"
     }
   ],
   "updated": "2026-12-28"
