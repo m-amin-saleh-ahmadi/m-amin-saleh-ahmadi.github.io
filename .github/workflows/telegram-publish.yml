@@ -3,16 +3,8 @@ name: Telegram channel publisher
 on:
   workflow_dispatch:
     inputs:
-      channel:
-        description: "Select the destination channel"
-        required: true
-        type: choice
-        options:
-          - drr
-          - shm
-          - both
       message:
-        description: "Final message or photo caption"
+        description: "Final message or photo caption for @rehabillation only"
         required: true
         type: string
       content_format:
@@ -28,7 +20,7 @@ on:
         required: false
         type: string
       verify_connection:
-        description: "Verify the bot token with Telegram getMe; sends no channel post"
+        description: "Verify bot access to @rehabillation; sends no channel post"
         required: true
         type: boolean
         default: false
@@ -38,7 +30,7 @@ on:
         type: boolean
         default: true
       confirm_publish:
-        description: "I approve publishing this exact content to the selected channel(s)"
+        description: "I approve publishing this exact content to @rehabillation"
         required: true
         type: boolean
         default: false
@@ -47,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: telegram-publisher
+  group: telegram-publisher-shm
   cancel-in-progress: false
 
 jobs:
@@ -64,10 +56,10 @@ jobs:
           python-version: "3.12"
       - name: Run publisher validation tests
         run: python -m unittest discover -s tests -p 'test_telegram_publish.py' -v
-      - name: Validate and publish
+      - name: Validate and publish to the fixed SHM destination
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: shm
           MESSAGE: ${{ inputs.message }}
           CONTENT_FORMAT: ${{ inputs.content_format }}
           MEDIA_URL: ${{ inputs.media_url }}
