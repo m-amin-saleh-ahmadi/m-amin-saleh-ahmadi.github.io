@@ -223,6 +223,43 @@ test("agent executes only allowlisted public registry search", async () => {
     assert.equal(response.status, 200);
     assert.match(body.reply, /flood dataset source/);
     assert.equal(providerCalls, 2);
-    assert.deepEqual(body.tools_available, ["search_masa_network","search_masa_sources","search_masa_research"]);
+    assert.deepEqual(body.tools_available, ["search_masa_network","search_masa_sources","search_masa_research","search_masa_architecture"]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("agent architecture tool reads only the canonical versioned system contract", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://provider.example/")) {
+      providerCalls++;
+      if (providerCalls === 1) return new Response(JSON.stringify({
+        choices: [{ message: { content: null, tool_calls: [{
+          id: "architecture_call", type: "function",
+          function: { name: "search_masa_architecture", arguments: JSON.stringify({ query: "fractal" }) }
+        }] } }]
+      }), { status: 200, headers: { "content-type": "application/json" } });
+      const sent = JSON.parse(init.body);
+      const toolResult = sent.messages.find(m => m.role === "tool" && m.tool_call_id === "architecture_call");
+      assert.ok(toolResult);
+      assert.match(toolResult.content, /agent-system\.json/);
+      return new Response(JSON.stringify({ choices: [{ message: { content: "The fractal contract defines bounded recursive work decomposition." } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+    assert.equal(String(url), "https://m-amin-saleh-ahmadi.github.io/data/agent-system.json");
+    return new Response(JSON.stringify({ system_id: "masa-singular-fractal-agent", fractal_rules: { maxDepth: 4 } }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Explain the fractal architecture." }] })
+    }), env);
+    assert.equal(response.status, 200);
   } finally { globalThis.fetch = originalFetch; }
 });
