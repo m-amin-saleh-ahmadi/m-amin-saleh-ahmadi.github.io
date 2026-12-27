@@ -65,14 +65,18 @@ jobs:
           python-version: "3.12"
       - name: Run publisher security tests
         run: python -m unittest discover -s tests -p 'test_telegram_*.py' -v
-      - name: Restore publication ledger from private automation branch
+      - name: Restore and preflight persistent publication ledger
         shell: bash
         run: |
           set -euo pipefail
-          if git fetch origin refs/heads/automation/telegram-publication-ledger:refs/remotes/origin/automation/telegram-publication-ledger; then
-            git show origin/automation/telegram-publication-ledger:state/social-publication-ledger.json > state/social-publication-ledger.json
-            echo "Restored persistent Telegram delivery ledger."
+          ledger_branch="automation/telegram-publication-ledger"
+          if git fetch origin "refs/heads/$ledger_branch:refs/remotes/origin/$ledger_branch"; then
+            git show "origin/$ledger_branch:state/social-publication-ledger.json" > state/social-publication-ledger.json
+            remote_sha="$(git rev-parse "origin/$ledger_branch")"
+            git push --dry-run --force-with-lease="refs/heads/$ledger_branch:$remote_sha" origin "HEAD:refs/heads/$ledger_branch"
+            echo "Restored and preflighted persistent Telegram delivery ledger."
           else
+            git push --dry-run origin "HEAD:refs/heads/$ledger_branch"
             echo "No prior Telegram ledger branch; starting with the repository's empty ledger."
           fi
       - name: Validate, verify, or publish to the fixed SHM destination
