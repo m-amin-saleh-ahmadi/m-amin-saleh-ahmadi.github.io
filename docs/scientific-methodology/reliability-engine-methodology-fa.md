@@ -1,58 +1,93 @@
-# M.A.S.A. Reliability Methods — Scientific Methodology
+# روش‌شناسی تحلیل قابلیت اعتماد سازه‌ای در M.A.S.A.
 
-## Scope
+## دامنه ماژول
 
-This module provides (1) an HLRF implementation of the First-Order Reliability Method (FORM) in independent standard-normal space, (2) seeded crude Monte Carlo simulation, and (3) normal-shift importance sampling. It does not implement SORM.
+این ماژول سه روش را پیاده‌سازی می‌کند:
 
-## Limit-state convention
+1. روش قابلیت اعتماد مرتبه اول (FORM) با الگوریتم Hasofer–Lind–Rackwitz–Fiessler یا HLRF؛
+2. شبیه‌سازی مستقیم مونت‌کارلو با مولد اعداد تصادفی بذرپذیر؛
+3. نمونه‌گیری با اهمیت (Importance Sampling) با توزیع نرمال انتقال‌یافته.
+
+روش SORM در این نسخه پیاده‌سازی نشده است.
+
+## تعریف تابع حدی
+
+قرارداد محاسباتی ماژول به‌صورت زیر است:
 
 \[
-g(\mathbf U)=R(\mathbf U)-S(\mathbf U),\qquad g\leq 0\;\text{denotes failure}
+g(\mathbf U)=R(\mathbf U)-S(\mathbf U),\qquad g(\mathbf U)\leq0\;\Rightarrow\;\text{Failure}
 \]
 
-The solver operates on independent standard-normal coordinates \(\mathbf U\). FORM locates a candidate design point \(\mathbf u^*\) on \(g=0\), and reports \(\beta=\operatorname{sign}(g(0))\lVert\mathbf u^*\rVert\) and \(P_f\approx\Phi(-\beta)\) only if the iteration converges.
+تمام ورودی‌ها باید پیش از فراخوانی توابع، به فضای متغیرهای نرمال استاندارد مستقل \(\mathbf U\) تبدیل شده باشند. این کتابخانه تبدیل متغیرهای غیرنرمال یا همبسته را انجام نمی‌دهد.
 
-## HLRF iteration
+## روش FORM و الگوریتم HLRF
 
-The implementation uses central finite differences for \(\nabla g\) and the HLRF update:
+نقطه طراحی \(\mathbf u^*\) نزدیک‌ترین نقطه به مبدأ روی مرز \(g(\mathbf U)=0\) است. شاخص قابلیت اعتماد به شکل زیر گزارش می‌شود:
+
+\[
+\beta=\operatorname{sign}(g(\mathbf0))\,\lVert\mathbf u^*\rVert
+\]
+
+و تقریب احتمال شکست:
+
+\[
+P_f\approx\Phi(-\beta)
+\]
+
+گرادیان با تفاضل مرکزی عددی برآورد می‌شود و به‌روزرسانی HLRF عبارت است از:
 
 \[
 \mathbf u_{k+1}=\frac{\nabla g(\mathbf u_k)^T\mathbf u_k-g(\mathbf u_k)}
 {\lVert\nabla g(\mathbf u_k)\rVert^2}\nabla g(\mathbf u_k)
 \]
 
-An optional relaxation factor is available. Convergence is not guaranteed for strongly nonlinear or multiple-design-point problems; non-convergence suppresses the FORM probability estimate.
+ضریب relaxation برای کنترل گام قابل تنظیم است. اگر معیارهای همگرایی برقرار نشوند، ماژول احتمال شکست FORM را گزارش نمی‌کند؛ بنابراین خروجی ناموفق به‌عنوان نتیجه معتبر جا زده نمی‌شود.
 
-## Simulation
+## شبیه‌سازی مستقیم مونت‌کارلو
 
-Crude Monte Carlo estimates \(P_f\) from the observed failure fraction. Its standard error is estimated using the Bernoulli variance and its interval uses the Wilson score interval. Zero observed failures are reported as a finite-sample limitation, not zero risk.
+احتمال شکست از نسبت نمونه‌هایی که در آن‌ها \(g\leq0\) است محاسبه می‌شود:
 
-Importance sampling draws \(\mathbf U\sim N(\boldsymbol\mu,I)\) and applies the likelihood ratio:
+\[
+\widehat P_f=\frac{N_f}{N}
+\]
+
+خطای استاندارد بر اساس واریانس برنولی و بازه اطمینان ۹۵ درصد با روش Wilson محاسبه می‌شود. اگر هیچ شکست مشاهده نشود، خروجی صریحاً هشدار می‌دهد که این نتیجه به معنی صفر بودن ریسک نیست.
+
+## نمونه‌گیری با اهمیت
+
+در این روش نمونه‌ها از توزیع نرمال انتقال‌یافته \(N(\boldsymbol\mu,I)\) تولید می‌شوند و وزن درست‌نمایی به‌صورت زیر اعمال می‌شود:
 
 \[
 w(\mathbf u)=\exp\left(-\boldsymbol\mu^T\mathbf u+
-\frac{1}{2}\boldsymbol\mu^T\boldsymbol\mu\right)
+\frac12\boldsymbol\mu^T\boldsymbol\mu\right)
 \]
 
-The probability estimator is the sample mean of \(I[g(\mathbf u)\leq0]w(\mathbf u)\). The shift point is supplied explicitly, or can be taken from a converged FORM design point. Poor shift points can increase variance; the estimate must be checked with independent seeds and convergence studies.
+برآورد احتمال شکست:
 
-## Verification benchmarks
+\[
+\widehat P_f=\frac1N\sum_{j=1}^{N}
+I[g(\mathbf u_j)\leq0]w(\mathbf u_j)
+\]
 
-- One-dimensional linear limit state \(g(U)=3-U\): exact \(\beta=3\), \(P_f=\Phi(-3)\).
-- Two-dimensional linear limit state \(g(U_1,U_2)=2-U_1-U_2\): exact \(\beta=\sqrt2\).
-- Seeded Monte Carlo and importance-sampling estimates are regression-tested against the analytical one-dimensional probability.
+نقطه انتقال می‌تواند از نقطه طراحی FORM همگراشده انتخاب شود. انتخاب نامناسب نقطه انتقال ممکن است واریانس را افزایش دهد؛ بنابراین باید نتایج با بذرهای مستقل و مطالعه همگرایی کنترل شوند.
 
-## Assumptions and limitations
+## آزمون‌های مرجع
 
-- Random variables must already be mapped to independent standard-normal coordinates. This implementation does not perform Nataf, Rosenblatt, copula, or non-normal marginal transformations.
-- Correlation must not be ignored; users must transform the joint distribution using a separately validated method.
-- FORM is a local first-order approximation and may be inaccurate for curved failure surfaces.
-- HLRF may fail to converge, oscillate, or find a non-governing design point.
-- Importance sampling is only as effective as the selected shift point; the reported approximate interval is not a guarantee of coverage for all weighted-sampling regimes.
-- No SORM, subset simulation, directional simulation, adaptive importance sampling, system reliability bounds, time-dependent reliability, or multi-design-point aggregation is implemented.
-- This is a research calculation aid, not code-compliance certification or a substitute for independent engineering review.
+- تابع حدی یک‌بعدی \(g(U)=3-U\): مقدار تحلیلی \(\beta=3\) و \(P_f=\Phi(-3)\).
+- تابع حدی دوبعدی \(g(U_1,U_2)=2-U_1-U_2\): مقدار تحلیلی \(\beta=\sqrt2\).
+- آزمون‌های مونت‌کارلو و نمونه‌گیری با اهمیت با مقدار تحلیلی مسئله یک‌بعدی مقایسه می‌شوند.
 
-## References
+## فرض‌ها و محدودیت‌ها
+
+- متغیرها باید از قبل به فضای نرمال استاندارد مستقل تبدیل شده باشند؛ تبدیل Nataf، Rosenblatt، copula و توزیع‌های غیرنرمال در این نسخه وجود ندارد.
+- همبستگی متغیرها نباید نادیده گرفته شود؛ تبدیل توزیع مشترک باید جداگانه و با روش معتبر انجام شود.
+- FORM تقریب مرتبه اول در نقطه طراحی است و ممکن است برای مرزهای شکست با انحنای زیاد خطا داشته باشد.
+- الگوریتم HLRF برای توابع شدیداً غیرخطی، ناپیوسته، چندقله‌ای یا دارای چند نقطه طراحی الزاماً همگرا نیست.
+- نمونه‌گیری با اهمیت به انتخاب نقطه انتقال وابسته است؛ بازه تقریبی گزارش‌شده تضمین پوشش در تمام شرایط نمونه‌گیری وزن‌دار نیست.
+- در این نسخه SORM، subset simulation، directional simulation، adaptive importance sampling، تحلیل قابلیت اعتماد سیستم، قابلیت اعتماد وابسته به زمان و تجمیع چند نقطه طراحی پیاده‌سازی نشده‌اند.
+- این ابزار کمک‌محاسبات پژوهشی است و گواهی انطباق با آیین‌نامه یا جایگزین بازبینی مستقل مهندسی نیست.
+
+## منابع
 
 1. Hasofer, A. M. and Lind, N. C. (1974). Exact and Invariant Second-Moment Code Format. *Journal of the Engineering Mechanics Division*, 100(1), 111–121. https://doi.org/10.1061/JMCEA3.0001848
 2. Rackwitz, R. and Fiessler, B. (1979). Structural reliability under combined load sequences. *Computers & Structures*, 9(5), 489–494.
