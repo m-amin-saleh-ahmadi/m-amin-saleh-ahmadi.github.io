@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "updated": "2026-12-27",
-  "title": "M.A.S.A. · Engineering Intelligence",
-  "subtitle": "One core · autonomous specialist branches · shared knowledge infrastructure",
+  "title": "M.A.S.A. · Fractal Engineering Intelligence",
+  "subtitle": "One fractal core · autonomous specialist branches · capillary knowledge links · governed data flows",
   "root": {
     "id": "masa-core",
-    "label": "M.A.S.A. · Engineering Intelligence",
+    "label": "M.A.S.A. · Fractal Core",
     "kind": "core",
     "status": "active",
     "description": "Canonical public gateway, identity, registry, website directory, shared network navigation and governance.",
