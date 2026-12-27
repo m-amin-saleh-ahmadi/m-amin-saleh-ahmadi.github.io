@@ -53,8 +53,16 @@ const fractalTree={title:'M.A.S.A. · Engineering Intelligence',url:root,childre
   {title:'Fractal Social Intelligence Hub',url:root+'social/'},
   {title:'Unified Control Center',url:root+'social/control-center.html'},
   {title:'Research Intelligence Digest',url:root+'social/intelligence.html'},
-  {title:'Disasters Engineering · DRR, research & SHM',url:root+'social/'},
-  {title:'M.A.S.A. QC · coatings & inspection',url:'https://www.instagram.com/m.a.s.a.qc/'},
+  {title:'Disasters Engineering · DRR, research & SHM',url:'https://www.instagram.com/disasters.engineering/'},
+  {title:'Telegram · Disaster Engineering',url:'https://t.me/disaster_engineering'},
+  {title:'Telegram · Rehabilitation / SHM',url:'https://t.me/rehabillation'},
+  {title:'Instagram · Disasters Engineering',url:'https://www.instagram.com/disasters.engineering/'},
+  {title:'Instagram · M.A.S.A. QC',url:'https://www.instagram.com/m.a.s.a.qc/'},
+  {title:'TikTok · Disasters Engineering',url:'https://www.tiktok.com/@Disasters_Engineering'},
+  {title:'YouTube · Mohammad Amin Saleh Ahmadi',url:'https://www.youtube.com/@mohammad.amin.saleh.ahmadi'},
+  {title:'Mastodon · Disasters',url:'https://techhub.social/@Disasters'},
+  {title:'Substack · Disaster Engineering',url:'https://substack.com/profile/121726981'},
+  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'},
   {title:'CEE · civil engineering education',url:root+'CEE/'}
  ]},
  {title:'Professional identity & public channels',url:'https://github.com/m-amin-saleh-ahmadi',children:[
