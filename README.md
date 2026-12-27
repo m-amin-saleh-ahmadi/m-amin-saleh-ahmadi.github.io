@@ -46,7 +46,7 @@ The network has one core, six autonomous specialist websites, the Fractal system
 
 | Website | URL | Canonical repository | Scope |
 |---|---|---|---|
-| Main | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
+| Fractal | https://m-amin-saleh-ahmadi.github.io/ | `m-amin-saleh-ahmadi.github.io` | Central engineering intelligence portal |
 | R&D | https://m-amin-saleh-ahmadi.github.io/R-D/ | `R-D` | Research, multi-hazard science, resilience and GIS |
 | Risk | https://m-amin-saleh-ahmadi.github.io/Risk/ | `Risk` | Multi-hazard risk modelling and decision support |
 | QC | https://m-amin-saleh-ahmadi.github.io/QC/ | `QC` | Coating, corrosion, inspection and engineering QC |
