@@ -112,7 +112,7 @@ if nn is not None:
             weights=weights or {}; terms={}
             if observations is not None:
                 pred=self(coordinates); target=observations["values"]; lv=pred[:,3:6]
-                terms["data"]=(0.5*(torch.log(2*torch.pi)+lv+(target-pred[:,:3])**2*torch.exp(-lv))).mean()
+                terms["data"]=(0.5*(log(2*pi)+lv+(target-pred[:,:3])**2*torch.exp(-lv))).mean()
             if physics is not None:
                 r=self.physics_residuals(coordinates,physics["bed_gradient"],physics["roughness"],
                     physics.get("rainfall"),physics.get("infiltration"),physics.get("source"))
