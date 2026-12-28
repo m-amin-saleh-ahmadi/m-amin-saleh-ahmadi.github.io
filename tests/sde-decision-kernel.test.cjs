@@ -12,7 +12,7 @@ assert.ok(K.alternatives.length>=20,'Structural alternative catalogue should cov
 const methods=['ws','wpm','topsis','vikor','promethee','electre','waspas','moora','copras'];
 for(const method of methods){
  const result=K.evaluate(K.clone(K.alternatives),K.clone(K.criteria),method,undefined,{v:.35});
- assert.equal(result.ranked.length,12,method+' must rank all feasible alternatives');
+ assert.equal(result.ranked.length,K.alternatives.length,method+' must rank all feasible alternatives');
  assert.ok(result.ranked.every(x=>Number.isFinite(x.score)),method+' returned a non-finite score');
  for(let i=1;i<result.ranked.length;i++)assert.ok(result.ranked[i-1].score>=result.ranked[i].score-1e-12,method+' ranking is not sorted');
  assert.ok(Math.abs(result.weights.reduce((a,b)=>a+b,0)-1)<1e-10,method+' weights are not normalised');
