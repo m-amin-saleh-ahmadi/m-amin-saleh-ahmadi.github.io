@@ -954,6 +954,76 @@
                     "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
                 ]
+              },
+              {
+                "id": "section-mhrp-probabilistic-futures",
+                "label": "Probabilistic futures, anticipatory planning & decision intelligence",
+                "kind": "domain-section",
+                "status": "active",
+                "description": "Scenario-based environmental and multi-hazard foresight, evidence-updated probabilities, integrated mitigation portfolios, multi-criteria/multi-attribute appraisal, multi-objective Pareto analysis and adaptive governance.",
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                "children": [
+                  {
+                    "id": "page-mhrp-future-foresight",
+                    "label": "Probabilistic Futures & Multi-Criteria Decision Lab",
+                    "kind": "route",
+                    "status": "registered",
+                    "description": "Editable scenario priors and evidence likelihood multipliers; probability-weighted intervention outcomes; weighted MCDA; expected regret; downside robustness and Pareto-efficient options.",
+                    "path": "future-foresight/",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "source_path": "app/future-foresight/page.js",
+                    "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-probabilistic-scenarios",
+                    "label": "Probabilistic environmental and multi-hazard scenarios",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Horizon scanning, alternative futures, scenario probabilities, compound hazards and evidence updates.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-integrated-mitigation-portfolios",
+                    "label": "Integrated mitigation portfolio generation",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Structural, nature-based, ecosystem, spatial, infrastructure, social, financial and anticipatory actions.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-mcda-mcdm",
+                    "label": "Multi-criteria and multi-attribute decision analysis",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Transparent criteria, weights, scenario-weighted performance, trade-off and regret analysis.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-pareto-robustness",
+                    "label": "Multi-objective Pareto and robust decision analysis",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Pareto dominance, downside performance, robustness across plausible futures and adaptive triggers.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  }
+                ]
               }
             ],
             "site_id": "mhrp",
