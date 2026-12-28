@@ -3,6 +3,16 @@ on:
   push:
     paths:
       - "engine/learning_fabric.py"
+      - "assets/js/masa-learning-fabric.js"
+      - "tests/learning-fabric.test.cjs"
+      - "learning/index.html"
+      - "data/learning-profile.json"
+      - "data/learning-fabric-registry.json"
+      - "assets/js/masa-learning-fabric.js"
+      - "tests/learning-fabric.test.cjs"
+      - "learning/index.html"
+      - "data/learning-profile.json"
+      - "data/learning-fabric-registry.json"
       - "engine/test_learning_fabric.py"
       - "engine/test_learning_physics.py"
       - ".github/workflows/learning-fabric-tests.yml"
