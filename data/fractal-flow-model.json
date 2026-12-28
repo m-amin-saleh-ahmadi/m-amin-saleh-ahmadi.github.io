@@ -1221,6 +1221,18 @@
         [
           "sde-interactive-tools",
           "sde-learning-profile"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-agent"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-research-hub"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-data-hub"
         ]
       ]
     },
@@ -3210,6 +3222,21 @@
       "id": "sde-learning-profile",
       "kind": "data-contract",
       "scope": "SDE specialist statistical and physics-plugin learning profile"
+    },
+    {
+      "id": "sde-agent",
+      "kind": "integration-route",
+      "scope": "Structural engineering task routing"
+    },
+    {
+      "id": "sde-research-hub",
+      "kind": "integration-route",
+      "scope": "Research and standards discovery"
+    },
+    {
+      "id": "sde-data-hub",
+      "kind": "integration-route",
+      "scope": "Scientific data and API discovery"
     }
   ],
   "boundaries": {
