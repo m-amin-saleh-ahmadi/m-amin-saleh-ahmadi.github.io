@@ -344,5 +344,15 @@
       "constraints"
     ],
     "principle": "Skill playbooks inform routing and validation; they do not imply live specialist API availability."
+  },
+  "model_runtime": {
+    "protocol": "openai-compatible-chat-completions",
+    "provider": "owner-selected",
+    "status": "not-configured",
+    "native_vertex_ai_adapter": false,
+    "credential_storage": "Cloudflare Worker secrets only",
+    "maximum_provider_rounds": 4,
+    "maximum_tool_calls_per_round": 3,
+    "timeout_ms": 45000
   }
 }
