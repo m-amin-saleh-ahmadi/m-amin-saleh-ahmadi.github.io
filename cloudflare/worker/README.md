@@ -21,7 +21,7 @@ The workflow is manual-dispatch only. To authorize a production deployment, ente
 ## Autonomous agent runtime
 - `POST /api/agent/run` is bearer-authenticated and origin-restricted.
 - Configure `MODEL_API_URL`, `MODEL_NAME` and `MODEL_API_KEY` as Worker secrets only; never place them in the browser or repository. The guarded deployment workflow can load these from repository Actions secrets `MASA_MODEL_API_URL`, `MASA_MODEL_NAME` and `MASA_MODEL_API_KEY` when all three are present. The model provider remains owner-selected and may incur usage charges.
-- The model receives four fixed, read-only tools over public M.A.S.A. registries. It cannot run arbitrary code, write D1 records, commit, deploy or publish social content.
+- The model receives five fixed, read-only tools over public M.A.S.A. registries. It cannot run arbitrary code, write D1 records, commit, deploy or publish social content.
 - If model configuration is absent, the route returns a controlled `503`; no model is called. No paid provider or deployment is enabled by this repository change.
 
 ## Safety
@@ -35,7 +35,7 @@ The workflow is manual-dispatch only. To authorize a production deployment, ente
 - At most 12 conversation messages, 8,000 characters per message and 24,000 total characters are accepted.
 - Model execution is bounded to four provider rounds, a 45-second upstream timeout and at most three read-only tool calls per round.
 - The assistant tool-call declaration is restricted to the same three calls that are actually executed, so provider conversations never contain unmatched tool-call IDs.
-- Each tool reads only fixed public JSON paths and returns at most ten deduplicated records.
+- Each tool reads only fixed public JSON paths, including the versioned declarative skill registry and returns at most ten deduplicated records.
 
 
 ### Guarded deployment
