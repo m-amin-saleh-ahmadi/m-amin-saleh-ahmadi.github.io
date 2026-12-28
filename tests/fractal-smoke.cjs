@@ -144,9 +144,9 @@ const { chromium } = require('playwright');
     if (!String(resultHref || '').startsWith('https://') && !String(resultHref || '').startsWith('http://')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
     await page.goto('http://127.0.0.1:4173/agent/', { waitUntil: 'domcontentloaded' });
     await page.locator('#skill-status').waitFor({ state: 'visible' });
-    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 9, null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 10, null, { timeout: 15000 });
     const skillText = await page.locator('#agents').textContent();
-    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor')) {
+    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor') || !skillText.includes('Structural Systems Design')) {
       throw new Error('The agent workspace did not render the specialist skill contracts');
     }
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
