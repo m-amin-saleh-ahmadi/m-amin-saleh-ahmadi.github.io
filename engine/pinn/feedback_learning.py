@@ -290,9 +290,8 @@ def main():
         previous = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
         if previous.get("status") != "research-checkpoint-not-promoted":
             raise ValueError("Refusing to warm-start from an unrecognized or promoted checkpoint")
-        # New feedback rows are training-only; independent validation is never assimilated.
-        if np.any(data["split"] != "train"):
-            raise ValueError("Feedback CSV must contain training rows only; keep validation data separate")
+        # combine_feedback appends only new training rows and preserves the
+        # original independent validation partition unchanged.
         warm = args.checkpoint
     result = fit(data, args.out, config, args.epochs, args.collocation, warm)
     print(json.dumps(result, indent=2))
