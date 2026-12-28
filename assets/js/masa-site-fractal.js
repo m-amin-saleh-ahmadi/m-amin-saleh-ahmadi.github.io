@@ -55,7 +55,7 @@ async function init(){
  toolsHost.innerHTML=(toolCatalog[id]||[]).map(t=>'<a class="sf-tool-card" href="'+esc(ROOT+t[2])+'"><strong>'+esc(t[0])+'</strong><small>'+esc(t[1])+'</small><span>Open tool / branch ↗</span></a>').join('');
 
  try{
- const res=await fetch(ROOT+'data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
+ const res=await fetch('../data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
  let node=id==='main'?data.root:find(data.root,id);
  if((!node||!(node.children||[]).length)&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
  if(!node)throw Error('No matching branch in canonical network tree');
