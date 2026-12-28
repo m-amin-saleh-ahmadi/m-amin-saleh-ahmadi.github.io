@@ -999,6 +999,16 @@
               "label": "Advanced Structural Decision Laboratory",
               "path": "decision-lab.html",
               "kind": "page"
+            },
+            {
+              "label": "PBD Performance Acceptance Matrix",
+              "path": "performance-matrix.html",
+              "kind": "page"
+            },
+            {
+              "label": "Preliminary Load Take-off",
+              "path": "load-takeoff.html",
+              "kind": "page"
             }
           ]
         }
