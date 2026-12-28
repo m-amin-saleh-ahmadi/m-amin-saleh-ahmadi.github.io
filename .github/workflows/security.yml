@@ -54,5 +54,10 @@ jobs:
           python-version: "3.12"
       - name: Install pip-audit
         run: python -m pip install --disable-pip-version-check pip-audit
+      - name: Install raster-service runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r raster-service/requirements.txt
+      - name: Verify FastAPI application imports
+        working-directory: raster-service
+        run: python -c "from main import app; assert app.title == 'M.A.S.A. Raster & Geospatial Processing API'; print('FastAPI application import passed')"
       - name: Audit pinned raster-service dependencies
         run: pip-audit --progress-spinner off --strict -r raster-service/requirements.txt
