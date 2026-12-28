@@ -1204,6 +1204,14 @@
           "slideshare"
         ],
         [
+          "social-research-publishing",
+          "publons"
+        ],
+        [
+          "social-research-publishing",
+          "dri-connect"
+        ],
+        [
           "identity-domain",
           "social-visual-media"
         ],
@@ -4477,6 +4485,18 @@
       "kind": "publishing-channel",
       "url": "https://m-amin-saleh-ahmadi.github.io/",
       "scope": "Canonical GitHub Pages publishing for the M.A.S.A. network"
+    },
+    {
+      "id": "publons",
+      "kind": "social-channel",
+      "url": "https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/",
+      "scope": "Researcher identity and scholarly review activity"
+    },
+    {
+      "id": "dri-connect",
+      "kind": "social-channel",
+      "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
+      "scope": "Disaster risk reduction professional community and profile"
     }
   ],
   "boundaries": {
