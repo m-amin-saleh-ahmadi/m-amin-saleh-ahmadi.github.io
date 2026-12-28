@@ -11,6 +11,15 @@ const tools={
  fractal:['Fractal decomposition & recursive WBS','System-of-systems integration','CPM · dependencies · critical path','Singularity / interface governance','River, capillary & feedback patterns','Cross-domain architecture'],
  sde:['Structural system alternatives','Performance-Based Design','MCDM / MCDA decision lab','Multi-objective optimisation','Reliability & uncertainty','Industrial / mining / agro-industry']
 };
+const toolRoutes={
+ rd:["/R-D/advanced-research-lab.html","/R-D/geospatial.html","/R-D/dynamic-lab.html","/R-D/research-methods-handbook.html","/R-D/computational-workbench.html","/R-D/research-operations.html"],
+ risk:["/Risk/advanced-risk-lab.html","/Risk/advanced-risk-lab.html","/Risk/decision-lab.html","/Risk/spatial-decision-workbench.html","/Risk/risk-operations.html","/Risk/van-westen-risk-studio.html"],
+ mhrp:["/MHRP/mhrp-planning-guide.html","/MHRP/advanced-resilience-lab.html","/MHRP/methodology-lab.html","/MHRP/intelligence-systems-workbench.html","/MHRP/learning/","/MHRP/tools/"],
+ qc:["/QC/geometry-coating.html","/QC/advanced-coatings-lab.html","/QC/thickness-mapping.html","/QC/quality-control.html","/QC/quality-management.html","/QC/materials/advanced-mcda.html"],
+ cee:["/CEE/","/CEE/","/CEE/engineering-library.html","/CEE/calculators.html","/CEE/worked-examples.html","/CEE/advanced-civil-lab.html"],
+ fractal:["/network/creation-tree.html","/Fractal/singular-control-center/","/Fractal/","/Fractal/singular-control-center/","/network/creation-tree.html","/network/tree.html"],
+ sde:["/SDE/structural-systems.html","/SDE/performance-based-design.html","/SDE/decision-lab.html","/SDE/decision-lab.html","/SDE/performance-matrix.html","/SDE/industrial-structures.html"]
+};
 const $=id=>document.getElementById(id);
 const safeRoute=raw=>{try{const u=new URL(raw,ROOT);return u.protocol==='https:'&&u.hostname==='m-amin-saleh-ahmadi.github.io'?u.href:null;}catch{return null;}};
 const nodeTotal=n=>1+(n.children||[]).reduce((sum,c)=>sum+nodeTotal(c),0);
@@ -64,7 +73,7 @@ function renderSites(reg){
  const t=tools[s.id]||['Registered pages and domain-specific methods','See the recursive route tree'];
  const repo=esc(s.repository||'');const rawUrl=safeRoute(s.url)||ROOT;const url=esc(rawUrl);
  const branch=ROOT+'network/site-fractal.html?site='+encodeURIComponent(s.id);
- return '<article class="fractal-site-card" data-search="'+esc([s.name,s.short,s.scope,...(s.tags||[]),...t].join(' ').toLowerCase())+'"><div class="fractal-site-top"><span class="fractal-site-code">'+esc(s.short||s.id)+'</span><div><h3><a class="fractal-site-title-link" href="'+url+'">'+esc(s.name)+' ↗</a></h3><small>'+repo+'</small></div></div><p>'+esc(s.scope)+'</p><div class="fractal-tool-list">'+t.map(x=>'<a href="'+url+'" title="Open '+esc(s.name)+' to access this tool">'+esc(x)+' ↗</a>').join('')+'</div><div class="fractal-site-links"><a href="'+url+'">Open website ↗</a><a class="secondary" href="'+esc(branch)+'">Explore its fractal tree ↗</a></div></article>';
+ return '<article class="fractal-site-card" data-site-id="'+esc(s.id)+'" data-search="'+esc([s.name,s.short,s.scope,...(s.tags||[]),...t].join(' ').toLowerCase())+'"><div class="fractal-site-top"><span class="fractal-site-code">'+esc(s.short||s.id)+'</span><div><h3><a class="fractal-site-title-link" href="'+url+'">'+esc(s.name)+' ↗</a></h3><small>'+repo+'</small></div></div><p>'+esc(s.scope)+'</p><div class="fractal-tool-list">'+t.map((x,i)=>{const route=safeRoute((toolRoutes[s.id]||[])[i])||rawUrl;return '<a data-owner-site="'+esc(s.id)+'" href="'+esc(route)+'" title="Open '+esc(x)+'">'+esc(x)+' ↗</a>';}).join('')+'</div><div class="fractal-site-links"><a href="'+url+'">Open website ↗</a><a class="secondary" href="'+esc(branch)+'">Explore its fractal tree ↗</a></div></article>';
  }).join('');
  const publicCount=sites.filter(s=>s.id!=='main').length+1;
  $('fractal-stats').innerHTML='<span>'+publicCount+' public website nodes</span><span>'+(reg.capabilities||[]).length+' shared capability leaves</span><span>'+(reg.social_channels||[]).length+' registered social / publishing channels</span><span>Independent specialist repositories · GitHub Pages</span>';
