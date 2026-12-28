@@ -126,7 +126,7 @@ const sdeKernel = fs.readFileSync('SDE/assets/js/sde-decision-kernel.js','utf8')
 assert.ok(sdeKernel.includes("case'topsis'") && sdeKernel.includes("case'vikor'") && sdeKernel.includes("case'promethee'") && sdeKernel.includes("case'electre'") && sdeKernel.includes("case'copras'"),'SDE decision kernel is missing implemented ranking methods');
 assert.ok(sdeKernel.includes('function pareto(') && sdeKernel.includes('function sensitivity(') && sdeKernel.includes('function ahpWeights('),'SDE Pareto, sensitivity or AHP module missing');
 const sdeWorkflow = fs.readFileSync('SDE/project-workflow.html','utf8');
-for (const term of ['GATE 00','GATE 08','design-basis','hazards','Performance-Based Design','decision-lab.html','Share project record to M.A.S.A. local federation']) assert.ok(sdeWorkflow.includes(term),'SDE project workflow missing '+term);
+for (const term of ['GATE 00','GATE 08','design-basis','hazards','PERFORMANCE-BASED DESIGN','decision-lab.html','Share project record to M.A.S.A. local federation']) assert.ok(sdeWorkflow.includes(term),'SDE project workflow missing '+term);
 const sdeDecision = fs.readFileSync('SDE/decision-lab.html','utf8');
 for (const term of ['TOPSIS','PROMETHEE II','ELECTRE III-style','AHP','Pareto','Monte Carlo','Export full decision record']) assert.ok(sdeDecision.includes(term),'SDE decision laboratory missing '+term);
 const sdeTree = JSON.parse(fs.readFileSync('data/network-tree.json','utf8'));
