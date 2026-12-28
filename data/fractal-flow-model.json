@@ -16,7 +16,8 @@
     "Route leaves carry canonical public URLs and repository-relative source_path values where resolvable. MHRP static sources resolve under public/ and app routes under app/*/page.js.",
     "The ownership tree remains a strict single-parent hierarchy. Capillary relationships remain in the typed lateral graph and never create extra tree parents.",
     "Expanded 2026-12-29: all 159 canonical domain-navigation routes are represented exactly once as route leaves in the ownership tree, with canonical URLs and repository-relative source references; CI validates route coverage and URL consistency. Shared SDE links to root-level services are typed as references, the learning-profile JSON is a data artifact, and Fractal workspace routes are owned by their root portal domain sections.",
-    "Expanded 2026-12-29: structural design and retrofit are first-class MHRP risk-reduction interventions. MHRP owns hazard context, prioritisation, performance brief and residual-risk feedback; SDE supplies structural alternatives, performance-based analysis, engineering verification and option selection."
+    "Expanded 2026-12-29: structural design and retrofit are first-class MHRP risk-reduction interventions. MHRP owns hazard context, prioritisation, performance brief and residual-risk feedback; SDE supplies structural alternatives, performance-based analysis, engineering verification and option selection.",
+    "Integrated MHRP probabilistic environmental and multi-hazard foresight: horizon scanning, scenario ensembles, prior × evidence-likelihood probability updates, cross-scenario mitigation portfolio appraisal, multi-criteria/multi-attribute weighted evaluation, multi-objective Pareto dominance, expected regret and lower-tail robustness diagnostics. Default scenario and intervention scores are illustrative; no trained weights or field validation are claimed."
   ],
   "patterns": [
     {
@@ -351,6 +352,30 @@
         [
           "section-mhrp-structural-risk-reduction",
           "module-mhrp-residual-risk-feedback"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-probabilistic-futures"
+        ],
+        [
+          "section-mhrp-probabilistic-futures",
+          "page-mhrp-future-foresight"
+        ],
+        [
+          "section-mhrp-probabilistic-futures",
+          "module-mhrp-probabilistic-scenarios"
+        ],
+        [
+          "section-mhrp-probabilistic-futures",
+          "module-mhrp-integrated-mitigation-portfolios"
+        ],
+        [
+          "section-mhrp-probabilistic-futures",
+          "module-mhrp-mcda-mcdm"
+        ],
+        [
+          "section-mhrp-probabilistic-futures",
+          "module-mhrp-pareto-robustness"
         ],
         [
           "research-domain",
@@ -4563,6 +4588,54 @@
       "scope": "Return verified capacity, fragility, damage, service continuity and recovery evidence to MHRP for post-intervention reassessment.",
       "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
       "site_id": "mhrp"
+    },
+    {
+      "id": "section-mhrp-probabilistic-futures",
+      "kind": "domain-section",
+      "scope": "Scenario-based environmental and multi-hazard foresight, evidence-updated probabilities, integrated mitigation portfolios, multi-criteria/multi-attribute appraisal, multi-objective Pareto analysis and adaptive governance.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "page-mhrp-future-foresight",
+      "kind": "route",
+      "scope": "Editable scenario priors and evidence likelihood multipliers; probability-weighted intervention outcomes; weighted MCDA; expected regret; downside robustness and Pareto-efficient options.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "module-mhrp-probabilistic-scenarios",
+      "kind": "module",
+      "scope": "Horizon scanning, alternative futures, scenario probabilities, compound hazards and evidence updates.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "module-mhrp-integrated-mitigation-portfolios",
+      "kind": "module",
+      "scope": "Structural, nature-based, ecosystem, spatial, infrastructure, social, financial and anticipatory actions.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "module-mhrp-mcda-mcdm",
+      "kind": "module",
+      "scope": "Transparent criteria, weights, scenario-weighted performance, trade-off and regret analysis.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "module-mhrp-pareto-robustness",
+      "kind": "module",
+      "scope": "Pareto dominance, downside performance, robustness across plausible futures and adaptive triggers.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
     }
   ],
   "boundaries": {
