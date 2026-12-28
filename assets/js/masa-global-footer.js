@@ -12,6 +12,7 @@ const websites=[
  {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
  {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
  {title:'Fractal Creation Tree · PINN & Planning',url:root+'network/creation-tree.html',icon:'⌘',desc:'Recursive roots-to-fruits architecture, physics-informed research gates and adaptive planning.'},
+ {title:'Learning Singularity · Statistical + Physics AI',url:root+'learning/',icon:'∑',desc:'Shared statistical learning, uncertainty calibration and domain-specific physics-informed neural models.'},
 
  {title:'Fractal Website & Repository Tree',url:root+'network/tree.html',icon:'⌘',desc:'Recursive tree of public sites, private infrastructure and reserved repositories.'},
  {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
@@ -93,6 +94,7 @@ async function loadCanonicalFooterTree(){const host=document.getElementById('mf-
 
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
+ {title:'Learning Singularity · Statistical + Physics AI',url:root+'learning/',icon:'∑',desc:'Shared statistical learning, calibrated uncertainty, PINN plugins and model governance across all six sites.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
  {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'Economic appraisal of risk reduction and scenarios.'},
  {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'Coating consumption, WFT/DFT and dew-point calculations.'},
@@ -314,7 +316,7 @@ function loadRuntimeScript(file){
 function ensureSingularityRuntime(){
  if(runtimePromise)return runtimePromise;
  runtimePromise=(async()=>{
-  for(const file of ['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js']){
+  for(const file of ['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js','masa-learning-fabric.js']){
    await loadRuntimeScript(file);
   }
   window.dispatchEvent(new CustomEvent('masa:runtime:ready',{detail:{

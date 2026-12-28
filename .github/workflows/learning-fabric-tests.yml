@@ -1,0 +1,44 @@
+name: Shared statistical and physics learning fabric tests
+on:
+  push:
+    paths:
+      - "engine/learning_fabric.py"
+      - "engine/test_learning_fabric.py"
+      - "engine/test_learning_physics.py"
+      - ".github/workflows/learning-fabric-tests.yml"
+  pull_request:
+    paths:
+      - "engine/learning_fabric.py"
+      - "engine/test_learning_fabric.py"
+      - "engine/test_learning_physics.py"
+      - ".github/workflows/learning-fabric-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-statistics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test tests/learning-fabric.test.cjs
+  statistical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest engine.test_learning_fabric -v
+  physics-autograd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest engine.test_learning_physics -v
