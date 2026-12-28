@@ -223,9 +223,9 @@
       "repository": "m-amin-saleh-ahmadi/QC",
       "source_path": null,
       "runtime": "specialist-site",
-      "status": "specialist-adapter-pending",
+      "status": "runtime-discovered",
       "interfaces": [
-        "pending-explicit-adapter"
+        "MASACoatingEngine.calculate(calculator_id, values)"
       ],
       "inputs": [
         "asset-geometry",
@@ -239,7 +239,7 @@
         "inspection-record",
         "acceptance-assessment"
       ],
-      "description": "QC retains exclusive ownership of coatings, blasting, corrosion and inspection calculations. Concrete engine adapters must be registered from the QC repository."
+      "description": "Specialist coating calculations exposed through the native QC engine when the coating-lab page loads it."
     },
     {
       "id": "cee-civil-calculators",
@@ -248,9 +248,9 @@
       "repository": "m-amin-saleh-ahmadi/CEE",
       "source_path": null,
       "runtime": "specialist-site",
-      "status": "specialist-adapter-pending",
+      "status": "runtime-discovered",
       "interfaces": [
-        "pending-explicit-adapter"
+        "MASALabEngine.calculate(calculator_id, values)"
       ],
       "inputs": [
         "question-bank",
@@ -263,7 +263,7 @@
         "exam-result",
         "calculation-report"
       ],
-      "description": "CEE retains exclusive ownership of Iranian civil engineering exam and learning calculations. Concrete engine adapters must be registered from the CEE repository."
+      "description": "Civil engineering screening calculators exposed by the CEE advanced lab engine; not a substitute for code design or examination answer validation."
     },
     {
       "id": "mhrp-resilience-planning",
@@ -274,7 +274,7 @@
       "runtime": "specialist-site",
       "status": "specialist-adapter-pending",
       "interfaces": [
-        "pending-explicit-adapter"
+        "masa-riskchanges-workflow-v2"
       ],
       "inputs": [
         "multi-hazard-risk",
@@ -286,7 +286,105 @@
         "priority-actions",
         "monitoring-kpis"
       ],
-      "description": "MHRP retains ownership of multi-hazard risk-reduction and resilience planning engines. Concrete adapters must be registered from the MHRP repository."
+      "description": "Full MHRP planning workflow remains distinct from the MHRP advanced-lab screening calculators."
+    },
+    {
+      "id": "qc-advanced-lab",
+      "name": "QC Advanced Engineering Lab",
+      "site_id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "source_path": "assets/js/advanced-lab-engine.js",
+      "runtime": "browser-module",
+      "status": "runtime-discovered",
+      "interfaces": [
+        "MASALabEngine.calculate"
+      ],
+      "inputs": [
+        "calculator_id",
+        "values"
+      ],
+      "outputs": [
+        "calculation-result",
+        "formula",
+        "assumptions"
+      ],
+      "description": "Shared deterministic screening calculations available on QC engineering-calculator pages."
+    },
+    {
+      "id": "mhrp-advanced-lab",
+      "name": "MHRP Advanced Lab",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "source_path": "public/assets/js/advanced-lab-engine.js",
+      "runtime": "browser-module",
+      "status": "runtime-discovered",
+      "interfaces": [
+        "MASALabEngine.calculate"
+      ],
+      "inputs": [
+        "calculator_id",
+        "values"
+      ],
+      "outputs": [
+        "calculation-result",
+        "formula",
+        "notes"
+      ],
+      "description": "MHRP deterministic hazard, resilience and systems screening calculations; not the complete planning workflow."
+    },
+    {
+      "id": "risk-advanced-lab",
+      "name": "Risk Advanced Lab",
+      "site_id": "risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "source_path": "assets/js/advanced-lab-engine.js",
+      "runtime": "browser-module",
+      "status": "runtime-discovered",
+      "interfaces": [
+        "MASALabEngine.calculate",
+        "MASALabEngine.topsis",
+        "MASALabEngine.vikor"
+      ],
+      "inputs": [
+        "calculator_id",
+        "values",
+        "operation",
+        "matrix",
+        "weights",
+        "directions"
+      ],
+      "outputs": [
+        "calculation-result",
+        "decision-analysis"
+      ],
+      "description": "Risk screening and decision-analysis functions exposed by the existing deterministic lab engine."
+    },
+    {
+      "id": "rd-advanced-lab",
+      "name": "R&D Advanced Lab",
+      "site_id": "rd",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "source_path": "assets/js/advanced-lab-engine.js",
+      "runtime": "browser-module",
+      "status": "runtime-discovered",
+      "interfaces": [
+        "MASALabEngine.calculate",
+        "MASALabEngine.topsis",
+        "MASALabEngine.vikor"
+      ],
+      "inputs": [
+        "calculator_id",
+        "values",
+        "operation",
+        "matrix",
+        "weights",
+        "directions"
+      ],
+      "outputs": [
+        "calculation-result",
+        "decision-analysis"
+      ],
+      "description": "Research calculation and MCDA functions exposed by the existing deterministic lab engine."
     },
     {
       "id": "qc-quality-control",
@@ -394,6 +492,34 @@
       "relation": "aal-baseline-for-cost-benefit-analysis",
       "mode": "browser-local",
       "status": "implemented"
+    },
+    {
+      "from": "gis-spatial-workspace",
+      "to": "mhrp-advanced-lab",
+      "relation": "spatial-context-for-screening",
+      "mode": "reviewed-input-handoff",
+      "status": "contract-only"
+    },
+    {
+      "from": "riskchanges-probabilistic",
+      "to": "risk-advanced-lab",
+      "relation": "risk-indicator-cross-check",
+      "mode": "reviewed-calculation",
+      "status": "contract-only"
+    },
+    {
+      "from": "cee-civil-calculators",
+      "to": "qc-advanced-lab",
+      "relation": "engineering-calculation-method-reference",
+      "mode": "sanitized-educational-reference",
+      "status": "contract-only"
+    },
+    {
+      "from": "qc-coating-inspection",
+      "to": "riskchanges-probabilistic",
+      "relation": "asset-condition-and-inspection-evidence",
+      "mode": "sanitized-reviewed-handoff",
+      "status": "contract-only"
     }
   ]
 }
