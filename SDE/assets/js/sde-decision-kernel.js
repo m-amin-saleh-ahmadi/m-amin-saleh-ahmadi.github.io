@@ -40,7 +40,7 @@ const alternatives=[
 {id:'turbine-hall',applicability:['energy','industrial'],name:'Turbine hall / boiler house long-span system',family:'Steel / hybrid',feasible:true,values:[8,8,8,8,5,5,6,6,7,8,6,8]},
 {id:'bridge-girder',applicability:['infrastructure'],name:'Bridge girder / deck structural system',family:'Bridge',feasible:true,values:[9,9,8,9,5,5,6,5,7,8,6,8]},
 {id:'cable-bridge',applicability:['infrastructure'],name:'Cable-supported bridge system',family:'Bridge',feasible:true,values:[8,9,8,8,4,6,5,5,9,7,8,9]},
-{id:'precast-modular',applicability:['building','industrial','agro','warehouse'],name:'Precast / modular offsite system',family:'Precast / modular',feasible:true,values:[8,8,7,8,8,5,9,6,7,8,6,8]}}
+{id:'precast-modular',applicability:['building','industrial','agro','warehouse'],name:'Precast / modular offsite system',family:'Precast / modular',feasible:true,values:[8,8,7,8,8,5,9,6,7,8,6,8]}
 ];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function normRows(rows,cs){
