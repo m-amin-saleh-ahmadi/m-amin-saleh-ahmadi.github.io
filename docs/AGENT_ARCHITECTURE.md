@@ -32,14 +32,14 @@ GitHub Pages is static and cannot safely host private model credentials or trust
 R&D owns GIS/EO/hydrology/research; Risk owns probabilistic and cascading risk; MHRP owns DRR planning; QC owns coatings/blasting/inspection; CEE owns Iranian civil-engineering exam content; the root owns registries, routing and governance.
 
 ## Limitations
-The deterministic browser planner provides bounded fractal decomposition and contract validation; model inference is optional until provider credentials are configured. Retrieval covers fixed public registries and feeds. The agent does not certify engineering designs, execute arbitrary code, or perform repository writes or publishing.
+The deterministic browser planner provides bounded fractal decomposition and contract validation; model inference is optional until provider credentials are configured. Retrieval covers fixed public registries, versioned skill contracts, research feeds and a bounded same-origin page-content index. Ranking is weighted lexical retrieval with synonyms and typo tolerance, not vector-embedding search. Specialist A2A endpoints are not live. The agent does not certify engineering designs, execute arbitrary code, or perform repository writes or publishing.
 
 
 ## Live model adapter
 - /api/agent/run is hosted by the existing masa-api Cloudflare Worker.
 - The Worker validates origin, bearer authorization, message roles, payload size, HTTPS provider URL and upstream timeout.
 - Provider credentials are server-side Worker secrets. The browser only holds the owner API bearer token in volatile page memory.
-- The adapter is OpenAI chat-completions compatible and stateless in this release; the UI carries a bounded recent-message window. Durable project memory and retrieval/tool adapters remain separate implementation phases.
+- The adapter is OpenAI chat-completions compatible and stateless in this release; the UI carries a bounded recent-message window. Durable project memory and write-capable integrations remain separate implementation phases.
 - The model receives only five allowlisted read-only search tools over fixed public M.A.S.A. JSON registries. It cannot commit, deploy, publish, mutate D1, fetch arbitrary URLs, or invoke arbitrary code. It must not claim actions it has not performed.
 - Provider URL/model/key must be configured by the account owner. The implementation does not select a paid model or trigger deployment automatically.
 
