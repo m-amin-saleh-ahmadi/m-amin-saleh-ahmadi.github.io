@@ -101,7 +101,7 @@ const sdeApi=sdeWindow.MASA.Learning;
 test('SDE resolves its own structural learning profile and physics plugins',async()=>{
  const state=await sdeApi.status();
  assert.equal(state.site_id,'sde');
- assert.equal(state.module_count,5);
+ assert.equal(state.module_count,6);
  assert.equal(await sdeApi.supportsPhysics('performance-response','euler_bernoulli_beam_1d'),true);
  assert.equal(await sdeApi.supportsPhysics('performance-response','wave_equation_1d'),true);
  assert.equal(await sdeApi.supportsPhysics('performance-response','shallow_water_2d'),false);
