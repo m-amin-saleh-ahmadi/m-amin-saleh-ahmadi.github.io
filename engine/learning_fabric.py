@@ -59,6 +59,41 @@ def conformal_radius(calibration_residuals: Sequence[float], alpha: float = 0.1)
     return residuals[rank-1]
 
 
+def ewma(values: Sequence[float], alpha: float = 0.2) -> list[float]:
+    """Exponentially weighted moving average for process and time-series monitoring."""
+    data = _finite(values, "values")
+    if not 0 < alpha <= 1:
+        raise ValueError("alpha must be in (0, 1]")
+    result, state = [], data[0]
+    for index, value in enumerate(data):
+        if index:
+            state = alpha * value + (1 - alpha) * state
+        result.append(state)
+    return result
+
+
+def zscore_outliers(values: Sequence[float], threshold: float = 3.0) -> list[dict]:
+    """Population-z-score screening; use robust/seasonal alternatives when assumptions fail."""
+    data = _finite(values, "values")
+    if len(data) < 2 or threshold <= 0:
+        raise ValueError("at least two values and a positive threshold are required")
+    mean = sum(data) / len(data)
+    sd = sqrt(sum((value - mean) ** 2 for value in data) / len(data))
+    return [{"index": i, "value": value,
+             "z_score": (value - mean) / sd if sd else 0.0,
+             "outlier": abs((value - mean) / sd) >= threshold if sd else False}
+            for i, value in enumerate(data)]
+
+
+def rolling_mean_forecast(values: Sequence[float], window: int = 3, horizon: int = 1) -> list[float]:
+    """Transparent baseline forecast; not a substitute for seasonal/state-space models."""
+    data = _finite(values, "values")
+    if window < 1 or horizon < 1 or len(data) < window:
+        raise ValueError("insufficient values or invalid window/horizon")
+    mean = sum(data[-window:]) / window
+    return [mean] * horizon
+
+
 def assert_disjoint_ids(train_ids: Sequence[str], evaluation_ids: Sequence[str]) -> None:
     overlap = set(train_ids).intersection(evaluation_ids)
     if overlap:
