@@ -179,6 +179,18 @@ PHYSICS_PLUGINS = {
     "euler_bernoulli_beam_1d": PhysicsPlugin("euler_bernoulli_beam_1d","structural-civil",
         "EI∂⁴w/∂x⁴ − q = 0",("deflection",),"implemented",
         ("slender beam","small deflection","Euler-Bernoulli kinematics")),
+    "terzaghi_consolidation_1d": PhysicsPlugin("terzaghi_consolidation_1d","geotechnical",
+        "∂u/∂t − c_v ∂²u/∂z² = 0",("excess_pore_pressure",),"implemented",
+        ("one-dimensional vertical consolidation","saturated soil","constant calibrated coefficient of consolidation")),
+    "darcy_seepage_2d": PhysicsPlugin("darcy_seepage_2d","geotechnical-hydraulics",
+        "∇·(K∇h) = 0",("hydraulic_head",),"implemented",
+        ("steady saturated seepage","known conductivity tensor","continuum Darcy flow")),
+    "wave_equation_1d": PhysicsPlugin("wave_equation_1d","seismic-structural",
+        "u_tt − c²u_xx − s = 0",("displacement",),"implemented",
+        ("one-dimensional wave propagation","known or calibrated wave speed","linear continuum approximation")),
+    "arrhenius_cure_kinetics": PhysicsPlugin("arrhenius_cure_kinetics","coatings-materials",
+        "dα/dt − A exp(−E_a/(RT))(1−α)^n = 0",("degree_of_cure",),"implemented",
+        ("lumped cure kinetics","absolute temperature in kelvin","calibrated kinetic parameters")),
 }
 
 
@@ -221,6 +233,44 @@ def euler_bernoulli_residual(deflection, coordinates, flexural_rigidity, load=0.
     d3 = _grad(torch, d2, coordinates)[:,0:1]
     d4 = _grad(torch, d3, coordinates)[:,0:1]
     return flexural_rigidity*d4 - load
+
+
+def terzaghi_consolidation_residual(excess_pore_pressure, coordinates, coefficient_of_consolidation):
+    """Terzaghi 1-D consolidation residual; coordinates=[depth, time]."""
+    return diffusion_residual(excess_pore_pressure, coordinates, coefficient_of_consolidation, source=0.0)
+
+
+def darcy_seepage_residual(hydraulic_head, coordinates, conductivity_x, conductivity_z):
+    """Steady 2-D anisotropic Darcy residual div(K grad(h)) on coordinates=[x,z]."""
+    torch = _torch()
+    grad = _grad(torch, hydraulic_head, coordinates)
+    flux_x = conductivity_x * grad[:, 0:1]
+    flux_z = conductivity_z * grad[:, 1:2]
+    div_x = _grad(torch, flux_x, coordinates)[:, 0:1]
+    div_z = _grad(torch, flux_z, coordinates)[:, 1:2]
+    return div_x + div_z
+
+
+def wave_equation_residual(displacement, coordinates, wave_speed, source=0.0):
+    """1-D wave residual u_tt - c^2 u_xx - source; coordinates=[x,time]."""
+    torch = _torch()
+    grad = _grad(torch, displacement, coordinates)
+    u_xx = _grad(torch, grad[:, 0:1], coordinates)[:, 0:1]
+    u_tt = _grad(torch, grad[:, 1:2], coordinates)[:, 1:2]
+    return u_tt - wave_speed ** 2 * u_xx - source
+
+
+def arrhenius_cure_residual(degree_of_cure, coordinates, temperature_kelvin,
+                            pre_exponential, activation_energy, reaction_order=1.0,
+                            gas_constant=8.314462618):
+    """Lumped Arrhenius cure-kinetics residual; coordinates contain time in seconds."""
+    torch = _torch()
+    dadt = _grad(torch, degree_of_cure, coordinates)[:, 0:1]
+    temp = temperature_kelvin if torch.is_tensor(temperature_kelvin) else torch.full_like(degree_of_cure, float(temperature_kelvin))
+    temp = torch.clamp(temp, min=1e-6)
+    rate = pre_exponential * torch.exp(-activation_energy / (gas_constant * temp))
+    remaining = torch.clamp(1.0 - degree_of_cure, min=0.0)
+    return dadt - rate * remaining.pow(reaction_order)
 
 
 def hybrid_loss(observation_mean, observation_log_variance, observations,
