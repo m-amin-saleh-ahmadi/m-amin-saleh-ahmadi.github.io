@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "site_id": "main",
+  "site_name": "M.A.S.A. Fractal Core",
+  "role": "singularity-control-plane",
+  "modules": [
+    {
+      "id": "fractal-orchestration",
+      "name": "Fractal orchestration and routing",
+      "statistical": [
+        "anomaly_detection",
+        "network_health_trends",
+        "uncertainty_tracking"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-and-rule-based"
+    },
+    {
+      "id": "research-intelligence",
+      "name": "Research and opportunity intelligence",
+      "statistical": [
+        "classification",
+        "ranking",
+        "deduplication",
+        "temporal_trend_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical"
+    },
+    {
+      "id": "geospatial-data-hub",
+      "name": "Geospatial data harmonization",
+      "statistical": [
+        "quality_scoring",
+        "outlier_detection",
+        "spatiotemporal_validation"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "statistical-with-domain-physics-routing"
+    },
+    {
+      "id": "systems-planning",
+      "name": "Systems planning and scheduling",
+      "statistical": [
+        "forecasting",
+        "uncertainty_estimation"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-plus-cp_sat_milp_mpc"
+    },
+    {
+      "id": "federation-observability",
+      "name": "Federation and observability",
+      "statistical": [
+        "drift_detection",
+        "ewma",
+        "calibration_monitoring"
+      ],
+      "physics": [],
+      "learning_mode": "statistical"
+    }
+  ],
+  "statistical_core": [
+    "ridge_regression",
+    "binary_logistic",
+    "regression_metrics",
+    "gaussian_nll",
+    "conformal_calibration",
+    "leakage_guard"
+  ],
+  "physics_plugins": [
+    "shallow_water_2d",
+    "heat_diffusion_1d",
+    "fick_diffusion_1d",
+    "elasticity_1d",
+    "euler_bernoulli_beam_1d"
+  ],
+  "governance": {
+    "training_status": "framework-and-tests-only",
+    "trained_weights": false,
+    "field_validated": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": false
+  }
+}
