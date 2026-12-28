@@ -50,7 +50,7 @@ const { chromium } = require('playwright');
     await page.locator('#add-criterion').click();
     if ((await page.locator('#criteria-body tr').count()) !== 13) throw new Error('Dynamic criterion creation failed');
     await page.locator('#add-alternative').click();
-    if ((await page.locator('#matrix-body tr').count()) !== 13) throw new Error('Dynamic alternative creation failed');
+    if ((await page.locator('#matrix-body tr').count()) !== initialSdeCandidates + 1) throw new Error('Dynamic alternative creation failed');
     await page.locator('#pareto-run').click();
     if (!(await page.locator('#pareto-list').textContent()).trim()) throw new Error('Pareto set output missing');
     const decisionDownload = page.waitForEvent('download');
