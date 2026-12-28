@@ -11,7 +11,10 @@
     "Specialist repositories retain independent deployment and validation.",
     "The canonical route registry is data/domain-navigation.json; it recursively maps each website to domain sections and verified page/application routes.",
     "Every specialist calculator is governed by a common calculation contract, while its numerical engine remains owned by its specialist repository.",
-    "GitHub Pages is the canonical public entry point for the network registry; optional Vercel or Cloudflare mirrors are independently configured per repository and are not assumed to synchronize automatically."
+    "GitHub Pages is the canonical public entry point for the network registry; optional Vercel or Cloudflare mirrors are independently configured per repository and are not assumed to synchronize automatically.",
+    "Expanded 2026-12-28: every registered page/application route is a recursive leaf under its owning site and domain section; Fractal workspace routes are nested under the workspace node.",
+    "Route leaves carry canonical public URLs and repository-relative source_path values where resolvable. MHRP static sources resolve under public/ and app routes under app/*/page.js.",
+    "The ownership tree remains a strict single-parent hierarchy. Capillary relationships remain in the typed lateral graph and never create extra tree parents."
   ],
   "patterns": [
     {
@@ -40,6 +43,66 @@
           "integration-governance"
         ],
         [
+          "singularity-integration-trunk",
+          "integration-design-system"
+        ],
+        [
+          "integration-design-system",
+          "design-tokens"
+        ],
+        [
+          "integration-design-system",
+          "design-components"
+        ],
+        [
+          "integration-design-system",
+          "design-accessibility"
+        ],
+        [
+          "integration-design-system",
+          "design-content-architecture"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-quality-assurance"
+        ],
+        [
+          "integration-quality-assurance",
+          "qa-schema"
+        ],
+        [
+          "integration-quality-assurance",
+          "qa-functional"
+        ],
+        [
+          "integration-quality-assurance",
+          "qa-delivery"
+        ],
+        [
+          "integration-quality-assurance",
+          "qa-domain"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-lifecycle"
+        ],
+        [
+          "integration-lifecycle",
+          "lifecycle-proposal"
+        ],
+        [
+          "integration-lifecycle",
+          "lifecycle-branch"
+        ],
+        [
+          "integration-lifecycle",
+          "lifecycle-review"
+        ],
+        [
+          "integration-lifecycle",
+          "lifecycle-deploy"
+        ],
+        [
           "fractal-core",
           "research-domain"
         ],
@@ -48,16 +111,252 @@
           "rd"
         ],
         [
+          "rd",
+          "section-rd-research-methods-learning"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-advanced-research-lab-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-dynamic-lab-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-field-methods-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-framework-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-poldokhtar-research-lab-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-research-briefs-2026-12-25-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-research-knowledge-base-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-research-methods-handbook-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-research-operations-html"
+        ],
+        [
+          "section-rd-research-methods-learning",
+          "page-rd-research-2026-12-25-daily-research-engineering-brief-html"
+        ],
+        [
+          "rd",
+          "section-rd-engineering-computation-calculators"
+        ],
+        [
+          "section-rd-engineering-computation-calculators",
+          "page-rd-computational-workbench-html"
+        ],
+        [
+          "rd",
+          "section-rd-core-pages-specialist-operations"
+        ],
+        [
+          "section-rd-core-pages-specialist-operations",
+          "page-rd-engine-index-html"
+        ],
+        [
+          "section-rd-core-pages-specialist-operations",
+          "page-rd-index-html"
+        ],
+        [
+          "rd",
+          "section-rd-geospatial-data-intelligence"
+        ],
+        [
+          "section-rd-geospatial-data-intelligence",
+          "page-rd-geospatial-html"
+        ],
+        [
+          "section-rd-geospatial-data-intelligence",
+          "page-rd-open-source-gis-index-html"
+        ],
+        [
+          "section-rd-geospatial-data-intelligence",
+          "page-rd-open-source-gis-lab-html"
+        ],
+        [
           "research-domain",
           "risk"
+        ],
+        [
+          "risk",
+          "section-risk-hazard-risk-resilience"
+        ],
+        [
+          "section-risk-hazard-risk-resilience",
+          "page-risk-advanced-risk-lab-html"
+        ],
+        [
+          "section-risk-hazard-risk-resilience",
+          "page-risk-risk-engineering-manual-html"
+        ],
+        [
+          "section-risk-hazard-risk-resilience",
+          "page-risk-risk-knowledge-base-html"
+        ],
+        [
+          "section-risk-hazard-risk-resilience",
+          "page-risk-risk-operations-html"
+        ],
+        [
+          "section-risk-hazard-risk-resilience",
+          "page-risk-van-westen-risk-studio-html"
+        ],
+        [
+          "risk",
+          "section-risk-core-pages-specialist-operations"
+        ],
+        [
+          "section-risk-core-pages-specialist-operations",
+          "page-risk-decision-lab-html"
+        ],
+        [
+          "section-risk-core-pages-specialist-operations",
+          "page-risk-index-html"
+        ],
+        [
+          "risk",
+          "section-risk-research-methods-learning"
+        ],
+        [
+          "section-risk-research-methods-learning",
+          "page-risk-dynamic-lab-html"
+        ],
+        [
+          "section-risk-research-methods-learning",
+          "page-risk-research-2026-12-25-compound-flood-methods-html"
+        ],
+        [
+          "risk",
+          "section-risk-engineering-computation-calculators"
+        ],
+        [
+          "section-risk-engineering-computation-calculators",
+          "page-risk-spatial-decision-workbench-html"
         ],
         [
           "research-domain",
           "mhrp"
         ],
         [
+          "mhrp",
+          "section-mhrp-research-methods-learning"
+        ],
+        [
+          "section-mhrp-research-methods-learning",
+          "page-mhrp-mhrp-knowledge-base-html"
+        ],
+        [
+          "section-mhrp-research-methods-learning",
+          "page-mhrp-methodology-lab-html"
+        ],
+        [
+          "section-mhrp-research-methods-learning",
+          "page-mhrp-mhrp-planning-guide-html"
+        ],
+        [
+          "section-mhrp-research-methods-learning",
+          "page-mhrp-learning"
+        ],
+        [
+          "section-mhrp-research-methods-learning",
+          "page-mhrp-library"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-core-pages-specialist-operations"
+        ],
+        [
+          "section-mhrp-core-pages-specialist-operations",
+          "page-mhrp-advanced-resilience-lab-html"
+        ],
+        [
+          "section-mhrp-core-pages-specialist-operations",
+          "page-mhrp-articles-natech-kbs-2026-html"
+        ],
+        [
+          "section-mhrp-core-pages-specialist-operations",
+          "page-mhrp-engineering-handbook-html"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-geospatial-data-intelligence"
+        ],
+        [
+          "section-mhrp-geospatial-data-intelligence",
+          "page-mhrp-intelligence-systems-workbench-html"
+        ],
+        [
+          "section-mhrp-geospatial-data-intelligence",
+          "page-mhrp-intelligence"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-network-governance-integration"
+        ],
+        [
+          "section-mhrp-network-governance-integration",
+          "page-mhrp-network-intelligence"
+        ],
+        [
+          "section-mhrp-network-governance-integration",
+          "page-mhrp-social-intelligence"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-engineering-computation-calculators"
+        ],
+        [
+          "section-mhrp-engineering-computation-calculators",
+          "page-mhrp-tools"
+        ],
+        [
           "research-domain",
           "fractal-workspace"
+        ],
+        [
+          "fractal-workspace",
+          "section-fractal-workspace-systems"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-singular-control-center-index-html"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-advanced-systems-lab-html"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-index-html"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-systems-lab-html"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-science-library-html"
+        ],
+        [
+          "section-fractal-workspace-systems",
+          "page-portal-fractal-systems-thinking-manual-html"
         ],
         [
           "fractal-core",
@@ -68,8 +367,208 @@
           "qc"
         ],
         [
+          "qc",
+          "section-qc-engineering-computation-calculators"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-advanced-coatings-lab-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coating-field-manual-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coating-inspection-manual-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coating-lab-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coating-qa-knowledge-base-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coating-science-lab-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-coatings-computational-workbench-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-engineering-calculators-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-engineering-schematics-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-geometry-coating-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-geometry-components-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-geometry-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-material-traceability-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-materials-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-materials-advanced-mcda-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-materials-index-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-materials-material-selection-workbench-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-steel-tables-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-surface-area-html"
+        ],
+        [
+          "section-qc-engineering-computation-calculators",
+          "page-qc-thickness-mapping-html"
+        ],
+        [
+          "qc",
+          "section-qc-core-pages-specialist-operations"
+        ],
+        [
+          "section-qc-core-pages-specialist-operations",
+          "page-qc-cad-bim-takeoff-html"
+        ],
+        [
+          "section-qc-core-pages-specialist-operations",
+          "page-qc-engineering-workspace-html"
+        ],
+        [
+          "section-qc-core-pages-specialist-operations",
+          "page-qc-engineering-html"
+        ],
+        [
+          "section-qc-core-pages-specialist-operations",
+          "page-qc-index-html"
+        ],
+        [
+          "qc",
+          "section-qc-research-methods-learning"
+        ],
+        [
+          "section-qc-research-methods-learning",
+          "page-qc-dynamic-lab-html"
+        ],
+        [
+          "section-qc-research-methods-learning",
+          "page-qc-fractal-qms-html"
+        ],
+        [
+          "section-qc-research-methods-learning",
+          "page-qc-quality-management-html"
+        ],
+        [
+          "section-qc-research-methods-learning",
+          "page-qc-research-iso-22500-2026-mfl-html"
+        ],
+        [
+          "qc",
+          "section-qc-network-governance-integration"
+        ],
+        [
+          "section-qc-network-governance-integration",
+          "page-qc-quality-control-library-html"
+        ],
+        [
+          "section-qc-network-governance-integration",
+          "page-qc-quality-control-html"
+        ],
+        [
           "applied-domain",
           "cee"
+        ],
+        [
+          "cee",
+          "section-cee-engineering-computation-calculators"
+        ],
+        [
+          "section-cee-engineering-computation-calculators",
+          "page-cee-advanced-civil-lab-html"
+        ],
+        [
+          "section-cee-engineering-computation-calculators",
+          "page-cee-calculators-html"
+        ],
+        [
+          "section-cee-engineering-computation-calculators",
+          "page-cee-civil-computational-workbench-html"
+        ],
+        [
+          "section-cee-engineering-computation-calculators",
+          "page-cee-civil-engineering-knowledge-base-html"
+        ],
+        [
+          "section-cee-engineering-computation-calculators",
+          "page-cee-civil-engineering-manual-html"
+        ],
+        [
+          "cee",
+          "section-cee-research-methods-learning"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-advanced-methodology-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-dynamic-lab-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-engineering-library-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-engineering-problem-manual-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-guide-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-resources-html"
+        ],
+        [
+          "section-cee-research-methods-learning",
+          "page-cee-worked-examples-html"
+        ],
+        [
+          "cee",
+          "section-cee-core-pages-specialist-operations"
+        ],
+        [
+          "section-cee-core-pages-specialist-operations",
+          "page-cee-index-html"
         ],
         [
           "fractal-core",
@@ -246,6 +745,270 @@
         [
           "verified-engineering-fruits",
           "fruit-mhrp"
+        ],
+        [
+          "fractal-core",
+          "portal-services-domain"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-network-governance-integration"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-404-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-apify-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-control-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-data-hub-calculators-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-data-hub-science-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-data-hub-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-github-platform-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-hub-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-network-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-network-tree-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-operator-workspace-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-platform-geospatial-ai-hub-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-sites-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-social-control-center-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-social-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-social-intelligence-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-telegram-index-html"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-agent"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-core-pages-specialist-operations"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-engineering-handbook-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-free-toolchain-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-index-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-masa-index-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-platform-index-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-platform-sharepoint-workflow-html"
+        ],
+        [
+          "section-portal-core-pages-specialist-operations",
+          "page-portal-sharepoint-templates-index-html"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-research-methods-learning"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-daily-research-brief-2026-12-25-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-daily-research-news-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-learning-path-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-methodology-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-operations-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-private-thesis-research-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-research-evidence-visual-atlas-html"
+        ],
+        [
+          "section-portal-research-methods-learning",
+          "page-portal-platform-scientific-methods-html"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-engineering-computation-calculators"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-advanced-engineering-lab-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-calculators-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-engineering-lab-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-platform-meyerhof-bearing-capacity-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-platform-primary-consolidation-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-platform-structural-design-html"
+        ],
+        [
+          "section-portal-engineering-computation-calculators",
+          "page-portal-systems-workbench-html"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-geospatial-data-intelligence"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-intelligence-index-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-open-data-api-lab-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-platform-catalog-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-platform-digital-twin-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-platform-geospatial-data-fusion-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-platform-geospatial-engine-html"
+        ],
+        [
+          "section-portal-geospatial-data-intelligence",
+          "page-portal-platform-multihazard-gisbim-mcdm-html"
+        ],
+        [
+          "portal-services-domain",
+          "section-portal-hazard-risk-resilience"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-elastic-settlement-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-event-risk-engine-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-fragility-fitting-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-fragility-functions-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-global-multihazard-model-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-loss-recovery-analysis-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-multihazard-performance-engine-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-performance-based-multihazard-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-reliability-analysis-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-platform-van-westen-integrated-risk-studio-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-riskchanges-engineering-risk-resilience-html"
+        ],
+        [
+          "section-portal-hazard-risk-resilience",
+          "page-portal-riskchanges-index-html"
         ]
       ]
     },
@@ -352,9 +1115,19 @@
           ]
         },
         {
-          "id": "intake",
+          "id": "intake-and-capture",
           "nodes": [
-            "data-hub"
+            "data-hub",
+            "operator-inputs"
+          ]
+        },
+        {
+          "id": "normalization-and-harmonization",
+          "nodes": [
+            "normalization-and-harmonization",
+            "unit-crs-check",
+            "temporal-check",
+            "geometry-check"
           ]
         },
         {
@@ -362,8 +1135,17 @@
           "nodes": [
             "provenance-check",
             "schema-check",
+            "deduplication-check",
             "unit-crs-check",
             "uncertainty-review"
+          ]
+        },
+        {
+          "id": "scope-routing-gate",
+          "nodes": [
+            "specialist-router",
+            "autonomous-agent",
+            "approved-output"
           ]
         },
         {
@@ -377,7 +1159,7 @@
           ]
         },
         {
-          "id": "delta",
+          "id": "delta-outputs",
           "nodes": [
             "maps-and-layers",
             "calculation-manifests",
@@ -386,7 +1168,24 @@
             "learning-resources",
             "user-controlled-exports"
           ]
+        },
+        {
+          "id": "audit-and-renewal",
+          "nodes": [
+            "validated-artifact",
+            "review",
+            "correction-or-measurement",
+            "revalidation",
+            "versioned-artifact"
+          ]
         }
+      ],
+      "invariants": [
+        "Raw inputs and source identifiers are preserved; transformations are versioned.",
+        "No specialist computation receives an unvalidated payload when required quality gates fail.",
+        "Units, CRS, temporal scope and uncertainty are explicit or marked unknown.",
+        "Unavailable sources and failed adapters are visible; stale or missing values are never silently fabricated.",
+        "Public or social outputs require destination-specific human approval."
       ]
     },
     {
@@ -959,6 +1758,981 @@
       "id": "fruit-mhrp",
       "kind": "fruit",
       "scope": "Multi-hazard risk-reduction plans & impact evidence"
+    },
+    {
+      "id": "integration-design-system",
+      "kind": "stem",
+      "scope": "Shared visual language, responsive shell, navigation, semantic page patterns and inclusive interaction."
+    },
+    {
+      "id": "design-tokens",
+      "kind": "design-capability",
+      "scope": "Color, typography, spacing, surfaces, borders, motion and responsive breakpoints."
+    },
+    {
+      "id": "design-components",
+      "kind": "design-capability",
+      "scope": "Headers, accordion menus, cards, tables, calculators, charts, breadcrumbs and footers."
+    },
+    {
+      "id": "design-accessibility",
+      "kind": "design-capability",
+      "scope": "Semantic HTML, keyboard navigation, focus, contrast, labels, reduced motion and touch targets."
+    },
+    {
+      "id": "design-content-architecture",
+      "kind": "design-capability",
+      "scope": "Heading hierarchy, metadata, canonical links, search indexing and specialist terminology."
+    },
+    {
+      "id": "integration-quality-assurance",
+      "kind": "stem",
+      "scope": "Schema, functional, browser, deployment, runtime and domain-validation evidence."
+    },
+    {
+      "id": "qa-schema",
+      "kind": "quality-capability",
+      "scope": "JSON parsing, schema versions, unique IDs, parent links, provenance, units and interface compatibility."
+    },
+    {
+      "id": "qa-functional",
+      "kind": "quality-capability",
+      "scope": "Browser smoke tests, deterministic examples, edge cases, unit checks and regression baselines."
+    },
+    {
+      "id": "qa-delivery",
+      "kind": "quality-capability",
+      "scope": "Workflow evidence, Pages deployment status, route availability and post-deploy smoke checks."
+    },
+    {
+      "id": "qa-domain",
+      "kind": "quality-capability",
+      "scope": "Expert review, calibration evidence, applicable standards and explicit limitations."
+    },
+    {
+      "id": "integration-lifecycle",
+      "kind": "stem",
+      "scope": "Scope → branch → commit → review → merge → build → deploy → smoke test → domain validation."
+    },
+    {
+      "id": "lifecycle-proposal",
+      "kind": "lifecycle-stage",
+      "scope": "Declare owner, outcomes, scope, non-scope, risks and acceptance criteria."
+    },
+    {
+      "id": "lifecycle-branch",
+      "kind": "lifecycle-stage",
+      "scope": "Isolated changes, small diffs and traceable commits."
+    },
+    {
+      "id": "lifecycle-review",
+      "kind": "lifecycle-stage",
+      "scope": "Diff review, automated checks, approvals and protected integration."
+    },
+    {
+      "id": "lifecycle-deploy",
+      "kind": "lifecycle-stage",
+      "scope": "Separate build, deployment, runtime and domain-validation states."
+    },
+    {
+      "id": "section-rd-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 10 registered routes"
+    },
+    {
+      "id": "page-rd-advanced-research-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-research-lab.html"
+    },
+    {
+      "id": "page-rd-dynamic-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · dynamic-lab.html"
+    },
+    {
+      "id": "page-rd-field-methods-html",
+      "kind": "page",
+      "scope": "Registered static page · field-methods.html"
+    },
+    {
+      "id": "page-rd-framework-html",
+      "kind": "page",
+      "scope": "Registered static page · framework.html"
+    },
+    {
+      "id": "page-rd-poldokhtar-research-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · poldokhtar-research-lab.html"
+    },
+    {
+      "id": "page-rd-research-briefs-2026-12-25-html",
+      "kind": "page",
+      "scope": "Registered static page · research-briefs-2026-12-25.html"
+    },
+    {
+      "id": "page-rd-research-knowledge-base-html",
+      "kind": "page",
+      "scope": "Registered static page · research-knowledge-base.html"
+    },
+    {
+      "id": "page-rd-research-methods-handbook-html",
+      "kind": "page",
+      "scope": "Registered static page · research-methods-handbook.html"
+    },
+    {
+      "id": "page-rd-research-operations-html",
+      "kind": "page",
+      "scope": "Registered static page · research-operations.html"
+    },
+    {
+      "id": "page-rd-research-2026-12-25-daily-research-engineering-brief-html",
+      "kind": "page",
+      "scope": "Registered static page · research/2026-12-25-daily-research-engineering-brief.html"
+    },
+    {
+      "id": "section-rd-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 1 registered routes"
+    },
+    {
+      "id": "page-rd-computational-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · computational-workbench.html"
+    },
+    {
+      "id": "section-rd-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-rd-engine-index-html",
+      "kind": "page",
+      "scope": "Registered static page · engine/index.html"
+    },
+    {
+      "id": "page-rd-index-html",
+      "kind": "page",
+      "scope": "Registered static page · index.html"
+    },
+    {
+      "id": "section-rd-geospatial-data-intelligence",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 3 registered routes"
+    },
+    {
+      "id": "page-rd-geospatial-html",
+      "kind": "page",
+      "scope": "Registered static page · geospatial.html"
+    },
+    {
+      "id": "page-rd-open-source-gis-index-html",
+      "kind": "page",
+      "scope": "Registered static page · open-source-gis/index.html"
+    },
+    {
+      "id": "page-rd-open-source-gis-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · open-source-gis/lab.html"
+    },
+    {
+      "id": "section-risk-hazard-risk-resilience",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 5 registered routes"
+    },
+    {
+      "id": "page-risk-advanced-risk-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-risk-lab.html"
+    },
+    {
+      "id": "page-risk-risk-engineering-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · risk-engineering-manual.html"
+    },
+    {
+      "id": "page-risk-risk-knowledge-base-html",
+      "kind": "page",
+      "scope": "Registered static page · risk-knowledge-base.html"
+    },
+    {
+      "id": "page-risk-risk-operations-html",
+      "kind": "page",
+      "scope": "Registered static page · risk-operations.html"
+    },
+    {
+      "id": "page-risk-van-westen-risk-studio-html",
+      "kind": "page",
+      "scope": "Registered static page · van-westen-risk-studio.html"
+    },
+    {
+      "id": "section-risk-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-risk-decision-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · decision-lab.html"
+    },
+    {
+      "id": "page-risk-index-html",
+      "kind": "page",
+      "scope": "Registered static page · index.html"
+    },
+    {
+      "id": "section-risk-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-risk-dynamic-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · dynamic-lab.html"
+    },
+    {
+      "id": "page-risk-research-2026-12-25-compound-flood-methods-html",
+      "kind": "page",
+      "scope": "Registered static page · research/2026-12-25-compound-flood-methods.html"
+    },
+    {
+      "id": "section-risk-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 1 registered routes"
+    },
+    {
+      "id": "page-risk-spatial-decision-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · spatial-decision-workbench.html"
+    },
+    {
+      "id": "section-mhrp-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 5 registered routes"
+    },
+    {
+      "id": "page-mhrp-mhrp-knowledge-base-html",
+      "kind": "page",
+      "scope": "Registered static page · mhrp-knowledge-base.html"
+    },
+    {
+      "id": "page-mhrp-methodology-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · methodology-lab.html"
+    },
+    {
+      "id": "page-mhrp-mhrp-planning-guide-html",
+      "kind": "page",
+      "scope": "Registered static page · mhrp-planning-guide.html"
+    },
+    {
+      "id": "page-mhrp-learning",
+      "kind": "route",
+      "scope": "Registered application route · learning/"
+    },
+    {
+      "id": "page-mhrp-library",
+      "kind": "route",
+      "scope": "Registered application route · library/"
+    },
+    {
+      "id": "section-mhrp-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 3 registered routes"
+    },
+    {
+      "id": "page-mhrp-advanced-resilience-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-resilience-lab.html"
+    },
+    {
+      "id": "page-mhrp-articles-natech-kbs-2026-html",
+      "kind": "page",
+      "scope": "Registered static page · articles/natech-kbs-2026.html"
+    },
+    {
+      "id": "page-mhrp-engineering-handbook-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-handbook.html"
+    },
+    {
+      "id": "section-mhrp-geospatial-data-intelligence",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-mhrp-intelligence-systems-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · intelligence-systems-workbench.html"
+    },
+    {
+      "id": "page-mhrp-intelligence",
+      "kind": "route",
+      "scope": "Registered application route · intelligence/"
+    },
+    {
+      "id": "section-mhrp-network-governance-integration",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-mhrp-network-intelligence",
+      "kind": "route",
+      "scope": "Registered application route · network-intelligence/"
+    },
+    {
+      "id": "page-mhrp-social-intelligence",
+      "kind": "route",
+      "scope": "Registered application route · social-intelligence/"
+    },
+    {
+      "id": "section-mhrp-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 1 registered routes"
+    },
+    {
+      "id": "page-mhrp-tools",
+      "kind": "route",
+      "scope": "Registered application route · tools/"
+    },
+    {
+      "id": "section-fractal-workspace-systems",
+      "kind": "domain-section",
+      "scope": "Fractal workspace branch · 6 registered routes"
+    },
+    {
+      "id": "page-portal-fractal-singular-control-center-index-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/singular-control-center/index.html"
+    },
+    {
+      "id": "page-portal-fractal-advanced-systems-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/advanced-systems-lab.html"
+    },
+    {
+      "id": "page-portal-fractal-index-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/index.html"
+    },
+    {
+      "id": "page-portal-fractal-systems-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/systems-lab.html"
+    },
+    {
+      "id": "page-portal-fractal-science-library-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/science-library.html"
+    },
+    {
+      "id": "page-portal-fractal-systems-thinking-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · Fractal/systems-thinking-manual.html"
+    },
+    {
+      "id": "section-qc-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 20 registered routes"
+    },
+    {
+      "id": "page-qc-advanced-coatings-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-coatings-lab.html"
+    },
+    {
+      "id": "page-qc-coating-field-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · coating-field-manual.html"
+    },
+    {
+      "id": "page-qc-coating-inspection-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · coating-inspection-manual.html"
+    },
+    {
+      "id": "page-qc-coating-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · coating-lab.html"
+    },
+    {
+      "id": "page-qc-coating-qa-knowledge-base-html",
+      "kind": "page",
+      "scope": "Registered static page · coating-qa-knowledge-base.html"
+    },
+    {
+      "id": "page-qc-coating-science-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · coating-science-lab.html"
+    },
+    {
+      "id": "page-qc-coatings-computational-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · coatings-computational-workbench.html"
+    },
+    {
+      "id": "page-qc-engineering-calculators-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-calculators.html"
+    },
+    {
+      "id": "page-qc-engineering-schematics-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-schematics.html"
+    },
+    {
+      "id": "page-qc-geometry-coating-html",
+      "kind": "page",
+      "scope": "Registered static page · geometry-coating.html"
+    },
+    {
+      "id": "page-qc-geometry-components-html",
+      "kind": "page",
+      "scope": "Registered static page · geometry-components.html"
+    },
+    {
+      "id": "page-qc-geometry-html",
+      "kind": "page",
+      "scope": "Registered static page · geometry.html"
+    },
+    {
+      "id": "page-qc-material-traceability-html",
+      "kind": "page",
+      "scope": "Registered static page · material-traceability.html"
+    },
+    {
+      "id": "page-qc-materials-html",
+      "kind": "page",
+      "scope": "Registered static page · materials.html"
+    },
+    {
+      "id": "page-qc-materials-advanced-mcda-html",
+      "kind": "page",
+      "scope": "Registered static page · materials/advanced-mcda.html"
+    },
+    {
+      "id": "page-qc-materials-index-html",
+      "kind": "page",
+      "scope": "Registered static page · materials/index.html"
+    },
+    {
+      "id": "page-qc-materials-material-selection-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · materials/material-selection-workbench.html"
+    },
+    {
+      "id": "page-qc-steel-tables-html",
+      "kind": "page",
+      "scope": "Registered static page · steel-tables.html"
+    },
+    {
+      "id": "page-qc-surface-area-html",
+      "kind": "page",
+      "scope": "Registered static page · surface-area.html"
+    },
+    {
+      "id": "page-qc-thickness-mapping-html",
+      "kind": "page",
+      "scope": "Registered static page · thickness-mapping.html"
+    },
+    {
+      "id": "section-qc-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 4 registered routes"
+    },
+    {
+      "id": "page-qc-cad-bim-takeoff-html",
+      "kind": "page",
+      "scope": "Registered static page · cad-bim-takeoff.html"
+    },
+    {
+      "id": "page-qc-engineering-workspace-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-workspace.html"
+    },
+    {
+      "id": "page-qc-engineering-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering.html"
+    },
+    {
+      "id": "page-qc-index-html",
+      "kind": "page",
+      "scope": "Registered static page · index.html"
+    },
+    {
+      "id": "section-qc-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 4 registered routes"
+    },
+    {
+      "id": "page-qc-dynamic-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · dynamic-lab.html"
+    },
+    {
+      "id": "page-qc-fractal-qms-html",
+      "kind": "page",
+      "scope": "Registered static page · fractal-qms.html"
+    },
+    {
+      "id": "page-qc-quality-management-html",
+      "kind": "page",
+      "scope": "Registered static page · quality-management.html"
+    },
+    {
+      "id": "page-qc-research-iso-22500-2026-mfl-html",
+      "kind": "page",
+      "scope": "Registered static page · research/iso-22500-2026-mfl.html"
+    },
+    {
+      "id": "section-qc-network-governance-integration",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 2 registered routes"
+    },
+    {
+      "id": "page-qc-quality-control-library-html",
+      "kind": "page",
+      "scope": "Registered static page · quality-control-library.html"
+    },
+    {
+      "id": "page-qc-quality-control-html",
+      "kind": "page",
+      "scope": "Registered static page · quality-control.html"
+    },
+    {
+      "id": "section-cee-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 5 registered routes"
+    },
+    {
+      "id": "page-cee-advanced-civil-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-civil-lab.html"
+    },
+    {
+      "id": "page-cee-calculators-html",
+      "kind": "page",
+      "scope": "Registered static page · calculators.html"
+    },
+    {
+      "id": "page-cee-civil-computational-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · civil-computational-workbench.html"
+    },
+    {
+      "id": "page-cee-civil-engineering-knowledge-base-html",
+      "kind": "page",
+      "scope": "Registered static page · civil-engineering-knowledge-base.html"
+    },
+    {
+      "id": "page-cee-civil-engineering-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · civil-engineering-manual.html"
+    },
+    {
+      "id": "section-cee-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 7 registered routes"
+    },
+    {
+      "id": "page-cee-advanced-methodology-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-methodology.html"
+    },
+    {
+      "id": "page-cee-dynamic-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · dynamic-lab.html"
+    },
+    {
+      "id": "page-cee-engineering-library-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-library.html"
+    },
+    {
+      "id": "page-cee-engineering-problem-manual-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-problem-manual.html"
+    },
+    {
+      "id": "page-cee-guide-html",
+      "kind": "page",
+      "scope": "Registered static page · guide.html"
+    },
+    {
+      "id": "page-cee-resources-html",
+      "kind": "page",
+      "scope": "Registered static page · resources.html"
+    },
+    {
+      "id": "page-cee-worked-examples-html",
+      "kind": "page",
+      "scope": "Registered static page · worked-examples.html"
+    },
+    {
+      "id": "section-cee-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 1 registered routes"
+    },
+    {
+      "id": "page-cee-index-html",
+      "kind": "page",
+      "scope": "Registered static page · index.html"
+    },
+    {
+      "id": "portal-services-domain",
+      "kind": "domain",
+      "scope": "Main GitHub Pages root: canonical identity, shared services, network governance, research intelligence, data/API surfaces and platform operations."
+    },
+    {
+      "id": "section-portal-network-governance-integration",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 18 registered routes"
+    },
+    {
+      "id": "page-portal-404-html",
+      "kind": "page",
+      "scope": "Registered static page · 404.html"
+    },
+    {
+      "id": "page-portal-apify-index-html",
+      "kind": "page",
+      "scope": "Registered static page · apify/index.html"
+    },
+    {
+      "id": "page-portal-control-index-html",
+      "kind": "page",
+      "scope": "Registered static page · control/index.html"
+    },
+    {
+      "id": "page-portal-data-hub-calculators-html",
+      "kind": "page",
+      "scope": "Registered static page · data-hub-calculators.html"
+    },
+    {
+      "id": "page-portal-data-hub-science-html",
+      "kind": "page",
+      "scope": "Registered static page · data-hub-science.html"
+    },
+    {
+      "id": "page-portal-data-hub-html",
+      "kind": "page",
+      "scope": "Registered static page · data-hub.html"
+    },
+    {
+      "id": "page-portal-github-platform-html",
+      "kind": "page",
+      "scope": "Registered static page · github-platform.html"
+    },
+    {
+      "id": "page-portal-hub-index-html",
+      "kind": "page",
+      "scope": "Registered static page · hub/index.html"
+    },
+    {
+      "id": "page-portal-network-index-html",
+      "kind": "page",
+      "scope": "Registered static page · network/index.html"
+    },
+    {
+      "id": "page-portal-network-tree-html",
+      "kind": "page",
+      "scope": "Registered static page · network/tree.html"
+    },
+    {
+      "id": "page-portal-operator-workspace-html",
+      "kind": "page",
+      "scope": "Registered static page · operator-workspace.html"
+    },
+    {
+      "id": "page-portal-platform-geospatial-ai-hub-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/geospatial-ai-hub.html"
+    },
+    {
+      "id": "page-portal-sites-html",
+      "kind": "page",
+      "scope": "Registered static page · sites.html"
+    },
+    {
+      "id": "page-portal-social-control-center-html",
+      "kind": "page",
+      "scope": "Registered static page · social/control-center.html"
+    },
+    {
+      "id": "page-portal-social-index-html",
+      "kind": "page",
+      "scope": "Registered static page · social/index.html"
+    },
+    {
+      "id": "page-portal-social-intelligence-html",
+      "kind": "page",
+      "scope": "Registered static page · social/intelligence.html"
+    },
+    {
+      "id": "page-portal-telegram-index-html",
+      "kind": "page",
+      "scope": "Registered static page · telegram/index.html"
+    },
+    {
+      "id": "page-portal-agent",
+      "kind": "page",
+      "scope": "Registered static page · agent/"
+    },
+    {
+      "id": "section-portal-core-pages-specialist-operations",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 7 registered routes"
+    },
+    {
+      "id": "page-portal-engineering-handbook-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-handbook.html"
+    },
+    {
+      "id": "page-portal-free-toolchain-html",
+      "kind": "page",
+      "scope": "Registered static page · free-toolchain.html"
+    },
+    {
+      "id": "page-portal-index-html",
+      "kind": "page",
+      "scope": "Registered static page · index.html"
+    },
+    {
+      "id": "page-portal-masa-index-html",
+      "kind": "page",
+      "scope": "Registered static page · masa/index.html"
+    },
+    {
+      "id": "page-portal-platform-index-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/index.html"
+    },
+    {
+      "id": "page-portal-platform-sharepoint-workflow-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/sharepoint-workflow.html"
+    },
+    {
+      "id": "page-portal-sharepoint-templates-index-html",
+      "kind": "page",
+      "scope": "Registered static page · sharepoint/templates/index.html"
+    },
+    {
+      "id": "section-portal-research-methods-learning",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 8 registered routes"
+    },
+    {
+      "id": "page-portal-daily-research-brief-2026-12-25-html",
+      "kind": "page",
+      "scope": "Registered static page · daily-research-brief-2026-12-25.html"
+    },
+    {
+      "id": "page-portal-daily-research-news-html",
+      "kind": "page",
+      "scope": "Registered static page · daily-research-news.html"
+    },
+    {
+      "id": "page-portal-platform-learning-path-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/learning-path.html"
+    },
+    {
+      "id": "page-portal-platform-methodology-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/methodology.html"
+    },
+    {
+      "id": "page-portal-platform-operations-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/operations.html"
+    },
+    {
+      "id": "page-portal-platform-private-thesis-research-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/private-thesis-research.html"
+    },
+    {
+      "id": "page-portal-platform-research-evidence-visual-atlas-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/research-evidence-visual-atlas.html"
+    },
+    {
+      "id": "page-portal-platform-scientific-methods-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/scientific-methods.html"
+    },
+    {
+      "id": "section-portal-engineering-computation-calculators",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 7 registered routes"
+    },
+    {
+      "id": "page-portal-advanced-engineering-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · advanced-engineering-lab.html"
+    },
+    {
+      "id": "page-portal-calculators-html",
+      "kind": "page",
+      "scope": "Registered static page · calculators.html"
+    },
+    {
+      "id": "page-portal-engineering-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · engineering-lab.html"
+    },
+    {
+      "id": "page-portal-platform-meyerhof-bearing-capacity-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/meyerhof-bearing-capacity.html"
+    },
+    {
+      "id": "page-portal-platform-primary-consolidation-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/primary-consolidation.html"
+    },
+    {
+      "id": "page-portal-platform-structural-design-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/structural-design.html"
+    },
+    {
+      "id": "page-portal-systems-workbench-html",
+      "kind": "page",
+      "scope": "Registered static page · systems-workbench.html"
+    },
+    {
+      "id": "section-portal-geospatial-data-intelligence",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 7 registered routes"
+    },
+    {
+      "id": "page-portal-intelligence-index-html",
+      "kind": "page",
+      "scope": "Registered static page · intelligence/index.html"
+    },
+    {
+      "id": "page-portal-open-data-api-lab-html",
+      "kind": "page",
+      "scope": "Registered static page · open-data-api-lab.html"
+    },
+    {
+      "id": "page-portal-platform-catalog-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/catalog.html"
+    },
+    {
+      "id": "page-portal-platform-digital-twin-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/digital-twin.html"
+    },
+    {
+      "id": "page-portal-platform-geospatial-data-fusion-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/geospatial-data-fusion.html"
+    },
+    {
+      "id": "page-portal-platform-geospatial-engine-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/geospatial-engine.html"
+    },
+    {
+      "id": "page-portal-platform-multihazard-gisbim-mcdm-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/multihazard-gisbim-mcdm.html"
+    },
+    {
+      "id": "section-portal-hazard-risk-resilience",
+      "kind": "domain-section",
+      "scope": "Recursive site branch · 12 registered routes"
+    },
+    {
+      "id": "page-portal-platform-elastic-settlement-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/elastic-settlement.html"
+    },
+    {
+      "id": "page-portal-platform-event-risk-engine-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/event-risk-engine.html"
+    },
+    {
+      "id": "page-portal-platform-fragility-fitting-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/fragility-fitting.html"
+    },
+    {
+      "id": "page-portal-platform-fragility-functions-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/fragility-functions.html"
+    },
+    {
+      "id": "page-portal-platform-global-multihazard-model-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/global-multihazard-model.html"
+    },
+    {
+      "id": "page-portal-platform-loss-recovery-analysis-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/loss-recovery-analysis.html"
+    },
+    {
+      "id": "page-portal-platform-multihazard-performance-engine-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/multihazard-performance-engine.html"
+    },
+    {
+      "id": "page-portal-platform-performance-based-multihazard-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/performance-based-multihazard.html"
+    },
+    {
+      "id": "page-portal-platform-reliability-analysis-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/reliability-analysis.html"
+    },
+    {
+      "id": "page-portal-platform-van-westen-integrated-risk-studio-html",
+      "kind": "page",
+      "scope": "Registered static page · platform/van-westen-integrated-risk-studio.html"
+    },
+    {
+      "id": "page-portal-riskchanges-engineering-risk-resilience-html",
+      "kind": "page",
+      "scope": "Registered static page · riskchanges/engineering-risk-resilience.html"
+    },
+    {
+      "id": "page-portal-riskchanges-index-html",
+      "kind": "page",
+      "scope": "Registered static page · riskchanges/index.html"
+    },
+    {
+      "id": "normalization-and-harmonization",
+      "kind": "processing-stage",
+      "scope": "Format, schema, unit, CRS and temporal normalization while preserving raw source records."
+    },
+    {
+      "id": "specialist-router",
+      "kind": "routing-stage",
+      "scope": "Scope-aware task routing to one or more specialist sites after quality gates."
+    },
+    {
+      "id": "deduplication-check",
+      "kind": "quality-gate",
+      "scope": "Duplicate detection with source identity and record lineage."
+    },
+    {
+      "id": "temporal-check",
+      "kind": "quality-gate",
+      "scope": "Timestamp, time-zone, coverage and temporal-consistency checks."
+    },
+    {
+      "id": "geometry-check",
+      "kind": "quality-gate",
+      "scope": "Geometry validity, coordinate order, CRS and spatial-extent checks."
     }
   ],
   "boundaries": {
