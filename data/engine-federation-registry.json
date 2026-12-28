@@ -287,6 +287,27 @@
         "monitoring-kpis"
       ],
       "description": "MHRP retains ownership of multi-hazard risk-reduction and resilience planning engines. Concrete adapters must be registered from the MHRP repository."
+    },
+    {
+      "id": "qc-quality-control",
+      "name": "QC Multidisciplinary Quality Control Engine",
+      "site_id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "source_path": "quality-control-engine.js",
+      "runtime": "browser-module",
+      "status": "runtime-discovered",
+      "interfaces": [
+        "MASAQualityEngine.calculate"
+      ],
+      "inputs": [
+        "calculator_id",
+        "values"
+      ],
+      "outputs": [
+        "calculation-result",
+        "engineering-assumptions"
+      ],
+      "description": "Deterministic concrete, steel fabrication, welding, NDT and piping screening calculations when the native QC engine is loaded."
     }
   ],
   "edges": [
