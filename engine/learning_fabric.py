@@ -1,0 +1,225 @@
+"""Shared statistical-learning and physics-informed learning primitives.
+
+This is a research framework, not a trained or field-validated engineering model.
+Domain plugins must supply governing equations, units, boundary/initial conditions,
+and independent validation data before any model can be promoted.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from math import exp, log, sqrt
+from typing import Callable, Iterable, Mapping, Sequence
+
+
+def _finite(values: Iterable[float], name: str) -> list[float]:
+    out = [float(v) for v in values]
+    if not out or any(not (v == v and abs(v) != float("inf")) for v in out):
+        raise ValueError(f"{name} must contain finite values")
+    return out
+
+
+def regression_metrics(y_true: Sequence[float], y_pred: Sequence[float]) -> dict:
+    y, p = _finite(y_true, "y_true"), _finite(y_pred, "y_pred")
+    if len(y) != len(p):
+        raise ValueError("y_true and y_pred lengths must match")
+    n = len(y)
+    errors = [b-a for a, b in zip(y, p)]
+    mae = sum(abs(e) for e in errors) / n
+    rmse = sqrt(sum(e*e for e in errors) / n)
+    bias = sum(errors) / n
+    mean = sum(y) / n
+    ss_tot = sum((v-mean)**2 for v in y)
+    r2 = 1.0 - sum(e*e for e in errors) / ss_tot if ss_tot else None
+    return {"n": n, "bias": bias, "mae": mae, "rmse": rmse, "r2": r2}
+
+
+def gaussian_nll(y_true: Sequence[float], mean: Sequence[float], variance: Sequence[float]) -> float:
+    y, mu, var = _finite(y_true, "y_true"), _finite(mean, "mean"), _finite(variance, "variance")
+    if not (len(y) == len(mu) == len(var)):
+        raise ValueError("y_true, mean and variance lengths must match")
+    if any(v <= 0 for v in var):
+        raise ValueError("variance must be strictly positive")
+    return sum(0.5*(log(2*3.141592653589793*v)+(a-b)**2/v) for a,b,v in zip(y,mu,var))/len(y)
+
+
+def interval_coverage(y_true: Sequence[float], lower: Sequence[float], upper: Sequence[float]) -> dict:
+    y, lo, hi = _finite(y_true, "y_true"), _finite(lower, "lower"), _finite(upper, "upper")
+    if not (len(y) == len(lo) == len(hi)):
+        raise ValueError("interval arrays must have equal lengths")
+    if any(a > b for a,b in zip(lo,hi)):
+        raise ValueError("lower bounds cannot exceed upper bounds")
+    covered = sum(a <= v <= b for v,a,b in zip(y,lo,hi))
+    return {"coverage": covered/len(y), "covered": covered, "n": len(y)}
+
+
+def conformal_radius(calibration_residuals: Sequence[float], alpha: float = 0.1) -> float:
+    residuals = sorted(abs(v) for v in _finite(calibration_residuals, "calibration_residuals"))
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between 0 and 1")
+    rank = min(len(residuals), max(1, int((len(residuals)+1)*(1-alpha)+0.999999)))
+    return residuals[rank-1]
+
+
+def assert_disjoint_ids(train_ids: Sequence[str], evaluation_ids: Sequence[str]) -> None:
+    overlap = set(train_ids).intersection(evaluation_ids)
+    if overlap:
+        raise ValueError("Data leakage: train/evaluation IDs overlap: " + ", ".join(sorted(overlap)[:5]))
+
+
+def fit_ridge(features: Sequence[Sequence[float]], targets: Sequence[float], alpha: float = 1e-3,
+              learning_rate: float = 0.02, steps: int = 2000) -> dict:
+    """Small deterministic batch-gradient ridge baseline; features must be pre-scaled."""
+    x = [[1.0] + [float(v) for v in row] for row in features]
+    y = _finite(targets, "targets")
+    if not x or len(x) != len(y) or any(len(row) != len(x[0]) for row in x):
+        raise ValueError("features must be a non-empty rectangular matrix matching targets")
+    if alpha < 0 or learning_rate <= 0 or steps < 1:
+        raise ValueError("invalid ridge optimizer settings")
+    beta = [0.0] * len(x[0])
+    n = len(y)
+    for _ in range(steps):
+        grad = [0.0] * len(beta)
+        for row, target in zip(x, y):
+            error = sum(a*b for a,b in zip(row,beta))-target
+            for j, value in enumerate(row):
+                grad[j] += 2.0*error*value/n
+        for j in range(1,len(beta)):
+            grad[j] += 2.0*alpha*beta[j]
+        beta = [b-learning_rate*g for b,g in zip(beta,grad)]
+    return {"coefficients": beta, "alpha": alpha, "steps": steps,
+            "predict": lambda rows: [beta[0]+sum(a*b for a,b in zip(row,beta[1:])) for row in rows]}
+
+
+def fit_logistic(features: Sequence[Sequence[float]], targets: Sequence[int], alpha: float = 1e-3,
+                 learning_rate: float = 0.05, steps: int = 2000) -> dict:
+    """Binary logistic baseline with L2 regularization and a stable sigmoid."""
+    x = [[1.0] + [float(v) for v in row] for row in features]
+    y = [int(v) for v in targets]
+    if not x or len(x) != len(y) or any(v not in (0,1) for v in y):
+        raise ValueError("binary targets and a matching feature matrix are required")
+    if any(len(row) != len(x[0]) for row in x) or alpha < 0 or learning_rate <= 0 or steps < 1:
+        raise ValueError("invalid logistic input or optimizer settings")
+    beta = [0.0] * len(x[0]); n = len(y)
+    for _ in range(steps):
+        grad = [0.0] * len(beta)
+        for row,target in zip(x,y):
+            z = max(-40.0,min(40.0,sum(a*b for a,b in zip(row,beta))))
+            probability = 1.0/(1.0+exp(-z))
+            for j,value in enumerate(row):
+                grad[j] += (probability-target)*value/n
+        for j in range(1,len(beta)):
+            grad[j] += alpha*beta[j]
+        beta = [b-learning_rate*g for b,g in zip(beta,grad)]
+    def predict_proba(rows):
+        result=[]
+        for row in rows:
+            z=max(-40.0,min(40.0,beta[0]+sum(a*b for a,b in zip(row,beta[1:]))))
+            result.append(1.0/(1.0+exp(-z)))
+        return result
+    return {"coefficients": beta, "alpha": alpha, "steps": steps, "predict_proba": predict_proba}
+
+
+@dataclass(frozen=True)
+class PhysicsPlugin:
+    plugin_id: str
+    domain: str
+    equation: str
+    fields: tuple[str, ...]
+    status: str
+    assumptions: tuple[str, ...]
+
+
+PHYSICS_PLUGINS = {
+    "shallow_water_2d": PhysicsPlugin("shallow_water_2d","hydrology",
+        "depth-averaged mass and conservative momentum balance",("h","u","v"),"implemented",
+        ("depth-averaged flow","hydrostatic pressure","Manning friction","wet/dry regularization required")),
+    "heat_diffusion_1d": PhysicsPlugin("heat_diffusion_1d","thermal",
+        "∂T/∂t − α∂²T/∂x² − q = 0",("temperature",),"implemented",
+        ("continuum conduction","known or calibrated diffusivity","boundary conditions required")),
+    "fick_diffusion_1d": PhysicsPlugin("fick_diffusion_1d","coatings-corrosion",
+        "∂C/∂t − D∂²C/∂x² − s = 0",("concentration",),"implemented",
+        ("Fickian diffusion approximation","effective diffusivity","exposure and boundary history required")),
+    "elasticity_1d": PhysicsPlugin("elasticity_1d","structural",
+        "ρ∂²u/∂t² − ∂(E∂u/∂x)/∂x − b = 0",("displacement",),"implemented",
+        ("small strain","linear elastic material","one-dimensional continuum")),
+    "euler_bernoulli_beam_1d": PhysicsPlugin("euler_bernoulli_beam_1d","structural-civil",
+        "EI∂⁴w/∂x⁴ − q = 0",("deflection",),"implemented",
+        ("slender beam","small deflection","Euler-Bernoulli kinematics")),
+}
+
+
+def _torch():
+    try:
+        import torch
+        return torch
+    except ImportError as exc:
+        raise RuntimeError("PyTorch is required for physics residual evaluation") from exc
+
+
+def _grad(torch, value, coordinates):
+    return torch.autograd.grad(value, coordinates, grad_outputs=torch.ones_like(value),
+        create_graph=True, retain_graph=True)[0]
+
+
+def diffusion_residual(field, coordinates, diffusivity, source=0.0):
+    """Residual for ∂field/∂t - diffusivity·∂²field/∂x² - source; coords=[x,t]."""
+    torch = _torch()
+    grad = _grad(torch, field, coordinates)
+    second = _grad(torch, grad[:,0:1], coordinates)
+    return grad[:,1:2] - diffusivity*second[:,0:1] - source
+
+
+def elasticity_residual(displacement, coordinates, young_modulus, density=0.0, body_force=0.0):
+    """1-D linear momentum residual; density=0 gives quasi-static equilibrium."""
+    torch = _torch()
+    grad = _grad(torch, displacement, coordinates)
+    stress = young_modulus*grad[:,0:1]
+    stress_grad = _grad(torch, stress, coordinates)
+    acceleration = _grad(torch, grad[:,1:2], coordinates)[:,1:2]
+    return density*acceleration - stress_grad[:,0:1] - body_force
+
+
+def euler_bernoulli_residual(deflection, coordinates, flexural_rigidity, load=0.0):
+    """Euler-Bernoulli beam residual EI·w'''' - q; coordinates contain x in column 0."""
+    torch = _torch()
+    d1 = _grad(torch, deflection, coordinates)[:,0:1]
+    d2 = _grad(torch, d1, coordinates)[:,0:1]
+    d3 = _grad(torch, d2, coordinates)[:,0:1]
+    d4 = _grad(torch, d3, coordinates)[:,0:1]
+    return flexural_rigidity*d4 - load
+
+
+def hybrid_loss(observation_mean, observation_log_variance, observations,
+                physics_residuals=(), initial_residuals=(), boundary_residuals=(),
+                weights: Mapping[str,float] | None = None) -> dict:
+    """Combine heteroscedastic Gaussian data loss with PDE/initial/boundary residuals."""
+    torch = _torch()
+    w = {"data":1.0,"physics":1.0,"initial":1.0,"boundary":1.0,**(weights or {})}
+    variance = torch.exp(torch.clamp(observation_log_variance,-20,20)) + 1e-8
+    data = 0.5*(torch.log(2*torch.pi*variance)+(observations-observation_mean)**2/variance).mean()
+    zero = data.new_zeros(())
+    reduce = lambda values: torch.cat([v.reshape(-1) for v in values]).pow(2).mean() if values else zero
+    physics, initial, boundary = reduce(physics_residuals), reduce(initial_residuals), reduce(boundary_residuals)
+    total = w["data"]*data+w["physics"]*physics+w["initial"]*initial+w["boundary"]*boundary
+    return {"data":data,"physics":physics,"initial":initial,"boundary":boundary,"total":total}
+
+
+class PhysicsInformedMLP:
+    """Factory wrapper to keep torch optional for statistical-only consumers."""
+    def __new__(cls, input_dim: int, output_dim: int, width: int = 64, depth: int = 4,
+                uncertainty_head: bool = True):
+        torch = _torch()
+        from torch import nn
+        if min(input_dim,output_dim,width,depth) < 1:
+            raise ValueError("network dimensions must be positive")
+        layers=[]; current=input_dim
+        for _ in range(depth):
+            layers.extend((nn.Linear(current,width),nn.Tanh())); current=width
+        layers.append(nn.Linear(current,output_dim*(2 if uncertainty_head else 1)))
+        class Network(nn.Module):
+            def forward(self, coordinates):
+                raw=nn.Sequential(*layers)(coordinates)
+                if uncertainty_head:
+                    mean,logvar=raw.chunk(2,dim=-1)
+                    return {"mean":mean,"log_variance":logvar.clamp(-20,20)}
+                return {"mean":raw,"log_variance":torch.zeros_like(raw)}
+        return Network()
