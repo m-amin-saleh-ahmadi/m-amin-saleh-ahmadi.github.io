@@ -11,7 +11,7 @@ assert.ok(registry.engines.some(x=>x.id==='qc-coating-inspection'&&x.status==='r
 assert.ok(registry.engines.some(x=>x.id==='cee-civil-calculators'&&x.status==='runtime-discovered'));
 const source=fs.readFileSync('assets/js/masa-engine-federation.js','utf8');
 const listeners={};
-const window={location:{pathname:'/QC/coating-lab.html'},MASACoatingEngine:{calculate:(id,values)=>({id,values,unit:'L'})},MASA:{Interoperability:{createEnvelope:x=>({...x,schema_version:'2.0.0'}),validateEnvelope:()=>({valid:true})}},dispatchEvent:e=>{(listeners[e.type]||[]).forEach(fn=>fn(e));},addEventListener:(n,fn)=>{(listeners[n]||(listeners[n]=[])).push(fn);}};
+const window={location:{pathname:'/QC/coating-lab.html'},MASACoatingEngine:{calculate:(id,values)=>({id,values,unit:'°C'})},MASA:{Interoperability:{createEnvelope:x=>({...x,schema_version:'2.0.0'}),validateEnvelope:()=>({valid:true})}},dispatchEvent:e=>{(listeners[e.type]||[]).forEach(fn=>fn(e));},addEventListener:(n,fn)=>{(listeners[n]||(listeners[n]=[])).push(fn);}};
 class CustomEvent{constructor(type,options={}){this.type=type;this.detail=options.detail;}}
 const document={readyState:'complete',addEventListener(){}};
 const context={window,document,CustomEvent,fetch:async()=>({ok:true,json:async()=>registry}),console,setTimeout};
