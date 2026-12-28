@@ -1116,6 +1116,30 @@
                     "path": "SDE/data/learning-profile.json",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation."
+                  },
+                  {
+                    "id": "sde-agent",
+                    "label": "Fractal Engineering Agent",
+                    "kind": "page",
+                    "path": "agent/",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Structural engineering intent routing through the SDE declarative skill."
+                  },
+                  {
+                    "id": "sde-research-hub",
+                    "label": "Research & Standards Intelligence",
+                    "kind": "page",
+                    "path": "daily-research-news.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Research and standards discovery service."
+                  },
+                  {
+                    "id": "sde-data-hub",
+                    "label": "Scientific Data & API Hub",
+                    "kind": "page",
+                    "path": "data-hub.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Public datasets and scientific API discovery."
                   }
                 ]
               }
