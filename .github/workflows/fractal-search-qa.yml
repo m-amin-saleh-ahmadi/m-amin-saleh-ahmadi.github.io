@@ -6,6 +6,7 @@ on:
       - "assets/js/masa-fractal-search.js"
       - "tests/fractal-search.test.mjs"
       - "hub/index.html"
+      - "data/agent-skills.json"
   push:
     branches: [main]
     paths:
