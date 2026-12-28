@@ -19,3 +19,45 @@ jobs:
     uses: m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/.github/workflows/reusable-security.yml@9d3e18b8636483c0ca5d03253ea4718a11bb9d59
     with:
       languages: javascript-typescript,python
+
+  javascript-dependency-audit:
+    name: JavaScript dependency vulnerability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Generate audit lockfile
+        working-directory: .
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  python-dependency-audit:
+    name: Python dependency vulnerability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit
+        run: python -m pip install --disable-pip-version-check pip-audit
+      - name: Install raster-service runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r raster-service/requirements.txt
+      - name: Verify FastAPI application imports
+        working-directory: raster-service
+        run: python -c "from main import app; assert app.title == 'M.A.S.A. Raster & Geospatial Processing API'; print('FastAPI application import passed')"
+      - name: Audit pinned raster-service dependencies
+        run: pip-audit --progress-spinner off --strict -r raster-service/requirements.txt
