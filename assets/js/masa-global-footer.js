@@ -34,6 +34,9 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
   {title:'CEE · Civil Engineering Exams',url:root+'CEE/'}
  ]},
  {title:'Data, software & knowledge infrastructure',url:root+'data-hub.html',children:[
+  {title:'Autonomous Fractal Engineering Agent',url:root+'agent/'},
+  {title:'Bilingual Intelligent Site Search',url:root+'hub/#search'},
+  {title:'Versioned Specialist Skill Registry',url:root+'data/agent-skills.json'},
   {title:'Daily Research & Engineering Brief',url:root+'daily-research-news.html'},
   {title:'Live Research & Opportunity Search · 12-hour refresh',url:root+'intelligence/'},
   {title:'Singular Control Hub · site and source orchestration',url:root+'hub/'},
