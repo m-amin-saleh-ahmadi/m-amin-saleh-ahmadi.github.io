@@ -3,13 +3,15 @@ import fs from "node:fs";
 const root = "https://m-amin-saleh-ahmadi.github.io/";
 const registry = JSON.parse(fs.readFileSync("data/learning-fabric-registry.json", "utf8"));
 const localMain = JSON.parse(fs.readFileSync("data/learning-profile.json", "utf8"));
+const localSDE = JSON.parse(fs.readFileSync("SDE/data/learning-profile.json", "utf8"));
 const sites = [
  {id:"main",repo:"m-amin-saleh-ahmadi.github.io",profile:root+"data/learning-profile.json"},
  {id:"rd",repo:"R-D",profile:root+"R-D/data/learning-profile.json"},
  {id:"risk",repo:"Risk",profile:root+"Risk/data/learning-profile.json"},
  {id:"mhrp",repo:"MHRP",profile:root+"MHRP/data/learning-profile.json"},
  {id:"qc",repo:"QC",profile:root+"QC/data/learning-profile.json"},
- {id:"cee",repo:"CEE",profile:root+"CEE/data/learning-profile.json"}
+ {id:"cee",repo:"CEE",profile:root+"CEE/data/learning-profile.json"},
+ {id:"sde",repo:"SDE",profile:root+"SDE/data/learning-profile.json"}
 ];
 const descriptors=new Map(registry.sites.map(x=>[x.id,x]));
 const plugins=new Set(registry.physics_plugins.map(x=>x.id));
@@ -17,7 +19,7 @@ const common=new Set(registry.statistical_core),summary=[];
 for(const site of sites){
  const descriptor=descriptors.get(site.id);
  assert.ok(descriptor,"registry missing "+site.id);assert.equal(descriptor.profile,site.profile,"profile URL mismatch "+site.id);
- const profile=site.id==="main"?localMain:await fetch("https://api.github.com/repos/m-amin-saleh-ahmadi/"+site.repo+"/contents/data/learning-profile.json?ref=main",{headers:{Accept:"application/vnd.github+json"}}).then(async r=>{assert.ok(r.ok,"cannot fetch "+site.id+" profile: "+r.status);const file=await r.json();return JSON.parse(Buffer.from(file.content,"base64").toString("utf8"));});
+ const profile=site.id==="main"?localMain:site.id==="sde"?localSDE:await fetch("https://raw.githubusercontent.com/m-amin-saleh-ahmadi/"+site.repo+"/main/data/learning-profile.json").then(async r=>{assert.ok(r.ok,"cannot fetch "+site.id+" profile: "+r.status);return JSON.parse(await r.text());});
  assert.equal(profile.schema_version,"1.0.0");assert.equal(profile.site_id,site.id);
  assert.ok(Array.isArray(profile.modules)&&profile.modules.length>0,site.id+" has no modules");
  for(const method of common)assert.ok(profile.statistical_core.includes(method),site.id+" missing "+method);
