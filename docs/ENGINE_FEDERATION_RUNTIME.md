@@ -15,10 +15,10 @@ The shared footer loads `assets/js/masa-engine-federation.js` after the v2 inter
 - `publishResult(id,envelopeInput)`: creates a v2 envelope using the engine's owning site and dispatches `masa:result-ready`; the existing bridge requires a visible user confirmation before local sharing
 - `subscribe(event,callback)`, `status()`
 
-The shared-study-bus adapter is registered automatically when `window.MASA_SYSTEM` is available. It exposes snapshot, lineage, layer retrieval and metadata publication. It does not write raw geometry to localStorage.
+The shared-study-bus adapter is registered automatically when `window.MASA_SYSTEM` is available. It exposes snapshot, lineage, layer retrieval and metadata publication. It does not write raw geometry to localStorage. The runtime also scans the current specialist page after its synchronous scripts have loaded and registers an adapter only when the corresponding native API is present.
 
 ## Engine registration protocol
-Each specialist engine must register an adapter from its own application after its calculation API is initialized. The adapter must:
+Specialist page discovery is site-scoped by the GitHub Pages path and checks for exact exported APIs. Current native bindings are:
 1. Declare stable engine ID and owner site already present in `data/engine-federation-registry.json`.
 2. Validate input schema, units, bounds, CRS and temporal scope before computation.
 3. Call only its domain-owned calculation functions.
@@ -43,7 +43,7 @@ The example is an adapter pattern, not a claim that `domainEngine.calculate` exi
 The machine-readable registry distinguishes implemented browser-local modules, registered-but-not-yet-adapted modules, specialist adapter pending, and proposed research engines. In particular:
 - GIS → Shared Study Bus → RiskChanges → Risk Studio is the existing browser-local data path.
 - Learning Fabric is discoverable, but its model-specific adapters must be registered and validated.
-- QC, CEE and MHRP retain specialist ownership; their adapter status remains pending until their repositories expose verified APIs.
+- QC, CEE, MHRP, Risk and R&D advanced-lab APIs are registered as runtime-discovered contracts. A specific adapter becomes executable only on a page where its native API is loaded.\n- The full MHRP resilience-planning workflow remains adapter-pending; its advanced-lab screening calculations are registered separately.
 - The 2-D shallow-water PINN is marked proposed because its implementation was found in an open pull request; it is not treated as merged, trained or operational.
 
 ## Data and execution boundaries
