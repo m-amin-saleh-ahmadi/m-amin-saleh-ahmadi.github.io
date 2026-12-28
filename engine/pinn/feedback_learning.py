@@ -41,7 +41,7 @@ def read_observations(path: str) -> Dict[str, np.ndarray]:
             values["is_boundary"] = int(float(row.get("is_boundary") or 0))
             if values["is_initial"] not in (0, 1) or values["is_boundary"] not in (0, 1):
                 raise ValueError(f"initial/boundary flags must be 0 or 1 at line {line}")
-            values["sample_id"] = (row.get("sample_id") or f"line-{line}").strip()
+            values["sample_id"] = (row.get("sample_id") or f"{Path(path).stem}-line-{line}").strip()
             rows.append(values)
     if not rows:
         raise ValueError("CSV contains no observations")
@@ -172,7 +172,7 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
         checkpoint = torch.load(warm_start, map_location=DEVICE, weights_only=True)
         model.load_state_dict(checkpoint["model_state"])
     objective = PhysicsLoss(model, config).to(DEVICE)
-    optimizer = torch.optim.Adam(list(model.parameters()) + list(objective.parameters()), lr=1e-3)
+    optimizer = torch.optim.Adam(objective.parameters(), lr=1e-3)
     lower = torch.tensor(data["x"][train].min(axis=0), device=DEVICE)
     upper = torch.tensor(data["x"][train].max(axis=0), device=DEVICE)
     history = []
@@ -180,14 +180,15 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
     for epoch in range(epochs):
         optimizer.zero_grad(set_to_none=True)
         prediction, log_var = model(x_train)
-        data_loss = gaussian_nll(prediction, log_var, y_train)
+        scale = torch.tensor(config["y_scale"], device=DEVICE).reshape(1, 3)
+        data_loss = gaussian_nll(prediction / scale, log_var, y_train / scale)
         collocation_points = lower + torch.rand((collocation, 3), device=DEVICE) * (upper - lower)
         physics_loss = objective(collocation_points)
         initial_mask = torch.tensor(data["initial"][train], device=DEVICE)
         boundary_mask = torch.tensor(data["boundary"][train], device=DEVICE)
-        initial_loss = ((prediction[initial_mask] - y_train[initial_mask]).square().mean()
+        initial_loss = (((prediction[initial_mask] - y_train[initial_mask]) / scale).square().mean()
                         if initial_mask.any() else torch.zeros((), device=DEVICE))
-        boundary_loss = ((prediction[boundary_mask] - y_train[boundary_mask]).square().mean()
+        boundary_loss = (((prediction[boundary_mask] - y_train[boundary_mask]) / scale).square().mean()
                          if boundary_mask.any() else torch.zeros((), device=DEVICE))
         tasks = torch.stack((data_loss, physics_loss, initial_loss, boundary_loss, log_var.square().mean()))
         # Homoscedastic task uncertainty balances normalized objectives without
@@ -206,8 +207,9 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
         pred, log_var = model(x_valid)
         val_mae = torch.mean(torch.abs(pred - y_valid), dim=0).cpu().tolist()
         val_rmse = torch.sqrt(torch.mean((pred - y_valid).square(), dim=0)).cpu().tolist()
-        q = conformal_multiplier(pred, log_var, y_valid, config["coverage"])
-        coverage = float((torch.abs(pred - y_valid) <= q * torch.exp(0.5 * log_var)).float().mean().cpu())
+        scale = torch.tensor(config["y_scale"], device=DEVICE).reshape(1, 3)
+        q = conformal_multiplier(pred / scale, log_var, y_valid / scale, config["coverage"])
+        coverage = float((torch.abs((pred - y_valid) / scale) <= q * torch.exp(0.5 * log_var)).float().mean().cpu())
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=False)
     torch.save({"model_state": model.state_dict(), "config": config}, out / "model.pt")
@@ -224,6 +226,24 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
+
+
+def combine_feedback(base_path: str, feedback_path: str) -> Dict[str, np.ndarray]:
+    """Append only new training observations; preserve base holdout rows untouched."""
+    base = read_observations(base_path)
+    feedback = read_observations(feedback_path)
+    if np.any(feedback["split"] != "train"):
+        raise ValueError("Feedback CSV must contain training rows only; keep validation data separate")
+    if set(base["sample_id"]) & set(feedback["sample_id"]):
+        raise ValueError("Feedback sample_id values must be new and non-duplicated")
+    return {
+        "x": np.concatenate((base["x"], feedback["x"])),
+        "y": np.concatenate((base["y"], feedback["y"])),
+        "split": np.concatenate((base["split"], feedback["split"])),
+        "initial": np.concatenate((base["initial"], feedback["initial"])),
+        "boundary": np.concatenate((base["boundary"], feedback["boundary"])),
+        "sample_id": np.concatenate((base["sample_id"], feedback["sample_id"])),
+    }
 
 
 def main():
@@ -253,10 +273,11 @@ def main():
         if name == "assimilate":
             p.add_argument("--checkpoint", required=True)
             p.add_argument("--manifest", required=True)
+            p.add_argument("--base-csv", required=True, help="Original training plus untouched validation observations")
     args = parser.parse_args()
     if args.epochs < 1 or args.collocation < 1 or not (0.5 < args.coverage < 1):
         parser.error("epochs/collocation must be positive and coverage must be between 0.5 and 1")
-    data = read_observations(args.csv)
+    data = read_observations(args.csv) if args.command == "train" else combine_feedback(args.base_csv, args.csv)
     config = build_config(args)
     warm = None
     if args.command == "assimilate":
