@@ -15,7 +15,8 @@
     "Expanded 2026-12-28: every registered page/application route is a recursive leaf under its owning site and domain section; Fractal workspace routes are nested under the workspace node.",
     "Route leaves carry canonical public URLs and repository-relative source_path values where resolvable. MHRP static sources resolve under public/ and app routes under app/*/page.js.",
     "The ownership tree remains a strict single-parent hierarchy. Capillary relationships remain in the typed lateral graph and never create extra tree parents.",
-    "Expanded 2026-12-29: all 159 canonical domain-navigation routes are represented exactly once as route leaves in the ownership tree, with canonical URLs and repository-relative source references; CI validates route coverage and URL consistency. Shared SDE links to root-level services are typed as references, the learning-profile JSON is a data artifact, and Fractal workspace routes are owned by their root portal domain sections."
+    "Expanded 2026-12-29: all 159 canonical domain-navigation routes are represented exactly once as route leaves in the ownership tree, with canonical URLs and repository-relative source references; CI validates route coverage and URL consistency. Shared SDE links to root-level services are typed as references, the learning-profile JSON is a data artifact, and Fractal workspace routes are owned by their root portal domain sections.",
+    "Expanded 2026-12-29: structural design and retrofit are first-class MHRP risk-reduction interventions. MHRP owns hazard context, prioritisation, performance brief and residual-risk feedback; SDE supplies structural alternatives, performance-based analysis, engineering verification and option selection."
   ],
   "patterns": [
     {
@@ -326,6 +327,30 @@
         [
           "section-mhrp-engineering-computation-calculators",
           "page-mhrp-tools"
+        ],
+        [
+          "mhrp",
+          "section-mhrp-structural-risk-reduction"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "page-mhrp-structural-resilience"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "module-mhrp-sde-performance-design"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "module-mhrp-sde-retrofit-options"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "module-mhrp-sde-portfolio-selection"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "module-mhrp-residual-risk-feedback"
         ],
         [
           "research-domain",
@@ -4497,6 +4522,47 @@
       "kind": "social-channel",
       "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
       "scope": "Disaster risk reduction professional community and profile"
+    },
+    {
+      "id": "section-mhrp-structural-risk-reduction",
+      "kind": "domain-section",
+      "scope": "MHRP core intervention pathway: structural design, retrofit, performance objectives, verification and residual-risk feedback."
+    },
+    {
+      "id": "page-mhrp-structural-resilience",
+      "kind": "route",
+      "scope": "MHRP asset and hazard context, structural mitigation brief, fragility screening and post-intervention residual-risk hand-off.",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+      "site_id": "mhrp"
+    },
+    {
+      "id": "module-mhrp-sde-performance-design",
+      "kind": "module",
+      "scope": "SDE performance-based design driven by MHRP hazard scenarios and risk targets.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
+      "site_id": "mhrp"
+    },
+    {
+      "id": "module-mhrp-sde-retrofit-options",
+      "kind": "module",
+      "scope": "Structural systems, strengthening, isolation, damping and retrofit alternatives for multi-hazard risk reduction.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
+      "site_id": "mhrp"
+    },
+    {
+      "id": "module-mhrp-sde-portfolio-selection",
+      "kind": "module",
+      "scope": "Compare feasible structural interventions by risk reduction, lifecycle cost, equity, downtime and robustness.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+      "site_id": "mhrp"
+    },
+    {
+      "id": "module-mhrp-residual-risk-feedback",
+      "kind": "module",
+      "scope": "Return verified capacity, fragility, damage, service continuity and recovery evidence to MHRP for post-intervention reassessment.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+      "site_id": "mhrp"
     }
   ],
   "boundaries": {
