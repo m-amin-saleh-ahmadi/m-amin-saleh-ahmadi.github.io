@@ -1,0 +1,82 @@
+
+.masa-fractal-home{margin:0 0 42px;color:#e8f2f7}
+.fractal-hero{position:relative;overflow:hidden;padding:clamp(22px,3vw,38px);border:1px solid #326078;border-radius:18px;background:radial-gradient(ellipse at 86% 12%,#1e5663 0,transparent 34%),linear-gradient(125deg,#102b40,#0c1d2c 62%,#122f40);box-shadow:0 18px 55px #0003}
+.fractal-hero:after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-300px;border:1px solid #70d1d022;border-radius:50%;box-shadow:0 0 0 35px #70d1d010,0 0 0 75px #70d1d009,0 0 0 120px #70d1d006;pointer-events:none}
+.fractal-eyebrow,.fractal-index,.fractal-root-node small,.fractal-trunk small,.fractal-learning-grid article>span,.river-title>span{font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#78cbd3;text-transform:uppercase}
+.fractal-hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:24px;align-items:center;position:relative;z-index:1}
+.fractal-hero h1{font-size:clamp(28px,4vw,48px);line-height:1.07;letter-spacing:-.055em;margin:18px 0 12px;color:#effaff}
+.fractal-hero h1 em{font-style:normal;color:#75d2d0}
+.fractal-hero p{max-width:760px;color:#b5cbd6;font-size:12px;line-height:1.9;margin:0}
+.fractal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.fractal-button{display:inline-flex;align-items:center;border:1px solid #41647a;border-radius:8px;padding:10px 13px;background:#10293b;color:#d9eef4;font-size:10px;font-weight:700}
+.fractal-button.primary{background:#1b5965;border-color:#4c9eaa;color:#f1ffff}
+.fractal-equation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:20px 12px;border:1px solid #3a6475;border-radius:14px;background:#0a1c2a99;box-shadow:inset 0 0 30px #4db4c00b}
+.fractal-equation span{font:9px 'DM Mono',monospace;color:#d6edf0;padding:8px 9px;border:1px solid #426b7c;border-radius:6px;background:#143348}
+.fractal-equation b{color:#69c7c9;font-size:15px}
+.fractal-equation small{width:100%;text-align:center;color:#8daebc;font-size:9px;line-height:1.6;margin-top:7px}
+.fractal-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.fractal-stats span{padding:7px 10px;border:1px solid #34566a;border-radius:7px;background:#0b2232a8;color:#a8c4d0;font:9px 'DM Mono',monospace}
+.fractal-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 0 13px}
+.fractal-section-head h2{font-size:19px;letter-spacing:-.03em;margin:5px 0}
+.fractal-section-head p{font-size:10px;line-height:1.7;color:#9eb4c2;margin:0;max-width:720px}
+.fractal-search{display:flex;align-items:center;gap:8px;min-width:min(100%,290px);padding:8px 11px;border:1px solid #315166;border-radius:8px;background:#0d2030;color:#7ec8d1}
+.fractal-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#e7f2f6;font-size:10px}
+.fractal-tree-frame{padding:18px;border:1px solid #2b4a60;border-radius:15px;background:linear-gradient(160deg,#102236,#0b1928)}
+.fractal-root-node{display:flex;align-items:center;gap:13px;max-width:660px;margin:0 auto;padding:14px 16px;border:1px solid #4d8995;border-radius:12px;background:linear-gradient(110deg,#14394a,#102a3c);box-shadow:0 8px 28px #0002}
+.node-symbol{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#1a5661;border:1px solid #64b9be;color:#cffffa;font:700 17px 'DM Mono',monospace}
+.fractal-root-node div{min-width:0;flex:1}
+.fractal-root-node strong,.fractal-trunk strong{display:block;color:#e8f8fb;font-size:12px;letter-spacing:.04em;margin-top:4px}
+.fractal-root-node p,.fractal-trunk p{margin:4px 0 0;color:#a7c1ce;font-size:9px;line-height:1.6}
+.fractal-root-node>a{white-space:nowrap;color:#82d8d6;font-size:9px;font-weight:700}
+.fractal-trunk{position:relative;max-width:780px;margin:0 auto 18px;padding:28px 14px 13px;text-align:center}
+.fractal-trunk:before{content:"";position:absolute;top:0;left:50%;height:21px;border-left:1px solid #4e9ba8}
+.fractal-trunk>div{padding:11px 15px;border:1px solid #3c7282;border-radius:9px;background:#112f40}
+.fractal-trunk strong{font-size:11px}
+.fractal-branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.fractal-branch-grid:before{content:"";position:absolute;top:-18px;left:16.5%;right:16.5%;border-top:1px solid #3d7785}
+.fractal-site-card{position:relative;min-width:0;border:1px solid #2c5065;border-radius:11px;background:linear-gradient(145deg,#132b40,#0d1d2c);overflow:hidden}
+.fractal-site-card:before{content:"";position:absolute;top:-18px;left:50%;height:18px;border-left:1px solid #3d7785}
+.fractal-site-card[hidden]{display:none}
+.fractal-site-top{display:flex;gap:10px;align-items:center;padding:13px 13px 8px}
+.fractal-site-code{display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid #3f8290;border-radius:10px;background:#14394b;color:#9ee4e2;font:700 11px 'DM Mono',monospace}
+.fractal-site-top h3{margin:0;color:#e7f5fa;font-size:13px}
+.fractal-site-top small{display:block;margin-top:3px;color:#6faebe;font:8px 'DM Mono',monospace}
+.fractal-site-card>p{margin:0;padding:0 13px 9px;color:#a9bfcc;font-size:9px;line-height:1.7;min-height:45px}
+.fractal-tool-list{display:flex;gap:5px;flex-wrap:wrap;padding:0 13px 11px}
+.fractal-tool-list span{font-size:8px;color:#a8c7d0;padding:4px 6px;border:1px solid #2b4c5f;border-radius:5px;background:#102638}
+.fractal-site-links{display:flex;gap:7px;flex-wrap:wrap;padding:10px 13px;border-top:1px solid #26465a;background:#0b1c2a}
+.fractal-site-links a{font-size:9px;color:#85d4d5;font-weight:700}
+.fractal-site-links a.secondary{color:#a7bbc6}
+.fractal-capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.fractal-capability{display:block;padding:13px;border:1px solid #2c4a60;border-radius:10px;background:#102235;min-width:0}
+.fractal-capability strong{display:block;font-size:10px;color:#d9edf3}
+.fractal-capability p{font-size:9px;line-height:1.65;color:#94adbc;margin:6px 0 0}
+.fractal-capability small{display:block;margin-top:8px;color:#77c7cf;font:8px 'DM Mono',monospace}
+.fractal-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.fractal-learning-grid article{padding:14px;border:1px solid #2e5065;border-radius:10px;background:linear-gradient(140deg,#122b40,#0d1d2b)}
+.fractal-learning-grid article h3{font-size:12px;color:#e4f4f8;margin:8px 0 6px}
+.fractal-learning-grid article p{font-size:9px;line-height:1.7;color:#9db4c2;margin:0 0 10px}
+.fractal-learning-grid article a{font-size:9px;color:#7bd0d1;font-weight:700}
+.fractal-river{margin-top:13px;padding:15px;border:1px solid #345a6e;border-radius:11px;background:linear-gradient(90deg,#0d2435,#123548,#0d2435)}
+.river-title{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.river-title small{color:#90acba;font-size:8px}
+.river-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:13px 0}
+.river-flow b{padding:7px 9px;border:1px solid #3b7181;border-radius:6px;background:#143449;color:#d3edf0;font-size:9px}
+.river-flow i{color:#72c9ce;font-style:normal}
+.fractal-river>p{font-size:9px;line-height:1.7;color:#9eb7c5;margin:0}
+.fractal-social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fractal-social-card{display:block;min-width:0;padding:11px;border:1px solid #2c4b60;border-radius:9px;background:#102235}
+.fractal-social-card strong{display:block;color:#d9edf3;font-size:10px}
+.fractal-social-card span{display:block;color:#7fcbd0;font-size:8px;margin-top:5px}
+.fractal-social-card small{display:block;color:#879eae;font-size:8px;line-height:1.55;margin-top:5px}
+.fractal-repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fractal-repo{padding:11px;border:1px solid #2b4a5e;border-radius:9px;background:#0e2030}
+.fractal-repo strong{display:block;color:#d8eaf0;font-size:9px}
+.fractal-repo small{display:block;color:#8ba5b5;font-size:8px;line-height:1.6;margin-top:5px}
+.fractal-repo a{color:#7fd1d2;font-size:8px}
+.fractal-footnote{margin-top:15px;padding:12px 14px;border-left:2px solid #d5aa5e;background:#2c261b33;color:#b9c3c8;font-size:9px;line-height:1.7}
+.fractal-loading{grid-column:1/-1;color:#9db3c1;font-size:10px;padding:20px;text-align:center}
+.fractal-text-link{color:#80d2d2;font-size:9px;white-space:nowrap}
+@media(max-width:1050px){.fractal-branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fractal-capability-grid,.fractal-social-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.fractal-hero-grid{grid-template-columns:1fr}.fractal-equation{justify-content:flex-start}.fractal-section-head{align-items:flex-start;flex-direction:column}.fractal-search{width:100%}.fractal-branch-grid{grid-template-columns:1fr}.fractal-branch-grid:before,.fractal-site-card:before{display:none}.fractal-capability-grid,.fractal-social-grid,.fractal-repo-grid,.fractal-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fractal-tree-frame{padding:10px}.fractal-root-node{align-items:flex-start;flex-wrap:wrap}.fractal-root-node>a{margin-left:55px}}
+@media(max-width:460px){.fractal-capability-grid,.fractal-social-grid,.fractal-repo-grid,.fractal-learning-grid{grid-template-columns:1fr}.fractal-river .river-title{align-items:flex-start;flex-direction:column}}
