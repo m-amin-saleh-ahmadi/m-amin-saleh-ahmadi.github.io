@@ -6,14 +6,12 @@
 <link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-dynamic-network.css" data-masa-dynamic>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#101b2b">
 <meta name="description" content="M.A.S.A. Engineering Intelligence — multi-hazard risk analytics, resilience modelling, geospatial observatory and research workspace.">
 <meta property="og:title" content="M.A.S.A. | Engineering Intelligence">
 <meta property="og:description" content="Multi-hazard risk, resilience engineering, GIS and computational decision support.">
 <title>M.A.S.A. | Engineering Intelligence</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin="">
+<!-- Leaflet styles load on demand with the geospatial workspace. -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=optional" rel="stylesheet">
@@ -689,8 +687,31 @@ print('NDVI image', ndvi);
 </section>
 <footer class="footer"><span>© 2026 M.A.S.A. · Build e85b9fa · MSc in Natural Disasters Engineering — University of Tehran</span><span>RESEARCH-LED · EVIDENCE-BASED · REPRODUCIBLE</span></footer>
 </main></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<script id="masa-lazy-leaflet">
+(()=>{'use strict';
+let promise=null;
+const addStyle=href=>new Promise((resolve,reject)=>{
+ if([...document.styleSheets].some(x=>x.href===href)){resolve();return;}
+ const link=document.createElement('link');link.rel='stylesheet';link.href=href;link.crossOrigin='';
+ link.onload=resolve;link.onerror=()=>reject(Error('Unable to load GIS stylesheet: '+href));document.head.appendChild(link);
+});
+const addScript=(src,ready)=>new Promise((resolve,reject)=>{
+ if(ready()){resolve();return;}
+ const existing=[...document.scripts].find(x=>x.src===src);
+ if(existing){existing.addEventListener('load',()=>ready()?resolve():reject(Error('GIS script API unavailable: '+src)),{once:true});existing.addEventListener('error',()=>reject(Error('Unable to load GIS script: '+src)),{once:true});return;}
+ const script=document.createElement('script');script.src=src;script.async=true;script.crossOrigin='';
+ script.onload=()=>ready()?resolve():reject(Error('GIS script API unavailable: '+src));
+ script.onerror=()=>reject(Error('Unable to load GIS script: '+src));document.head.appendChild(script);
+});
+const preconnect=host=>{if(!document.querySelector('link[rel="preconnect"][href="'+host+'"]')){const link=document.createElement('link');link.rel='preconnect';link.href=host;link.crossOrigin='';document.head.appendChild(link);}};
+window.MASA_loadLeaflet=()=>{preconnect('https://unpkg.com');return promise||(promise=Promise.all([
+ addStyle('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'),
+ addStyle('https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css')
+]).then(()=>addScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',()=>!!window.L))
+.then(()=>addScript('https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js',()=>!!(window.L&&window.L.Control&&window.L.Control.Draw)))
+.catch(error=>{promise=null;throw error;}));};
+})();
+</script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -704,7 +725,7 @@ function output(id,html){$(id).innerHTML=html}
 function mapInit(){
  if(document.getElementById('observatory')&&getComputedStyle(document.getElementById('observatory')).display==='none')return;
  const status=$('mapStatus'),badge=$('mapBadge');
- if(!window.L){status.textContent='Map library unavailable — check network/CDN access';badge.textContent='MAP LIBRARY ERROR';$('hazardMap').innerHTML='<div style="padding:28px;color:#b8cbd8">Leaflet could not load. Check network access to unpkg.com and reload this page. Other calculators remain available.</div>';return}
+ if(!window.L){status.textContent='Loading map library on demand…';window.MASA_loadLeaflet().then(mapInit).catch(error=>{status.textContent='Map library unavailable — '+error.message;badge.textContent='MAP LIBRARY ERROR';$('hazardMap').innerHTML='<div style="padding:28px;color:#b8cbd8">Leaflet could not load. Check network access and tap the map area to retry. Other calculators remain available.</div>';$('hazardMap').addEventListener('click',()=>window.MASA_loadLeaflet().then(mapInit).catch(console.error),{once:true});});return}
  const map=L.map('hazardMap',{worldCopyJump:true}).setView([25,15],2);
  const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
  const gibsDate=()=>{const d=new Date();d.setUTCDate(d.getUTCDate()-2);return d.toISOString().slice(0,10)};
@@ -777,11 +798,12 @@ async function load(file,kind){try{const fc=JSON.parse(await file.text());if(!va
 async function clipFeature(f,p){const g=f.geometry;if(['Point','MultiPoint'].includes(g.type))return turf.booleanIntersects(f,p)?f:null;if(['Polygon','MultiPolygon'].includes(g.type)){try{const z=turf.intersect(turf.featureCollection([f,p]));if(z){z.properties={...(f.properties||{}),_masa_clip:'intersection'};return z;}}catch(e){}return null;}if(['LineString','MultiLineString'].includes(g.type)){try{const b=turf.polygonToLine(p),split=turf.lineSplit(f,b),parts=[];for(const seg of split.features){const mid=turf.along(seg,turf.length(seg)/2);if(turf.booleanPointInPolygon(mid,p))parts.push(seg.geometry.coordinates);}if(!parts.length)return null;return {type:'Feature',geometry:parts.length===1?{type:'LineString',coordinates:parts[0]}:{type:'MultiLineString',coordinates:parts},properties:{...(f.properties||{}),_masa_clip:'intersection'}};}catch(e){return turf.booleanIntersects(f,p)?f:null;}}return turf.booleanIntersects(f,p)?f:null;}
 async function run(){aoi=window.MASA_AOI||aoi;if(!ex)return alert('Load an exposure layer first.');if(!hz)return alert('Load a hazard polygon first.');try{const rows=[];for(const f of ex.features){const scoped=aoi?await clipFeature(f,aoi):f;if(!scoped)continue;const affected=hz.features.some(h=>turf.booleanIntersects(scoped,h));if(affected)rows.push(scoped);}out={type:'FeatureCollection',features:rows};const vf=$('gisValueField').value,pf=$('gisPopulationField').value;let val=0,pop=0,nv=0,np=0;rows.forEach(f=>{const p=f.properties||{},v=vf?Number(p[vf]):NaN,n=pf?Number(p[pf]):NaN;if(Number.isFinite(v)){val+=v;nv++;}if(Number.isFinite(n)){pop+=n;np++;}});$('gisTotal').textContent=ex.features.length.toLocaleString();$('gisAffected').textContent=rows.length.toLocaleString();$('gisShare').textContent=(100*rows.length/ex.features.length).toFixed(2)+'%';$('gisTotals').innerHTML='<p>Output features: <b>'+rows.length+'</b></p>'+(vf?'<p>Sum '+vf+': <b>'+val.toLocaleString()+'</b> ('+nv+' records)</p>':'<p>Value field not selected.</p>')+(pf?'<p>Sum '+pf+': <b>'+pop.toLocaleString()+'</b> ('+np+' records)</p>':'<p>Population field not selected.</p>');$('gisTable').innerHTML=rows.length?'<div style="overflow:auto"><table class="table"><thead><tr><th>#</th><th>Geometry</th><th>Attributes</th></tr></thead><tbody>'+rows.slice(0,100).map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+f.geometry.type+'</td><td>'+JSON.stringify(f.properties).slice(0,200).replace(/[&<>]/g,' ')+'</td></tr>').join('')+'</tbody></table></div><p>First '+Math.min(rows.length,100)+' of '+rows.length+'.</p>':'No intersecting features.';if(resultL)map.removeLayer(resultL);resultL=L.geoJSON(out,{style:{color:'#62d6a5',weight:2,fillOpacity:.2},pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:5,color:'#62d6a5'})}).addTo(map);$('exportGIS').disabled=!rows.length;status('Overlay complete: features were first restricted to the shared AOI, then tested against the hazard footprint. Affected share is feature-count only; attributes are not fractionally allocated.');if(window.MASA_SYSTEM?.publishLayer)window.MASA_SYSTEM.publishLayer('GIS impacted exposure result','overlay',out,'GIS Spatial Analysis').then(meta=>window.MASA_SYSTEM.publish('overlay',{layerId:meta.id,totalFeatures:ex.features.length,affectedFeatures:rows.length,affectedShare:rows.length/ex.features.length,scenario:$('gisScenario').value,method:'Binary feature intersection after AOI clipping; no fractional damage allocation.'},'GIS Spatial Analysis')).catch(err=>console.warn('GIS overlay hand-off failed',err));}catch(e){status('Analysis failed: '+e.message);}}
 function download(){if(!out)return;const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download='masa-gis-clipped-exposure.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-$('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisExposureFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('gisMapHazard').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisMapExposure').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('runGIS').addEventListener('click',run);$('exportGIS').addEventListener('click',download);$('gisZoomAll').addEventListener('click',()=>{const g=L.featureGroup([...(hzL?[hzL]:[]),...(exL?[exL]:[]),drawn]);if(g.getLayers().length&&g.getBounds().isValid())map.fitBounds(g.getBounds(),{padding:[20,20]});});$('gisClearDraw').addEventListener('click',()=>{drawn.clearLayers();window.MASA_HUB_REFRESH_AOI?.();setAOI()});$('clearGIS').addEventListener('click',()=>{hz=ex=out=null;['gisHazardFile','gisExposureFile','gisMapHazard','gisMapExposure'].forEach(id=>$(id).value='');[hzL,exL,resultL].forEach(l=>l&&map.removeLayer(l));hzL=exL=resultL=null;drawn.clearLayers();setAOI();$('gisHazardMeta').textContent='No hazard layer loaded.';$('gisExposureMeta').textContent='No exposure layer loaded.';$('gisTotal').textContent=$('gisAffected').textContent=$('gisShare').textContent='—';$('gisTotals').textContent=$('gisTable').textContent='No analysis has been run.';$('exportGIS').disabled=true;options();});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+$('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisExposureFile').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('gisMapHazard').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'hazard'));$('gisMapExposure').addEventListener('change',e=>e.target.files[0]&&load(e.target.files[0],'exposure'));$('runGIS').addEventListener('click',run);$('exportGIS').addEventListener('click',download);$('gisZoomAll').addEventListener('click',()=>{const g=L.featureGroup([...(hzL?[hzL]:[]),...(exL?[exL]:[]),drawn]);if(g.getLayers().length&&g.getBounds().isValid())map.fitBounds(g.getBounds(),{padding:[20,20]});});$('gisClearDraw').addEventListener('click',()=>{drawn.clearLayers();window.MASA_HUB_REFRESH_AOI?.();setAOI()});$('clearGIS').addEventListener('click',()=>{hz=ex=out=null;['gisHazardFile','gisExposureFile','gisMapHazard','gisMapExposure'].forEach(id=>$(id).value='');[hzL,exL,resultL].forEach(l=>l&&map.removeLayer(l));hzL=exL=resultL=null;drawn.clearLayers();setAOI();$('gisHazardMeta').textContent='No hazard layer loaded.';$('gisExposureMeta').textContent='No exposure layer loaded.';$('gisTotal').textContent=$('gisAffected').textContent=$('gisShare').textContent='—';$('gisTotals').textContent=$('gisTable').textContent='No analysis has been run.';$('exportGIS').disabled=true;options();});document.addEventListener('masa:map-ready',init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
 /* M.A.S.A. Geospatial Data Hub — browser-side open-data connectors */
 (()=>{
+ const boot=()=>{
  const $=id=>document.getElementById(id);
  const status=(msg,ok=true)=>{const e=$('hubStatus');if(e){e.textContent=msg;e.style.color=ok?'#83d8c8':'#efad82'}};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -953,6 +975,12 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-data-provenance-manifest.json';a.click();URL.revokeObjectURL(a.href);
  };
  refreshEvents();
+ document.dispatchEvent(new Event('masa:map-ready'));
+ };
+ const target=document.getElementById('hubMap');
+ let started=false;
+ const start=()=>{if(started)return;started=true;window.MASA_loadLeaflet().then(boot).catch(error=>{started=false;const e=document.getElementById('hubStatus');if(e){e.textContent='GIS library load failed — tap the map area to retry: '+error.message;e.style.color='#efad82';}target?.addEventListener('click',start,{once:true});console.error('M.A.S.A. lazy GIS initialization failed:',error);});};
+ if(target&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}},{rootMargin:'500px 0px'});observer.observe(target);}else start();
 })();
 
 
