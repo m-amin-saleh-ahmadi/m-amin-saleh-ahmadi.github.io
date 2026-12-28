@@ -36,7 +36,14 @@ const { chromium } = require('playwright');
     if (!searchText.includes('Compound Flood Methods')) throw new Error('Bilingual Persian-to-English search did not retrieve the flood research page');
     const resultHref = await page.locator('#global-results .result a').first().getAttribute('href');
     if (!/^https?:\\/\\//i.test(resultHref || '')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
+    await page.goto('http://127.0.0.1:4173/agent/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#skill-status').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 8, null, { timeout: 15000 });
+    const skillText = await page.locator('#agents').textContent();
+    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor')) {
+      throw new Error('The agent workspace did not render the specialist skill contracts');
+    }
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal smoke passed: loop gain, network graph, recursive site explorer and bilingual search.');
+    console.log('Fractal smoke passed: calculations, network graph, recursive explorer, bilingual search and eight specialist skills.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
