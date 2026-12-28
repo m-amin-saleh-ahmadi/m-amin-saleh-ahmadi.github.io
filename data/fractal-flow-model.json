@@ -1145,7 +1145,7 @@
           "nodes": [
             "specialist-router",
             "autonomous-agent",
-            "approval-gate"
+            "approved-output"
           ]
         },
         {
