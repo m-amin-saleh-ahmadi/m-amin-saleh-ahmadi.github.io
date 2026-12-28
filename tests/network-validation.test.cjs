@@ -45,6 +45,21 @@ assert.ok(registry.social_channels.length >= 10,'Network registry must include a
 assert.ok(registry.brand_branches.length >= 3,'Network registry must include independent brand branches');
 for (const cap of ['network-map','social-hub','social-control','research-digest','intelligence-search']) assert.ok(registry.capabilities.some(x=>x.id===cap),'Missing shared capability '+cap);
 for (const channel of registry.social_channels) assert.ok(channel.id && channel.url && channel.scope && channel.write_readiness,'Incomplete social channel node: '+channel.id);
+const fractalTree = JSON.parse(fs.readFileSync('data/network-tree.json','utf8'));
+const fractalNodes = [];
+const fractalStack = [fractalTree.root];
+while (fractalStack.length) {
+  const node = fractalStack.pop();
+  fractalNodes.push(node);
+  fractalStack.push(...(node.children || []));
+}
+const siteNodes = fractalNodes.filter(node => node.kind === 'site');
+assert.equal(siteNodes.length, 7, 'Canonical fractal tree must register all seven public website/workspace nodes');
+for (const node of siteNodes) {
+  assert.ok(node.url && node.url.startsWith('https://'), 'Site node is missing its canonical HTTPS URL: ' + node.id);
+  assert.ok(node.repository, 'Site node is missing its owning repository: ' + node.id);
+  assert.ok(node.source_repository, 'Site node is missing its source repository: ' + node.id);
+}
 const graph = JSON.parse(fs.readFileSync('data/network-reference-graph.json','utf8'));
 for (const id of ['social-hub','social-control','brand-disasters','brand-masa-qc','channel-linkedin','channel-telegram-drr']) assert.ok(graph.nodes.some(n=>n.id===id),'Fractal graph missing '+id);
 const apiLab = fs.readFileSync('open-data-api-lab.html','utf8');
