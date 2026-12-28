@@ -28,3 +28,25 @@
 .masa-rd-panel a:last-child{border-color:#477b79!important;color:#8ce3d6!important}
 @media(max-width:720px){.masa-network-links .masa-rd-menu{flex:0 0 auto}.masa-rd-panel{position:fixed;top:auto;right:10px;left:10px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));max-height:70vh;overflow:auto}}
 @media(max-width:420px){.masa-rd-panel{grid-template-columns:1fr}}
+
+/* Unified accordion navigation: every domain is a peer branch of the Fractal core. */
+.masa-network-links .masa-network-menu{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.masa-network-links .masa-network-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #294b61;border-radius:9px;color:#d4e4ee;background:#102638;font-size:11px;font-weight:750;white-space:nowrap}
+.masa-network-links .masa-network-menu>summary::-webkit-details-marker{display:none}
+.masa-network-links .masa-network-menu>summary:after{content:"⌄";color:#78cfc7;font-size:12px}
+.masa-network-links .masa-network-menu>summary:hover,.masa-network-links .masa-network-menu>summary:focus-visible{border-color:#69bdb8;background:#16394e;color:#fff;outline-offset:3px}
+.masa-network-links .masa-network-menu[open]>summary{border-color:#65c7bd;background:#17445a;color:#fff;border-radius:9px 9px 0 0}
+.masa-network-links .masa-network-menu>summary[aria-current=page]{border-color:#69cfc5;color:#9be7df}
+.masa-network-links .masa-network-menu[data-menu=fractal]>summary{border-color:#5bbcb7;background:linear-gradient(120deg,#17616a,#1b4260);color:#f2ffff}
+.masa-network-links .masa-network-menu[data-menu=rd]>summary{border-color:#4b8190;color:#a8e8e4}
+.masa-network-links .masa-network-menu[data-menu=intelligence]>summary{max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.masa-network-links .masa-network-menu .masa-rd-panel{top:calc(100% + 1px)}
+@media(max-width:720px){
+ .masa-networkbar-inner{align-items:flex-start}
+ .masa-network-links{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:3px 1px 8px;scrollbar-width:thin}
+ .masa-network-links .masa-network-menu{flex:0 0 auto}
+ .masa-network-links .masa-network-menu>summary{font-size:10px;padding:7px 9px}
+ .masa-network-links .masa-network-menu[data-menu=intelligence]>summary{max-width:185px}
+ .masa-network-links .masa-network-menu .masa-rd-panel{position:fixed;top:auto;right:10px;left:10px;width:auto;max-height:70vh;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){.masa-network-links .masa-network-menu .masa-rd-panel{grid-template-columns:1fr}}

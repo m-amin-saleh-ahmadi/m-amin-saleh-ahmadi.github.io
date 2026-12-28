@@ -233,41 +233,58 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
- const primary=[
-  ['Fractal',root],['Risk',root+'Risk/'],['QC',root+'QC/'],['CEE',root+'CEE/'],['MHRP',root+'MHRP/']
- ];
- const rdModules=[
-  ['R&D Overview',root+'R-D/'],
-  ['Control Hub',root+'hub/'],
-  ['Network Map',root+'network/'],
-  ['Network Tree',root+'network/tree.html'],
-  ['Social Hub',root+'social/'],
-  ['Control Center',root+'social/control-center.html'],
-  ['Research Digest',root+'social/intelligence.html'],
-  ['Live Intelligence',root+'intelligence/'],
-  ['Data Hub',root+'data-hub.html'],
-  ['All Websites',root+'sites.html']
+ const menus=[
+  {label:'M.A.S.A.Fractal',key:'fractal',heading:'FRACTAL CORE · ROOT & SYSTEMS NETWORK',links:[
+   ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Autonomous Fractal Agent',root+'agent/'],['Singular Control Hub',root+'hub/']
+  ]},
+  {label:'R&D',key:'rd',heading:'RESEARCH & DEVELOPMENT · SCIENCE WORKSPACE',links:[
+   ['R&D Overview',root+'R-D/'],['Field Methods',root+'R-D/field-methods.html'],['Scientific Methods',root+'platform/scientific-methods.html'],['Geospatial Data Fusion',root+'platform/geospatial-data-fusion.html'],['GIS–BIM Multi-Hazard Modelling',root+'platform/multihazard-gisbim-mcdm.html'],['Research Evidence Atlas',root+'platform/research-evidence-visual-atlas.html']
+  ]},
+  {label:'Risk',key:'risk',heading:'RISK · PROBABILISTIC ANALYSIS & DECISIONS',links:[
+   ['Risk Overview',root+'Risk/'],['Risk Decision Lab',root+'Risk/decision-lab.html'],['RiskChanges GIS Workspace',root+'riskchanges/'],['Risk & Resilience Engineering',root+'riskchanges/engineering-risk-resilience.html']
+  ]},
+  {label:'QC',key:'qc',heading:'QUALITY CONTROL · COATINGS & INSPECTION',links:[
+   ['QC Engineering',root+'QC/'],['Coating Science Lab',root+'QC/coating-science-lab.html']
+  ]},
+  {label:'CEE',key:'cee',heading:'CIVIL ENGINEERING EDUCATION & EXAMINATION',links:[
+   ['CEE Examination Workspace',root+'CEE/'],['Worked Examples',root+'CEE/worked-examples.html']
+  ]},
+  {label:'MHRP',key:'mhrp',heading:'MULTI-HAZARD RISK PLANNING & RESILIENCE',links:[
+   ['MHRP Overview',root+'MHRP/'],['Methodology Lab',root+'MHRP/methodology-lab.html']
+  ]},
+  {label:'M.A.S.A. ENGINEERING INTELLIGENCE',key:'intelligence',heading:'ENGINEERING INTELLIGENCE · SHARED CONTROL PLANE',links:[
+   ['Engineering Intelligence Portal',root],['Integrated Platform',root+'platform/'],['Singular Control Hub',root+'hub/'],['All Websites & Workspaces',root+'sites.html'],['Network Architecture',root+'network/']
+  ]},
+  {label:'Research',key:'research',heading:'RESEARCH · DISCOVERY, EVIDENCE & OPPORTUNITIES',links:[
+   ['Live Research Intelligence',root+'intelligence/'],['Daily Research & Engineering Brief',root+'daily-research-news.html'],['Research Digest',root+'social/intelligence.html'],['Scientific Data Hub',root+'data-hub-science.html'],['Open Data & API Hub',root+'data-hub.html'],['Research Atom Feed',root+'daily-research-feed.xml']
+  ]}
  ];
  let bar=document.querySelector('.masa-networkbar');
  if(!bar){
   bar=document.createElement('div');bar.className='masa-networkbar';
-  bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. home">M.A.S.A.</a><span class="masa-network-caption">Engineering intelligence · one connected system</span><nav class="masa-network-links" aria-label="M.A.S.A. primary navigation"></nav></div>';
+  bar.innerHTML='<div class="masa-networkbar-inner"><a class="masa-network-brand" href="'+root+'" aria-label="M.A.S.A. Fractal home">M.A.S.A.Fractal</a><span class="masa-network-caption">Singularity · System of Systems · Engineering Intelligence</span><nav class="masa-network-links" aria-label="M.A.S.A. primary navigation"></nav></div>';
   document.body.insertBefore(bar,document.body.firstChild);
  }
+ const brand=bar.querySelector('.masa-network-brand');
+ if(brand){brand.textContent='M.A.S.A.Fractal';brand.setAttribute('aria-label','M.A.S.A. Fractal home');}
+ const caption=bar.querySelector('.masa-network-caption');
+ if(caption)caption.textContent='Singularity · System of Systems · Engineering Intelligence';
  let nav=bar.querySelector('.masa-network-links');
  if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. primary navigation');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
- if(nav.dataset.masaNetworkStatic==='true')return;
  nav.replaceChildren();
  const path=window.location.pathname||'/';
  const isActive=url=>{const p=new URL(url,root).pathname;return p==='/'?path==='/':path===p||path.startsWith(p);};
- const menu=document.createElement('details');menu.className='masa-rd-menu';
- const summary=document.createElement('summary');summary.textContent='R&D';if(path.startsWith('/R-D/'))summary.setAttribute('aria-current','page');menu.appendChild(summary);
- const panel=document.createElement('div');panel.className='masa-rd-panel';panel.setAttribute('aria-label','R&D integrated modules');
- const heading=document.createElement('span');heading.className='masa-rd-heading';heading.textContent='R&D · UNIFIED SYSTEMS WORKSPACE';panel.appendChild(heading);
- for(const [label,url] of rdModules){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
- menu.appendChild(panel);
- for(const [label,url] of primary){if(label==='Risk')nav.appendChild(menu);const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');nav.appendChild(a);}
- if(!menu.isConnected)nav.appendChild(menu);
+ for(const item of menus){
+  const menu=document.createElement('details');menu.className='masa-rd-menu masa-network-menu';menu.dataset.menu=item.key;
+  const summary=document.createElement('summary');summary.textContent=item.label;
+  if(item.links.some(([,url])=>isActive(url)))summary.setAttribute('aria-current','page');
+  menu.appendChild(summary);
+  const panel=document.createElement('div');panel.className='masa-rd-panel';panel.setAttribute('aria-label',item.label+' menu');
+  const heading=document.createElement('span');heading.className='masa-rd-heading';heading.textContent=item.heading;panel.appendChild(heading);
+  for(const [label,url] of item.links){const a=document.createElement('a');a.href=url;a.textContent=label;if(isActive(url))a.setAttribute('aria-current','page');panel.appendChild(a);}
+  menu.appendChild(panel);nav.appendChild(menu);
+ }
+ const search=document.createElement('button');search.type='button';search.id='masa-dynamic-search';search.className='mdn-trigger';search.innerHTML='<span aria-hidden="true">⌕</span> Search network <kbd>Ctrl K</kbd>';nav.appendChild(search);
 }
 let runtimePromise=null;
 function loadRuntimeScript(file){
@@ -308,7 +325,7 @@ function build(){
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.<small>ENGINEERING · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal network architecture</h3><span>Root → domains → platforms → specialist channels</span></div><details class="mf-tree-details"><summary>Expand the complete fractal website & repository tree</summary><ul class="mf-tree-root" id="mf-tree-root">'+treeNode(fractalTree)+'</ul></details></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.Fractal<small>ENGINEERING INTELLIGENCE · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal system-of-systems tree</h3><span>Root → trunk → branches → leaves → fruits</span></div><details class="mf-tree-details"><summary>Expand the complete fractal website & repository tree</summary><ul class="mf-tree-root" id="mf-tree-root">'+treeNode(fractalTree)+'</ul></details></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
  loadCanonicalFooterTree();
  loadFractalExplorer();
