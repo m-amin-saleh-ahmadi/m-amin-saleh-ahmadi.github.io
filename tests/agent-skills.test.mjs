@@ -13,7 +13,7 @@ test("skill registry is explicitly declarative and non-executable", () => {
 });
 
 test("all skill IDs are unique and every contract has required metadata", () => {
-  assert.equal(registry.skills.length, 8);
+  assert.equal(registry.skills.length, 9);
   const ids = registry.skills.map(skill => skill.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const skill of registry.skills) {
