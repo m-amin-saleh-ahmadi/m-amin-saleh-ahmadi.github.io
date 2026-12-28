@@ -83,7 +83,7 @@ function fitLogistic(features,targets,options={}){
 const METHOD_ALIASES={
  anomaly_detection:'outlier_detection',network_health_trends:'temporal_trends',uncertainty_tracking:'uncertainty_analysis',
  classification:'binary_classification',ranking:'robust_ranking',deduplication:'deduplicate_records',temporal_trend_analysis:'temporal_trends',
- quality_scoring:'data_quality',outlier_detection:'outlier_detection',spatiotemporal_validation:'spatiotemporal_anomaly',
+ quality_scoring:'data_quality',outlier_detection:'outlier_detection',spatiotemporal_validation:'outlier_detection',spatiotemporal_anomaly:'outlier_detection',
  forecasting:'rolling_forecast',uncertainty_estimation:'uncertainty_analysis',drift_detection:'change_detection',calibration_monitoring:'conformal_calibration',
  time_series_forecasting:'rolling_forecast',residual_diagnostics:'residual_diagnostics',regression:'ridge_regression',
  change_detection:'change_detection',spatiotemporal_anomaly:'spatiotemporal_anomaly',uncertainty_propagation:'uncertainty_analysis',
@@ -111,6 +111,8 @@ function runStatisticalAlgorithm(method,input={}){
  const values=()=>finiteArray(input.values||input.observations||[]);
  switch(method){
  case'descriptive_statistics':return numericStats(values());
+ case'ewma':return ewma(values(),Number(input.alpha??.2));
+ case'gaussian_nll':return{gaussian_nll:gaussianNll(input.actual,input.mean,input.variance)};
  case'process_capability':{const s=numericStats(values()),lo=Number(input.lsl),hi=Number(input.usl);if(!(Number.isFinite(lo)&&Number.isFinite(hi)&&lo<hi&&s.sd>0))throw new TypeError('LSL < USL and non-zero process SD are required');return{...s,cp:(hi-lo)/(6*s.sd),cpk:Math.min(hi-s.mean,s.mean-lo)/(3*s.sd),lsl:lo,usl:hi};}
  case'control_chart':{const a=values(),s=numericStats(a),ucl=s.mean+3*s.sd,lcl=s.mean-3*s.sd;return{center_line:s.mean,ucl,lcl,points:a.map((v,i)=>({index:i,value:v,out_of_control:v>ucl||v<lcl}))};}
  case'outlier_detection':return zscoreOutliers(values(),Number(input.threshold??3));
