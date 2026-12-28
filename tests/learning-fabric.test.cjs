@@ -18,7 +18,7 @@ test('shared statistical metrics are finite and deterministic',()=>{
 });
 test('Gaussian NLL and interval calibration diagnostics',()=>{
  assert.ok(Number.isFinite(api.gaussianNll([1,2],[1,2],[.5,.5])));
- assert.equal(api.intervalCoverage([1,2],[0,3],[2,4]).coverage,1);
+ assert.equal(api.intervalCoverage([1,2],[0,1.5],[1.5,2.5]).coverage,1);
  assert.equal(api.conformalRadius([1,2,3,4],.25),4);
 });
 test('leakage guard rejects intersecting partitions',()=>{
