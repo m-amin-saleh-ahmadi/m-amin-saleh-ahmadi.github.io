@@ -390,7 +390,7 @@
       "brand": "Disasters Engineering",
       "url": "https://t.me/disaster_engineering",
       "scope": "DRR, multi-hazard risk, resilience and planning",
-      "write_readiness": "blocked until live bot administrator and can_post_messages preflight"
+      "write_readiness": "profile-only; M.A.S.A. Telegram publishing is restricted exclusively to @rehabillation"
     },
     {
       "id": "telegram-shm",
@@ -399,7 +399,7 @@
       "brand": "Disasters Engineering",
       "url": "https://t.me/rehabillation",
       "scope": "Structural health monitoring, inspection and sensing",
-      "write_readiness": "live preflight required before write"
+      "write_readiness": "sole permitted Telegram destination; live administrator and can_post_messages preflight required before each write"
     },
     {
       "id": "github-pages",
