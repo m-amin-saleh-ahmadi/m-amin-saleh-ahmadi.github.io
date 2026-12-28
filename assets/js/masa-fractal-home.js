@@ -16,7 +16,7 @@ const safeRoute=raw=>{try{const u=new URL(raw,ROOT);return u.protocol==='https:'
 const nodeTotal=n=>1+(n.children||[]).reduce((sum,c)=>sum+nodeTotal(c),0);
 const routeTotal=n=>(safeRoute(n.url)?1:0)+(n.children||[]).reduce((sum,c)=>sum+routeTotal(c),0);
 function safeExternalUrl(raw){
- try{const u=new URL(raw);const allowed=["linkedin.com","t.me","instagram.com","tiktok.com","youtube.com","techhub.social","substack.com","bsky.app","researchgate.net","academia.edu","slideshare.net","github.com"];return u.protocol==="https:"&&allowed.some(d=>u.hostname===d||u.hostname.endsWith("."+d))?u.href:null;}catch{return null;}
+ try{const u=new URL(raw);const allowed=["linkedin.com","t.me","instagram.com","tiktok.com","youtube.com","techhub.social","substack.com","bsky.app","researchgate.net","academia.edu","slideshare.net","publons.com","cdri.world","github.com"];return u.protocol==="https:"&&allowed.some(d=>u.hostname===d||u.hostname.endsWith("."+d))?u.href:null;}catch{return null;}
 }
 function nodeDirectUrl(n){
  const internal=safeRoute(n.url);if(internal)return internal;
