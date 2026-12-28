@@ -18,7 +18,23 @@ const { chromium } = require('playwright');
     await page.locator('#edges').fill('A-B;B-C;C-D');
     await page.locator('#graphbtn').click();
     if ((await page.locator('#graphresult tbody tr').count()) !== 4) throw new Error('Network graph did not update from edge list');
+    await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
+    await page.locator('#global-query').waitFor({ state: 'visible' });
+    await page.locator('#masa-fractal-explorer .mfe-trigger').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('#masa-fractal-explorer .mfe-trigger').click();
+    await page.locator('#masa-fractal-explorer .mfe-content details').first().waitFor({ state: 'attached', timeout: 15000 });
+    const treeText = await page.locator('#masa-fractal-explorer .mfe-content').textContent();
+    if (!treeText.includes('Autonomous Fractal Agent') || !treeText.includes('Intelligent federated search')) {
+      throw new Error('Recursive global explorer does not expose the canonical agent and search branches');
+    }
+    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست هوشمند آماده است'), null, { timeout: 90000 });
+    await page.locator('#global-query').fill('سیلاب');
+    await page.locator('#global-results .result').first().waitFor({ state: 'visible', timeout: 15000 });
+    const searchText = await page.locator('#global-results').textContent();
+    if (!searchText.includes('Compound Flood Methods')) throw new Error('Bilingual Persian-to-English search did not retrieve the flood research page');
+    const resultHref = await page.locator('#global-results .result a').first().getAttribute('href');
+    if (!/^https?:\\/\\//i.test(resultHref || '')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal systems smoke passed: loop gain and network centrality are interactive.');
+    console.log('Fractal smoke passed: loop gain, network graph, recursive site explorer and bilingual search.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
