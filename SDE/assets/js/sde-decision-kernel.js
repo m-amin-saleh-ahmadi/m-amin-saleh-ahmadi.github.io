@@ -48,8 +48,8 @@ function normRows(rows,cs){
  return rows.map(r=>{const x=Number(r.values[j]);return c.direction==='benefit'?(x-min)/range:(max-x)/range;});});
 }
 function normalWeights(cs,overrides){const a=cs.map((c,i)=>Math.max(0,Number(overrides?.[i]??c.weight)||0)),s=a.reduce((x,y)=>x+y,0);return s?a.map(x=>x/s):a.map(()=>1/a.length);}
-function weightedSum(u,w){return u.map((_,i)=>u[i].reduce((s,x,j)=>s+x*w[j],0));}
-function weightedProduct(u,w){return u.map(row=>Math.exp(row.reduce((s,x,j)=>s+w[j]*Math.log(Math.max(1e-9,x)),0)));}
+function weightedSum(u,w){const m=u[0]?.length||0;return Array.from({length:m},(_,i)=>u.reduce((s,col,j)=>s+col[i]*w[j],0));}
+function weightedProduct(u,w){const m=u[0]?.length||0;return Array.from({length:m},(_,i)=>Math.exp(u.reduce((s,col,j)=>s+w[j]*Math.log(Math.max(1e-9,col[i])),0)));}
 function topsis(rows,cs,w){const n=cs.map((c,j)=>{const den=Math.sqrt(rows.reduce((s,r)=>s+Number(r.values[j])**2,0))||1;return rows.map(r=>Number(r.values[j])/den*w[j]);});
 const best=cs.map((c,j)=>c.direction==='benefit'?Math.max(...n[j]):Math.min(...n[j]));
 const worst=cs.map((c,j)=>c.direction==='benefit'?Math.min(...n[j]):Math.max(...n[j]));
