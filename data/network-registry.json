@@ -263,13 +263,16 @@
       "id": "agent-skill-registry",
       "name": "Versioned Agent Skill Registry",
       "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
-      "scope": "Eight declarative specialist skill contracts; no executable code or implied live API.",
+      "scope": "Nine declarative specialist skill contracts including repository engineering; no executable code or implied live API.",
       "tags": [
         "agent skills",
         "domain expertise",
         "verification",
         "governance",
-        "specialist routing"
+        "specialist routing",
+        "code quality",
+        "repository engineering",
+        "CI"
       ]
     }
   ],
