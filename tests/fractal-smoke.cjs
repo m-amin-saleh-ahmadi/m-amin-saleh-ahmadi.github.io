@@ -34,6 +34,12 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelectorAll('#criteria-body tr').length === 12
       && document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('building') || a.applicability.includes('all')).length, null, { timeout: 10000 });
     const initialSdeCandidates = await page.locator('#matrix-body tr').count();
+    await page.locator('#asset').selectOption('mining');
+    await page.waitForFunction(() => document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('mining') || a.applicability.includes('all')).length, null, { timeout: 5000 });
+    const miningCandidateCount = await page.locator('#matrix-body tr').count();
+    if (miningCandidateCount >= initialSdeCandidates) throw new Error('Asset-context filter did not narrow mining alternatives');
+    await page.locator('#asset').selectOption('building');
+    await page.waitForFunction(() => document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('building') || a.applicability.includes('all')).length, null, { timeout: 5000 });
     await page.locator('#method').selectOption('topsis');
     await page.locator('#run').click();
     await page.waitForFunction(() => document.querySelectorAll('#ranking .rankrow').length === document.querySelectorAll('#matrix-body tr').length, null, { timeout: 5000 });
