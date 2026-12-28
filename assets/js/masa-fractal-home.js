@@ -4,7 +4,7 @@ const tools={
  main:['Singular Control Hub','Federated site search','Network registry & reference graph','Data / API catalogue','Autonomous Fractal Agent','Research & opportunity intelligence'],
  rd:['HEC-RAS / hydrological modelling','GIS · Earth observation · remote sensing','PINN & physics-based modelling','Statistical / Bayesian learning','Deep learning & spatiotemporal analysis','Reproducible research workflows'],
  risk:['Probabilistic & cascading risk','AAL / loss exceedance / fragility','RiskChanges spatial engine','MCDA · TOPSIS · Pareto','CBA / NPV / BCR','Uncertainty & sensitivity analysis'],
- mhrp:['DRR & resilience planning','Multi-hazard / multi-risk assessment','PDNA · damage & loss pathways','Sendai-aligned planning','Exposure / vulnerability / capacity','Knowledge & impact pathways'],
+ mhrp:['DRR & resilience planning','Multi-hazard / multi-risk assessment','PDNA · damage & loss pathways','Sendai-aligned planning','Exposure / vulnerability / capacity','Structural design & retrofit planning'],
  qc:['Coating area & geometry take-off','Abrasive blasting / surface preparation','DFT · WFT · coverage & consumption','Salt / profile / climate inspection','Pull-off · MEK · NDT / QA','AMPP-oriented coatings workflows'],
  cee:['Timed multiple-choice examinations','محاسبات · نظارت · اجرا','Building-code and standard references','Formula sheets & calculators','Worked examples & distractor analysis','Progress and performance review'],
  fractal:['Fractal decomposition & recursive WBS','System-of-systems integration','CPM · dependencies · critical path','Singularity / interface governance','River, capillary & feedback patterns','Cross-domain architecture'],
@@ -13,7 +13,7 @@ const tools={
 const toolRoutes={
  rd:["/R-D/advanced-research-lab.html","/R-D/geospatial.html","/R-D/dynamic-lab.html","/R-D/research-methods-handbook.html","/R-D/computational-workbench.html","/R-D/research-operations.html"],
  risk:["/Risk/advanced-risk-lab.html","/Risk/risk-engineering-manual.html","/riskchanges/","/Risk/decision-lab.html","/Risk/spatial-decision-workbench.html","/Risk/dynamic-lab.html"],
- mhrp:["/MHRP/mhrp-planning-guide.html","/MHRP/advanced-resilience-lab.html","/MHRP/methodology-lab.html","/MHRP/intelligence-systems-workbench.html","/MHRP/learning/","/MHRP/tools/"],
+ mhrp:["/MHRP/mhrp-planning-guide.html","/MHRP/advanced-resilience-lab.html","/MHRP/methodology-lab.html","/MHRP/intelligence-systems-workbench.html","/MHRP/learning/","/MHRP/structural-resilience/"],
  qc:["/QC/geometry-coating.html","/QC/advanced-coatings-lab.html","/QC/thickness-mapping.html","/QC/quality-control.html","/QC/quality-management.html","/QC/coating-inspection-manual.html"],
  cee:["/CEE/","/CEE/","/CEE/engineering-library.html","/CEE/calculators.html","/CEE/worked-examples.html","/CEE/control/"],
  fractal:["/network/creation-tree.html","/Fractal/singular-control-center/","/Fractal/","/Fractal/singular-control-center/","/network/creation-tree.html","/network/tree.html"],
