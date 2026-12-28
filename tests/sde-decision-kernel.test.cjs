@@ -8,7 +8,7 @@ vm.runInNewContext(source,context,{filename:'sde-decision-kernel.js'});
 const K=context.window.SDEDecision;
 assert.equal(K.version,'2.0.0');
 assert.equal(K.criteria.length,12);
-assert.equal(K.alternatives.length,12);
+assert.ok(K.alternatives.length>=20,'Structural alternative catalogue should cover multiple asset sectors');
 const methods=['ws','wpm','topsis','vikor','promethee','electre','waspas','moora','copras'];
 for(const method of methods){
  const result=K.evaluate(K.clone(K.alternatives),K.clone(K.criteria),method,undefined,{v:.35});
