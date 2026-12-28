@@ -3,12 +3,23 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  page.on('pageerror', e => { errors.push(e.message); console.error('[browser-pageerror]', e.message); });
+  page.on('console', msg => { if (msg.type() === 'error') console.error('[browser-console-error]', msg.text()); });
   try {
 
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.locator('#fractal-ecosystem').waitFor({ state: 'visible' });
-    await page.locator('#fractal-sites .fractal-site-card').first().waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7, null, { timeout: 20000 }).catch(async error => {
+      const diagnostic = await page.evaluate(() => ({
+        title: document.title,
+        scripts: [...document.scripts].map(x => x.src).filter(Boolean),
+        siteHost: !!document.querySelector('#fractal-sites'),
+        siteCards: document.querySelectorAll('#fractal-sites .fractal-site-card').length,
+        statsHost: !!document.querySelector('#fractal-stats'),
+        body: document.body.innerText.slice(0, 900)
+      }));
+      throw new Error('Specialist site cards failed to render: ' + JSON.stringify(diagnostic) + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
+    });
     await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7
       && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
       && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
