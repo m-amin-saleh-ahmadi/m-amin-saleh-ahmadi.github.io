@@ -25,7 +25,7 @@ const { chromium } = require('playwright');
       throw new Error('A direct-entry module/tool link points outside the validated M.A.S.A. site network');
     }
     const unlinkedSiteModules = await page.locator('#fractal-live-tree .ft-node[data-site-id]').evaluateAll(nodes =>
-      nodes.filter(n => !n.querySelector('a.ft-node-label-link,a.ft-leaf-link,a.ft-node-link')).map(n => n.textContent.trim())
+      nodes.filter(n => !n.querySelector(':scope > details > summary > a.ft-node-label-link,:scope > .ft-leaf-row > a.ft-leaf-link')).map(n => n.textContent.trim())
     );
     if (unlinkedSiteModules.length) throw new Error('Site-owned modules without direct entry links: ' + unlinkedSiteModules.slice(0, 10).join(', '));
     const mismatchedToolLinks = await page.locator('#fractal-sites .fractal-site-card').evaluateAll(cards => cards.flatMap(card => {
