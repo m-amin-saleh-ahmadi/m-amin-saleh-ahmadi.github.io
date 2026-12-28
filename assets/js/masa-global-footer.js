@@ -1,6 +1,25 @@
 (()=>{'use strict';
 const root=new URL(document.currentScript?.src||location.href).origin+'/';
 function loadFractalExplorer(){if(document.getElementById('masa-fractal-explorer')||document.querySelector('script[data-masa-fractal-explorer]'))return;const script=document.createElement('script');script.src=root+'assets/js/masa-domain-explorer.js';script.defer=true;script.dataset.masaFractalExplorer='true';document.head.appendChild(script);}
+function loadLearningStack(){
+ const NS=window.MASA=window.MASA||{};
+ const steps=[
+  ['Interoperability',()=>!!NS.Interoperability,'masa-singularity-contracts.js'],
+  ['Singularity',()=>!!NS.Singularity,'masa-singularity-core.js'],
+  ['Federation',()=>!!NS.Federation,'masa-federation-bridge.js'],
+  ['Learning',()=>!!NS.Learning,'masa-learning-fabric.js']
+ ];
+ const load=step=>new Promise(resolve=>{
+  if(step[1]())return resolve();
+  const script=document.createElement('script');
+  script.src='https://m-amin-saleh-ahmadi.github.io/assets/js/'+step[2];
+  script.async=false;script.dataset.masaLearningStack=step[0].toLowerCase();
+  script.onload=resolve;
+  script.onerror=()=>{window.dispatchEvent(new CustomEvent('masa:learning-stack:error',{detail:{component:step[0]}}));resolve();};
+  document.head.appendChild(script);
+ });
+ (async()=>{for(const step of steps)await load(step);})();
+}
 
 const websites=[
  {title:'Fractal Core · Canonical Portal',url:root,icon:'⌘',desc:'Single identity, singular control plane and canonical tree for every GitHub website and repository.'},
@@ -344,6 +363,7 @@ function build(){
  document.body.appendChild(footer);
  loadCanonicalFooterTree();
  loadFractalExplorer();
+ loadLearningStack();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build,{once:true});else build();
 })();

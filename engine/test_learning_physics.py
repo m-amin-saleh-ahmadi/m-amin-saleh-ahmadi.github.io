@@ -3,7 +3,7 @@ try:
  import torch
 except ImportError:
  torch=None
-from engine.learning_fabric import diffusion_residual, elasticity_residual, euler_bernoulli_residual, PhysicsInformedMLP, hybrid_loss
+from engine.learning_fabric import diffusion_residual, elasticity_residual, euler_bernoulli_residual, PhysicsInformedMLP, hybrid_loss, terzaghi_consolidation_residual, darcy_seepage_residual, wave_equation_residual, arrhenius_cure_residual
 
 @unittest.skipIf(torch is None,"PyTorch is installed by the dedicated CI job")
 class PhysicsPluginTests(unittest.TestCase):
@@ -38,4 +38,28 @@ class PhysicsPluginTests(unittest.TestCase):
   self.assertFalse(torch.equal(before,next(model.parameters()).detach()))
   self.assertTrue(torch.isfinite(loss["total"]).item())
 
+ def test_geotechnical_consolidation_and_darcy_manufactured_solutions(self):
+  c=self.coords(); x,z=c[:,0:1],c[:,1:2]
+  pore=x*x+2*z
+  r=terzaghi_consolidation_residual(pore,c,coefficient_of_consolidation=1.0)
+  self.assertTrue(torch.allclose(r,torch.zeros_like(r),atol=1e-5))
+  head=x*x-z*z
+  seepage=darcy_seepage_residual(head,c,conductivity_x=1.0,conductivity_z=1.0)
+  self.assertTrue(torch.allclose(seepage,torch.zeros_like(seepage),atol=1e-5))
+
+ def test_wave_equation_manufactured_solution(self):
+  c=self.coords();x,t=c[:,0:1],c[:,1:2];speed=2.0;k=1.3;omega=speed*k
+  u=torch.sin(k*x-omega*t)
+  r=wave_equation_residual(u,c,wave_speed=speed)
+  self.assertTrue(torch.allclose(r,torch.zeros_like(r),atol=1e-5))
+
+ def test_arrhenius_cure_kinetics_manufactured_solution(self):
+  t=torch.linspace(.1,.9,8).reshape(-1,1).requires_grad_(True)
+  temp=300.0;pre=2.0;activation=1000.0;gas=8.314462618
+  rate=pre*torch.exp(torch.tensor(-activation/(gas*temp)))
+  alpha=1.0-torch.exp(-rate*t)
+  r=arrhenius_cure_residual(alpha,t,temp,pre,activation,1.0,gas)
+  self.assertTrue(torch.allclose(r,torch.zeros_like(r),atol=1e-5))
+
 if __name__=="__main__": unittest.main()
+

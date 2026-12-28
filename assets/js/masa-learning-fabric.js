@@ -40,6 +40,16 @@ function ewma(values,lambda=.2){
  const a=finiteArray(values);if(!a.length||!(lambda>0&&lambda<=1))throw new TypeError('EWMA needs finite values and lambda in (0,1]');
  let z=a[0];return a.map((v,i)=>{if(i)z=lambda*v+(1-lambda)*z;return z;});
 }
+function zscoreOutliers(values,threshold=3){
+ const a=finiteArray(values);if(a.length<2||!(threshold>0))throw new TypeError('At least two values and a positive threshold are required');
+ const mean=a.reduce((s,v)=>s+v,0)/a.length,sd=Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/a.length);
+ return a.map((value,index)=>({index,value,z_score:sd?(value-mean)/sd:0,outlier:sd?Math.abs((value-mean)/sd)>=threshold:false}));
+}
+function rollingMeanForecast(values,windowSize=3,horizon=1){
+ const a=finiteArray(values),w=Math.floor(windowSize),h=Math.floor(horizon);
+ if(a.length<w||w<1||h<1)throw new TypeError('Insufficient values or invalid window/horizon');
+ const mean=a.slice(-w).reduce((s,v)=>s+v,0)/w;return Array(h).fill(mean);
+}
 async function readJson(url){const r=await fetch(url,{cache:'no-cache',credentials:'omit'});if(!r.ok)throw new Error('Learning registry HTTP '+r.status);return r.json();}
 function getRegistry(refresh=false){if(refresh)registryPromise=null;if(!registryPromise)registryPromise=readJson(REGISTRY_URL).then(v=>{if(v.schema_version!=='1.0.0'||!Array.isArray(v.sites)||!Array.isArray(v.physics_plugins))throw Error('Invalid learning registry schema');registry=v;emit('registry:loaded',{site_count:v.sites.length,plugin_count:v.physics_plugins.length});return v;}).catch(e=>{registryPromise=null;emit('registry:error',{message:e.message});throw e;});return registryPromise;}
 function getProfile(refresh=false){if(refresh)profilePromise=null;if(!profilePromise)profilePromise=readJson(profileUrl).then(v=>{if(v.schema_version!=='1.0.0'||v.site_id!==siteId||!Array.isArray(v.modules))throw Error('Invalid learning profile for '+siteId);profile=v;emit('profile:loaded',{site_id:siteId,module_count:v.modules.length});return v;}).catch(e=>{profilePromise=null;emit('profile:error',{site_id:siteId,message:e.message});throw e;});return profilePromise;}
@@ -74,11 +84,22 @@ async function listModules(){const p=await getProfile();return p.modules.slice()
 async function getModule(moduleId){const p=await getProfile();return p.modules.find(m=>m.id===moduleId)||null;}
 async function supportsPhysics(moduleId,pluginId){const [m,r]=await Promise.all([getModule(moduleId),getRegistry()]);return !!m&&Array.isArray(m.physics)&&m.physics.includes(pluginId)&&r.physics_plugins.some(x=>x.id===pluginId);}
 async function registerAdapter(moduleId,adapter){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);if(!adapter||typeof adapter.run!=='function')throw new TypeError('Module adapter must expose run(input)');adapters.set(moduleId,adapter);emit('adapter:registered',{module_id:moduleId});return true;}
-async function runModule(moduleId,input){const adapter=adapters.get(moduleId);if(!adapter)throw new Error('No executable adapter registered for module: '+moduleId);const result=await adapter.run(input);emit('module:result',{module_id:moduleId,result});return result;}
+async function runModule(moduleId,input={}){
+ const module=await getModule(moduleId);if(!module)throw new Error('Unknown learning module: '+moduleId);
+ const task=input.task||'capabilities';let result;
+ if(adapters.has(moduleId))result=await adapters.get(moduleId).run(input);
+ else if(task==='regression:fit')result=fitRidge(input.features,input.targets,input.options||{});
+ else if(task==='classification:fit')result=fitLogistic(input.features,input.targets,input.options||{});
+ else if(task==='metrics')result=regressionMetrics(input.actual,input.predicted);
+ else if(task==='uncertainty')result={gaussian_nll:gaussianNll(input.actual,input.mean,input.variance),coverage:intervalCoverage(input.actual,input.lower,input.upper),conformal_radius:conformalRadius(input.calibrationResiduals,input.alpha??.1)};
+ else if(task==='physics:capabilities')result={module_id:moduleId,physics_plugins:(module.physics||[]).slice(),execution:'Use the validated Python/PyTorch engine with module-specific units, governing equations and boundary conditions.'};
+ else result={module_id:moduleId,statistical_methods:(module.statistical||[]).slice(),physics_plugins:(module.physics||[]).slice(),learning_mode:module.learning_mode};
+ emit('module:result',{module_id:moduleId,task,result});return result;
+}
 async function fitModuleRegression(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitRidge(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
 async function fitModuleClassification(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitLogistic(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
 
-const api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,listModules,getModule,supportsPhysics,registerAdapter,runModule,fitModuleRegression,fitModuleClassification,fitRidge,fitLogistic,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,createRunEnvelope,emit};
+const api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,listModules,getModule,supportsPhysics,registerAdapter,runModule,fitModuleRegression,fitModuleClassification,fitRidge,fitLogistic,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,zscoreOutliers,rollingMeanForecast,createRunEnvelope,emit};
 NS.Learning=api;
 Promise.all([getRegistry(),getProfile()]).then(()=>emit('ready',{site_id:siteId})).catch(error=>console.warn('M.A.S.A. Learning Fabric is not ready:',error));
 })();

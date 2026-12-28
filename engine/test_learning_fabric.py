@@ -2,7 +2,7 @@ import math
 import unittest
 from engine.learning_fabric import (
     regression_metrics, gaussian_nll, interval_coverage, conformal_radius,
-    assert_disjoint_ids, fit_ridge, fit_logistic, PHYSICS_PLUGINS
+    assert_disjoint_ids, fit_ridge, fit_logistic, PHYSICS_PLUGINS, ewma, zscore_outliers, rolling_mean_forecast
 )
 
 class StatisticalLearningTests(unittest.TestCase):
@@ -31,6 +31,12 @@ class StatisticalLearningTests(unittest.TestCase):
         model=fit_logistic([[-2],[-1],[1],[2]],[0,0,1,1],learning_rate=.1,steps=2500)
         p=model["predict_proba"]([[-2],[2]])
         self.assertLess(p[0],.2); self.assertGreater(p[1],.8)
+
+    def test_time_series_and_anomaly_baselines(self):
+        self.assertEqual(ewma([1, 2, 3], 0.5), [1, 1.5, 2.25])
+        flags = zscore_outliers([1, 1, 1, 10], threshold=1.0)
+        self.assertTrue(flags[-1]["outlier"])
+        self.assertEqual(rolling_mean_forecast([1, 2, 3, 4], window=2, horizon=3), [3.5, 3.5, 3.5])
 
     def test_physics_plugin_registry(self):
         self.assertIn("shallow_water_2d",PHYSICS_PLUGINS)
