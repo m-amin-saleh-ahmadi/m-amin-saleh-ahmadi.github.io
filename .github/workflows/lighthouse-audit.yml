@@ -40,6 +40,7 @@ jobs:
               && grep -q 'id="masa-dynamic-search"' /tmp/masa-home.html 2>/dev/null \
               && grep -q 'display=optional' /tmp/masa-home.html 2>/dev/null \
               && grep -q 'aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2' /tmp/masa-home.html 2>/dev/null \
+              && grep -q 'xn7gYHE41ni1AdIRggexSvfedN4.woff2' /tmp/masa-home.html 2>/dev/null \
               && grep -q "let trigger=document.getElementById('masa-dynamic-search')" /tmp/masa-search.js 2>/dev/null; then
               ready=1
               break
