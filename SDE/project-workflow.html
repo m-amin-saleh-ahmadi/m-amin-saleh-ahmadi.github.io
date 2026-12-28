@@ -90,7 +90,7 @@ nav.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)sh
 function collect(){const data={schema_version:'sde-project-design-basis-1.0.0',recorded_at:new Date().toISOString(),workflow:'SDE stage-gated structural engineering project workflow',project:{},site:{},basis:{},geometry:{},operations:{},systems:{},analysis:{},pbd:{},decision:{},delivery:{},completion:{stages_completed:[],open_information_gaps:[]}};
 document.querySelectorAll('[data-key]').forEach(el=>{const [group,key]=el.dataset.key.split('.');data[group][key]=el.value.trim();});
 document.querySelectorAll('[data-check]').forEach(el=>{const [group,key]=el.dataset.check.split('.');if(!data[group][key])data[group][key]=[];if(el.checked)data[group][key].push(el.value);});
-panels.forEach((p,i)=>{const blank=[...p.querySelectorAll('input:not([type=checkbox]),select,textarea')].filter(el=>!el.value.trim()).length;if(blank===0)data.completion.stages_completed.push(stages[i][1]);});
+panels.forEach((p,i)=>{const fields=[...p.querySelectorAll('input:not([type=checkbox]),select,textarea')];const populated=fields.some(el=>el.value.trim()&&el.value!=='Not commissioned')||[...p.querySelectorAll('input[type=checkbox]')].some(el=>el.checked);if(populated)data.completion.stages_completed.push(stages[i][1]);});
 const critical=['basis.primary_code','basis.actions_code','site.geotechnical_status','project.location','project.sector'];critical.forEach(path=>{const [g,k]=path.split('.');if(!data[g][k]||data[g][k]==='Not commissioned')data.completion.open_information_gaps.push(path);});
 return data;}
 function summary(){const d=collect();document.getElementById('summary').textContent=JSON.stringify(d,null,2);return d;}
