@@ -24,8 +24,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate shared footer JavaScript syntax
-        run: node --check assets/js/masa-global-footer.js
+      - name: Validate shared footer and fractal-home JavaScript syntax
+        run: |
+          node --check assets/js/masa-global-footer.js
+          node --check assets/js/masa-fractal-home.js
       - name: Verify all public websites and social destinations remain in footer source
         run: |
           node - <<'NODE'
