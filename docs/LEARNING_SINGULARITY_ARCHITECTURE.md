@@ -18,7 +18,7 @@ One shared learning and model-governance layer serves the six specialist sites. 
 - Explicit train/evaluation ID disjointness guard.
 - Browser-side equivalents for diagnostics, conformal radius and EWMA.
 
-These are reusable primitives, not pre-trained site models. Feature engineering, target definitions, group/time splits, and calibration must be selected per task.
+These are reusable primitives, not pre-trained site models. The module profiles register domain-specific method targets for routing; a listed candidate is not proof that its specialist data adapter or trained estimator is already connected. Feature engineering, target definitions, group/time splits, and calibration must be selected per task. The browser API exposes module discovery, plugin eligibility, ridge/logistic fitting and an explicit adapter registration hook.
 
 ## Physics-informed deep learning
 The PyTorch factory supports trainable coordinate MLPs with a mean head and a heteroscedastic variance head. Hybrid loss combines data likelihood, PDE residuals, initial conditions and boundary conditions.

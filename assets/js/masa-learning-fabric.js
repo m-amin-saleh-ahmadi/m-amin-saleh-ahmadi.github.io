@@ -50,7 +50,35 @@ function createRunEnvelope(input){
  const p=profile||null;if(!p)throw new Error('Load the learning profile before creating a run envelope');
  return NS.Interoperability.createEnvelope({record_id:input.record_id,source_site:siteId,created_at:input.created_at||new Date().toISOString(),units:input.units||{},method:'learning-fabric/'+(input.model_id||'unspecified'),assumptions:input.assumptions||[],data:{model_id:input.model_id||null,task_id:input.task_id||null,metrics:input.metrics||{},uncertainty:input.uncertainty||null,model_version:input.model_version||null},provenance:{sources:input.sources||[{id:'learning-profile:'+siteId}]},validation_status:'pending',uncertainty:input.uncertainty||{}});
 }
-const api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,createRunEnvelope,emit};
+function fitRidge(features,targets,options={}){
+ const x=(features||[]).map(row=>[1,...Array.from(row||[],Number)]),y=finiteArray(targets);
+ if(!x.length||x.length!==y.length||x.some(row=>row.length!==x[0].length||row.some(v=>!Number.isFinite(v))))throw new TypeError('A finite rectangular feature matrix matching targets is required');
+ const alpha=Number(options.alpha??1e-3),lr=Number(options.learningRate??.02),steps=Math.max(1,Math.floor(options.steps??2000));
+ if(alpha<0||!(lr>0)||!Number.isFinite(lr))throw new TypeError('Invalid ridge optimizer settings');
+ let beta=Array(x[0].length).fill(0);
+ for(let k=0;k<steps;k++){const grad=Array(beta.length).fill(0);x.forEach((row,i)=>{const error=row.reduce((s,v,j)=>s+v*beta[j],0)-y[i];row.forEach((v,j)=>grad[j]+=2*error*v/x.length)});for(let j=1;j<beta.length;j++)grad[j]+=2*alpha*beta[j];beta=beta.map((v,j)=>v-lr*grad[j]);}
+ return{algorithm:'ridge-regression',coefficients:beta,alpha,steps,predict:rows=>(rows||[]).map(row=>beta[0]+row.reduce((s,v,j)=>s+Number(v)*beta[j+1],0))};
+}
+function fitLogistic(features,targets,options={}){
+ const x=(features||[]).map(row=>[1,...Array.from(row||[],Number)]),y=Array.from(targets||[],Number);
+ if(!x.length||x.length!==y.length||y.some(v=>v!==0&&v!==1)||x.some(row=>row.length!==x[0].length||row.some(v=>!Number.isFinite(v))))throw new TypeError('A finite rectangular feature matrix and binary targets are required');
+ const alpha=Number(options.alpha??1e-3),lr=Number(options.learningRate??.05),steps=Math.max(1,Math.floor(options.steps??2000));
+ if(alpha<0||!(lr>0)||!Number.isFinite(lr))throw new TypeError('Invalid logistic optimizer settings');
+ let beta=Array(x[0].length).fill(0);
+ for(let k=0;k<steps;k++){const grad=Array(beta.length).fill(0);x.forEach((row,i)=>{const z=Math.max(-40,Math.min(40,row.reduce((s,v,j)=>s+v*beta[j],0))),p=1/(1+Math.exp(-z));row.forEach((v,j)=>grad[j]+=(p-y[i])*v/x.length)});for(let j=1;j<beta.length;j++)grad[j]+=alpha*beta[j];beta=beta.map((v,j)=>v-lr*grad[j]);}
+ const predictProba=rows=>(rows||[]).map(row=>{const z=Math.max(-40,Math.min(40,beta[0]+row.reduce((s,v,j)=>s+Number(v)*beta[j+1],0)));return 1/(1+Math.exp(-z));});
+ return{algorithm:'binary-logistic',coefficients:beta,alpha,steps,predictProba};
+}
+const adapters=new Map();
+async function listModules(){const p=await getProfile();return p.modules.slice();}
+async function getModule(moduleId){const p=await getProfile();return p.modules.find(m=>m.id===moduleId)||null;}
+async function supportsPhysics(moduleId,pluginId){const [m,r]=await Promise.all([getModule(moduleId),getRegistry()]);return !!m&&Array.isArray(m.physics)&&m.physics.includes(pluginId)&&r.physics_plugins.some(x=>x.id===pluginId);}
+async function registerAdapter(moduleId,adapter){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);if(!adapter||typeof adapter.run!=='function')throw new TypeError('Module adapter must expose run(input)');adapters.set(moduleId,adapter);emit('adapter:registered',{module_id:moduleId});return true;}
+async function runModule(moduleId,input){const adapter=adapters.get(moduleId);if(!adapter)throw new Error('No executable adapter registered for module: '+moduleId);const result=await adapter.run(input);emit('module:result',{module_id:moduleId,result});return result;}
+async function fitModuleRegression(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitRidge(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
+async function fitModuleClassification(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitLogistic(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
+
+const api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,listModules,getModule,supportsPhysics,registerAdapter,runModule,fitModuleRegression,fitModuleClassification,fitRidge,fitLogistic,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,createRunEnvelope,emit};
 NS.Learning=api;
 Promise.all([getRegistry(),getProfile()]).then(()=>emit('ready',{site_id:siteId})).catch(error=>console.warn('M.A.S.A. Learning Fabric is not ready:',error));
 })();
