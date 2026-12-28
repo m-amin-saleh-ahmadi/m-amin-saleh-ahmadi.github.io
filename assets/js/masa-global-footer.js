@@ -256,6 +256,7 @@ function ensureNetworkBar(){
  }
  let nav=bar.querySelector('.masa-network-links');
  if(!nav){nav=document.createElement('nav');nav.className='masa-network-links';nav.setAttribute('aria-label','M.A.S.A. primary navigation');bar.querySelector('.masa-networkbar-inner')?.appendChild(nav);}
+ if(nav.dataset.masaNetworkStatic==='true')return;
  nav.replaceChildren();
  const path=window.location.pathname||'/';
  const isActive=url=>{const p=new URL(url,root).pathname;return p==='/'?path==='/':path===p||path.startsWith(p);};
