@@ -233,6 +233,8 @@ function ensureNetworkStyles(){
 }
 function ensureNetworkBar(){
  if(!document.body)return;
+ // The Pages build injects a complete, stable navigation shell. Do not rebuild it after first paint.
+ if(document.querySelector('.masa-networkbar .masa-network-links[data-masa-network-static="true"]'))return;
  const menus=[
   {label:'M.A.S.A.Fractal',key:'fractal',heading:'FRACTAL CORE · ROOT & SYSTEMS NETWORK',links:[
    ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Autonomous Fractal Agent',root+'agent/'],['Singular Control Hub',root+'hub/']
