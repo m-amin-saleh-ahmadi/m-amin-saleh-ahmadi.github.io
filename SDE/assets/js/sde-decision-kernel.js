@@ -18,18 +18,29 @@ const criteria=[
 {id:'continuity',name:'Operational continuity / recovery',direction:'benefit',weight:0.06,objective:'resilience',unit:'ordinal 1–9'}
 ];
 const alternatives=[
-{id:'rc-mrf',name:'RC moment frame',family:'Concrete',feasible:true,values:[7,7,5,6,6,4,5,5,6,7,5,6]},
-{id:'rc-wall',name:'RC shear-wall / core',family:'Concrete',feasible:true,values:[9,9,9,8,6,4,5,4,5,8,5,8]},
-{id:'rc-dual',name:'RC dual frame–wall',family:'Concrete',feasible:true,values:[9,9,8,9,5,4,4,4,7,8,5,8]},
-{id:'steel-mrf',name:'Steel moment frame',family:'Steel',feasible:true,values:[7,7,6,7,5,6,8,6,9,6,6,8]},
-{id:'steel-cbf',name:'Steel concentrically braced frame',family:'Steel',feasible:true,values:[8,8,8,7,7,6,8,6,6,6,6,7]},
-{id:'steel-ebf',name:'Steel EBF / BRB system',family:'Steel',feasible:true,values:[9,8,8,9,4,6,7,5,8,6,6,9]},
-{id:'composite',name:'Steel–concrete composite',family:'Hybrid',feasible:true,values:[8,9,8,8,5,5,7,6,8,8,6,8]},
-{id:'precast',name:'Precast concrete system',family:'Concrete',feasible:true,values:[8,8,7,7,7,5,9,6,6,8,6,7]},
-{id:'timber',name:'CLT / glulam hybrid',family:'Timber',feasible:true,values:[6,6,6,6,6,9,8,7,8,6,6,7]},
-{id:'portal',name:'Steel portal / truss',family:'Steel',feasible:true,values:[7,7,7,6,9,6,9,7,8,6,7,7]},
-{id:'space',name:'Space frame / long-span lattice',family:'Special',feasible:true,values:[7,7,8,7,4,5,5,6,9,7,6,8]},
-{id:'masonry',name:'Masonry / confined-masonry system',family:'Masonry',feasible:true,values:[6,6,5,5,9,7,7,6,4,6,6,5]}
+{id:'rc-mrf',applicability:['building','low_midrise','highrise','retrofit'],name:'RC moment frame',family:'Concrete',feasible:true,values:[7,7,5,6,6,4,5,5,6,7,5,6]},
+{id:'rc-wall',applicability:['building','low_midrise','highrise','retrofit'],name:'RC shear-wall / core',family:'Concrete',feasible:true,values:[9,9,9,8,6,4,5,4,5,8,5,8]},
+{id:'rc-dual',applicability:['building','highrise'],name:'RC dual frame–wall',family:'Concrete',feasible:true,values:[9,9,8,9,5,4,4,4,7,8,5,8]},
+{id:'steel-mrf',applicability:['building','low_midrise','highrise','industrial','energy','warehouse'],name:'Steel moment frame',family:'Steel',feasible:true,values:[7,7,6,7,5,6,8,6,9,6,6,8]},
+{id:'steel-cbf',applicability:['building','low_midrise','highrise','industrial','mining','energy','warehouse'],name:'Steel concentrically braced frame',family:'Steel',feasible:true,values:[8,8,8,7,7,6,8,6,6,6,6,7]},
+{id:'steel-ebf',applicability:['building','highrise','industrial','energy'],name:'Steel EBF / BRB system',family:'Steel',feasible:true,values:[9,8,8,9,4,6,7,5,8,6,6,9]},
+{id:'composite',applicability:['building','highrise','industrial','energy','infrastructure'],name:'Steel–concrete composite',family:'Hybrid',feasible:true,values:[8,9,8,8,5,5,7,6,8,8,6,8]},
+{id:'precast',applicability:['building','low_midrise','industrial','agro','warehouse'],name:'Precast concrete system',family:'Concrete',feasible:true,values:[8,8,7,7,7,5,9,6,6,8,6,7]},
+{id:'timber',applicability:['building','low_midrise','agro','warehouse'],name:'CLT / glulam hybrid',family:'Timber',feasible:true,values:[6,6,6,6,6,9,8,7,8,6,6,7]},
+{id:'portal',applicability:['industrial','mining','agro','energy','warehouse'],name:'Steel portal / truss',family:'Steel',feasible:true,values:[7,7,7,6,9,6,9,7,8,6,7,7]},
+{id:'space',applicability:['building','industrial','warehouse','infrastructure'],name:'Space frame / long-span lattice',family:'Special',feasible:true,values:[7,7,8,7,4,5,5,6,9,7,6,8]},
+{id:'masonry',applicability:['building','low_midrise','retrofit'],name:'Masonry / confined-masonry system',family:'Masonry',feasible:true,values:[6,6,5,5,9,7,7,6,4,6,6,5]},
+{id:'rc-pt-slab',applicability:['building','low_midrise','highrise','retrofit'],name:'RC flat slab / post-tensioned floor system',family:'Concrete',feasible:true,values:[7,8,7,6,7,4,8,5,7,8,5,7]},
+{id:'highrise-diagrid',applicability:['highrise'],name:'High-rise diagrid / outrigger system',family:'Steel / hybrid',feasible:true,values:[9,9,9,9,4,5,6,5,9,7,7,9]},
+{id:'steel-industrial-braced',applicability:['industrial','mining','agro','energy','warehouse'],name:'Industrial braced / portal building system',family:'Steel',feasible:true,values:[8,8,7,8,8,6,8,7,7,7,7,8]},
+{id:'pipe-rack',applicability:['industrial','energy'],name:'Multi-tier pipe-rack / process support frame',family:'Industrial steel',feasible:true,values:[7,8,6,8,7,6,7,6,8,8,6,8]},
+{id:'conveyor-trestle',applicability:['mining','industrial','agro'],name:'Conveyor gallery / transfer-tower system',family:'Industrial steel',feasible:true,values:[7,7,6,7,7,6,7,6,7,7,6,7]},
+{id:'machine-foundation',applicability:['industrial','mining','energy'],name:'Dynamic machine foundation / inertia block',family:'Concrete / geotechnical',feasible:true,values:[9,9,8,8,6,6,5,7,5,8,6,9]},
+{id:'silo-bin',applicability:['agro','mining','industrial'],name:'Silo / bin / hopper support system',family:'Steel / concrete',feasible:true,values:[8,8,7,8,7,5,7,6,6,8,6,7]},
+{id:'turbine-hall',applicability:['energy','industrial'],name:'Turbine hall / boiler house long-span system',family:'Steel / hybrid',feasible:true,values:[8,8,8,8,5,5,6,6,7,8,6,8]},
+{id:'bridge-girder',applicability:['infrastructure'],name:'Bridge girder / deck structural system',family:'Bridge',feasible:true,values:[9,9,8,9,5,5,6,5,7,8,6,8]},
+{id:'cable-bridge',applicability:['infrastructure'],name:'Cable-supported bridge system',family:'Bridge',feasible:true,values:[8,9,8,8,4,6,5,5,9,7,8,9]},
+{id:'precast-modular',applicability:['building','industrial','agro','warehouse'],name:'Precast / modular offsite system',family:'Precast / modular',feasible:true,values:[8,8,7,8,8,5,9,6,7,8,6,8]}}
 ];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function normRows(rows,cs){
