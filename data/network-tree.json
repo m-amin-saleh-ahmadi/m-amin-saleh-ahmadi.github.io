@@ -3179,7 +3179,7 @@
                 "write_readiness": "blocked: identity mismatch; observed connected handle disasters-engineer.bsky.social"
               },
               {
-                "id": "telegram-drr",
+                "id": "telegram-disaster",
                 "label": "Telegram · Disaster Engineering",
                 "kind": "social-channel",
                 "platform": "telegram",
@@ -3189,7 +3189,7 @@
                 "write_readiness": "blocked until live bot administrator and can_post_messages preflight"
               },
               {
-                "id": "telegram-shm",
+                "id": "telegram-rehab",
                 "label": "Telegram · Rehabilitation / SHM",
                 "kind": "social-channel",
                 "platform": "telegram",
