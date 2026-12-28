@@ -208,9 +208,9 @@
     "status": "specification-only",
     "candidate_first_model": "2D shallow-water equations for a bounded, well-defined hydrodynamic case in R&D",
     "governing_equations": [
-      "continuity equation",
-      "x-momentum equation",
-      "y-momentum equation"
+      "dh/dt + div(h*u) = rainfall - infiltration",
+      "d(h*u)/dt + div(h*u⊗u + 0.5*g*h^2*I) = -g*h*grad(z_b) - g*n^2*||u||*u/h^(1/3) + S_external",
+      "state=(h,u,v); require positive depth, documented wet/dry regularization, initial and boundary conditions"
     ],
     "loss_terms": [
       "observation/data loss",
@@ -228,7 +228,24 @@
       "reproducible model card"
     ],
     "deployment_gate": "No model is promoted to operational use until data rights, boundary conditions, benchmark comparisons, uncertainty and domain review are documented.",
-    "downstream": "PINN estimates physical state and uncertainty; a separate optimization engine (CP-SAT/MILP or multi-objective optimization) and rolling scheduler (MPC where appropriate) determine actions and timing."
+    "downstream": "PINN estimates physical state and uncertainty; a separate optimization engine (CP-SAT/MILP or multi-objective optimization) and rolling scheduler (MPC where appropriate) determine actions and timing.",
+    "validation_protocol": [
+      "code verification with manufactured solutions or analytical limiting cases",
+      "solution verification through collocation refinement and residual diagnostics",
+      "independent numerical-solver and field-observation benchmark",
+      "mass conservation, positivity and boundary-flux checks",
+      "spatiotemporal holdout error and uncertainty interval calibration",
+      "sensitivity, out-of-distribution and domain-shift tests",
+      "reproducible model card, environment and data/version hashes"
+    ],
+    "promotion_requirements": [
+      "documented data rights and provenance",
+      "physically compatible initial and boundary conditions",
+      "independent holdout and trusted baseline comparison",
+      "mass-balance and positivity tolerances justified for the case",
+      "uncertainty calibration and domain-expert approval",
+      "rollback path and human authorization"
+    ]
   },
   "planning": {
     "horizon_weeks": 12,
@@ -295,7 +312,15 @@
       "material model drift",
       "scope or resource change",
       "milestone variance beyond approved tolerance"
-    ]
+    ],
+    "formal_methods": {
+      "precedence_graph": "G_p=(J,A), with activity durations, predecessor constraints, resource demands, calendars and owners",
+      "deterministic_cpm": "ES_j=max(EF_i for i in Pred(j)); EF_j=ES_j+d_j; backward pass computes LS/LF/float",
+      "resource_optimization": "CP-SAT or MILP for discrete assignments, precedence, capacity, budget, calendars and approval gates",
+      "multi_objective": "minimize disclosed weighted or Pareto objectives for makespan, cost, risk exposure and lateness",
+      "rolling_control": "MPC only where measured state, update cadence, feasible actions and operational feedback exist",
+      "governance": "PINN state estimates do not autonomously select project actions or authorize execution"
+    }
   },
   "acceptance_gates": [
     "Every node has a stable ID, owner, scope and status",
@@ -306,5 +331,11 @@
     "Optimization constraints and schedule assumptions are auditable",
     "External publication and consequential actions require human approval",
     "Deployment, runtime smoke testing and scientific validation remain separate states"
-  ]
+  ],
+  "scientific_specification": {
+    "path": "docs/FRACTAL_CREATION_SCIENTIFIC_SPECIFICATION.md",
+    "version": "1.0.0",
+    "scope": "causal-evidence; typed-interoperability; shallow-water-PINN; CPM; CP-SAT/MILP; MPC; validation; governance",
+    "status": "design-specification-only"
+  }
 }
