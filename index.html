@@ -6,8 +6,6 @@
 <link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-dynamic-network.css" data-masa-dynamic>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#101b2b">
 <meta name="description" content="M.A.S.A. Engineering Intelligence — multi-hazard risk analytics, resilience modelling, geospatial observatory and research workspace.">
 <meta property="og:title" content="M.A.S.A. | Engineering Intelligence">
@@ -705,12 +703,13 @@ const addScript=(src,ready)=>new Promise((resolve,reject)=>{
  script.onload=()=>ready()?resolve():reject(Error('GIS script API unavailable: '+src));
  script.onerror=()=>reject(Error('Unable to load GIS script: '+src));document.head.appendChild(script);
 });
-window.MASA_loadLeaflet=()=>promise||(promise=Promise.all([
+const preconnect=host=>{if(!document.querySelector('link[rel="preconnect"][href="'+host+'"]')){const link=document.createElement('link');link.rel='preconnect';link.href=host;link.crossOrigin='';document.head.appendChild(link);}};
+window.MASA_loadLeaflet=()=>{preconnect('https://unpkg.com');return promise||(promise=Promise.all([
  addStyle('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'),
  addStyle('https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css')
 ]).then(()=>addScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',()=>!!window.L))
 .then(()=>addScript('https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js',()=>!!(window.L&&window.L.Control&&window.L.Control.Draw)))
-.catch(error=>{promise=null;throw error;}));
+.catch(error=>{promise=null;throw error;}));};
 })();
 </script>
 <script>
