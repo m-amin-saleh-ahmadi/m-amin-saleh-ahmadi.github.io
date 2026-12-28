@@ -57,7 +57,7 @@ const siteNodes = fractalNodes.filter(node => node.kind === 'site');
 assert.equal(siteNodes.length, 7, 'Canonical fractal tree must register all seven public website/workspace nodes');
 for (const node of siteNodes) {
   assert.ok(node.url && node.url.startsWith('https://'), 'Site node is missing its canonical HTTPS URL: ' + node.id);
-  assert.ok(node.repository, 'Site node is missing its owning repository: ' + node.id);
+  assert.ok(node.repository || node.source_repository, 'Site node is missing its owning/source repository: ' + node.id);
 }
 const graph = JSON.parse(fs.readFileSync('data/network-reference-graph.json','utf8'));
 for (const id of ['social-hub','social-control','brand-disasters','brand-masa-qc','channel-linkedin','channel-telegram-drr']) assert.ok(graph.nodes.some(n=>n.id===id),'Fractal graph missing '+id);
