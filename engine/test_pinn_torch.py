@@ -8,6 +8,7 @@ except ImportError:  # The dedicated CI job installs the pinned CPU build.
     torch = None
 
 from engine.pinn_feedback import ShallowWaterPINN, train_step
+from engine.learning_fabric import evaluate_physics_residual
 
 
 @unittest.skipIf(torch is None, "PyTorch is installed by the dedicated physics-autograd CI job")
@@ -35,6 +36,17 @@ class ShallowWaterPINNTests(unittest.TestCase):
             self.physics["infiltration"], self.physics["source"])
         self.assertEqual(tuple(residuals["continuity"].shape), (self.n, 1))
         self.assertEqual(tuple(residuals["momentum"].shape), (self.n, 2))
+        self.assertTrue(torch.isfinite(residuals["continuity"]).all().item())
+        self.assertTrue(torch.isfinite(residuals["momentum"]).all().item())
+
+    def test_shared_dispatcher_calls_shallow_water_physics_operator(self):
+        model = ShallowWaterPINN(width=16, depth=2)
+        residuals = evaluate_physics_residual(
+            "shallow_water_2d", model=model, coordinates=self.coordinates,
+            bed_gradient=self.physics["bed_gradient"],
+            roughness=self.physics["roughness"], rainfall=self.physics["rainfall"],
+            infiltration=self.physics["infiltration"], source=self.physics["source"])
+        self.assertEqual(set(residuals), {"continuity", "momentum"})
         self.assertTrue(torch.isfinite(residuals["continuity"]).all().item())
         self.assertTrue(torch.isfinite(residuals["momentum"]).all().item())
 
