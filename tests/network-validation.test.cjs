@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html','SDE/index.html','SDE/decision-lab.html','SDE/project-workflow.html','SDE/structural-systems.html','SDE/performance-based-design.html','SDE/decision-methods.html','SDE/industrial-structures.html','SDE/lifecycle-engineering.html'];
+const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html','SDE/index.html','SDE/decision-lab.html','SDE/project-workflow.html','SDE/performance-matrix.html','SDE/load-takeoff.html','SDE/structural-systems.html','SDE/performance-based-design.html','SDE/decision-methods.html','SDE/industrial-structures.html','SDE/lifecycle-engineering.html'];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const ids = [...html.matchAll(/<[a-z][^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
@@ -132,3 +132,10 @@ assert.ok(sdeNav.sections.some(section=>section.children.some(item=>item.path===
 assert.ok(sdeNav.sections.some(section=>section.children.some(item=>item.path==='project-workflow.html')),'SDE project workflow is absent from domain navigation');
 assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/decision-lab.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/project-workflow.html'),'SDE interactive tools are absent from sitemap');
 console.log('SDE validation passed: interactive workflow, nine-method decision kernel, recursive route registration and sitemap.');
+
+const pbdMatrix = fs.readFileSync('SDE/performance-matrix.html','utf8');
+for (const term of ['EDP','acceptance limit','PASS · NUMERIC COMPARISON','Export register JSON']) assert.ok(pbdMatrix.includes(term),'SDE PBD matrix missing '+term);
+const loadTakeoff = fs.readFileSync('SDE/load-takeoff.html','utf8');
+for (const term of ['Tributary area A','layer_self_weight_kN_m2','user_factor_G','No automatic code combination']) assert.ok(loadTakeoff.includes(term),'SDE load take-off missing '+term);
+for (const id of ['sde-pbd-matrix','sde-load-takeoff']) assert.ok(locate(sdeTree.root,id),'Canonical fractal tree missing '+id);
+assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/performance-matrix.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/load-takeoff.html'),'SDE PBD or load tools missing from sitemap');
