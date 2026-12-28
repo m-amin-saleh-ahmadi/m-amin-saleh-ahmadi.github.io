@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const ROOT=location.origin+"/";
+const ROOT=new URL(document.currentScript?.src||location.href).origin+"/";
 const DATA=ROOT+"data/domain-navigation.json";
 if(document.getElementById("masa-fractal-explorer"))return;
 const path=location.pathname;
