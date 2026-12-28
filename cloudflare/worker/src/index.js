@@ -358,15 +358,22 @@ export default {
             if (!message) return json({ error: "The model provider returned an invalid response." }, 502, cors);
             const calls = Array.isArray(message.tool_calls) ? message.tool_calls : [];
             if (!calls.length) { finalMessage = message.content; break; }
-            conversation.push({ role: "assistant", content: message.content || null, tool_calls: calls });
-            for (const call of calls.slice(0,3)) {
+            // Keep the assistant tool-call declaration and tool replies in sync.
+            // Providers reject conversations that declare calls without a matching tool result.
+            const allowedCalls = calls.slice(0, 3);
+            conversation.push({ role: "assistant", content: message.content || null, tool_calls: allowedCalls });
+            for (const call of allowedCalls) {
+              const callId = typeof call?.id === "string" ? call.id : "";
               const name = call?.function?.name;
+              if (!callId || callId.length > 200) {
+                return json({ error: "The model provider returned a malformed tool call." }, 502, cors);
+              }
               let args = {};
               try { args = JSON.parse(call?.function?.arguments || "{}"); } catch { args = {}; }
               const resultData = await runReadOnlyTool(name, args);
               conversation.push({
                 role: "tool",
-                tool_call_id: String(call.id || ""),
+                tool_call_id: callId,
                 content: JSON.stringify(resultData).slice(0,10000)
               });
             }
