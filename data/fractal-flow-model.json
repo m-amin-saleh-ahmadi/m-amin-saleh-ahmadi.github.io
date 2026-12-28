@@ -523,6 +523,46 @@
           "sde-federation-6"
         ],
         [
+          "sde",
+          "sde-interactive-tools"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-project-workflow"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-decision-lab"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-systems-catalogue"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-pbd"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-methods"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-industrial"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-lifecycle"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-pbd-matrix"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-load-takeoff"
+        ],
+        [
           "fractal-core",
           "applied-domain"
         ],
@@ -809,6 +849,10 @@
         [
           "agent-skills",
           "skill-repository-engineering"
+        ],
+        [
+          "agent-skills",
+          "skill-structural-engineering-design"
         ],
         [
           "fractal-core",
@@ -3102,6 +3146,61 @@
       "id": "sde-federation-6",
       "kind": "integration",
       "scope": "Fractal · systems / recursive work breakdown"
+    },
+    {
+      "id": "sde-interactive-tools",
+      "kind": "domain",
+      "scope": "Interactive engineering tools & project records"
+    },
+    {
+      "id": "sde-project-workflow",
+      "kind": "page",
+      "scope": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates."
+    },
+    {
+      "id": "sde-decision-lab",
+      "kind": "page",
+      "scope": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity."
+    },
+    {
+      "id": "sde-systems-catalogue",
+      "kind": "page",
+      "scope": "Structural systems catalogue"
+    },
+    {
+      "id": "sde-pbd",
+      "kind": "page",
+      "scope": "Performance-based design"
+    },
+    {
+      "id": "sde-methods",
+      "kind": "page",
+      "scope": "Decision methods reference"
+    },
+    {
+      "id": "sde-industrial",
+      "kind": "page",
+      "scope": "Industrial, mining & agro-industry structures"
+    },
+    {
+      "id": "sde-lifecycle",
+      "kind": "page",
+      "scope": "Lifecycle engineering & assurance"
+    },
+    {
+      "id": "sde-pbd-matrix",
+      "kind": "page",
+      "scope": "Editable performance-state, EDP, threshold and evidence register."
+    },
+    {
+      "id": "sde-load-takeoff",
+      "kind": "page",
+      "scope": "Transparent tributary-area actions, layer self-weight and user-entered factors."
+    },
+    {
+      "id": "skill-structural-engineering-design",
+      "kind": "skill",
+      "scope": "Stage-gated structural design, performance objectives, industrial systems, MCDA, Pareto, PBD and lifecycle assurance."
     }
   ],
   "boundaries": {
