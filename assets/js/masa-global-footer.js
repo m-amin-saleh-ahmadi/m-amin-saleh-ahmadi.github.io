@@ -11,6 +11,8 @@ const websites=[
  {title:'Live Research & Opportunity Search',url:root+'intelligence/',icon:'⌕',desc:'12-hour research, specialist news, funded postgraduate leads and career discovery.'},
  {title:'Social & Network Control Center',url:root+'social/control-center.html',icon:'⚙',desc:'Account readiness, approvals and operational controls.'},
  {title:'Network Map',url:root+'network/',icon:'⌘',desc:'Interactive map of all specialist websites, brands and social platform branches.'},
+ {title:'Fractal Creation Tree · PINN & Planning',url:root+'network/creation-tree.html',icon:'⌘',desc:'Recursive roots-to-fruits architecture, physics-informed research gates and adaptive planning.'},
+
  {title:'Fractal Website & Repository Tree',url:root+'network/tree.html',icon:'⌘',desc:'Recursive tree of public sites, private infrastructure and reserved repositories.'},
  {title:'12-hour Research Intelligence',url:root+'intelligence/',icon:'◷',desc:'Searchable research articles, news, funding and career leads.'},
  {title:'R-D · Research & Development',url:root+'R-D/',icon:'⌘',desc:'Multi-hazard research, resilience, GIS and disaster engineering.'},
@@ -27,7 +29,8 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
   {title:'R&D · Research & Development',url:root+'R-D/'},
   {title:'Risk · Risk & decision science',url:root+'Risk/'},
   {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/'},
-  {title:'Fractal · Systems engineering',url:root+'Fractal/'}
+  {title:'Fractal · Systems engineering',url:root+'Fractal/'},
+  {title:'Creation Tree · PINN & adaptive planning',url:root+'network/creation-tree.html'}
  ]},
  {title:'Applied engineering & professional practice',url:root+'QC/',children:[
   {title:'QC · Coatings, blasting & inspection',url:root+'QC/'},
@@ -234,10 +237,18 @@ function ensureNetworkStyles(){
 function ensureNetworkBar(){
  if(!document.body)return;
  // The Pages build injects a complete, stable navigation shell. Do not rebuild it after first paint.
- if(document.querySelector('.masa-networkbar .masa-network-links[data-masa-network-static="true"]'))return;
+ const staticNav=document.querySelector('.masa-networkbar .masa-network-links[data-masa-network-static="true"]');
+ if(staticNav){
+  const fractalPanel=staticNav.querySelector('[data-menu="fractal"] .masa-rd-panel');
+  const target=root+'network/creation-tree.html';
+  if(fractalPanel&&!fractalPanel.querySelector('a[href="'+target+'"]')){
+   const link=document.createElement('a');link.href=target;link.textContent='Fractal Creation Tree · PINN & Planning';fractalPanel.appendChild(link);
+  }
+  return;
+ }
  const menus=[
   {label:'M.A.S.A.Fractal',key:'fractal',heading:'FRACTAL CORE · ROOT & SYSTEMS NETWORK',links:[
-   ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Autonomous Fractal Agent',root+'agent/'],['Singular Control Hub',root+'hub/']
+   ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Creation Tree · PINN & Planning',root+'network/creation-tree.html'],['Autonomous Fractal Agent',root+'agent/'],['Singular Control Hub',root+'hub/']
   ]},
   {label:'R&D',key:'rd',heading:'RESEARCH & DEVELOPMENT · SCIENCE WORKSPACE',links:[
    ['R&D Overview',root+'R-D/'],['Field Methods',root+'R-D/field-methods.html'],['Scientific Methods',root+'platform/scientific-methods.html'],['Geospatial Data Fusion',root+'platform/geospatial-data-fusion.html'],['GIS–BIM Multi-Hazard Modelling',root+'platform/multihazard-gisbim-mcdm.html'],['Research Evidence Atlas',root+'platform/research-evidence-visual-atlas.html']
