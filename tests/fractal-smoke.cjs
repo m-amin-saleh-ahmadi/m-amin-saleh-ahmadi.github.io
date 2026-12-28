@@ -36,7 +36,8 @@ const { chromium } = require('playwright');
     if (!sdeTreeText.includes('Performance-Based Design') || !sdeTreeText.includes('Structural system alternatives')) {
       throw new Error('SDE fractal tree did not expose performance-based design and system alternatives');
     }
-\n    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=rd', { waitUntil: 'domcontentloaded' });
+
+    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=rd', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('R&D'), null, { timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll('#sf-tree .sf-node').length >= 3, null, { timeout: 15000 });
     const rdTree = await page.locator('#sf-tree').textContent();
