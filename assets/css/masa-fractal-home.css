@@ -129,3 +129,12 @@
 @media(prefers-reduced-motion:no-preference){.ft-node details>summary,.ft-leaf-row{transition:border-color .16s ease,background .16s ease}.ft-node details[open]>ul{animation:ftReveal .16s ease-out}@keyframes ftReveal{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}}
 
 .ft-shortcut-heading{padding:18px 0 9px;color:#7ebbc5;font:9px "DM Mono",monospace;letter-spacing:.14em}
+
+/* Direct-entry affordances for every navigable branch and specialist tool. */
+.ft-node-label-link,.fractal-site-title-link{color:inherit;text-decoration:none;border-bottom:1px dotted #68bfc2}
+.ft-node-label-link:hover,.fractal-site-title-link:hover{color:#8ce4df;border-bottom-style:solid}
+.ft-node details>summary .ft-node-label-link{display:inline-block;max-width:100%;font-weight:750}
+.ft-node details>summary .ft-node-label-link:focus-visible,.fractal-site-title-link:focus-visible,.fractal-tool-list a:focus-visible{outline:2px solid #78d7d2;outline-offset:3px;border-radius:3px}
+.fractal-tool-list a{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid #31566a;border-radius:6px;background:#10283a;color:#a9d8df;text-decoration:none;font-size:8px;line-height:1.45}
+.fractal-tool-list a:hover{border-color:#68bfc2;background:#16384a;color:#e5ffff}
+.fractal-site-title-link{border:0}
