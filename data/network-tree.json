@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "updated": "2026-12-28",
   "title": "M.A.S.A. Fractal · Singular System-of-Systems Federation",
-  "subtitle": "One singular root · an integration trunk · six autonomous public sites · recursive domain branches · registered route leaves · governed lateral flows",
+  "subtitle": "One singular root · seven autonomous specialist branches · recursive domain branches · registered route leaves · governed lateral flows",
   "root": {
     "id": "fractal-core",
     "label": "ROOT · M.A.S.A. Fractal Core",
@@ -882,47 +882,416 @@
                   {
                     "id": "sde-system-1",
                     "label": "RC frames / walls / dual systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-rc-mrf",
+                        "label": "RC ductile moment frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-shearwall",
+                        "label": "RC shear walls and cores",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-dual",
+                        "label": "RC dual frame–wall systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-pt",
+                        "label": "RC flat slab and post-tensioned floors",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-precast",
+                        "label": "Precast frames, panels and tilt-up systems",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-2",
                     "label": "Steel frames / braced systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-steel-mrf",
+                        "label": "Steel moment-resisting frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-cbf",
+                        "label": "Concentrically braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-ebf",
+                        "label": "Eccentrically braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-brb",
+                        "label": "Buckling-restrained braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-portal",
+                        "label": "Portal and gable frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-crane",
+                        "label": "Crane runway beams and gantries",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-piperack",
+                        "label": "Pipe racks and multi-tier process frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-conveyor",
+                        "label": "Conveyor galleries and transfer towers",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-3",
                     "label": "Composite & hybrid systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-composite-beams",
+                        "label": "Composite beams and slabs",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-composite-cfst",
+                        "label": "CFT / CFST composite columns",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-composite-hybrid",
+                        "label": "Hybrid cores and composite frames",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-4",
                     "label": "Precast / prestressed systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-precast-frame",
+                        "label": "Precast moment and bearing frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-precast-panel",
+                        "label": "Precast wall and floor panels",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-modular",
+                        "label": "Modular and offsite assemblies",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-5",
                     "label": "Timber & masonry systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-timber-clt",
+                        "label": "CLT shear-wall and diaphragm systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-timber-glulam",
+                        "label": "Glulam frames and long-span members",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-timber-lvl",
+                        "label": "LVL and engineered timber systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-masonry-confined",
+                        "label": "Confined and reinforced masonry",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-6",
                     "label": "Trusses / space frames / shells",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-truss",
+                        "label": "Plane and space trusses",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-spaceframe",
+                        "label": "Space frames and gridshells",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-shell",
+                        "label": "Shells, domes and folded plates",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-cable",
+                        "label": "Cable nets and cable-supported roofs",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-arch",
+                        "label": "Arch and tied-arch systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-membrane",
+                        "label": "Tensile membrane systems",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-7",
                     "label": "Tanks / silos / chimneys",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-tank",
+                        "label": "Storage and process tanks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-silo",
+                        "label": "Silos, bins and hoppers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-chimney",
+                        "label": "Chimneys and industrial stacks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-cooling-tower",
+                        "label": "Cooling towers and tall shells",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-8",
                     "label": "Pipe racks / cranes / equipment supports",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-machine-support",
+                        "label": "Machine and equipment support frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-machine-foundation",
+                        "label": "Dynamic machine foundations and inertia blocks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-crane-support",
+                        "label": "Crane halls, runway supports and lifting beams",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-utility-support",
+                        "label": "Utility racks, cable supports and pipe bridges",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-9",
                     "label": "Mining / agro-industrial systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-mine-headframe",
+                        "label": "Mine headframes and hoist towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-crusher",
+                        "label": "Crusher and primary processing structures",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-screen",
+                        "label": "Screen decks and vibrating equipment supports",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-mill",
+                        "label": "Mill foundations and process platforms",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-flotation",
+                        "label": "Flotation, thickener and process towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-elevator",
+                        "label": "Grain elevator and bucket-elevator towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-dryer",
+                        "label": "Dryer, silo and bulk-storage structures",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-coldstore",
+                        "label": "Cold stores and food-processing halls",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-bioenergy",
+                        "label": "Biogas, biomass and bioenergy structures",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-foundation-systems",
+                    "label": "Foundation & ground-interface systems",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-found-isolated",
+                        "label": "Isolated and combined footings",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-raft",
+                        "label": "Raft and mat foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-pile",
+                        "label": "Piles, drilled shafts and pile caps",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-pileraft",
+                        "label": "Pile–raft systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-dynamic",
+                        "label": "Dynamic and vibration-sensitive foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-retaining",
+                        "label": "Retaining walls and basement systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-excavation",
+                        "label": "Braced excavations and deep foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-ground",
+                        "label": "Ground improvement and soil–structure interaction",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-highrise-systems",
+                    "label": "Tall-building and high-rise systems",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-highrise-core",
+                        "label": "Core–outrigger and belt-truss systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-tube",
+                        "label": "Framed tube, tube-in-tube and bundled tube",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-diagrid",
+                        "label": "Diagrid and mega-frame systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-damping",
+                        "label": "Supplemental damping and isolation concepts",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-transfer",
+                        "label": "Transfer structures and podium–tower interfaces",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-hazard-systems",
+                    "label": "Hazard, robustness and performance-control strategies",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-hazard-seismic",
+                        "label": "Seismic ductility, capacity design and resilience",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-wind",
+                        "label": "Wind response, acceleration and serviceability",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-blast",
+                        "label": "Blast, impact and accidental actions",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-fire",
+                        "label": "Fire resistance and thermal actions",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-fatigue",
+                        "label": "Fatigue, vibration and cyclic degradation",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-flood",
+                        "label": "Flood, scour and debris-impact interfaces",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-corrosion",
+                        "label": "Corrosion, chemical exposure and durability",
+                        "kind": "system"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1034,6 +1403,136 @@
                     "id": "sde-federation-6",
                     "label": "Fractal · systems / recursive work breakdown",
                     "kind": "integration"
+                  }
+                ]
+              },
+              {
+                "id": "sde-interactive-tools",
+                "label": "Interactive engineering tools & project records",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-project-workflow",
+                    "label": "Stage-gated structural project workflow",
+                    "kind": "page",
+                    "path": "SDE/project-workflow.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates."
+                  },
+                  {
+                    "id": "sde-decision-lab",
+                    "label": "Structural MCDA & Pareto decision laboratory",
+                    "kind": "page",
+                    "path": "SDE/decision-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity."
+                  },
+                  {
+                    "id": "sde-systems-catalogue",
+                    "label": "Structural systems catalogue",
+                    "kind": "page",
+                    "path": "SDE/structural-systems.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-pbd",
+                    "label": "Performance-based design",
+                    "kind": "page",
+                    "path": "SDE/performance-based-design.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-methods",
+                    "label": "Decision methods reference",
+                    "kind": "page",
+                    "path": "SDE/decision-methods.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-industrial",
+                    "label": "Industrial, mining & agro-industry structures",
+                    "kind": "page",
+                    "path": "SDE/industrial-structures.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-lifecycle",
+                    "label": "Lifecycle engineering & assurance",
+                    "kind": "page",
+                    "path": "SDE/lifecycle-engineering.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-pbd-matrix",
+                    "label": "Performance-Based Design Acceptance Matrix",
+                    "kind": "page",
+                    "path": "SDE/performance-matrix.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Editable performance-state, EDP, threshold and evidence register."
+                  },
+                  {
+                    "id": "sde-load-takeoff",
+                    "label": "Preliminary Tributary Load Take-off",
+                    "kind": "page",
+                    "path": "SDE/load-takeoff.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Transparent tributary-area actions, layer self-weight and user-entered factors."
+                  },
+                  {
+                    "id": "sde-learning-profile",
+                    "label": "SDE Scientific Learning Profile",
+                    "kind": "page",
+                    "path": "SDE/data/learning-profile.json",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation."
+                  },
+                  {
+                    "id": "sde-agent",
+                    "label": "Fractal Engineering Agent",
+                    "kind": "page",
+                    "path": "agent/",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Structural engineering intent routing through the SDE declarative skill."
+                  },
+                  {
+                    "id": "sde-research-hub",
+                    "label": "Research & Standards Intelligence",
+                    "kind": "page",
+                    "path": "daily-research-news.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Research and standards discovery service."
+                  },
+                  {
+                    "id": "sde-data-hub",
+                    "label": "Scientific Data & API Hub",
+                    "kind": "page",
+                    "path": "data-hub.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Public datasets and scientific API discovery."
+                  },
+                  {
+                    "id": "sde-engineering-lab",
+                    "label": "Integrated Engineering Calculation Lab",
+                    "kind": "page",
+                    "path": "engineering-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Shared engineering equations, calculations and worked examples."
+                  },
+                  {
+                    "id": "sde-open-api-lab",
+                    "label": "Open Scientific API Lab",
+                    "kind": "page",
+                    "path": "open-data-api-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Reproducible public API integrations and data workflows."
+                  },
+                  {
+                    "id": "sde-mechanics-lab",
+                    "label": "Structural Mechanics Laboratory",
+                    "kind": "page",
+                    "path": "SDE/mechanics-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Simply supported beam response, ideal Euler column stability and symmetric section properties."
                   }
                 ]
               }
@@ -1677,7 +2176,7 @@
           },
           {
             "id": "agent-skills",
-            "label": "Versioned Domain Skill Registry",
+            "label": "Ten Versioned Domain Skill Contracts",
             "kind": "capability",
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
@@ -1754,6 +2253,13 @@
                 "status": "active",
                 "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                 "description": "Code review, patch proposals, tests, CI evidence and approval-gated repository handoff."
+              },
+              {
+                "id": "skill-structural-engineering-design",
+                "label": "Structural Systems Design & Performance-Based Engineering Skill",
+                "kind": "skill",
+                "status": "active",
+                "description": "Stage-gated structural design, performance objectives, industrial systems, MCDA, Pareto, PBD and lifecycle assurance."
               }
             ]
           }

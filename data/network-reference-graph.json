@@ -292,11 +292,99 @@
       "kind": "agent-skill"
     },
     {
-      "id": "site-sde",
+      "id": "sde",
       "kind": "site",
       "label": "SDE · Structural Design & Engineering Intelligence",
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
       "scope": "Performance-based structural design, industrial systems and decision science"
+    },
+    {
+      "id": "sde-project-workflow",
+      "kind": "tool",
+      "title": "SDE Project Workflow",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Stage-gated project brief and structural design-basis capture"
+    },
+    {
+      "id": "sde-decision-lab",
+      "kind": "tool",
+      "title": "SDE Structural Decision Laboratory",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Nine-method MCDA, AHP, Pareto and sensitivity analysis"
+    },
+    {
+      "id": "sde-pbd-matrix",
+      "kind": "tool",
+      "title": "SDE PBD Acceptance Matrix",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Editable performance objectives, EDP thresholds and evidence register"
+    },
+    {
+      "id": "sde-load-takeoff",
+      "kind": "tool",
+      "title": "SDE Preliminary Load Take-off",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Tributary-area gravity action take-off worksheet"
+    },
+    {
+      "id": "sde-learning-profile",
+      "kind": "data-contract",
+      "title": "SDE Scientific Learning Profile",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "SDE statistical diagnostics and structural/material/geotechnical physics-plugin declarations"
+    },
+    {
+      "id": "sde-agent",
+      "kind": "integration-route",
+      "title": "SDE Agent Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Structural engineering request routing through SDE specialist skill"
+    },
+    {
+      "id": "sde-research-hub",
+      "kind": "integration-route",
+      "title": "SDE Research Hub Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared research and standards discovery route"
+    },
+    {
+      "id": "sde-data-hub",
+      "kind": "integration-route",
+      "title": "SDE Scientific Data Hub Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared scientific data and API route"
+    },
+    {
+      "id": "sde-engineering-lab",
+      "kind": "integration-route",
+      "title": "SDE Engineering Calculation Lab Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared engineering equations and worked examples"
+    },
+    {
+      "id": "sde-open-api-lab",
+      "kind": "integration-route",
+      "title": "SDE Scientific API Lab Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared scientific API integrations"
+    },
+    {
+      "id": "sde-mechanics-lab",
+      "kind": "tool",
+      "title": "SDE Structural Mechanics Laboratory",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Beam response, Euler buckling and cross-section properties"
     }
   ],
   "edges": [
@@ -1004,15 +1092,111 @@
     },
     {
       "from": "main",
-      "to": "site-sde",
+      "to": "sde",
       "rationale": "Central portal exposes the specialist structural engineering branch",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "risk",
       "rationale": "Structural system selection uses probabilistic reliability, uncertainty and decision analytics",
       "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-project-workflow",
+      "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "sde",
+      "to": "sde-decision-lab",
+      "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "sde",
+      "to": "sde-pbd-matrix",
+      "rationale": "SDE exposes an interactive structural engineering work package",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "sde",
+      "to": "sde-load-takeoff",
+      "rationale": "SDE exposes an interactive structural engineering work package",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "sde",
+      "to": "rd",
+      "rationale": "GIS/EO, computational methods, FEM workflows and physics-informed research support SDE analysis planning.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "mhrp",
+      "rationale": "Hazard scenarios, cascading impacts and continuity requirements for structural assets.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "qc",
+      "rationale": "Durability, protective systems, inspection and asset-integrity requirements.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "cee",
+      "rationale": "Civil engineering concepts, structural code literacy and professional learning.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "fractal",
+      "rationale": "Asset decomposition, work breakdown, interface mapping and lifecycle coordination.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-learning-profile",
+      "rationale": "SDE declares specialist learning modules and physics-plugin routing through the shared Learning Singularity",
+      "relation_type": "curated_data_contract"
+    },
+    {
+      "from": "sde",
+      "to": "sde-agent",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-research-hub",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-data-hub",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-engineering-lab",
+      "rationale": "SDE reuses shared engineering computation and public scientific data services",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-open-api-lab",
+      "rationale": "SDE reuses shared engineering computation and public scientific data services",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-mechanics-lab",
+      "rationale": "SDE provides transparent closed-form structural mechanics screening tools",
+      "relation_type": "curated_child_route"
     }
   ],
   "updated": "2026-12-28"

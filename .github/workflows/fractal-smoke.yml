@@ -27,5 +27,9 @@ jobs:
           done
           cat /tmp/fractal.log
           exit 1
-      - name: Exercise loop and network tools
+      - name: Test SDE multi-criteria decision kernel
+        run: node tests/sde-decision-kernel.test.cjs
+      - name: Validate SDE and federation route registry
+        run: node tests/network-validation.test.cjs
+      - name: Exercise loop, SDE decision tools and network tools
         run: node tests/fractal-smoke.cjs

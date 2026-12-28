@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "site_id": "sde",
+  "site_name": "SDE · Structural Design & Engineering Intelligence",
+  "role": "structural-engineering-specialist",
+  "modules": [
+    {
+      "id": "structural-system-selection",
+      "name": "Structural system selection and multi-criteria decision intelligence",
+      "statistical": [
+        "ranking",
+        "robust_ranking",
+        "sensitivity_analysis",
+        "descriptive_statistics"
+      ],
+      "physics": [],
+      "learning_mode": "deterministic-MCDA-and-statistical-diagnostics"
+    },
+    {
+      "id": "performance-response",
+      "name": "Performance-based response, reliability and structural mechanics",
+      "statistical": [
+        "uncertainty_analysis",
+        "reliability_analysis",
+        "residual_diagnostics",
+        "sensitivity_analysis"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "physics-plugin-routing-with-verification-gates"
+    },
+    {
+      "id": "industrial-durability",
+      "name": "Industrial materials, corrosion and thermal durability",
+      "statistical": [
+        "process_capability",
+        "control_charts",
+        "change_detection",
+        "descriptive_statistics"
+      ],
+      "physics": [
+        "heat_diffusion_1d",
+        "fick_diffusion_1d",
+        "arrhenius_cure_kinetics"
+      ],
+      "learning_mode": "physics-informed-materials-analysis-routing"
+    },
+    {
+      "id": "geotechnical-interaction",
+      "name": "Foundation, seepage and soil response",
+      "statistical": [
+        "uncertainty_estimation",
+        "sensitivity_analysis",
+        "reliability_analysis"
+      ],
+      "physics": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ],
+      "learning_mode": "geotechnical-physics-plugin-routing"
+    },
+    {
+      "id": "asset-lifecycle-monitoring",
+      "name": "Structural health monitoring and lifecycle assurance",
+      "statistical": [
+        "ewma",
+        "anomaly_detection",
+        "forecasting",
+        "calibration_monitoring"
+      ],
+      "physics": [
+        "wave_equation_1d",
+        "heat_diffusion_1d"
+      ],
+      "learning_mode": "statistical-monitoring-with-physics-informed-diagnostics"
+    }
+  ],
+  "statistical_core": [
+    "ridge_regression",
+    "binary_logistic",
+    "regression_metrics",
+    "gaussian_nll",
+    "conformal_calibration",
+    "leakage_guard",
+    "ewma",
+    "zscore_outlier_detection",
+    "rolling_mean_forecast"
+  ],
+  "physics_plugins": [
+    "elasticity_1d",
+    "euler_bernoulli_beam_1d",
+    "wave_equation_1d",
+    "heat_diffusion_1d",
+    "fick_diffusion_1d",
+    "arrhenius_cure_kinetics",
+    "terzaghi_consolidation_1d",
+    "darcy_seepage_2d"
+  ],
+  "governance": {
+    "training_status": "framework-and-tests-only",
+    "trained_weights": false,
+    "field_validated": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": false,
+    "domain_validation": "project-specific engineering and independent professional review required"
+  }
+}

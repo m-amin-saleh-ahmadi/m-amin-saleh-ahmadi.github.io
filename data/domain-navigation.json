@@ -989,6 +989,31 @@
               "label": "Lifecycle Engineering & Assurance",
               "path": "lifecycle-engineering.html",
               "kind": "page"
+            },
+            {
+              "label": "Stage-gated Project Workflow",
+              "path": "project-workflow.html",
+              "kind": "page"
+            },
+            {
+              "label": "Advanced Structural Decision Laboratory",
+              "path": "decision-lab.html",
+              "kind": "page"
+            },
+            {
+              "label": "PBD Performance Acceptance Matrix",
+              "path": "performance-matrix.html",
+              "kind": "page"
+            },
+            {
+              "label": "Preliminary Load Take-off",
+              "path": "load-takeoff.html",
+              "kind": "page"
+            },
+            {
+              "label": "Structural Mechanics Laboratory",
+              "path": "mechanics-lab.html",
+              "kind": "page"
             }
           ]
         }

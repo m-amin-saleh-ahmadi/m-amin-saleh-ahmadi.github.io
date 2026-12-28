@@ -31,3 +31,8 @@ test("includes a verification branch for every specialist and avoids cyclic spec
   };
   assert.ok([...ids].every(visit), "specialist dependencies must form a directed acyclic graph");
 });
+
+test("routes performance-based structural engineering requests to SDE",()=>{
+ const a=classifySpecialists("Performance-based structural design for a mining plant with steel frame and foundation constraints");
+ assert.ok(a.some(x=>x.id==="sde"),"SDE specialist must own structural design requests");
+});

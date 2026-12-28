@@ -90,3 +90,25 @@ test('Bayesian evidence fusion uses prior odds and independent likelihood ratios
  assert.ok(Math.abs(result.result.posterior_probability-.6)<1e-12);
  assert.equal(result.result.assumption,'conditionally independent evidence given the hypothesis');
 });
+
+const sdeProfile=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
+const sdeWindow={MASA:{},dispatchEvent:e=>events.push(e)};
+const sdeContext={window:sdeWindow,location:{pathname:'/SDE/'},CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},
+ fetch:async url=>({ok:true,json:async()=>url.includes('learning-fabric-registry')?registry:sdeProfile}),
+ console,Promise,Set,Map,Math,Array,Number,Object,Error,TypeError,Date};
+vm.runInNewContext(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8'),sdeContext);
+const sdeApi=sdeWindow.MASA.Learning;
+test('SDE resolves its own structural learning profile and physics plugins',async()=>{
+ const state=await sdeApi.status();
+ assert.equal(state.site_id,'sde');
+ assert.equal(state.module_count,5);
+ assert.equal(await sdeApi.supportsPhysics('performance-response','euler_bernoulli_beam_1d'),true);
+ assert.equal(await sdeApi.supportsPhysics('performance-response','wave_equation_1d'),true);
+ assert.equal(await sdeApi.supportsPhysics('performance-response','shallow_water_2d'),false);
+ const caps=await sdeApi.runModule('structural-system-selection');
+ assert.ok(caps.statistical_methods.includes('ranking'));
+ const physics=await sdeApi.runModule('performance-response',{task:'physics:capabilities'});
+ assert.ok(physics.physics_plugins.includes('euler_bernoulli_beam_1d'));
+ assert.equal(state.trained_weights,false);
+ assert.equal(state.field_validated,false);
+});

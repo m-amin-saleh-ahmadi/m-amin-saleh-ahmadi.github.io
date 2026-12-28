@@ -2,7 +2,7 @@
 const NS=window.MASA=window.MASA||{};
 if(NS.Interoperability&&NS.Interoperability.schemaVersion)return;
 const VERSION='2.0.0';
-const SOURCES=new Set(['main','rd','risk','mhrp','qc','cee','fractal']);
+const SOURCES=new Set(['main','rd','risk','mhrp','qc','cee','fractal','sde']);
 const STATUSES=new Set(['pending','validated','rejected']);
 const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const clone=v=>JSON.parse(JSON.stringify(v));

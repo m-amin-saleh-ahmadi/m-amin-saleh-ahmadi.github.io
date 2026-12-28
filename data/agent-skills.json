@@ -408,6 +408,85 @@
         "Do not claim code is deployed merely because a commit or PR exists.",
         "Repository writes, releases and external side effects require explicit approval."
       ]
+    },
+    {
+      "id": "structural-engineering-design",
+      "version": "1.0.0",
+      "title": "Structural Systems Design & Performance-Based Engineering",
+      "owner": "sde",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+      "intents": [
+        "structural engineering",
+        "structural system selection",
+        "performance-based design",
+        "PBSD",
+        "industrial structures",
+        "factory and process plant",
+        "mining structures",
+        "agro-industrial facilities",
+        "structural optimisation",
+        "MCDA",
+        "AHP",
+        "TOPSIS",
+        "Pareto",
+        "load take-off",
+        "structural assessment",
+        "سازه",
+        "طراحی سازه",
+        "سازه صنعتی",
+        "کارخانه",
+        "معدن",
+        "کشت و صنعت",
+        "طراحی عملکردی"
+      ],
+      "required_inputs": [
+        "project brief and asset function",
+        "jurisdiction and exact code editions",
+        "site and geotechnical evidence",
+        "hazard and action basis",
+        "geometry, grids, spans and clearances",
+        "occupancy, consequence and operational targets",
+        "equipment, crane and process loads from verified sources",
+        "performance objectives and acceptance criteria",
+        "candidate systems, hard constraints and decision stakeholders"
+      ],
+      "deliverables": [
+        "stage-gated structural design-basis record",
+        "structural-system alternative taxonomy",
+        "feasibility and exclusion register",
+        "editable MCDA criteria and alternative matrix",
+        "method-specific ranking and Pareto set",
+        "AHP weights and consistency diagnostic",
+        "weight sensitivity and robustness report",
+        "PBD acceptance register",
+        "preliminary tributary action take-off",
+        "construction assurance and lifecycle evidence plan"
+      ],
+      "verification": [
+        "verify code edition, adoption, amendments and jurisdictional precedence",
+        "trace all actions, geotechnical data, units and material properties to evidence",
+        "keep mandatory safety and legal constraints outside compensatory ranking",
+        "document normalisation, weights, preference thresholds and rank sensitivity",
+        "independently validate structural models, software settings and analysis assumptions",
+        "separate arithmetic screening from code checks, nonlinear analysis and professional certification"
+      ],
+      "allowed_tools": [
+        "sde_project_workflow",
+        "sde_decision_lab",
+        "sde_pbd_matrix",
+        "sde_load_takeoff",
+        "search_masa_network",
+        "search_masa_sources",
+        "masa_federation_publish"
+      ],
+      "constraints": [
+        "Never invent code acceptance limits, load factors, material properties or vendor actions.",
+        "Never describe an illustrative ordinal score as a measured capacity, cost or carbon factor.",
+        "A PASS in the PBD matrix is only a comparison against the user-entered limit, not a code compliance certificate.",
+        "The browser decision engine is not an FEM solver or sealed structural calculation package.",
+        "Require competent professional review, independent checking and authority approval where applicable.",
+        "Do not publish externally or modify production systems without explicit human approval."
+      ]
     }
   ]
 }

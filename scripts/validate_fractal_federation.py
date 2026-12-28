@@ -94,11 +94,11 @@ network_registry = json.loads(Path("data/network-registry.json").read_text(encod
 skills = skills_doc.get("skills", [])
 skill_ids = [skill.get("id") for skill in skills]
 assert skills_doc.get("policy", {}).get("executable_code") is False, "Agent skills must remain declarative"
-assert len(skills) == 9 and len(skill_ids) == len(set(skill_ids)), "Expected nine unique declarative skills"
+assert len(skills) == 10 and len(skill_ids) == len(set(skill_ids)), "Expected ten unique declarative skills"
 assert agent_system.get("skill_contract", {}).get("count") == len(skills), "Agent system skill count is out of sync"
 assert "data/agent-skills.json" in agent_system.get("core", {}).get("registries", []), "Skill registry missing from agent core"
 assert "data/agent-skills.json" in agent_system.get("search_engine", {}).get("index_sources", []), "Skill registry missing from search index"
-allowed_tools = {"search_masa_network", "search_masa_sources", "search_masa_research", "search_masa_architecture", "search_masa_skills"}
+allowed_tools = {"search_masa_network", "search_masa_sources", "search_masa_research", "search_masa_architecture", "search_masa_skills", "sde_project_workflow", "sde_decision_lab", "sde_pbd_matrix", "sde_load_takeoff", "masa_federation_publish"}
 for skill in skills:
     required_skill_fields = {"id", "version", "title", "owner", "specialist_site", "intents", "required_inputs", "deliverables", "verification", "allowed_tools", "constraints"}
     assert required_skill_fields.issubset(skill), f"Incomplete skill contract: {skill.get('id')}"
@@ -132,7 +132,7 @@ nav = json.loads(Path("data/domain-navigation.json").read_text(encoding="utf-8")
 assert nav.get("schema_version") == "1.1.0"
 expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/", "sde": "/SDE/"}
 sites = nav.get("sites", [])
-assert {s.get("id") for s in sites} == set(expected_sites), "Expected six canonical sites"
+assert {s.get("id") for s in sites} == set(expected_sites), "Expected seven canonical site routes"
 route_count = 0
 for site in sites:
     sid = site["id"]

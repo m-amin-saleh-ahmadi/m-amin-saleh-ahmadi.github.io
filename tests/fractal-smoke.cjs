@@ -29,9 +29,93 @@ const { chromium } = require('playwright');
     for (const phrase of ['Performance-Based Design','Mining','Agro-industry','PROMETHEE','Pareto','M.A.S.A.']) {
       if (!sdeBody.includes(phrase)) throw new Error('SDE portal is missing expected structural-engineering content: ' + phrase);
     }
+    await page.goto('http://127.0.0.1:4173/SDE/decision-lab.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#winner').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#criteria-body tr').length === 12
+      && document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('building') || a.applicability.includes('all')).length, null, { timeout: 10000 });
+    const initialSdeCandidates = await page.locator('#matrix-body tr').count();
+    await page.locator('#asset').selectOption('mining');
+    await page.waitForFunction(() => document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('mining') || a.applicability.includes('all')).length, null, { timeout: 5000 });
+    const miningCandidateCount = await page.locator('#matrix-body tr').count();
+    if (miningCandidateCount >= initialSdeCandidates) throw new Error('Asset-context filter did not narrow mining alternatives');
+    await page.locator('#asset').selectOption('building');
+    await page.waitForFunction(() => document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('building') || a.applicability.includes('all')).length, null, { timeout: 5000 });
+    await page.locator('#method').selectOption('topsis');
+    await page.locator('#run').click();
+    await page.waitForFunction(() => document.querySelectorAll('#ranking .rankrow').length === document.querySelectorAll('#matrix-body tr').length, null, { timeout: 5000 });
+    await page.locator('#sensitivity-run').click();
+    await page.waitForFunction(() => document.querySelectorAll('#sensitivity-result .rankrow').length > 0, null, { timeout: 5000 });
+    await page.locator('#ahp-calc').click();
+    if (!(await page.locator('#ahp-status').textContent()).includes('CR =')) throw new Error('AHP consistency output missing');
+    await page.locator('#add-criterion').click();
+    if ((await page.locator('#criteria-body tr').count()) !== 13) throw new Error('Dynamic criterion creation failed');
+    await page.locator('#add-alternative').click();
+    if ((await page.locator('#matrix-body tr').count()) !== initialSdeCandidates + 1) throw new Error('Dynamic alternative creation failed');
+    await page.locator('#pareto-run').click();
+    if (!(await page.locator('#pareto-list').textContent()).trim()) throw new Error('Pareto set output missing');
+    const decisionDownload = page.waitForEvent('download');
+    await page.locator('#export-json').click();
+    const exportedDecision = await decisionDownload;
+    if (!exportedDecision.suggestedFilename().endsWith('.json')) throw new Error('Decision JSON export failed');
+
+    await page.goto('http://127.0.0.1:4173/SDE/project-workflow.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-key="project.name"]').fill('SDE Browser Validation Project');
+    await page.locator('[data-step="1"]').click();
+    await page.locator('[data-check="site.hazards"][value="earthquake"]').check();
+    await page.locator('[data-step="8"]').click();
+    await page.locator('#generate').click();
+    const projectRecord = JSON.parse(await page.locator('#summary').textContent());
+    if (projectRecord.project.name !== 'SDE Browser Validation Project'
+      || !projectRecord.site.hazards.includes('earthquake')
+      || !projectRecord.completion.stages_completed.length) {
+      throw new Error('SDE stage-gated project record did not capture user inputs and completion evidence');
+    }
+
+    await page.goto('http://127.0.0.1:4173/SDE/performance-matrix.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#rows tr').first().waitFor({ state: 'visible' });
+    await page.locator('#rows input[data-f="demand"]').first().fill('0.8');
+    await page.locator('#rows input[data-f="limit"]').first().fill('1.0');
+    await page.locator('#rows input[data-f="unit"]').first().fill('%');
+    await page.locator('#rows input[data-f="source"]').first().fill('Test criteria reference');
+    await page.locator('#evaluate').click();
+    if (!(await page.locator('#status-0').textContent()).includes('PASS')) throw new Error('PBD acceptance matrix numeric comparison failed');
+    await page.locator('#add').click();
+    if ((await page.locator('#rows tr').count()) !== 2) throw new Error('PBD acceptance row creation failed');
+
+    await page.goto('http://127.0.0.1:4173/SDE/load-takeoff.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#calc').click();
+    const loadTotal = await page.locator('#total').textContent();
+    if (!loadTotal || loadTotal === '—' || !Number.isFinite(Number(loadTotal))) throw new Error('Preliminary tributary load take-off did not calculate');
+    await page.locator('#factorG').fill('1.2');
+    await page.locator('#factorQ').fill('1.5');
+    await page.locator('#calc').click();
+    if ((await page.locator('#factored').textContent()) === 'Not entered') throw new Error('User-factor action arithmetic did not calculate');
+
+    await page.goto('http://127.0.0.1:4173/SDE/mechanics-lab.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#b-L').fill('6');
+    await page.locator('#b-w').fill('10');
+    await page.locator('#b-P').fill('20');
+    await page.locator('#b-E').fill('200');
+    await page.locator('#b-I').fill('800000000');
+    await page.locator('#beam-calc').click();
+    if (Math.abs(Number(await page.locator('#b-V').textContent()) - 40) > 0.001
+      || Math.abs(Number(await page.locator('#b-M').textContent()) - 75) > 0.001
+      || !(Number(await page.locator('#b-d').textContent()) > 0)) throw new Error('Beam response closed-form calculation failed');
+    await page.locator('#c-L').fill('3');
+    await page.locator('#c-K').fill('1');
+    await page.locator('#c-E').fill('200');
+    await page.locator('#c-I').fill('8000000');
+    await page.locator('#c-A').fill('5000');
+    await page.locator('#column-calc').click();
+    if (!(Number(await page.locator('#c-P').textContent()) > 0)) throw new Error('Euler column critical load calculation failed');
+    await page.locator('#s-b').fill('300');
+    await page.locator('#s-h').fill('500');
+    await page.locator('#section-calc').click();
+    if (Math.abs(Number(await page.locator('#s-A').textContent()) - 150000) > 0.001) throw new Error('Rectangle section property calculation failed');
+
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
-    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('Advanced Structural Decision Laboratory'), null, { timeout: 10000 });
     const sdeTreeText = await page.locator('#sf-tree').textContent();
     if (!sdeTreeText.includes('Performance-Based Design') || !sdeTreeText.includes('Structural system alternatives')) {
       throw new Error('SDE fractal tree did not expose performance-based design and system alternatives');
@@ -89,9 +173,9 @@ const { chromium } = require('playwright');
     if (!String(resultHref || '').startsWith('https://') && !String(resultHref || '').startsWith('http://')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
     await page.goto('http://127.0.0.1:4173/agent/', { waitUntil: 'domcontentloaded' });
     await page.locator('#skill-status').waitFor({ state: 'visible' });
-    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 9, null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 10, null, { timeout: 15000 });
     const skillText = await page.locator('#agents').textContent();
-    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor')) {
+    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor') || !skillText.includes('Structural Systems Design')) {
       throw new Error('The agent workspace did not render the specialist skill contracts');
     }
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
