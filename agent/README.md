@@ -29,3 +29,6 @@ The central Hub and Agent share `assets/js/masa-search-core.mjs`. It normalizes 
 ## Upstream engineering reference
 
 The upstream [Agent Engineer](https://github.com/addyosmani/agent-engineer) repository is an educational course, not an installable runtime package. M.A.S.A. adapts its planning, tool-calling, RAG, multi-agent, evaluation and guardrail concepts. The exact concept-to-implementation mapping and remaining integration boundaries are documented in [AGENT_ENGINEER_ALIGNMENT.md](../docs/AGENT_ENGINEER_ALIGNMENT.md).
+
+
+The workspace renders the versioned declarative skill contracts in `data/agent-skills.json`. Skills specify intent triggers, required inputs, deliverables, verification and constraints; they are metadata-only and do not execute arbitrary code.
