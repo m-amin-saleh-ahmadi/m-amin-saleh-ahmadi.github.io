@@ -265,6 +265,6 @@ const { chromium } = require('playwright');
     const physicsRoute = await page.evaluate(() => window.MASA.Learning.supportsPhysics('geospatial-data-hub', 'shallow_water_2d'));
     if (!physicsRoute) throw new Error('Module-level physics plugin routing is unavailable');
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal smoke passed: calculations, network graph, recursive explorer, bilingual search and nine specialist skills.');
+    console.log('Fractal smoke passed: calculations, all seven specialist branches, recursive explorer, bilingual search and nine specialist skills.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
