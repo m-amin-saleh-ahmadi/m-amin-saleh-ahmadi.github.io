@@ -25,10 +25,12 @@ function render(){
 function close(){if(dialog){dialog.hidden=true;document.body.classList.remove('mdn-open')}}
 function open(){if(!dialog)return;dialog.hidden=false;document.body.classList.add('mdn-open');input.value='';filter='all';dialog.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));render();input.focus()}
 function init(){
- if(!document.body||document.getElementById('masa-dynamic-search'))return;
+ if(!document.body)return;
  loadStyle();
  const host=document.querySelector('.masa-networkbar-inner')||document.querySelector('header')||document.body;
- const trigger=document.createElement('button');trigger.type='button';trigger.id='masa-dynamic-search';trigger.className='mdn-trigger';trigger.innerHTML='<span aria-hidden="true">⌕</span> Search network <kbd>Ctrl K</kbd>';trigger.addEventListener('click',open);host.appendChild(trigger);
+ let trigger=document.getElementById('masa-dynamic-search');
+ if(!trigger){trigger=document.createElement('button');trigger.type='button';trigger.id='masa-dynamic-search';trigger.className='mdn-trigger';trigger.innerHTML='<span aria-hidden="true">⌕</span> Search network <kbd>Ctrl K</kbd>';host.appendChild(trigger);}
+ trigger.addEventListener('click',open);
  dialog=document.createElement('section');dialog.className='mdn-dialog';dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label','Search M.A.S.A. network');
  dialog.innerHTML='<div class="mdn-panel"><div class="mdn-heading"><div><small>M.A.S.A. ENGINEERING INTELLIGENCE</small><h2>Search the network</h2></div><button type="button" class="mdn-close" aria-label="Close search">×</button></div><label class="mdn-input-wrap"><span aria-hidden="true">⌕</span><input type="search" autocomplete="off" placeholder="Search sites, methods, tools, topics…" aria-label="Search websites and workspaces"></label><div class="mdn-filters" role="group" aria-label="Search filters"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="sites" aria-pressed="false">Websites</button><button type="button" data-filter="tools" aria-pressed="false">Workspaces</button><button type="button" data-filter="social" aria-pressed="false">Social channels</button></div><div class="mdn-results" aria-live="polite"></div><div class="mdn-hint"><span>Enter opens a result</span><span>Esc closes</span></div></div>';
  document.body.appendChild(dialog);input=dialog.querySelector('input');list=dialog.querySelector('.mdn-results');
