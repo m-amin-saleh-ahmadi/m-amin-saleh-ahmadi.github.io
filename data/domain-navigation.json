@@ -1536,6 +1536,21 @@
               "site_id": "mhrp"
             }
           ]
+        },
+        {
+          "id": "structural-risk-reduction",
+          "label": "Structural design, retrofit & multi-hazard risk reduction",
+          "children": [
+            {
+              "label": "Structural resilience & risk-reduction assessment",
+              "path": "structural-resilience/",
+              "kind": "route",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+              "source_repository": "m-amin-saleh-ahmadi/MHRP",
+              "source_path": "app/structural-resilience/page.js",
+              "site_id": "mhrp"
+            }
+          ]
         }
       ]
     },
