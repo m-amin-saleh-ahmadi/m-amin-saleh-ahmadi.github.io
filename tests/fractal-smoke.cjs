@@ -23,8 +23,16 @@ const { chromium } = require('playwright');
     if (!rdTree.includes('Advanced Research Lab') || !rdTree.includes('Computational Workbench')) {
       throw new Error('R&D recursive branch did not expose registered specialist routes');
     }
+    await page.waitForFunction(() => document.querySelectorAll('#sf-tools .sf-tool-card').length >= 6, null, { timeout: 15000 });
+    if (!(await page.locator('#sf-tools').textContent()).includes('PINN / Physics-informed learning')) {
+      throw new Error('R&D specialist methods and tools were not rendered');
+    }
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=fractal', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-tree')?.textContent?.includes('Systems Workbench'), null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('Systems Workbench'), null, { timeout: 15000 });
+    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=main', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('M.A.S.A.'), null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#sf-tree .sf-node').length >= 2, null, { timeout: 15000 });
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
 
     await page.goto('http://127.0.0.1:4173/Fractal/systems-lab.html', { waitUntil: 'domcontentloaded' });
