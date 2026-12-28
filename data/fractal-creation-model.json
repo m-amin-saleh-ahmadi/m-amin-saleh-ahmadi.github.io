@@ -8,7 +8,7 @@
     "live_pinn_training": false,
     "live_cross_site_event_bus": false,
     "live_scheduler": false,
-    "note": "This model defines the architecture, contracts, planning logic and UI. PINN training, production adapters, automatic execution and live telemetry require separate implementation, data, validation and authorization."
+    "note": "A PyTorch training engine and dependency-light feedback tests are implemented. Training remains inactive until a licensed, versioned project dataset, physically compatible initial/boundary conditions, benchmark and compute environment are supplied. No trained weights, live cross-site event bus, production scheduler or autonomous action approval is claimed."
   },
   "layers": [
     {
@@ -205,7 +205,7 @@
     ]
   },
   "pinn": {
-    "status": "specification-only",
+    "status": "training-code-implemented-not-trained",
     "candidate_first_model": "2D shallow-water equations for a bounded, well-defined hydrodynamic case in R&D",
     "governing_equations": [
       "dh/dt + div(h*u) = rainfall - infiltration",
@@ -245,6 +245,55 @@
       "mass-balance and positivity tolerances justified for the case",
       "uncertainty calibration and domain-expert approval",
       "rollback path and human authorization"
+    ],
+    "implementation": {
+      "engine_path": "engine/pinn_feedback.py",
+      "tests_path": "engine/test_pinn_feedback.py",
+      "architecture": "coordinate MLP with positive-depth transform and heteroscedastic Gaussian observation head",
+      "physical_learning": [
+        "2-D shallow-water continuity residual",
+        "conservative x/y momentum residuals",
+        "Manning friction with wet/dry regularization",
+        "initial and boundary condition penalties"
+      ],
+      "statistical_learning": [
+        "heteroscedastic Gaussian negative log-likelihood",
+        "aleatoric variance estimation",
+        "bias, MAE, RMSE and Gaussian NLL",
+        "nominal-vs-empirical prediction interval coverage"
+      ],
+      "feedback_learning": [
+        "bounded EMA loss-weight controller",
+        "residual-adaptive collocation probabilities with uniform exploration floor",
+        "validation-triggered uncertainty recalibration and PDE residual review",
+        "strict separation of training feedback from untouched holdout/test data"
+      ],
+      "uncertainty_boundary": "Aleatoric uncertainty is represented by the statistical head. Epistemic uncertainty requires independently trained ensembles or another justified method.",
+      "training_status": "Code and unit tests are committed; no project-specific dataset, trained checkpoint, benchmark result or operational deployment is claimed."
+    },
+    "feedback_cycle": [
+      "train on approved training observations and PDE collocation points",
+      "update bounded loss weights from training-only component diagnostics",
+      "adapt collocation probabilities to high-residual regions while preserving uniform exploration",
+      "evaluate on event- and space-time-blocked holdouts without training leakage",
+      "diagnose data, boundary, parameter, model-form and numerical error separately",
+      "retrain only after approved data/model changes and retain prior checkpoints",
+      "promote only after independent solver/field benchmark, conservation, uncertainty calibration, robustness and expert approval"
+    ],
+    "statistical_validation": [
+      "bias",
+      "MAE",
+      "RMSE",
+      "Gaussian negative log-likelihood",
+      "prediction-interval coverage against nominal coverage",
+      "event peak magnitude and timing when event hydrographs are available"
+    ],
+    "feedback_guardrails": [
+      "never use holdout/test residuals for training or adaptive sampling",
+      "retain a uniform collocation exploration floor",
+      "clip/bound adaptive loss weights",
+      "do not auto-retrain or auto-promote on drift alerts",
+      "preserve model/data/configuration hashes and rollback checkpoints"
     ]
   },
   "planning": {
