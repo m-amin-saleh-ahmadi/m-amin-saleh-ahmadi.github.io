@@ -115,7 +115,7 @@ const { chromium } = require('playwright');
 
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
-    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('Advanced Structural Decision Laboratory'), null, { timeout: 10000 });
     const sdeTreeText = await page.locator('#sf-tree').textContent();
     if (!sdeTreeText.includes('Performance-Based Design') || !sdeTreeText.includes('Structural system alternatives')) {
       throw new Error('SDE fractal tree did not expose performance-based design and system alternatives');
