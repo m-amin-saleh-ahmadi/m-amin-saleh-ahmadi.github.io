@@ -19,7 +19,7 @@
 | Guardrails and safety | Origin allowlist, bearer auth, input/time bounds, fixed read-only tools and approval-gated external writes | API token and provider secrets still require owner-side configuration |
 | Production operations | GitHub PR workflow, Cloudflare Pages preview and guarded manual Worker deployment | PRs are not merged; production Worker/model is not activated |
 | MCP and A2A protocols | Architecture reserves versioned specialist contracts and ownership boundaries | No live MCP server or authenticated A2A endpoint is claimed |
-| Agent skills | Domain capability definitions in the canonical agent-system registry | Not yet packaged as independently executable, versioned skill modules |
+| Agent skills | Eight versioned declarative skill contracts in `data/agent-skills.json`, rendered in the Agent workspace and searchable in the Hub and Agent | Metadata-only skill contracts; no arbitrary executable code or live remote specialist runtime |
 | Orchestration | Singular core, bounded recursive planner, DAG dependencies and verification/handoff branches | Repository writes, deployment and publication remain outside model permissions |
 
 ## Security and cost boundaries
