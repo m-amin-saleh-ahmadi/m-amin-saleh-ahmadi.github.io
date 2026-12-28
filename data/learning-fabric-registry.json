@@ -65,6 +65,43 @@
       ],
       "state": "implemented-and-manufactured-solution-tested",
       "equation": "EI∂⁴w/∂x⁴ − q = 0"
+    },
+    {
+      "id": "terzaghi_consolidation_1d",
+      "domains": [
+        "geotechnical",
+        "settlement"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "∂u/∂t − cv ∂²u/∂z² = 0"
+    },
+    {
+      "id": "darcy_seepage_2d",
+      "domains": [
+        "geotechnical",
+        "hydraulics"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "∇·(K∇h) = 0"
+    },
+    {
+      "id": "wave_equation_1d",
+      "domains": [
+        "seismic",
+        "structural-dynamics"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "u_tt − c²u_xx − s = 0"
+    },
+    {
+      "id": "arrhenius_cure_kinetics",
+      "domains": [
+        "coatings",
+        "materials",
+        "thermal-cure"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "dα/dt − A exp(−Ea/(RT))(1−α)^n = 0"
     }
   ],
   "sites": [
