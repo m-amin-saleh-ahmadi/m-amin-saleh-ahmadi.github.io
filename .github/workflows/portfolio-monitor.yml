@@ -20,7 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Check public sites and repository metadata
         uses: actions/github-script@v7
         env:
@@ -59,12 +61,46 @@ jobs:
             core.summary.addHeading('M.A.S.A. portfolio monitor');
             core.summary.addTable([['Website','State','HTTP','Latency ms'],...checks.map(x=>[x.name,x.state,String(x.http_status??'—'),String(x.latency_ms)])]);
             await core.summary.write();
-      - name: Commit monitoring snapshot
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: refresh portfolio monitoring snapshot"
-          file_pattern: data/portfolio-status.json
-          branch: automation/portfolio-status
-          create_branch: true
-          commit_user_name: github-actions[bot]
-          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Publish monitoring snapshot safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="automation/portfolio-status"
+          snapshot="$(mktemp)"
+          cp data/portfolio-status.json "$snapshot"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3; do
+            echo "Publishing portfolio snapshot (attempt $attempt/3)"
+            git fetch origin "$branch" || true
+
+            if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+              base="$(git rev-parse "refs/remotes/origin/$branch")"
+              git checkout -B "$branch" "$base"
+            else
+              git checkout --orphan "$branch"
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+
+            mkdir -p data
+            cp "$snapshot" data/portfolio-status.json
+            git add data/portfolio-status.json
+
+            if git diff --cached --quiet; then
+              echo "Portfolio snapshot is unchanged; nothing to publish."
+              exit 0
+            fi
+
+            git commit -m "chore: refresh portfolio monitoring snapshot"
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Portfolio snapshot published successfully."
+              exit 0
+            fi
+
+            echo "Push raced with another update; refreshing remote branch before retry."
+            sleep "$attempt"
+          done
+
+          echo "::error::Could not publish portfolio snapshot after three safe attempts."
+          exit 1
