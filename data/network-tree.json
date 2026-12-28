@@ -3448,7 +3448,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/404.html",
                 "source_path": "404.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-apify-index-html",
@@ -3460,7 +3462,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/apify/index.html",
                 "source_path": "apify/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-control-index-html",
@@ -3472,7 +3476,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/control/index.html",
                 "source_path": "control/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-calculators-html",
@@ -3484,7 +3490,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html",
                 "source_path": "data-hub-calculators.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-science-html",
@@ -3496,7 +3504,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub-science.html",
                 "source_path": "data-hub-science.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-html",
@@ -3508,7 +3518,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
                 "source_path": "data-hub.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-github-platform-html",
@@ -3520,7 +3532,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/github-platform.html",
                 "source_path": "github-platform.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-hub-index-html",
@@ -3532,7 +3546,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/hub/index.html",
                 "source_path": "hub/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-network-index-html",
@@ -3544,7 +3560,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/network/index.html",
                 "source_path": "network/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-network-tree-html",
@@ -3556,7 +3574,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/network/tree.html",
                 "source_path": "network/tree.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-operator-workspace-html",
@@ -3568,7 +3588,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/operator-workspace.html",
                 "source_path": "operator-workspace.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-ai-hub-html",
@@ -3580,7 +3602,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-ai-hub.html",
                 "source_path": "platform/geospatial-ai-hub.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-sites-html",
@@ -3592,7 +3616,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/sites.html",
                 "source_path": "sites.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-control-center-html",
@@ -3604,7 +3630,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
                 "source_path": "social/control-center.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-index-html",
@@ -3616,7 +3644,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/index.html",
                 "source_path": "social/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-intelligence-html",
@@ -3628,7 +3658,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
                 "source_path": "social/intelligence.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-telegram-index-html",
@@ -3640,7 +3672,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/telegram/index.html",
                 "source_path": "telegram/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-agent",
@@ -3652,7 +3686,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
                 "source_path": "agent/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-singular-control-center-index-html",
@@ -3664,7 +3700,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/singular-control-center/index.html",
                 "source_path": "Fractal/singular-control-center/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3685,7 +3723,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/engineering-handbook.html",
                 "source_path": "engineering-handbook.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-free-toolchain-html",
@@ -3697,7 +3737,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/free-toolchain.html",
                 "source_path": "free-toolchain.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-index-html",
@@ -3709,7 +3751,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/index.html",
                 "source_path": "index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-masa-index-html",
@@ -3721,7 +3765,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/masa/index.html",
                 "source_path": "masa/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-index-html",
@@ -3733,7 +3779,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/index.html",
                 "source_path": "platform/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-sharepoint-workflow-html",
@@ -3745,7 +3793,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/sharepoint-workflow.html",
                 "source_path": "platform/sharepoint-workflow.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-sharepoint-templates-index-html",
@@ -3757,7 +3807,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/sharepoint/templates/index.html",
                 "source_path": "sharepoint/templates/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-advanced-systems-lab-html",
@@ -3769,7 +3821,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/advanced-systems-lab.html",
                 "source_path": "Fractal/advanced-systems-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-index-html",
@@ -3781,7 +3835,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/index.html",
                 "source_path": "Fractal/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-systems-lab-html",
@@ -3793,7 +3849,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/systems-lab.html",
                 "source_path": "Fractal/systems-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3814,7 +3872,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-25.html",
                 "source_path": "daily-research-brief-2026-12-25.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-daily-research-news-html",
@@ -3826,7 +3886,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
                 "source_path": "daily-research-news.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-learning-path-html",
@@ -3838,7 +3900,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/learning-path.html",
                 "source_path": "platform/learning-path.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-methodology-html",
@@ -3850,7 +3914,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/methodology.html",
                 "source_path": "platform/methodology.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-operations-html",
@@ -3862,7 +3928,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/operations.html",
                 "source_path": "platform/operations.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-private-thesis-research-html",
@@ -3874,7 +3942,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/private-thesis-research.html",
                 "source_path": "platform/private-thesis-research.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-research-evidence-visual-atlas-html",
@@ -3886,7 +3956,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/research-evidence-visual-atlas.html",
                 "source_path": "platform/research-evidence-visual-atlas.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-scientific-methods-html",
@@ -3898,7 +3970,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/scientific-methods.html",
                 "source_path": "platform/scientific-methods.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-science-library-html",
@@ -3910,7 +3984,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/science-library.html",
                 "source_path": "Fractal/science-library.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-systems-thinking-manual-html",
@@ -3922,7 +3998,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/systems-thinking-manual.html",
                 "source_path": "Fractal/systems-thinking-manual.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3943,7 +4021,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/advanced-engineering-lab.html",
                 "source_path": "advanced-engineering-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-calculators-html",
@@ -3955,7 +4035,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/calculators.html",
                 "source_path": "calculators.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-engineering-lab-html",
@@ -3967,7 +4049,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
                 "source_path": "engineering-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-meyerhof-bearing-capacity-html",
@@ -3979,7 +4063,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/meyerhof-bearing-capacity.html",
                 "source_path": "platform/meyerhof-bearing-capacity.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-primary-consolidation-html",
@@ -3991,7 +4077,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/primary-consolidation.html",
                 "source_path": "platform/primary-consolidation.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-structural-design-html",
@@ -4003,7 +4091,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/structural-design.html",
                 "source_path": "platform/structural-design.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-systems-workbench-html",
@@ -4015,7 +4105,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/systems-workbench.html",
                 "source_path": "systems-workbench.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -4036,7 +4128,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/index.html",
                 "source_path": "intelligence/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-open-data-api-lab-html",
@@ -4048,7 +4142,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
                 "source_path": "open-data-api-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-catalog-html",
@@ -4060,7 +4156,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/catalog.html",
                 "source_path": "platform/catalog.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-digital-twin-html",
@@ -4072,7 +4170,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/digital-twin.html",
                 "source_path": "platform/digital-twin.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-data-fusion-html",
@@ -4084,7 +4184,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-data-fusion.html",
                 "source_path": "platform/geospatial-data-fusion.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-engine-html",
@@ -4096,7 +4198,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-engine.html",
                 "source_path": "platform/geospatial-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-multihazard-gisbim-mcdm-html",
@@ -4108,7 +4212,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/multihazard-gisbim-mcdm.html",
                 "source_path": "platform/multihazard-gisbim-mcdm.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -4129,7 +4235,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/elastic-settlement.html",
                 "source_path": "platform/elastic-settlement.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-event-risk-engine-html",
@@ -4141,7 +4249,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/event-risk-engine.html",
                 "source_path": "platform/event-risk-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-fragility-fitting-html",
@@ -4153,7 +4263,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/fragility-fitting.html",
                 "source_path": "platform/fragility-fitting.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-fragility-functions-html",
@@ -4165,7 +4277,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/fragility-functions.html",
                 "source_path": "platform/fragility-functions.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-global-multihazard-model-html",
@@ -4177,7 +4291,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/global-multihazard-model.html",
                 "source_path": "platform/global-multihazard-model.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-loss-recovery-analysis-html",
@@ -4189,7 +4305,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/loss-recovery-analysis.html",
                 "source_path": "platform/loss-recovery-analysis.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-multihazard-performance-engine-html",
@@ -4201,7 +4319,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/multihazard-performance-engine.html",
                 "source_path": "platform/multihazard-performance-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-performance-based-multihazard-html",
@@ -4213,7 +4333,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/performance-based-multihazard.html",
                 "source_path": "platform/performance-based-multihazard.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-reliability-analysis-html",
@@ -4225,7 +4347,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/reliability-analysis.html",
                 "source_path": "platform/reliability-analysis.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-van-westen-integrated-risk-studio-html",
@@ -4237,7 +4361,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/van-westen-integrated-risk-studio.html",
                 "source_path": "platform/van-westen-integrated-risk-studio.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-riskchanges-engineering-risk-resilience-html",
@@ -4249,7 +4375,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/riskchanges/engineering-risk-resilience.html",
                 "source_path": "riskchanges/engineering-risk-resilience.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-riskchanges-index-html",
@@ -4261,7 +4389,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/riskchanges/index.html",
                 "source_path": "riskchanges/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           }
