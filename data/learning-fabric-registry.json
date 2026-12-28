@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "id": "masa-learning-singularity",
+  "updated": "2026-12-28",
+  "principles": [
+    "One shared statistical-learning and model-governance core",
+    "Physics-informed deep learning only where governing equations and boundary/initial conditions are defensible",
+    "Specialist modules own domain semantics, units, data lineage and acceptance criteria",
+    "No model promotion without independent holdout, calibration, physical verification and expert approval"
+  ],
+  "statistical_core": [
+    "ridge_regression",
+    "binary_logistic",
+    "regression_metrics",
+    "gaussian_nll",
+    "conformal_calibration",
+    "leakage_guard"
+  ],
+  "physics_plugins": [
+    {
+      "id": "shallow_water_2d",
+      "domains": [
+        "hydrology",
+        "flood"
+      ],
+      "state": "implemented-and-autograd-tested",
+      "equation": "Depth-averaged mass and conservative momentum"
+    },
+    {
+      "id": "heat_diffusion_1d",
+      "domains": [
+        "thermal",
+        "coatings",
+        "materials"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "∂T/∂t − α∂²T/∂x² − q = 0"
+    },
+    {
+      "id": "fick_diffusion_1d",
+      "domains": [
+        "corrosion",
+        "coatings"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "∂C/∂t − D∂²C/∂x² − s = 0"
+    },
+    {
+      "id": "elasticity_1d",
+      "domains": [
+        "structural",
+        "materials"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "ρ∂²u/∂t² − ∂(E∂u/∂x)/∂x − b = 0"
+    },
+    {
+      "id": "euler_bernoulli_beam_1d",
+      "domains": [
+        "structural",
+        "civil"
+      ],
+      "state": "implemented-and-manufactured-solution-tested",
+      "equation": "EI∂⁴w/∂x⁴ − q = 0"
+    }
+  ],
+  "sites": [
+    {
+      "id": "main",
+      "name": "Main / Fractal Core",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/data/learning-profile.json"
+    },
+    {
+      "id": "rd",
+      "name": "R&D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    {
+      "id": "risk",
+      "name": "Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    {
+      "id": "mhrp",
+      "name": "MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    {
+      "id": "qc",
+      "name": "QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    {
+      "id": "cee",
+      "name": "CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    }
+  ],
+  "governance": {
+    "trained_weights_available": false,
+    "real_project_datasets_connected": false,
+    "field_validation_complete": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": false,
+    "local_browser_exchange_only": true
+  }
+}
