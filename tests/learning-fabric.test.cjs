@@ -25,6 +25,15 @@ test('leakage guard rejects intersecting partitions',()=>{
  assert.equal(api.assertNoLeakage(['a'],['b']),true);
  assert.throws(()=>api.assertNoLeakage(['a'],['a']),/leakage/i);
 });
+test('module registry routes shared statistical learners',async()=>{
+ const model=await api.fitModuleRegression('fractal-orchestration',[[0],[1],[2],[3]],[1,3,5,7],{alpha:0,learningRate:.03,steps:3000});
+ assert.ok(Math.abs(model.predict([[4]])[0]-9)<.15);
+ const classifier=await api.fitModuleClassification('fractal-orchestration',[[-2],[-1],[1],[2]],[0,0,1,1],{learningRate:.1,steps:2500});
+ const probabilities=classifier.predictProba([[-2],[2]]);
+ assert.ok(probabilities[0]<.2&&probabilities[1]>.8);
+ assert.equal(await api.supportsPhysics('geospatial-data-hub','shallow_water_2d'),true);
+ assert.equal(await api.supportsPhysics('research-intelligence','shallow_water_2d'),false);
+});
 test('EWMA preserves sample count and profile loads',async()=>{
  assert.equal(api.ewma([1,2,3],.5).length,3);
  const p=await api.getProfile();assert.equal(p.site_id,'main');assert.equal(p.modules.length,5);
