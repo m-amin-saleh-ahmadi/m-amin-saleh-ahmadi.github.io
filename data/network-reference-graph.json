@@ -313,6 +313,22 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Nine-method MCDA, AHP, Pareto and sensitivity analysis"
+    },
+    {
+      "id": "sde-pbd-matrix",
+      "kind": "tool",
+      "title": "SDE PBD Acceptance Matrix",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Editable performance objectives, EDP thresholds and evidence register"
+    },
+    {
+      "id": "sde-load-takeoff",
+      "kind": "tool",
+      "title": "SDE Preliminary Load Take-off",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Tributary-area gravity action take-off worksheet"
     }
   ],
   "edges": [
@@ -1040,6 +1056,18 @@
       "from": "site-sde",
       "to": "sde-decision-lab",
       "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "site-sde",
+      "to": "sde-pbd-matrix",
+      "rationale": "SDE exposes an interactive structural engineering work package",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "site-sde",
+      "to": "sde-load-takeoff",
+      "rationale": "SDE exposes an interactive structural engineering work package",
       "relation_type": "curated_child_route"
     }
   ],
