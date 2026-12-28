@@ -140,7 +140,7 @@ assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/decision-lab.html
 console.log('SDE validation passed: interactive workflow, nine-method decision kernel, recursive route registration and sitemap.');
 
 const pbdMatrix = fs.readFileSync('SDE/performance-matrix.html','utf8');
-for (const term of ['EDP','acceptance limit','PASS · NUMERIC COMPARISON','Export register JSON','Share to M.A.S.A. local federation']) assert.ok(pbdMatrix.includes(term),'SDE PBD matrix missing '+term);
+for (const term of ['EDP','Acceptance limit','PASS · NUMERIC COMPARISON','Export register JSON','Share to M.A.S.A. local federation']) assert.ok(pbdMatrix.includes(term),'SDE PBD matrix missing '+term);
 const mechanicsLab = fs.readFileSync('SDE/mechanics-lab.html','utf8');
 for (const term of ['Euler–Bernoulli beam','Pcr = π²EI','Circular hollow section (CHS)','Share to M.A.S.A. local federation']) assert.ok(mechanicsLab.includes(term),'SDE mechanics laboratory missing '+term);
 const loadTakeoff = fs.readFileSync('SDE/load-takeoff.html','utf8');
