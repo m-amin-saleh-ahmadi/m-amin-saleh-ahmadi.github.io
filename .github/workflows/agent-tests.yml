@@ -14,6 +14,8 @@ on:
     paths:
       - "agent/**"
       - "data/agent-system.json"
+      - "data/agent-skills.json"
+      - "tests/agent-skills.test.mjs"
       - "data/network-reference-graph.json"
       - ".github/workflows/agent-tests.yml"
 
