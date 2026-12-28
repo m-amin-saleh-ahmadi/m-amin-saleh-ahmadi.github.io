@@ -3,7 +3,7 @@ try:
  import torch
 except ImportError:
  torch=None
-from engine.learning_fabric import diffusion_residual, elasticity_residual, euler_bernoulli_residual, PhysicsInformedMLP, hybrid_loss, terzaghi_consolidation_residual, darcy_seepage_residual, wave_equation_residual, arrhenius_cure_residual
+from engine.learning_fabric import diffusion_residual, elasticity_residual, euler_bernoulli_residual, PhysicsInformedMLP, hybrid_loss, terzaghi_consolidation_residual, darcy_seepage_residual, wave_equation_residual, arrhenius_cure_residual, evaluate_physics_residual, train_physics_informed_step
 
 @unittest.skipIf(torch is None,"PyTorch is installed by the dedicated CI job")
 class PhysicsPluginTests(unittest.TestCase):
@@ -34,9 +34,18 @@ class PhysicsPluginTests(unittest.TestCase):
       boundary_residuals=[out["mean"][-2:]])
   opt=torch.optim.Adam(model.parameters(),lr=1e-3)
   before=next(model.parameters()).detach().clone()
-  opt.zero_grad(); loss["total"].backward(); opt.step()
+  metrics=train_physics_informed_step(model,opt,loss)
   self.assertFalse(torch.equal(before,next(model.parameters()).detach()))
   self.assertTrue(torch.isfinite(loss["total"]).item())
+  self.assertIn("total",metrics)
+
+ def test_plugin_dispatcher_routes_registered_equations(self):
+  c=self.coords();x,t=c[:,0:1],c[:,1:2]
+  u=x*x+2*t
+  self.assertTrue(torch.allclose(evaluate_physics_residual("heat_diffusion_1d",field=u,coordinates=c,diffusivity=1.0),torch.zeros_like(u),atol=1e-5))
+  self.assertTrue(torch.allclose(evaluate_physics_residual("fick_diffusion_1d",field=u,coordinates=c,diffusivity=1.0),torch.zeros_like(u),atol=1e-5))
+  self.assertTrue(torch.allclose(evaluate_physics_residual("terzaghi_consolidation_1d",excess_pore_pressure=u,coordinates=c,coefficient_of_consolidation=1.0),torch.zeros_like(u),atol=1e-5))
+  with self.assertRaises(KeyError): evaluate_physics_residual("unknown-plugin")
 
  def test_geotechnical_consolidation_and_darcy_manufactured_solutions(self):
   c=self.coords(); x,z=c[:,0:1],c[:,1:2]
