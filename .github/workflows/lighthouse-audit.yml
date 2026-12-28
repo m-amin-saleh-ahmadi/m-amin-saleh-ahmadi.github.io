@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/lighthouse-audit.yml'
+      - 'index.html'
+      - 'assets/js/masa-global-footer.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,9 +25,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify target site is reachable
+      - name: Wait for the matching GitHub Pages deployment
         run: |
-          curl --fail --silent --show-error --location --retry 5 --retry-delay 3 --retry-all-errors --output /dev/null https://m-amin-saleh-ahmadi.github.io/
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 36); do
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-home.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-footer.js || true
+            if grep -q 'data-masa-network-static="true"' /tmp/masa-home.html 2>/dev/null \
+              && grep -q 'display=optional' /tmp/masa-home.html 2>/dev/null \
+              && grep -q "masaNetworkStatic==='true'" /tmp/masa-footer.js 2>/dev/null; then
+              ready=1
+              break
+            fi
+            echo "Waiting for the deployed HTML and navigation script to match ${GITHUB_SHA} (attempt ${attempt}/36)"
+            sleep 5
+          done
+          test "${ready}" = 1 || { echo "Latest Pages deployment did not expose the expected Lighthouse fix markers."; exit 1; }
       - name: Run three clean-browser Lighthouse audits
         run: |
           mkdir -p artifacts
