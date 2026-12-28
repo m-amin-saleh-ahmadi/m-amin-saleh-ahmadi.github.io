@@ -1009,6 +1009,11 @@
               "label": "Preliminary Load Take-off",
               "path": "load-takeoff.html",
               "kind": "page"
+            },
+            {
+              "label": "Structural Mechanics Laboratory",
+              "path": "mechanics-lab.html",
+              "kind": "page"
             }
           ]
         }
