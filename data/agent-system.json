@@ -172,6 +172,31 @@
       "integration_mode": "registry-and-navigation",
       "runtime_api": "not-advertised",
       "ownership": "specialist-site"
+    },
+    {
+      "id": "sde",
+      "label": "SDE",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+      "domains": [
+        "structural engineering",
+        "performance-based design",
+        "industrial structures",
+        "mining",
+        "agro-industry",
+        "multi-criteria decisions"
+      ],
+      "capabilities": [
+        "structural-system-taxonomy",
+        "stage-gated-project-workflow",
+        "mcda-ranking",
+        "pareto-screening",
+        "pbd-acceptance-register",
+        "preliminary-load-takeoff"
+      ],
+      "integration_mode": "registry-navigation-and-local-result-envelope",
+      "runtime_api": "browser-side-tools-and-governed-local-federation",
+      "ownership": "specialist-site"
     }
   ],
   "task_contract": {
