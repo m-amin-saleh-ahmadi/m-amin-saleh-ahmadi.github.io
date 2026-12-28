@@ -9,7 +9,8 @@ const meta={
  mhrp:{title:'MHRP · Multi-Hazard Risk Planning',desc:'Multi-hazard risk reduction, impact pathways, resilience planning, knowledge integration and DRR.',url:ROOT+'MHRP/',repo:'m-amin-saleh-ahmadi/MHRP'},
  qc:{title:'QC · Coatings & Inspection Engineering',desc:'Protective coatings, abrasive blasting, corrosion, geometry take-off, inspection and industrial asset integrity.',url:ROOT+'QC/',repo:'m-amin-saleh-ahmadi/QC'},
  cee:{title:'CEE · Civil Engineering Examinations',desc:'Iranian Building Engineering examinations: design (محاسبات), supervision (نظارت) and execution (اجرا).',url:ROOT+'CEE/',repo:'m-amin-saleh-ahmadi/CEE'},
- fractal:{title:'Fractal · Systems Engineering',desc:'Recursive decomposition, WBS, CPM, singularity, integration architecture and interdisciplinary systems planning.',url:ROOT+'Fractal/',repo:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'}
+ fractal:{title:'Fractal · Systems Engineering',desc:'Recursive decomposition, WBS, CPM, singularity, integration architecture and interdisciplinary systems planning.',url:ROOT+'Fractal/',repo:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'},
+ sde:{title:'SDE · Structural Design & Engineering Intelligence',desc:'Performance-based structural design, building and industrial systems, structural optimisation and multi-criteria decision intelligence.',url:ROOT+'SDE/',repo:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'}
 };
 
 const toolCatalog={
@@ -19,7 +20,8 @@ const toolCatalog={
  mhrp:[['Methodology Lab','Multi-hazard risk planning methodology','MHRP/methodology-lab.html'],['Planning Guide','Risk-informed planning and resilience pathways','MHRP/mhrp-planning-guide.html'],['Advanced Resilience Lab','Resilience assessment and recovery pathways','MHRP/advanced-resilience-lab.html'],['Scientific Tools','Planning and calculation tool collection','MHRP/tools/'],['Knowledge Base','DRR and multi-hazard knowledge integration','MHRP/mhrp-knowledge-base.html']],
  qc:[['Advanced Coatings Lab','Coating system design and technical calculations','QC/advanced-coatings-lab.html'],['Geometry Take-off','Paintable area and component geometry','QC/geometry-coating.html'],['Engineering Calculators','DFT/WFT, consumption and engineering calculations','QC/engineering-calculators.html'],['Inspection Manual','Surface preparation, coating inspection and acceptance','QC/coating-inspection-manual.html'],['Coating Science Lab','Materials, defects and performance','QC/coating-science-lab.html']],
  cee:[['Advanced Civil Lab','Engineering learning and exam practice','CEE/advanced-civil-lab.html'],['Timed Exam & Learning','Design, supervision and execution exam pathways','CEE/'],['Calculators','Civil engineering formula and calculation tools','CEE/calculators.html'],['Worked Examples','Stepwise solutions and engineering reasoning','CEE/worked-examples.html'],['Technical Guide','Codes, standards and equations','CEE/guide.html']],
- fractal:[['Systems Workbench','Recursive WBS, system boundaries and integration','systems-workbench.html'],['Fractal Creation Tree','Tree, river, capillary and feedback architecture','network/creation-tree.html'],['Repository & Network Tree','Repository and website topology','network/tree.html'],['Network Map','Interactive site and social network map','network/'],['Singular Control Hub','Governed cross-domain coordination','hub/']]
+ fractal:[['Systems Workbench','Recursive WBS, system boundaries and integration','systems-workbench.html'],['Fractal Creation Tree','Tree, river, capillary and feedback architecture','network/creation-tree.html'],['Repository & Network Tree','Repository and website topology','network/tree.html'],['Network Map','Interactive site and social network map','network/'],['Singular Control Hub','Governed cross-domain coordination','hub/']],
+ sde:[['Structural Design Portal','Performance-based structural design and lifecycle workflow','SDE/'],['Structural System Catalogue','Building, industrial, mining and agro-industrial systems','SDE/#systems'],['Performance-Based Design','Performance objectives, response metrics and acceptance','SDE/#pbd'],['MCDM Decision Lab','Editable structural system selection and ranking','SDE/#decision'],['Methods & Optimisation','MCDA, Pareto, reliability and uncertainty methods','SDE/#methods']]
 };
 
 const fallback={
@@ -53,7 +55,7 @@ async function init(){
  toolsHost.innerHTML=(toolCatalog[id]||[]).map(t=>'<a class="sf-tool-card" href="'+esc(ROOT+t[2])+'"><strong>'+esc(t[0])+'</strong><small>'+esc(t[1])+'</small><span>Open tool / branch ↗</span></a>').join('');
 
  try{
- const res=await fetch(ROOT+'data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
+ const res=await fetch('../data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
  let node=id==='main'?data.root:find(data.root,id);
  if((!node||!(node.children||[]).length)&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
  if(!node)throw Error('No matching branch in canonical network tree');

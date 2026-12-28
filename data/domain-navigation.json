@@ -950,6 +950,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sde",
+      "label": "SDE · Structural Design & Engineering Intelligence",
+      "base_path": "/SDE/",
+      "sections": [
+        {
+          "id": "engineering-computation-calculators",
+          "label": "Engineering computation & calculators",
+          "children": [
+            {
+              "label": "Structural Design Portal",
+              "path": "index.html",
+              "kind": "page"
+            },
+            {
+              "label": "Structural Systems Catalogue",
+              "path": "structural-systems.html",
+              "kind": "page"
+            },
+            {
+              "label": "Performance-Based Design",
+              "path": "performance-based-design.html",
+              "kind": "page"
+            },
+            {
+              "label": "MCDA & Multi-objective Methods",
+              "path": "decision-methods.html",
+              "kind": "page"
+            },
+            {
+              "label": "Industrial & Sector Structures",
+              "path": "industrial-structures.html",
+              "kind": "page"
+            },
+            {
+              "label": "Lifecycle Engineering & Assurance",
+              "path": "lifecycle-engineering.html",
+              "kind": "page"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

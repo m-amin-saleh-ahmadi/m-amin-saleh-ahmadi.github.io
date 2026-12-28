@@ -118,6 +118,27 @@
         "integration",
         "planning"
       ]
+    },
+    {
+      "id": "sde",
+      "name": "Structural Design & Engineering Intelligence",
+      "short": "SDE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Performance-based structural design, building and industrial systems, structural optimisation and multi-criteria decision intelligence",
+      "tags": [
+        "structural engineering",
+        "PBD",
+        "PBSD",
+        "buildings",
+        "industrial",
+        "mining",
+        "agro-industry",
+        "MCDM",
+        "multi-objective optimisation",
+        "reliability",
+        "FEM"
+      ]
     }
   ],
   "capabilities": [

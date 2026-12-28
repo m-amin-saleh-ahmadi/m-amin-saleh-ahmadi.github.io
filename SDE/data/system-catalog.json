@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "id": "sde",
+  "name": "Structural Design & Engineering Intelligence",
+  "sectors": [
+    "buildings",
+    "industrial facilities",
+    "factories",
+    "mining",
+    "mineral processing",
+    "agro-industry",
+    "energy",
+    "oil and gas",
+    "chemical process",
+    "infrastructure",
+    "coastal and marine"
+  ],
+  "design_lifecycle": [
+    "project brief",
+    "site and hazard context",
+    "concept generation",
+    "structural system selection",
+    "performance objectives",
+    "loads and combinations",
+    "analysis and modelling",
+    "design optimisation",
+    "detailing and specification",
+    "construction QA/QC",
+    "commissioning",
+    "inspection and lifecycle management"
+  ],
+  "structural_systems": {
+    "concrete": [
+      "RC moment frames",
+      "RC shear walls",
+      "coupled walls",
+      "dual frame-wall systems",
+      "flat slabs",
+      "post-tensioned slabs",
+      "precast frames",
+      "tilt-up panels",
+      "shells",
+      "folded plates",
+      "domes"
+    ],
+    "steel": [
+      "moment frames",
+      "concentrically braced frames",
+      "eccentrically braced frames",
+      "buckling-restrained braced frames",
+      "portal frames",
+      "trusses",
+      "space frames",
+      "plate girders",
+      "box girders",
+      "diagrids",
+      "lattice towers",
+      "crane runway systems"
+    ],
+    "composite": [
+      "steel-concrete composite frames",
+      "composite columns",
+      "CFT/CFST",
+      "composite slabs",
+      "slim-floor systems",
+      "hybrid timber-steel"
+    ],
+    "timber_masonry": [
+      "CLT",
+      "glulam",
+      "LVL",
+      "timber shear walls",
+      "confined masonry",
+      "reinforced masonry",
+      "hybrid masonry-RC"
+    ],
+    "special": [
+      "arches",
+      "cable nets",
+      "tensile membranes",
+      "suspension systems",
+      "cable-stayed systems",
+      "shells",
+      "gridshells",
+      "deployable systems"
+    ],
+    "industrial": [
+      "pipe racks",
+      "equipment support bents",
+      "machine foundations",
+      "bins",
+      "hoppers",
+      "silos",
+      "chimneys",
+      "storage tanks",
+      "conveyor galleries",
+      "transfer towers"
+    ]
+  },
+  "methods": {
+    "mcda": [
+      "AHP",
+      "ANP",
+      "TOPSIS",
+      "PROMETHEE",
+      "ELECTRE",
+      "VIKOR",
+      "MOORA",
+      "WASPAS",
+      "COPRAS",
+      "BWM",
+      "SMART",
+      "Entropy",
+      "CRITIC"
+    ],
+    "multiobjective": [
+      "Pareto dominance",
+      "NSGA-II",
+      "NSGA-III",
+      "MOPSO",
+      "genetic algorithms",
+      "robust optimisation",
+      "surrogate-assisted optimisation"
+    ],
+    "mechanics": [
+      "FEM",
+      "modal analysis",
+      "response spectrum",
+      "nonlinear static",
+      "nonlinear response-history",
+      "buckling",
+      "fatigue",
+      "soil-structure interaction"
+    ],
+    "uncertainty": [
+      "Monte Carlo",
+      "Latin hypercube",
+      "FORM",
+      "SORM",
+      "Bayesian updating",
+      "fragility",
+      "sensitivity analysis"
+    ],
+    "ai": [
+      "PINN",
+      "statistical learning",
+      "deep learning",
+      "graph neural networks",
+      "computer vision",
+      "digital twins"
+    ]
+  },
+  "performance_objectives": [
+    "continuous operation",
+    "immediate occupancy",
+    "life safety",
+    "repairability",
+    "controlled damage",
+    "collapse prevention",
+    "business continuity",
+    "recovery time"
+  ],
+  "governance": [
+    "jurisdiction-specific codes",
+    "verified editions",
+    "traceable assumptions",
+    "model verification",
+    "independent review",
+    "qualified professional approval"
+  ],
+  "prototype_notice": "Illustrative concept-stage decision support only; not a validated structural solver or code-compliance certification."
+}

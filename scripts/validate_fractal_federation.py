@@ -130,7 +130,7 @@ assert "domain-navigation-registry" in known and "engineering-calculation-contra
 # Validate the canonical domain-navigation registry.
 nav = json.loads(Path("data/domain-navigation.json").read_text(encoding="utf-8"))
 assert nav.get("schema_version") == "1.1.0"
-expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/"}
+expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/", "sde": "/SDE/"}
 sites = nav.get("sites", [])
 assert {s.get("id") for s in sites} == set(expected_sites), "Expected six canonical sites"
 route_count = 0
@@ -178,4 +178,4 @@ assert set(actual_urls) == expected_urls, (
     f"Sitemap and route registry differ. Missing={expected_urls - set(actual_urls)}, "
     f"extra={set(actual_urls) - expected_urls}"
 )
-print(f"XML sitemap valid: {len(actual_urls)} unique URLs match the six-site canonical route registry.")
+print(f"XML sitemap valid: {len(actual_urls)} unique URLs match the seven-site canonical route registry.")

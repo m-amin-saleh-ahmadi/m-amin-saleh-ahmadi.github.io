@@ -359,6 +359,170 @@
           "page-portal-fractal-systems-thinking-manual-html"
         ],
         [
+          "research-domain",
+          "sde"
+        ],
+        [
+          "sde",
+          "sde-project-lifecycle"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-1"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-2"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-3"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-4"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-5"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-6"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-7"
+        ],
+        [
+          "sde-project-lifecycle",
+          "sde-stage-8"
+        ],
+        [
+          "sde",
+          "sde-structural-systems"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-1"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-2"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-3"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-4"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-5"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-6"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-7"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-8"
+        ],
+        [
+          "sde-structural-systems",
+          "sde-system-9"
+        ],
+        [
+          "sde",
+          "sde-performance-based-design"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-1"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-2"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-3"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-4"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-5"
+        ],
+        [
+          "sde-performance-based-design",
+          "sde-pbd-6"
+        ],
+        [
+          "sde",
+          "sde-decision-science"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-1"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-2"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-3"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-4"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-5"
+        ],
+        [
+          "sde-decision-science",
+          "sde-mcda-6"
+        ],
+        [
+          "sde",
+          "sde-federation"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-1"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-2"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-3"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-4"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-5"
+        ],
+        [
+          "sde-federation",
+          "sde-federation-6"
+        ],
+        [
           "fractal-core",
           "applied-domain"
         ],
@@ -2733,6 +2897,211 @@
       "id": "geometry-check",
       "kind": "quality-gate",
       "scope": "Geometry validity, coordinate order, CRS and spatial-extent checks."
+    },
+    {
+      "id": "sde",
+      "kind": "site",
+      "scope": "Performance-based structural design and decision intelligence for buildings, industrial facilities, factories, mines, energy, infrastructure and agro-industry."
+    },
+    {
+      "id": "sde-project-lifecycle",
+      "kind": "domain",
+      "scope": "Project lifecycle & design stages"
+    },
+    {
+      "id": "sde-stage-1",
+      "kind": "stage",
+      "scope": "Brief & asset register"
+    },
+    {
+      "id": "sde-stage-2",
+      "kind": "stage",
+      "scope": "Site / hazards / loads"
+    },
+    {
+      "id": "sde-stage-3",
+      "kind": "stage",
+      "scope": "Concept alternatives"
+    },
+    {
+      "id": "sde-stage-4",
+      "kind": "stage",
+      "scope": "Performance objectives"
+    },
+    {
+      "id": "sde-stage-5",
+      "kind": "stage",
+      "scope": "Analysis & verification"
+    },
+    {
+      "id": "sde-stage-6",
+      "kind": "stage",
+      "scope": "Optimisation & selection"
+    },
+    {
+      "id": "sde-stage-7",
+      "kind": "stage",
+      "scope": "Detailing & construction assurance"
+    },
+    {
+      "id": "sde-stage-8",
+      "kind": "stage",
+      "scope": "Asset lifecycle"
+    },
+    {
+      "id": "sde-structural-systems",
+      "kind": "domain",
+      "scope": "Structural system alternatives"
+    },
+    {
+      "id": "sde-system-1",
+      "kind": "system",
+      "scope": "RC frames / walls / dual systems"
+    },
+    {
+      "id": "sde-system-2",
+      "kind": "system",
+      "scope": "Steel frames / braced systems"
+    },
+    {
+      "id": "sde-system-3",
+      "kind": "system",
+      "scope": "Composite & hybrid systems"
+    },
+    {
+      "id": "sde-system-4",
+      "kind": "system",
+      "scope": "Precast / prestressed systems"
+    },
+    {
+      "id": "sde-system-5",
+      "kind": "system",
+      "scope": "Timber & masonry systems"
+    },
+    {
+      "id": "sde-system-6",
+      "kind": "system",
+      "scope": "Trusses / space frames / shells"
+    },
+    {
+      "id": "sde-system-7",
+      "kind": "system",
+      "scope": "Tanks / silos / chimneys"
+    },
+    {
+      "id": "sde-system-8",
+      "kind": "system",
+      "scope": "Pipe racks / cranes / equipment supports"
+    },
+    {
+      "id": "sde-system-9",
+      "kind": "system",
+      "scope": "Mining / agro-industrial systems"
+    },
+    {
+      "id": "sde-performance-based-design",
+      "kind": "domain",
+      "scope": "Performance-Based Design & Assessment"
+    },
+    {
+      "id": "sde-pbd-1",
+      "kind": "method",
+      "scope": "Hazard-consistent demands"
+    },
+    {
+      "id": "sde-pbd-2",
+      "kind": "method",
+      "scope": "Performance objectives & limit states"
+    },
+    {
+      "id": "sde-pbd-3",
+      "kind": "method",
+      "scope": "Engineering demand parameters"
+    },
+    {
+      "id": "sde-pbd-4",
+      "kind": "method",
+      "scope": "Acceptance criteria"
+    },
+    {
+      "id": "sde-pbd-5",
+      "kind": "method",
+      "scope": "Nonlinear analysis & validation"
+    },
+    {
+      "id": "sde-pbd-6",
+      "kind": "method",
+      "scope": "Reliability / fragility / recovery"
+    },
+    {
+      "id": "sde-decision-science",
+      "kind": "domain",
+      "scope": "MCDM / MCDA & multi-objective optimisation"
+    },
+    {
+      "id": "sde-mcda-1",
+      "kind": "method",
+      "scope": "AHP / ANP / BWM"
+    },
+    {
+      "id": "sde-mcda-2",
+      "kind": "method",
+      "scope": "TOPSIS / PROMETHEE / ELECTRE"
+    },
+    {
+      "id": "sde-mcda-3",
+      "kind": "method",
+      "scope": "VIKOR / MOORA / WASPAS / COPRAS"
+    },
+    {
+      "id": "sde-mcda-4",
+      "kind": "method",
+      "scope": "Entropy / CRITIC weighting"
+    },
+    {
+      "id": "sde-mcda-5",
+      "kind": "method",
+      "scope": "Pareto fronts / NSGA-II / MOPSO"
+    },
+    {
+      "id": "sde-mcda-6",
+      "kind": "method",
+      "scope": "Sensitivity / uncertainty / robustness"
+    },
+    {
+      "id": "sde-federation",
+      "kind": "domain",
+      "scope": "Federated M.A.S.A. integrations"
+    },
+    {
+      "id": "sde-federation-1",
+      "kind": "integration",
+      "scope": "R&D · GIS / FEM / PINN / scientific ML"
+    },
+    {
+      "id": "sde-federation-2",
+      "kind": "integration",
+      "scope": "Risk · reliability / fragility / MCDA"
+    },
+    {
+      "id": "sde-federation-3",
+      "kind": "integration",
+      "scope": "MHRP · multi-hazard / resilience"
+    },
+    {
+      "id": "sde-federation-4",
+      "kind": "integration",
+      "scope": "QC · corrosion / coatings / inspection"
+    },
+    {
+      "id": "sde-federation-5",
+      "kind": "integration",
+      "scope": "CEE · codes / civil engineering learning"
+    },
+    {
+      "id": "sde-federation-6",
+      "kind": "integration",
+      "scope": "Fractal · systems / recursive work breakdown"
     }
   ],
   "boundaries": {
