@@ -135,7 +135,9 @@ def gaussian_nll(prediction, log_variance, target):
 def conformal_multiplier(prediction, log_variance, target, coverage=0.90):
     """Finite-sample split-conformal multiplier for standardized absolute residuals."""
     sigma = torch.exp(0.5 * log_variance).clamp_min(1e-6)
-    scores = torch.abs(prediction - target) / sigma
+    # One calibration score per independent observation row: the maximum
+    # standardized error across h/u/v yields a simultaneous state interval.
+    scores = torch.max(torch.abs(prediction - target) / sigma, dim=1).values
     values = torch.sort(scores.reshape(-1)).values
     n = values.numel()
     if n < 5:
@@ -213,7 +215,7 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
         val_rmse = torch.sqrt(torch.mean((pred - y_valid).square(), dim=0)).cpu().tolist()
         scale = torch.tensor(config["y_scale"], device=DEVICE).reshape(1, 3)
         q = conformal_multiplier(pred / scale, log_var, y_valid / scale, config["coverage"])
-        coverage = float((torch.abs((pred - y_valid) / scale) <= q * torch.exp(0.5 * log_var)).float().mean().cpu())
+        coverage = float((torch.max(torch.abs((pred - y_valid) / scale) / torch.exp(0.5 * log_var), dim=1).values <= q).float().mean().cpu())
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=False)
     torch.save({"model_state": model.state_dict(),
