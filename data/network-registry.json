@@ -304,6 +304,20 @@
         "repository engineering",
         "CI"
       ]
+    },
+    {
+      "id": "structural-risk-reduction",
+      "name": "Structural Design & Retrofit for Multi-Hazard Risk Reduction",
+      "scope": "MHRP planning pathway integrating SDE performance-based design, strengthening, retrofit selection, engineering verification and residual-risk feedback.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+      "tags": [
+        "MHRP",
+        "SDE",
+        "structural design",
+        "retrofit",
+        "multi-hazard",
+        "residual risk"
+      ]
     }
   ],
   "social_channels": [
