@@ -25,3 +25,7 @@ Concepts are adapted from [addyosmani/agent-engineer](https://github.com/addyosm
 ## Intelligent internal search
 
 The central Hub and Agent share `assets/js/masa-search-core.mjs`. It normalizes Persian/Arabic glyph variants, expands curated Persian/English engineering synonyms, scores title/label/tag/section/site/body fields, supports bounded one-character fuzzy matching, and ranks up to 80 results. `assets/js/masa-fractal-search.js` builds the Hub index from canonical registries and crawls at most 180 same-origin pages with five concurrent requests and a 4.5-second timeout. The Agent's `agent-search.js` uses the same ranking engine against the canonical registries. No query is sent to an external search service, and no search API key is required.
+
+## Upstream engineering reference
+
+The upstream [Agent Engineer](https://github.com/addyosmani/agent-engineer) repository is an educational course, not an installable runtime package. M.A.S.A. adapts its planning, tool-calling, RAG, multi-agent, evaluation and guardrail concepts. The exact concept-to-implementation mapping and remaining integration boundaries are documented in [AGENT_ENGINEER_ALIGNMENT.md](../docs/AGENT_ENGINEER_ALIGNMENT.md).
