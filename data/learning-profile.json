@@ -9,6 +9,7 @@
       "name": "Fractal orchestration and routing",
       "statistical": [
         "anomaly_detection",
+        "bayesian_evidence_fusion",
         "network_health_trends",
         "uncertainty_tracking"
       ],
