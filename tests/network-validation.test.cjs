@@ -145,3 +145,12 @@ const loadTakeoff = fs.readFileSync('SDE/load-takeoff.html','utf8');
 for (const term of ['Tributary area A','layer_self_weight_kN_m2','user_factor_G','No automatic code combination','Share to M.A.S.A. local federation']) assert.ok(loadTakeoff.includes(term),'SDE load take-off missing '+term);
 for (const id of ['sde-pbd-matrix','sde-load-takeoff']) assert.ok(locate(sdeTree.root,id),'Canonical fractal tree missing '+id);
 assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/performance-matrix.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/load-takeoff.html'),'SDE PBD or load tools missing from sitemap');
+
+const sdeLearning=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
+assert.equal(sdeLearning.site_id,'sde','SDE learning profile has incorrect site identity');
+assert.ok(sdeLearning.modules.some(m=>m.id==='performance-response'&&m.physics.includes('euler_bernoulli_beam_1d')),'SDE profile is missing structural beam physics routing');
+assert.equal(sdeLearning.governance.trained_weights,false,'SDE learning profile must not claim trained weights');
+assert.equal(sdeLearning.governance.field_validated,false,'SDE learning profile must not claim field validation');
+const learningRegistry=JSON.parse(fs.readFileSync('data/learning-fabric-registry.json','utf8'));
+assert.ok(learningRegistry.sites.some(s=>s.id==='sde'&&s.profile.endsWith('/SDE/data/learning-profile.json')),'SDE profile missing from shared Learning Fabric registry');
+assert.ok(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8').includes("['/SDE/','sde']"),'Shared Learning Fabric does not route SDE pages to the SDE profile');
