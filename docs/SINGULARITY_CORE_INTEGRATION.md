@@ -1,7 +1,7 @@
 # M.A.S.A. Singularity Core — Integration Contract
 
 ## Purpose
-The Singularity Core is a lightweight, read-only federation layer for the M.A.S.A. GitHub Pages ecosystem. It connects autonomous specialist sites through canonical network metadata and shared browser-side discovery without collapsing their domain-specific applications into one monolith.
+The Singularity Core is a lightweight, read-only federation layer for the M.A.S.A. network. GitHub Pages is the canonical public entry point; individual repositories may also use separately configured deployment mirrors. It connects autonomous specialist sites through canonical network metadata and shared browser-side discovery without collapsing their domain-specific applications into one monolith.
 
 ## Topology
 - **Main** is the control plane and canonical discovery entry point.
@@ -45,7 +45,7 @@ Methods: `getRegistry({refresh?})`, `getGraph({refresh?})`, `find(id)`, `search(
 Specialist tools remain authoritative for their own calculations. Cross-site exchange uses versioned JSON envelopes with `schema_version`, `record_id`, `source_site`, `created_at`, `units`, `method`, `assumptions`, `data`, `provenance` and `validation_status`. Units and uncertainty must never be silently discarded. Use explicit adapters for GeoJSON, CSV, WMS/XYZ, measurement tables and domain-specific calculator results.
 
 ## Governance
-- GitHub Pages is the only website hosting target; no permanent server, paid API, Vercel, Cloudflare, Render or Replit hosting.
+- GitHub Pages remains the canonical public entry point. Optional Vercel or Cloudflare mirrors may be configured per repository and must be validated independently; their presence does not imply synchronization or permission to incur paid costs.
 - The core is read-only. It does not publish, schedule, queue, approve, or write to third-party platforms.
 - Social publication requires current explicit approval for the exact content item and exact destination.
 - Telegram remains connection-test-only with `DRY_RUN=true` and `VERIFY_CONNECTION=true` until live bot identity and channel permissions pass preflight.
@@ -116,4 +116,4 @@ window.dispatchEvent(new CustomEvent('masa:result-ready', { detail: {
 }}));
 ```
 
-This is a browser-local exchange bus, not a shared database or remote API. For cross-user or cross-device collaboration, a separately governed backend would be required; that is deliberately outside this GitHub Pages-only implementation.
+This is a browser-local exchange bus, not a shared database or remote API. For cross-user or cross-device collaboration, a separately governed backend would be required; that capability is outside the current static federation implementation.
