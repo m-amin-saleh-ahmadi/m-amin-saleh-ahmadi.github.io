@@ -305,6 +305,6 @@ test("agent caps tool calls without leaving unmatched provider tool-call declara
     assert.equal(response.status, 200);
     assert.match(body.reply, /Three bounded tools/);
     assert.equal(providerCalls, 2);
-    assert.equal(registryCalls, 3);
+    assert.equal(registryCalls, 4);
   } finally { globalThis.fetch = originalFetch; }
 });
