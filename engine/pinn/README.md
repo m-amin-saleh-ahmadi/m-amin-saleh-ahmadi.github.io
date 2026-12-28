@@ -37,6 +37,7 @@ python engine/pinn/feedback_learning.py train \
 python engine/pinn/feedback_learning.py assimilate \
   --checkpoint artifacts/pinn/run-001/model.pt \
   --manifest artifacts/pinn/run-001/manifest.json \
+  --base-csv data/observations.csv \
   --feedback-csv data/new_quality_checked_observations.csv \
   --out artifacts/pinn/run-002 --epochs 1000
 ```
