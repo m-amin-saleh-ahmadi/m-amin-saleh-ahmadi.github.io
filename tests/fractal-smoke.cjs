@@ -5,6 +5,28 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   try {
+
+    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#fractal-ecosystem').waitFor({ state: 'visible' });
+    await page.locator('#fractal-sites .fractal-site-card').first().waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 6
+      && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
+      && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
+    const homeTree = await page.locator('#fractal-sites').textContent();
+    for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal']) {
+      if (!homeTree.includes(label)) throw new Error('Homepage fractal tree is missing branch: ' + label);
+    }
+    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=rd', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('R&D'), null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('#sf-tree .sf-node').length >= 3, null, { timeout: 15000 });
+    const rdTree = await page.locator('#sf-tree').textContent();
+    if (!rdTree.includes('Advanced Research Lab') || !rdTree.includes('Computational Workbench')) {
+      throw new Error('R&D recursive branch did not expose registered specialist routes');
+    }
+    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=fractal', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#sf-tree')?.textContent?.includes('Systems Workbench'), null, { timeout: 15000 });
+    if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
+
     await page.goto('http://127.0.0.1:4173/Fractal/systems-lab.html', { waitUntil: 'domcontentloaded' });
     await page.locator('#loopresult strong').waitFor({ state: 'visible' });
     const before = (await page.locator('#loopresult strong').textContent()).trim();
