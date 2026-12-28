@@ -5,6 +5,8 @@ on:
     paths:
       - "agent/**"
       - "data/agent-system.json"
+      - "data/agent-skills.json"
+      - "tests/agent-skills.test.mjs"
       - "data/network-reference-graph.json"
       - ".github/workflows/agent-tests.yml"
   push:
@@ -31,6 +33,6 @@ jobs:
       - name: Run fractal decomposition and graph tests
         run: node --test agent/tests/fractal-core.test.mjs
       - name: Check static agent integration
-        run: node --input-type=module -e "import fs from 'node:fs'; const h=fs.readFileSync('agent/index.html','utf8'); if(!h.includes('./fractal-ui.js') || !h.includes('./runtime.js')) process.exit(1); console.log('Agent entry points are linked.');"
+        run: node --input-type=module -e "import fs from 'node:fs'; const h=fs.readFileSync('agent/index.html','utf8'); if(!h.includes('./fractal-ui.js') || !h.includes('./runtime.js') || !h.includes('./skills-ui.js') || !h.includes('id="agents"')) process.exit(1); console.log('Agent entry points are linked.');"
 
       - run: node --test tests/agent-skills.test.mjs
