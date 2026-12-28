@@ -1177,47 +1177,83 @@
         ],
         [
           "identity-domain",
-          "github-profile"
+          "social-professional"
         ],
         [
-          "identity-domain",
+          "social-professional",
           "linkedin"
         ],
         [
           "identity-domain",
-          "telegram-disaster"
+          "social-research-publishing"
+        ],
+        [
+          "social-research-publishing",
+          "substack"
+        ],
+        [
+          "social-research-publishing",
+          "researchgate"
+        ],
+        [
+          "social-research-publishing",
+          "academia"
+        ],
+        [
+          "social-research-publishing",
+          "slideshare"
         ],
         [
           "identity-domain",
-          "telegram-rehab"
+          "social-visual-media"
         ],
         [
-          "identity-domain",
+          "social-visual-media",
           "instagram-disasters"
         ],
         [
-          "identity-domain",
+          "social-visual-media",
           "instagram-qc"
         ],
         [
-          "identity-domain",
+          "social-visual-media",
           "tiktok"
         ],
         [
-          "identity-domain",
+          "social-visual-media",
           "youtube"
         ],
         [
           "identity-domain",
+          "social-messaging-community"
+        ],
+        [
+          "social-messaging-community",
           "mastodon"
         ],
         [
-          "identity-domain",
-          "substack"
+          "social-messaging-community",
+          "bluesky"
+        ],
+        [
+          "social-messaging-community",
+          "telegram-disaster"
+        ],
+        [
+          "social-messaging-community",
+          "telegram-rehab"
         ],
         [
           "identity-domain",
-          "bluesky"
+          "social-open-source-owned"
+        ],
+        [
+          "social-open-source-owned",
+          "github-pages"
+        ],
+        [
+          "social-open-source-owned",
+          "github-profile"
         ],
         [
           "fractal-core",
@@ -4392,6 +4428,55 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/integrated-multihazard-workbench.html",
       "site_id": "sde",
       "scope": "Registered page · integrated-multihazard-workbench.html"
+    },
+    {
+      "id": "social-professional",
+      "kind": "social-cluster",
+      "scope": "Professional identity and career channel cluster"
+    },
+    {
+      "id": "social-research-publishing",
+      "kind": "social-cluster",
+      "scope": "Research and long-form technical publishing channels"
+    },
+    {
+      "id": "researchgate",
+      "kind": "social-channel",
+      "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+      "scope": "Academic profile, publications and research collaboration"
+    },
+    {
+      "id": "academia",
+      "kind": "social-channel",
+      "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+      "scope": "Academic profile and scholarly material"
+    },
+    {
+      "id": "slideshare",
+      "kind": "social-channel",
+      "url": "https://es.slideshare.net/aminsalehahmadi",
+      "scope": "Technical presentations and learning materials"
+    },
+    {
+      "id": "social-visual-media",
+      "kind": "social-cluster",
+      "scope": "Visual communication, short-form media and video channels"
+    },
+    {
+      "id": "social-messaging-community",
+      "kind": "social-cluster",
+      "scope": "Messaging and technical community channels"
+    },
+    {
+      "id": "social-open-source-owned",
+      "kind": "social-cluster",
+      "scope": "Open-source identity and owned publishing infrastructure"
+    },
+    {
+      "id": "github-pages",
+      "kind": "publishing-channel",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "scope": "Canonical GitHub Pages publishing for the M.A.S.A. network"
     }
   ],
   "boundaries": {
