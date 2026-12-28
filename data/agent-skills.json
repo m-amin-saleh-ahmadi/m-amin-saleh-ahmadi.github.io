@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "masa-agent-skill-registry",
+  "updated": "2026-12-28",
+  "policy": {
+    "type": "declarative-skill-contracts",
+    "executable_code": false,
+    "dynamic_code_execution": false,
+    "ownership": "Each skill belongs to its specialist domain; the central agent only routes and validates.",
+    "external_writes": "human-approval-required",
+    "evidence": "Every factual deliverable must identify source, retrieval date, method and limitations."
+  },
+  "skills": [
+    {
+      "id": "research-intelligence",
+      "version": "1.0.0",
+      "title": "Research Intelligence & Evidence Synthesis",
+      "owner": "rd",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "intents": [
+        "literature review",
+        "systematic search",
+        "research gap",
+        "scientific evidence",
+        "citation audit",
+        "paper synthesis"
+      ],
+      "required_inputs": [
+        "research question",
+        "scope and date range",
+        "geography or hazard domain",
+        "preferred evidence types"
+      ],
+      "deliverables": [
+        "search strategy",
+        "evidence matrix",
+        "synthesis with uncertainty",
+        "bibliography and source provenance"
+      ],
+      "verification": [
+        "check source identity and publication metadata",
+        "separate peer-reviewed evidence from preprints and grey literature",
+        "verify every citation URL and date"
+      ],
+      "allowed_tools": [
+        "search_masa_research",
+        "search_masa_sources",
+        "search_masa_network"
+      ],
+      "constraints": [
+        "Never invent publications, DOIs, authors or citations.",
+        "Do not claim systematic-review completeness without documented databases, dates and screening criteria."
+      ]
+    },
+    {
+      "id": "geospatial-remote-sensing",
+      "version": "1.0.0",
+      "title": "GIS, Earth Observation & Geospatial Analysis",
+      "owner": "rd",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "intents": [
+        "GIS",
+        "remote sensing",
+        "GeoAI",
+        "spatial analysis",
+        "satellite imagery",
+        "raster",
+        "vector",
+        "geospatial API"
+      ],
+      "required_inputs": [
+        "area of interest",
+        "coordinate reference system",
+        "time window",
+        "hazard or target variable",
+        "spatial resolution"
+      ],
+      "deliverables": [
+        "data inventory",
+        "reproducible processing workflow",
+        "map and layer specification",
+        "quality-control checklist"
+      ],
+      "verification": [
+        "check CRS, units, spatial/temporal resolution and NoData handling",
+        "record sensor/product version and acquisition date",
+        "validate geometry and processing assumptions"
+      ],
+      "allowed_tools": [
+        "search_masa_sources",
+        "search_masa_network",
+        "search_masa_research"
+      ],
+      "constraints": [
+        "Do not infer CRS from coordinate ranges alone.",
+        "Do not describe a dataset as real-time unless its source documents update latency."
+      ]
+    },
+    {
+      "id": "probabilistic-multi-hazard-risk",
+      "version": "1.0.0",
+      "title": "Probabilistic & Cascading Multi-Hazard Risk",
+      "owner": "risk",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "intents": [
+        "hazard risk",
+        "probabilistic risk",
+        "fragility",
+        "AAL",
+        "loss exceedance",
+        "uncertainty",
+        "cascading hazard",
+        "risk assessment"
+      ],
+      "required_inputs": [
+        "hazard set and intensity measures",
+        "exposure inventory",
+        "vulnerability or fragility functions",
+        "time horizon",
+        "probability basis",
+        "currency and price year"
+      ],
+      "deliverables": [
+        "risk model specification",
+        "scenario and probability table",
+        "loss/risk metrics",
+        "uncertainty and sensitivity analysis"
+      ],
+      "verification": [
+        "check probability basis and units",
+        "avoid double counting correlated or cascading events",
+        "validate model against independent observations where available"
+      ],
+      "allowed_tools": [
+        "search_masa_architecture",
+        "search_masa_sources",
+        "search_masa_research"
+      ],
+      "constraints": [
+        "Do not fabricate fragility functions or annual probabilities.",
+        "Distinguish hazard, exposure, vulnerability, capacity and risk.",
+        "State uncertainty and model limitations."
+      ]
+    },
+    {
+      "id": "resilience-drr-planning",
+      "version": "1.0.0",
+      "title": "Resilience, DRR & Recovery Planning",
+      "owner": "mhrp",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "intents": [
+        "disaster risk reduction",
+        "resilience planning",
+        "recovery",
+        "PDNA",
+        "damage and loss",
+        "Sendai Framework",
+        "risk governance"
+      ],
+      "required_inputs": [
+        "planning geography and scale",
+        "hazard profile",
+        "affected population and assets",
+        "institutional mandate",
+        "planning horizon",
+        "budget or resource envelope"
+      ],
+      "deliverables": [
+        "risk-informed objectives",
+        "measure portfolio",
+        "implementation WBS",
+        "monitoring indicators and residual-risk register"
+      ],
+      "verification": [
+        "map measures to stated outcomes and responsible institutions",
+        "distinguish outputs, outcomes and impact",
+        "assess equity, feasibility, residual risk and maintenance"
+      ],
+      "allowed_tools": [
+        "search_masa_network",
+        "search_masa_sources",
+        "search_masa_research",
+        "search_masa_architecture"
+      ],
+      "constraints": [
+        "Do not claim policy compliance without checking the applicable edition and jurisdiction.",
+        "Do not present a plan as adopted or funded without evidence."
+      ]
+    },
+    {
+      "id": "coatings-blasting-qc",
+      "version": "1.0.0",
+      "title": "Protective Coatings, Abrasive Blasting & QC Inspection",
+      "owner": "qc",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "intents": [
+        "coating",
+        "paint",
+        "DFT",
+        "WFT",
+        "surface preparation",
+        "abrasive blasting",
+        "corrosion",
+        "pull-off",
+        "holiday test",
+        "tank inspection"
+      ],
+      "required_inputs": [
+        "substrate and geometry",
+        "coating system and product data sheet",
+        "surface-preparation standard and grade",
+        "environmental conditions",
+        "specified DFT and acceptance criteria"
+      ],
+      "deliverables": [
+        "area and material take-off",
+        "consumption and thickness calculations",
+        "inspection and test plan",
+        "nonconformance and repair verification checklist"
+      ],
+      "verification": [
+        "show formula, units and all faces included in area calculation",
+        "check product data sheet and standard edition",
+        "distinguish measured results from specification limits"
+      ],
+      "allowed_tools": [
+        "search_masa_sources",
+        "search_masa_network"
+      ],
+      "constraints": [
+        "Do not invent manufacturer values or standard clauses.",
+        "Do not certify inspection acceptance without actual measurements and authorized inspector sign-off."
+      ]
+    },
+    {
+      "id": "civil-engineering-exam-tutor",
+      "version": "1.0.0",
+      "title": "Iranian Civil Engineering Exam Tutor",
+      "owner": "cee",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "intents": [
+        "محاسبات",
+        "نظارت",
+        "اجرا",
+        "آزمون نظام مهندسی",
+        "civil exam",
+        "structural calculation",
+        "building code"
+      ],
+      "required_inputs": [
+        "exam track",
+        "subject or code chapter",
+        "question statement and figures",
+        "applicable code edition"
+      ],
+      "deliverables": [
+        "stepwise solution",
+        "governing equation and units",
+        "distractor analysis",
+        "source and code references"
+      ],
+      "verification": [
+        "recalculate numerical steps independently",
+        "check code edition and assumptions",
+        "explain why each incorrect option is incorrect"
+      ],
+      "allowed_tools": [
+        "search_masa_sources",
+        "search_masa_network"
+      ],
+      "constraints": [
+        "Do not invent official exam questions or code provisions.",
+        "Label generated practice questions as practice, not official questions."
+      ]
+    },
+    {
+      "id": "systems-engineering-integration",
+      "version": "1.0.0",
+      "title": "Systems Engineering, Fractal WBS & Integration",
+      "owner": "fractal",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "intents": [
+        "systems engineering",
+        "WBS",
+        "CPM",
+        "dependency graph",
+        "root cause",
+        "fractal architecture",
+        "integration plan",
+        "software architecture"
+      ],
+      "required_inputs": [
+        "system boundary",
+        "desired outcome",
+        "stakeholders",
+        "constraints",
+        "existing components and interfaces"
+      ],
+      "deliverables": [
+        "system decomposition",
+        "dependency DAG",
+        "interface contract",
+        "verification matrix",
+        "release and handoff plan"
+      ],
+      "verification": [
+        "check graph acyclicity and ownership",
+        "trace requirements to acceptance tests",
+        "separate implemented interfaces from planned integrations"
+      ],
+      "allowed_tools": [
+        "search_masa_architecture",
+        "search_masa_network",
+        "search_masa_sources"
+      ],
+      "constraints": [
+        "Do not claim a live API or deployment without an observed health check.",
+        "All repository writes and releases require human approval."
+      ]
+    },
+    {
+      "id": "governance-security",
+      "version": "1.0.0",
+      "title": "Governance, Security & Human Approval",
+      "owner": "main",
+      "specialist_site": "https://m-amin-saleh-ahmadi.github.io/control/",
+      "intents": [
+        "security review",
+        "privacy",
+        "governance",
+        "approval",
+        "secrets",
+        "deployment",
+        "publishing",
+        "audit"
+      ],
+      "required_inputs": [
+        "target action",
+        "resource owner",
+        "permission scope",
+        "risk classification",
+        "rollback plan"
+      ],
+      "deliverables": [
+        "permission matrix",
+        "risk and control checklist",
+        "audit record",
+        "approval gate"
+      ],
+      "verification": [
+        "verify least privilege and secret isolation",
+        "identify irreversible or external side effects",
+        "require explicit authorization before writes"
+      ],
+      "allowed_tools": [
+        "search_masa_architecture",
+        "search_masa_network"
+      ],
+      "constraints": [
+        "Never request secrets in chat or browser-visible source.",
+        "Never execute writes, deployments, account changes or publishing without explicit human approval."
+      ]
+    }
+  ]
+}
