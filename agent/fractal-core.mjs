@@ -4,6 +4,7 @@ const SPECIALISTS=[
 {id:"risk",label:"Risk",terms:["risk","hazard","vulnerability","exposure","fragility","aal","loss","resilience","probability","uncertainty","ریسک","مخاطره","تاب‌آوری","زلزله"]},
 {id:"mhrp",label:"MHRP",terms:["drr","sendai","recovery","pdna","multi-hazard","resilience","resilience planning","کاهش خطر","بازسازی","مدیریت بحران","تاب‌آوری"]},
 {id:"qc",label:"QC",terms:["coating","paint","blast","abrasive","dft","wft","ampp","iso 8501","salt","corrosion","پوشش","رنگ","سندبلاست","بازرسی","خوردگی"]},
+{id:"sde",label:"SDE",terms:["structural engineering","structural system","performance-based design","pbd","pbsd","steel frame","concrete frame","foundation","industrial structure","factory","process plant","mining structure","agro-industrial","pareto","topsis","promethee","سازه","طراحی سازه","سازه صنعتی","سازه فولادی","بتنی","فونداسیون","کارخانه","معدن","کشت و صنعت"]},
 {id:"cee",label:"CEE",terms:["civil exam","building code","supervision","execution","design","نظارت","محاسبات","اجرا","مبحث","بتن","فولاد","عمران","آزمون"]},
 {id:"fractal",label:"Fractal",terms:["integrate","integration","architecture","system","fractal","singular","workflow","project","یکپارچه","معماری","فرکتال","سینگولار","سیستم"]}
 ];
@@ -44,7 +45,7 @@ export function buildFractalPlan(request,options={}){
  const budget={left:limits.maxNodes-1};
  const root=makeTask({id:"masa."+slug(text),parentId:null,level:0,title:"M.A.S.A. · "+text.slice(0,100),objective:text,owner:"main",phase:"define",inputs:["user-request","network-registries"],outputs:["integrated-delivery-package"],criteria:["دامنه و مالکیت تخصصی روشن باشد.","شواهد و مفروضات قابل ردیابی باشند.","معیارهای پذیرش آزمون‌پذیر باشند."]});
  const specialistIds=new Set(specialists.map(s=>s.id));
- const dependencyMap={risk:["rd"],mhrp:["rd","risk"],qc:["rd"],fractal:["rd","risk","mhrp","qc","cee"]};
+ const dependencyMap={risk:["rd"],mhrp:["rd","risk"],qc:["rd"],sde:["rd","risk","mhrp","qc","cee"],fractal:["rd","risk","mhrp","qc","cee","sde"]};
  for(const specialist of specialists){
   if(budget.left<=0)break;budget.left--;
   const dependencies=(dependencyMap[specialist.id]||[]).filter(id=>specialistIds.has(id)).map(id=>root.task_id+"."+id);
