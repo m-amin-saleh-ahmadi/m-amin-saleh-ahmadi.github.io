@@ -29,3 +29,10 @@ The workflow is manual-dispatch only. To authorize a production deployment, ente
 - The API requires an allowed Origin and a bearer token for protected routes.
 - Review D1 schema/migrations and run health checks before production use.
 - No paid Cloudflare plan or resource upgrade is authorized by this workflow.
+
+
+### Runtime bounds
+- At most 12 conversation messages, 8,000 characters per message and 24,000 total characters are accepted.
+- Model execution is bounded to four provider rounds, a 45-second upstream timeout and at most three read-only tool calls per round.
+- The assistant tool-call declaration is restricted to the same three calls that are actually executed, so provider conversations never contain unmatched tool-call IDs.
+- Each tool reads only fixed public JSON paths and returns at most ten deduplicated records.
