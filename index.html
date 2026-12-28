@@ -4,15 +4,15 @@
 <link rel="stylesheet" href="assets/css/masa-design-system.css">
 <link rel="stylesheet" href="https://m-amin-saleh-ahmadi.github.io/assets/css/masa-network-shell.css">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#101b2b">
 <meta name="description" content="M.A.S.A. Engineering Intelligence — multi-hazard risk analytics, resilience modelling, geospatial observatory and research workspace.">
 <meta property="og:title" content="M.A.S.A. | Engineering Intelligence">
 <meta property="og:description" content="Multi-hazard risk, resilience engineering, GIS and computational decision support.">
 <title>M.A.S.A. | Engineering Intelligence</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin="">
-<script src="https://unpkg.com/shpjs@latest/dist/shp.min.js"></script>
-<script src="https://unpkg.com/georaster/dist/georaster.browser.bundle.min.js"></script>
-<script src="https://unpkg.com/georaster-layer-for-leaflet/dist/georaster-layer-for-leaflet.min.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -688,7 +688,12 @@ print('NDVI image', ndvi);
 </section>
 <footer class="footer"><span>© 2026 M.A.S.A. · Build e85b9fa · MSc in Natural Disasters Engineering — University of Tehran</span><span>RESEARCH-LED · EVIDENCE-BASED · REPRODUCIBLE</span></footer>
 </main></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script><script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/shpjs@6.2.0/dist/shp.min.js" defer></script>
+<script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js" defer></script>
+<script src="https://unpkg.com/georaster-layer-for-leaflet@4.1.2/dist/georaster-layer-for-leaflet.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -1018,8 +1023,6 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  $('edenStatusBtn').onclick=()=>busy('edenOutput','No EDEN connector is configured in this GitHub Pages build. Open the official Sahana EDEN documentation/demo; private integration requires a separately secured service and must not expose credentials in this repository.');
  async function init(){health();$('climadaStatus').textContent='CLIMADA is provided through the reproducible Conda/Micromamba notebook; GitHub Pages does not execute the Python engine. Upload native HDF5 Hazard, Exposures and ImpactFuncSet objects in that notebook.';try{const c=await fetch('https://raw.githubusercontent.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io/main/data/catalog.json').then(r=>r.json());$('masaDataCatalog').innerHTML=c.catalogues.map(x=>'<div class="card"><b>'+esc(x.name)+'</b><p class="mini">'+esc(x.themes.join(' · '))+'</p><p class="mini">'+esc(x.access)+'</p><a href="'+esc(x.api)+'" target="_blank" rel="noopener">API / data access ↗</a></div>').join('');}catch(e){$('masaDataCatalog').textContent='Catalogue unavailable: '+e.message;}}
  init();
-})();
-
 
  $('rcValidateCurve').onclick=async()=>{try{const d=await post('/risk?op=vulnerability',{curves:[{hazard_type:'user-defined',hazard_subtype:'scenario',intensity_unit:'user-defined',asset_type:'default',region:'global',curve:JSON.parse($('rcCurve').value),source:$('rcCurveSource').value}]});show('rcCurveValidation',d.curves[0]);}catch(e){busy('rcCurveValidation','Curve validation failed: '+e.message);}};
  $('rcRunMultiHazard').onclick=async()=>{try{const v=JSON.parse($('rcMultiHazard').value);const d=await post('/risk?op=multihazard',v);show('rcMultiOutput',d);}catch(e){busy('rcMultiOutput','Multi-hazard calculation failed: '+e.message);}};
@@ -1033,7 +1036,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
 
 
  $('rcRunAggregate').onclick=async()=>{try{if(!admin)admin=$('rcAdmin').files.length?await readJSON('rcAdmin'):null;if(!admin)throw Error('Upload an administrative boundary GeoJSON first.');const results=loss||exposure;if(!results)throw Error('Run exposure or loss first.');const d=await post('/risk?op=aggregate',{results,admin,value_fields:[$('rcValueField').value]});show('rcAggregateOutput',d.summary||{admin_units:d.features?.length});drawResult(d);addDownload($('rcAggregateOutput'),d,'masa-admin-aggregated-results.geojson');}catch(e){busy('rcAggregateOutput','Aggregation failed: '+e.message);}};
-
+})();
 
 (()=>{const b=document.getElementById('geeCopy');if(b)b.onclick=async()=>{const t=document.getElementById('geeStarterCode'),o=document.getElementById('geeCopyStatus');try{await navigator.clipboard.writeText(t.value);o.textContent='GEE starter script copied. Paste it into the Earth Engine Code Editor.';}catch(e){t.focus();t.select();o.textContent='Select and copy the script manually, then paste it into Earth Engine Code Editor.';}};})();
 
@@ -1164,5 +1167,6 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
 <script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>
 <a href="./systems-workbench.html" style="position:fixed;left:18px;bottom:18px;z-index:9998;background:#57d2c0;color:#06201e;padding:12px 16px;border-radius:999px;font:800 12px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 26px #0005">Open M.A.S.A. SYSTEMS ↗</a><a href="./advanced-engineering-lab.html" style="display:inline-block;margin:12px;padding:10px 14px;border:1px solid #57d2c0;border-radius:10px;color:inherit;text-decoration:none;font-weight:800">Open Advanced Engineering Lab ↗</a><script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-apify-feed.js" data-apify-feed data-site="portal" defer></script>
 <script src="assets/js/masa-domain-explorer.js" defer></script>
+<script src="assets/js/masa-accessibility.js" defer></script>
 <a href="control/" style="position:fixed;z-index:9999;bottom:18px;right:18px;padding:10px 15px;border-radius:12px;background:#103d47;color:#eafcff;border:1px solid #45b8ad;box-shadow:0 6px 24px #0005;font:600 13px system-ui;text-decoration:none">پنل مدیریت ↗</a></body>
 </html>
