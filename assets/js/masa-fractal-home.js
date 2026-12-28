@@ -13,10 +13,10 @@ const tools={
 };
 const toolRoutes={
  rd:["/R-D/advanced-research-lab.html","/R-D/geospatial.html","/R-D/dynamic-lab.html","/R-D/research-methods-handbook.html","/R-D/computational-workbench.html","/R-D/research-operations.html"],
- risk:["/Risk/advanced-risk-lab.html","/Risk/advanced-risk-lab.html","/Risk/decision-lab.html","/Risk/spatial-decision-workbench.html","/Risk/risk-operations.html","/Risk/van-westen-risk-studio.html"],
+ risk:["/Risk/advanced-risk-lab.html","/Risk/risk-engineering-manual.html","/riskchanges/","/Risk/decision-lab.html","/Risk/spatial-decision-workbench.html","/Risk/dynamic-lab.html"],
  mhrp:["/MHRP/mhrp-planning-guide.html","/MHRP/advanced-resilience-lab.html","/MHRP/methodology-lab.html","/MHRP/intelligence-systems-workbench.html","/MHRP/learning/","/MHRP/tools/"],
- qc:["/QC/geometry-coating.html","/QC/advanced-coatings-lab.html","/QC/thickness-mapping.html","/QC/quality-control.html","/QC/quality-management.html","/QC/materials/advanced-mcda.html"],
- cee:["/CEE/","/CEE/","/CEE/engineering-library.html","/CEE/calculators.html","/CEE/worked-examples.html","/CEE/advanced-civil-lab.html"],
+ qc:["/QC/geometry-coating.html","/QC/advanced-coatings-lab.html","/QC/thickness-mapping.html","/QC/quality-control.html","/QC/quality-management.html","/QC/coating-inspection-manual.html"],
+ cee:["/CEE/","/CEE/","/CEE/engineering-library.html","/CEE/calculators.html","/CEE/worked-examples.html","/CEE/control/"],
  fractal:["/network/creation-tree.html","/Fractal/singular-control-center/","/Fractal/","/Fractal/singular-control-center/","/network/creation-tree.html","/network/tree.html"],
  sde:["/SDE/structural-systems.html","/SDE/performance-based-design.html","/SDE/decision-lab.html","/SDE/decision-lab.html","/SDE/performance-matrix.html","/SDE/industrial-structures.html"]
 };
