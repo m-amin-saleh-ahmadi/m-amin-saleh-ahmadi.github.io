@@ -40,6 +40,14 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
           fi
           if [[ -n "$MODEL_API_URL" && -n "$MODEL_API_NAME" && -n "$MODEL_API_KEY" ]]; then
+            if [[ ! "$MODEL_API_URL" =~ ^https://[^[:space:]]+$ ]]; then
+              echo "::error::MASA_MODEL_API_URL must be an HTTPS URL."
+              exit 1
+            fi
+            if [[ ! "$MODEL_API_NAME" =~ ^[A-Za-z0-9._:/-]{1,160}$ ]]; then
+              echo "::error::MASA_MODEL_NAME contains unsupported characters or exceeds 160 characters."
+              exit 1
+            fi
             echo "model_configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "model_configured=false" >> "$GITHUB_OUTPUT"
