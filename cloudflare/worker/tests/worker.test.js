@@ -262,3 +262,49 @@ test("agent architecture tool reads only fixed public architecture registries", 
     assert.equal(response.status, 200);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("agent caps tool calls without leaving unmatched provider tool-call declarations", async () => {
+  const env = { ...makeEnv(), MODEL_API_URL: "https://provider.example/v1/chat/completions", MODEL_API_KEY: "server-only-secret", MODEL_NAME: "test-model" };
+  const originalFetch = globalThis.fetch;
+  let providerCalls = 0;
+  let registryCalls = 0;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://provider.example/")) {
+      providerCalls++;
+      if (providerCalls === 1) {
+        const tool_calls = ["search_masa_sources","search_masa_research","search_masa_network","search_masa_architecture"].map((name,i)=>({
+          id: "cap_"+i, type: "function",
+          function: { name, arguments: JSON.stringify({ query: "flood" }) }
+        }));
+        return new Response(JSON.stringify({ choices: [{ message: { content: null, tool_calls } }] }), {
+          status: 200, headers: { "content-type": "application/json" }
+        });
+      }
+      const payload = JSON.parse(init.body);
+      const assistantCall = payload.messages.find(m => m.role === "assistant" && Array.isArray(m.tool_calls));
+      const replies = payload.messages.filter(m => m.role === "tool");
+      assert.equal(assistantCall.tool_calls.length, 3);
+      assert.equal(replies.length, 3);
+      assert.deepEqual(replies.map(m=>m.tool_call_id), ["cap_0","cap_1","cap_2"]);
+      return new Response(JSON.stringify({ choices: [{ message: { content: "Three bounded tools were executed safely." } }] }), {
+        status: 200, headers: { "content-type": "application/json" }
+      });
+    }
+    registryCalls++;
+    return new Response(JSON.stringify({ sources: [], records: [], sites: [] }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    const response = await worker.fetch(new Request("https://api.example/api/agent/run", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token, "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Find flood information." }] })
+    }), env);
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.match(body.reply, /Three bounded tools/);
+    assert.equal(providerCalls, 2);
+    assert.equal(registryCalls, 3);
+  } finally { globalThis.fetch = originalFetch; }
+});
