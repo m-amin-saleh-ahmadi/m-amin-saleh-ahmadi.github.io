@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html'];
+const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html','SDE/index.html','SDE/structural-systems.html','SDE/performance-based-design.html','SDE/decision-methods.html','SDE/industrial-structures.html','SDE/lifecycle-engineering.html'];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const ids = [...html.matchAll(/<[a-z][^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
@@ -33,14 +33,14 @@ assert.ok(footer.includes('ensureSingularityRuntime().catch(error=>console.error
 assert.ok(footer.includes("['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js','masa-learning-fabric.js']"),'Runtime dependency order is missing or incorrect');
 assert.ok(footer.includes('script.async=false'),'Runtime scripts must execute in deterministic insertion order');
 assert.ok(footer.includes('masa:runtime:ready') && footer.includes('masa:runtime:error'),'Runtime lifecycle events are missing');
-for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/']) {
+for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/','./SDE/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
 for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'"]) {
   assert.ok(footer.includes(path), 'Global footer missing ' + path);
 }
 const registry = JSON.parse(fs.readFileSync('data/network-registry.json','utf8'));
-assert.equal(registry.sites.length,7,'Network registry must include six sites plus Fractal');
+assert.equal(registry.sites.length,8,'Network registry must include six original specialist branches, Fractal and SDE');
 assert.ok(registry.social_channels.length >= 10,'Network registry must include all social destination leaves');
 assert.ok(registry.brand_branches.length >= 3,'Network registry must include independent brand branches');
 for (const cap of ['network-map','social-hub','social-control','research-digest','intelligence-search']) assert.ok(registry.capabilities.some(x=>x.id===cap),'Missing shared capability '+cap);
@@ -53,7 +53,7 @@ for (const fn of ['loadUSGS','loadGBIF','loadWiki','loadWorldBank','loadOpenMete
 for (const source of ['ssd-api.jpl.nasa.gov','earthquake.usgs.gov','api.gbif.org','wikimedia.org','api.worldbank.org','archive-api.open-meteo.com']) assert.ok(apiLab.includes(source),'Missing provider endpoint: '+source);
 assert.ok(apiLab.includes('Cross-API research designs'),'Cross-API integration guidance missing');
 assert.ok(fs.readFileSync('assets/css/masa-design-system.css','utf8').includes('@media(max-width:620px)'),'Shared mobile design breakpoint missing');
-console.log('M.A.S.A. network validation passed: 5 central HTML pages, inline JavaScript syntax, unique IDs, all 7 public sites, shared footer, Fractal scripts and 6 API modules.');
+console.log('M.A.S.A. network validation passed: 5 central HTML pages, inline JavaScript syntax, unique IDs, all 8 public site routes, shared footer, Fractal scripts and 6 API modules.');
 
 
 const contractSource = fs.readFileSync('assets/js/masa-singularity-contracts.js','utf8');
