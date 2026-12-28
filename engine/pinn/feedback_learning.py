@@ -168,10 +168,14 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
     x_valid = torch.tensor(data["x"][valid], device=DEVICE)
     y_valid = torch.tensor(data["y"][valid], device=DEVICE)
     model = HeteroscedasticPINN(config["x_scale"], config["y_scale"]).to(DEVICE)
+    checkpoint = None
     if warm_start:
         checkpoint = torch.load(warm_start, map_location=DEVICE, weights_only=True)
         model.load_state_dict(checkpoint["model_state"])
     objective = PhysicsLoss(model, config).to(DEVICE)
+    if checkpoint is not None and "task_log_weights" in checkpoint:
+        with torch.no_grad():
+            objective.log_task_weights.copy_(checkpoint["task_log_weights"].to(DEVICE))
     optimizer = torch.optim.Adam(objective.parameters(), lr=1e-3)
     lower = torch.tensor(data["x"][train].min(axis=0), device=DEVICE)
     upper = torch.tensor(data["x"][train].max(axis=0), device=DEVICE)
@@ -212,7 +216,9 @@ def fit(data, out_dir: str, config: dict, epochs: int, collocation: int,
         coverage = float((torch.abs((pred - y_valid) / scale) <= q * torch.exp(0.5 * log_var)).float().mean().cpu())
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=False)
-    torch.save({"model_state": model.state_dict(), "config": config}, out / "model.pt")
+    torch.save({"model_state": model.state_dict(),
+                "task_log_weights": objective.log_task_weights.detach().cpu(),
+                "config": config}, out / "model.pt")
     manifest = {
         "status": "research-checkpoint-not-promoted",
         "learning": ["shallow-water-PDE-constraints", "heteroscedastic-Gaussian-observation-model",
