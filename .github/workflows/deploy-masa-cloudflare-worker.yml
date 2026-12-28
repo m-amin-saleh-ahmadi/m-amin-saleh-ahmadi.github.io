@@ -30,11 +30,19 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MASA_API_TOKEN: ${{ secrets.MASA_API_TOKEN }}
+          MODEL_API_URL: ${{ secrets.MASA_MODEL_API_URL }}
+          MODEL_API_NAME: ${{ secrets.MASA_MODEL_NAME }}
+          MODEL_API_KEY: ${{ secrets.MASA_MODEL_API_KEY }}
         run: |
           if [[ -n "$CF_API_TOKEN" && -n "$CF_ACCOUNT_ID" && -n "$MASA_API_TOKEN" ]]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$MODEL_API_URL" && -n "$MODEL_API_NAME" && -n "$MODEL_API_KEY" ]]; then
+            echo "model_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "model_configured=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Deploy Worker and bind API_TOKEN secret
@@ -50,7 +58,21 @@ jobs:
           secrets: |
             API_TOKEN
 
+      - name: Configure optional model provider secrets
+        if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true' && steps.credentials.outputs.model_configured == 'true'
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MODEL_API_URL: ${{ secrets.MASA_MODEL_API_URL }}
+          MODEL_API_NAME: ${{ secrets.MASA_MODEL_NAME }}
+          MODEL_API_KEY: ${{ secrets.MASA_MODEL_API_KEY }}
+        run: |
+          printf '%s' "$MODEL_API_URL" | npx --yes wrangler@4 secret put MODEL_API_URL --config=cloudflare/worker/wrangler.toml
+          printf '%s' "$MODEL_API_NAME" | npx --yes wrangler@4 secret put MODEL_NAME --config=cloudflare/worker/wrangler.toml
+          printf '%s' "$MODEL_API_KEY" | npx --yes wrangler@4 secret put MODEL_API_KEY --config=cloudflare/worker/wrangler.toml
+
       - name: Report deployment not authorized or not configured
         if: inputs.confirm_production != 'DEPLOY' || steps.credentials.outputs.configured != 'true'
         run: |
-          echo "::notice::Deployment skipped. Enter DEPLOY and configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and MASA_API_TOKEN as repository Actions secrets. No secret values were read or printed."
+          echo "::notice::Deployment skipped. Enter DEPLOY and configure CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and MASA_API_TOKEN as repository Actions secrets. Optional live-model activation additionally requires MASA_MODEL_API_URL, MASA_MODEL_NAME and MASA_MODEL_API_KEY. No secret values were read or printed."
