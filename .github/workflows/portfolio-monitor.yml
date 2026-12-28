@@ -57,7 +57,7 @@ jobs:
             }));
             const data={schema_version:1,generated_at:now,sites:checks,repositories:repos,notes:{private_repositories:'Not included in public monitor; inspect using authenticated GitHub access.',health:'HTTP availability only; not security or scientific validation.'}};
             fs.mkdirSync('data',{recursive:true});
-            fs.writeFileSync('data/portfolio-status.json',JSON.stringify(data,null,2)+'\\n');
+            fs.writeFileSync('data/portfolio-status.json',JSON.stringify(data,null,2)+'\n');
             core.summary.addHeading('M.A.S.A. portfolio monitor');
             core.summary.addTable([['Website','State','HTTP','Latency ms'],...checks.map(x=>[x.name,x.state,String(x.http_status??'—'),String(x.latency_ms)])]);
             await core.summary.write();
@@ -68,20 +68,14 @@ jobs:
           branch="automation/portfolio-status"
           snapshot="$(mktemp)"
           cp data/portfolio-status.json "$snapshot"
+          rm -f data/portfolio-status.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           for attempt in 1 2 3; do
             echo "Publishing portfolio snapshot (attempt $attempt/3)"
-            git fetch origin "$branch" || true
-
-            if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
-              base="$(git rev-parse "refs/remotes/origin/$branch")"
-              git checkout -B "$branch" "$base"
-            else
-              git checkout --orphan "$branch"
-              git rm -rf . >/dev/null 2>&1 || true
-            fi
+            git fetch origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+            git checkout -B "$branch" "refs/remotes/origin/$branch"
 
             mkdir -p data
             cp "$snapshot" data/portfolio-status.json
