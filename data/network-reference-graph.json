@@ -297,6 +297,22 @@
       "label": "SDE · Structural Design & Engineering Intelligence",
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
       "scope": "Performance-based structural design, industrial systems and decision science"
+    },
+    {
+      "id": "sde-project-workflow",
+      "kind": "tool",
+      "title": "SDE Project Workflow",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Stage-gated project brief and structural design-basis capture"
+    },
+    {
+      "id": "sde-decision-lab",
+      "kind": "tool",
+      "title": "SDE Structural Decision Laboratory",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Nine-method MCDA, AHP, Pareto and sensitivity analysis"
     }
   ],
   "edges": [
@@ -1013,6 +1029,18 @@
       "to": "risk",
       "rationale": "Structural system selection uses probabilistic reliability, uncertainty and decision analytics",
       "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "sde-project-workflow",
+      "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
+      "relation_type": "curated_child_route"
+    },
+    {
+      "from": "site-sde",
+      "to": "sde-decision-lab",
+      "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
+      "relation_type": "curated_child_route"
     }
   ],
   "updated": "2026-12-28"
