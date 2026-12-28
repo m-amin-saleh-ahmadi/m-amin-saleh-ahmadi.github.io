@@ -213,6 +213,13 @@
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Recursive orchestration, task decomposition, federated retrieval and governed specialist routing",
       "kind": "orchestration"
+    },
+    {
+      "id": "federated-search",
+      "title": "Bilingual Intelligent Site Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
+      "scope": "Persian-English ranked search over canonical pages, research records and data/API catalogues",
+      "kind": "knowledge-service"
     }
   ],
   "edges": [
@@ -790,6 +797,18 @@
       "from": "agent",
       "to": "intelligence-search",
       "rationale": "Agent retrieval uses the canonical research intelligence index.",
+      "relation_type": "knowledge_service"
+    },
+    {
+      "from": "main",
+      "to": "federated-search",
+      "rationale": "The singular portal exposes one shared bilingual search service for the federated website network.",
+      "relation_type": "knowledge_service"
+    },
+    {
+      "from": "agent",
+      "to": "federated-search",
+      "rationale": "The agent workspace reuses the canonical ranking core and registry-backed search records.",
       "relation_type": "knowledge_service"
     }
   ],
