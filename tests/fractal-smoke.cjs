@@ -18,16 +18,6 @@ const { chromium } = require('playwright');
     await page.locator('#edges').fill('A-B;B-C;C-D');
     await page.locator('#graphbtn').click();
     if ((await page.locator('#graphresult tbody tr').count()) !== 4) throw new Error('Network graph did not update from edge list');
-    await page.route('https://m-amin-saleh-ahmadi.github.io/**', async route => {
-      const requested = new URL(route.request().url());
-      const localUrl = 'http://127.0.0.1:4173' + requested.pathname + requested.search;
-      try {
-        const response = await page.request.get(localUrl);
-        await route.fulfill({ response });
-      } catch {
-        await route.abort();
-      }
-    });
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
     await page.locator('#global-query').waitFor({ state: 'visible' });
     await page.locator('#masa-fractal-explorer .mfe-trigger').waitFor({ state: 'visible', timeout: 15000 });
