@@ -30,3 +30,12 @@ export function scoreSearchDocument(query,doc={}){
 export function searchDocuments(query,documents=[],limit=50){
  return documents.map(doc=>({...doc,score:scoreSearchDocument(query,doc)})).filter(doc=>doc.score>0).sort((a,b)=>b.score-a.score||String(a.title).localeCompare(String(b.title))).slice(0,limit);
 }
+
+export function sanitizeSearchUrl(value,baseUrl="https://m-amin-saleh-ahmadi.github.io/"){
+ if(typeof value!=="string"||!value.trim())return "";
+ try{
+  const url=new URL(value.trim(),baseUrl);
+  if(!["http:","https:"].includes(url.protocol)||url.username||url.password)return "";
+  return url.href;
+ }catch{return "";}
+}
