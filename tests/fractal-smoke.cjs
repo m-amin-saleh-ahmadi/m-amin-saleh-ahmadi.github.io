@@ -32,10 +32,11 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/SDE/decision-lab.html', { waitUntil: 'domcontentloaded' });
     await page.locator('#winner').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#criteria-body tr').length === 12
-      && document.querySelectorAll('#matrix-body tr').length === 12, null, { timeout: 10000 });
+      && document.querySelectorAll('#matrix-body tr').length === window.SDEDecision.alternatives.filter(a => a.applicability.includes('building') || a.applicability.includes('all')).length, null, { timeout: 10000 });
+    const initialSdeCandidates = await page.locator('#matrix-body tr').count();
     await page.locator('#method').selectOption('topsis');
     await page.locator('#run').click();
-    await page.waitForFunction(() => document.querySelectorAll('#ranking .rankrow').length === 12, null, { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelectorAll('#ranking .rankrow').length === document.querySelectorAll('#matrix-body tr').length, null, { timeout: 5000 });
     await page.locator('#sensitivity-run').click();
     await page.waitForFunction(() => document.querySelectorAll('#sensitivity-result .rankrow').length > 0, null, { timeout: 5000 });
     await page.locator('#ahp-calc').click();
