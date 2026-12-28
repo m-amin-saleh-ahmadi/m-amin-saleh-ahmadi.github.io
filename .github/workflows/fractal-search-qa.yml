@@ -7,6 +7,7 @@ on:
       - "tests/fractal-search.test.mjs"
       - "hub/index.html"
       - "data/agent-skills.json"
+      - "data/agent-skills.json"
   push:
     branches: [main]
     paths:
@@ -14,6 +15,7 @@ on:
       - "assets/js/masa-fractal-search.js"
       - "tests/fractal-search.test.mjs"
       - "hub/index.html"
+      - "data/agent-skills.json"
 jobs:
   search-tests:
     runs-on: ubuntu-latest
