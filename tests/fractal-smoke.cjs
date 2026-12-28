@@ -199,7 +199,7 @@ const { chromium } = require('playwright');
       await page.waitForFunction(() => document.querySelectorAll('#sf-tools .sf-tool-card').length >= 4, null, { timeout: 15000 });
       await page.waitForFunction(() => document.querySelector('#sf-tree')?.textContent?.trim().length > 20, null, { timeout: 15000 });
       const directUrl = await page.locator('#sf-actions a').first().getAttribute('href');
-      if (directUrl !== 'http://127.0.0.1:4173/' + branch.route) {
+      if (directUrl !== 'https://m-amin-saleh-ahmadi.github.io/' + branch.route) {
         throw new Error(branch.id + ' specialist branch resolves to the wrong canonical destination: ' + directUrl);
       }
     }
