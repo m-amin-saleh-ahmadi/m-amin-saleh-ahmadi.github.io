@@ -6,6 +6,8 @@ on:
       - '.github/workflows/lighthouse-audit.yml'
       - 'index.html'
       - 'assets/js/masa-global-footer.js'
+      - 'assets/js/masa-dynamic-network.js'
+      - 'assets/css/masa-dynamic-network.css'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,9 +36,13 @@ jobs:
               "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-home.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
               "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-footer.js || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-search.js || true
             if grep -q 'data-masa-network-static="true"' /tmp/masa-home.html 2>/dev/null \
+              && grep -q 'id="masa-dynamic-search"' /tmp/masa-home.html 2>/dev/null \
               && grep -q 'display=optional' /tmp/masa-home.html 2>/dev/null \
-              && grep -q "masaNetworkStatic==='true'" /tmp/masa-footer.js 2>/dev/null; then
+              && grep -q "masaNetworkStatic==='true'" /tmp/masa-footer.js 2>/dev/null \
+              && grep -q "let trigger=document.getElementById('masa-dynamic-search')" /tmp/masa-search.js 2>/dev/null; then
               ready=1
               break
             fi
