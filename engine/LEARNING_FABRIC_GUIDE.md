@@ -30,11 +30,9 @@ The browser API exposes per-module regression, classification, diagnostics, unce
 | `elasticity_1d` | 1-D dynamic or quasi-static linear elasticity | Structural and material response |
 | `euler_bernoulli_beam_1d` | (EI w'''' - q = 0) | Slender-beam response |
 | `terzaghi_consolidation_1d` | (u_t - c_v u_{zz} = 0) | 1-D saturated-soil consolidation |
-| `darcy_seepage_2d` | (
-ablacdot(K
-abla h)=0) | Steady saturated seepage |
+| `darcy_seepage_2d` | div(K grad(h)) = 0 | Steady saturated seepage |
 | `wave_equation_1d` | (u_{tt} - c^2 u_{xx} - s = 0) | Bounded seismic/structural wave problems |
-| `arrhenius_cure_kinetics` | (d\alpha/dt - A e^{-E_a/(RT)}(1-\alpha)^n = 0) | Thermoset coating/material cure |
+| `arrhenius_cure_kinetics` | d(alpha)/dt - A exp(-Ea/(R*T))*(1-alpha)^n = 0 | Thermoset coating/material cure |
 
 `evaluate_physics_residual(plugin_id, ...)` dispatches a residual operator by stable plugin ID. `PhysicsInformedMLP` supplies a generic coordinate network with a heteroscedastic observation head. `hybrid_loss` combines statistical observation likelihood with PDE, initial-condition and boundary-condition penalties. `train_physics_informed_step` performs a clipped optimizer step. The specialized `ShallowWaterPINN` remains available for the 2-D hydrodynamic system.
 
