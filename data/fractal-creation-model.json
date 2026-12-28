@@ -205,7 +205,7 @@
     ]
   },
   "pinn": {
-    "status": "specification-only",
+    "status": "implemented-research-engine-not-trained",
     "candidate_first_model": "2D shallow-water equations for a bounded, well-defined hydrodynamic case in R&D",
     "governing_equations": [
       "dh/dt + div(h*u) = rainfall - infiltration",
@@ -245,6 +245,50 @@
       "mass-balance and positivity tolerances justified for the case",
       "uncertainty calibration and domain-expert approval",
       "rollback path and human authorization"
+    ],
+    "implementation": {
+      "source": "engine/pinn/feedback_learning.py",
+      "dependencies": "engine/pinn/requirements.txt",
+      "training_status": "not-trained-no-user-observations-supplied",
+      "physics_learning": [
+        "automatic-differentiation continuity residual",
+        "conservative x/y momentum residuals",
+        "Manning friction",
+        "bed-slope source terms",
+        "positive-depth transform",
+        "initial and boundary observation losses"
+      ],
+      "statistical_learning": [
+        "heteroscedastic Gaussian observation likelihood",
+        "learned task-uncertainty loss balancing",
+        "independent validation MAE/RMSE",
+        "split-conformal prediction interval calibration"
+      ],
+      "feedback_assimilation": [
+        "quality-checked new observations",
+        "warm-start checkpoint",
+        "append to original training partition",
+        "preserve independent validation partition",
+        "unique sample identifiers",
+        "immutable run manifest and checkpoint"
+      ],
+      "promotion_gate": "research-only until independent solver/field benchmark, mass-balance and positivity checks, spatiotemporal holdout, uncertainty calibration, OOD/sensitivity analysis and domain approval pass",
+      "limitations": [
+        "constant Manning roughness and bed slopes in this first implementation",
+        "no live telemetry ingestion",
+        "no autonomous retraining or deployment",
+        "no operational predictions without validated data and boundary conditions"
+      ]
+    },
+    "feedback_protocol": [
+      "capture new observations with source, timestamp, units, CRS, datum and quality evidence",
+      "quarantine invalid, duplicate, non-finite or non-positive-depth records",
+      "append only new training observations; preserve event/time holdout data",
+      "warm-start a new immutable run from the prior research checkpoint",
+      "optimize observation likelihood and PDE residuals jointly",
+      "calibrate prediction intervals on untouched validation data",
+      "compare with independent numerical solver and field observations",
+      "require human domain review before any model promotion"
     ]
   },
   "planning": {
