@@ -360,6 +360,54 @@
         "Never request secrets in chat or browser-visible source.",
         "Never execute writes, deployments, account changes or publishing without explicit human approval."
       ]
+    },
+    {
+      "id": "repository-engineering",
+      "version": "1.0.0",
+      "title": "Repository Engineering & Code Quality",
+      "owner": "main",
+      "specialist_site": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "intents": [
+        "code",
+        "bug fix",
+        "refactor",
+        "unit tests",
+        "CI/CD",
+        "GitHub Actions",
+        "pull request",
+        "repository engineering"
+      ],
+      "required_inputs": [
+        "repository and target branch",
+        "file paths or issue description",
+        "acceptance criteria",
+        "test commands and expected behavior",
+        "deployment and permission constraints"
+      ],
+      "deliverables": [
+        "root-cause analysis",
+        "minimal patch or proposed diff",
+        "unit/integration/browser tests",
+        "CI evidence",
+        "pull request summary and rollback notes"
+      ],
+      "verification": [
+        "inspect existing implementation before editing",
+        "run syntax, unit, integration and browser tests where available",
+        "verify the patch remains within the requested repository and feature branch",
+        "record commit, PR and CI evidence"
+      ],
+      "allowed_tools": [
+        "search_masa_architecture",
+        "search_masa_network",
+        "search_masa_skills"
+      ],
+      "constraints": [
+        "Never commit secrets, credentials or private user data.",
+        "Never push directly to main or merge without owner review.",
+        "Do not claim code is deployed merely because a commit or PR exists.",
+        "Repository writes, releases and external side effects require explicit approval."
+      ]
     }
   ]
 }
