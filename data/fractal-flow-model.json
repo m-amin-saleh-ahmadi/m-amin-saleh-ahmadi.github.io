@@ -10,7 +10,8 @@
     "No shared database or authenticated cross-site write path is implied.",
     "Specialist repositories retain independent deployment and validation.",
     "The canonical route registry is data/domain-navigation.json; it recursively maps each website to domain sections and verified page/application routes.",
-    "Every specialist calculator is governed by a common calculation contract, while its numerical engine remains owned by its specialist repository."
+    "Every specialist calculator is governed by a common calculation contract, while its numerical engine remains owned by its specialist repository.",
+    "GitHub Pages is the canonical public entry point for the network registry; optional Vercel or Cloudflare mirrors are independently configured per repository and are not assumed to synchronize automatically."
   ],
   "patterns": [
     {
