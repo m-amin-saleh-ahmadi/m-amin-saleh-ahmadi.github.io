@@ -2,7 +2,7 @@
 const ROOT='https://m-amin-saleh-ahmadi.github.io/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url=(site,path)=>{if(/^https?:\/\//i.test(path||''))return path;const base=site.base_path||'/';return ROOT+base.replace(/^\//,'')+(base==='/'?'':'/')+String(path||'').replace(/^\//,'')};
+const url=(site,path)=>{if(/^https?:\/\//i.test(path||''))return path;const base=String(site.base_path||'/').replace(/^\/+|\/+$/g,'');const leaf=String(path||'').replace(/^\/+/, '');return ROOT+(base?base+'/':'')+leaf};
 const sites=[],routes=[],records=[],sources=[];let registry=null,feed=null,sourceData=null,health=null,tree=null;
 function flatten(items,site,section=''){(items||[]).forEach(item=>{if(item.path)routes.push({site:site.id,siteLabel:site.label,section,label:item.label||item.path,path:item.path,url:url(site,item.path),kind:item.kind||'page'});if(item.children)flatten(item.children,site,item.label||section);});}
 function routeTree(site){return '<details><summary>'+esc(site.label)+' <span class="pill">'+(routes.filter(r=>r.site===site.id).length)+' مسیر</span></summary>'+(site.sections||[]).map(section=>'<details><summary>'+esc(section.label)+' <span class="pill">'+(function count(items){return(items||[]).reduce((n,x)=>n+(x.path?1:0)+count(x.children),0)})(section.children)+'</span></summary><ul>'+renderItems(section.children,site)+'</ul></details>').join('')+'</details>';}

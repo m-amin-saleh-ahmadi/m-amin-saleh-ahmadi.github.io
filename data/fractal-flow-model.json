@@ -152,6 +152,54 @@
         [
           "identity-domain",
           "bluesky"
+        ],
+        [
+          "knowledge-domain",
+          "autonomous-agent"
+        ],
+        [
+          "knowledge-domain",
+          "federated-search"
+        ],
+        [
+          "agent-skills",
+          "skill-research-intelligence"
+        ],
+        [
+          "agent-skills",
+          "skill-geospatial-remote-sensing"
+        ],
+        [
+          "agent-skills",
+          "skill-probabilistic-multi-hazard-risk"
+        ],
+        [
+          "agent-skills",
+          "skill-resilience-drr-planning"
+        ],
+        [
+          "agent-skills",
+          "skill-coatings-blasting-qc"
+        ],
+        [
+          "agent-skills",
+          "skill-civil-engineering-exam-tutor"
+        ],
+        [
+          "agent-skills",
+          "skill-systems-engineering-integration"
+        ],
+        [
+          "agent-skills",
+          "skill-governance-security"
+        ],
+        [
+          "knowledge-domain",
+          "agent-skills"
+        ],
+        [
+          "agent-skills",
+          "skill-repository-engineering"
         ]
       ]
     },
@@ -738,6 +786,78 @@
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "url": "https://m-amin-saleh-ahmadi.github.io/docs/SINGULAR_FRACTAL_INTEGRATION_CONTRACT.md",
       "scope": "Shared quality and reproducibility contract for specialist engineering calculations; not a shared calculation engine."
+    },
+    {
+      "id": "autonomous-agent",
+      "kind": "control-capability",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "scope": "Bounded fractal task decomposition, specialist routing, validation and governed handoff"
+    },
+    {
+      "id": "federated-search",
+      "kind": "knowledge-capability",
+      "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
+      "scope": "Bilingual weighted retrieval across canonical site content, research records and public data/API sources"
+    },
+    {
+      "id": "skill-research-intelligence",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "scope": "Research Intelligence Skill owned by rd"
+    },
+    {
+      "id": "skill-geospatial-remote-sensing",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "scope": "Geospatial & Earth Observation Skill owned by rd"
+    },
+    {
+      "id": "skill-probabilistic-multi-hazard-risk",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "scope": "Probabilistic Multi-Hazard Risk Skill owned by risk"
+    },
+    {
+      "id": "skill-resilience-drr-planning",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "scope": "Resilience & DRR Planning Skill owned by mhrp"
+    },
+    {
+      "id": "skill-coatings-blasting-qc",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "scope": "Coatings & Blasting QC Skill owned by qc"
+    },
+    {
+      "id": "skill-civil-engineering-exam-tutor",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "scope": "Civil Engineering Exam Tutor Skill owned by cee"
+    },
+    {
+      "id": "skill-systems-engineering-integration",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "scope": "Systems Engineering Skill owned by fractal"
+    },
+    {
+      "id": "skill-governance-security",
+      "kind": "declarative-skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/control/",
+      "scope": "Governance & Security Skill owned by main"
+    },
+    {
+      "id": "agent-skills",
+      "kind": "skill-registry",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+      "scope": "Versioned declarative specialist skill contracts"
+    },
+    {
+      "id": "skill-repository-engineering",
+      "kind": "declarative-skill",
+      "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Repository Engineering & Code Quality Skill owned by main portal"
     }
   ],
   "boundaries": {

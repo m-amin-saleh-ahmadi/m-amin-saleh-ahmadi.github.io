@@ -1,6 +1,6 @@
 name: M.A.S.A. Portfolio Monitor
 on:
-  pull_request:
+  push:
     branches: [main]
     paths:
       - '.github/workflows/portfolio-monitor.yml'
@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   monitor:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

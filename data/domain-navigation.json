@@ -107,6 +107,20 @@
               "label": "Index",
               "path": "telegram/index.html",
               "kind": "page"
+            },
+            {
+              "label": "Autonomous Fractal Agent",
+              "path": "agent/",
+              "kind": "page",
+              "keywords": [
+                "agent",
+                "orchestrator",
+                "fractal",
+                "search",
+                "جست‌وجو",
+                "ایجنت",
+                "هوشمند"
+              ]
             }
           ]
         },

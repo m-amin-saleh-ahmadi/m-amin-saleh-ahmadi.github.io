@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0.0",
+  "system_id": "masa-singular-fractal-agent",
+  "updated": "2026-12-28",
+  "principles": {
+    "singular_core": "One canonical control plane, shared identity, registries, task contract, policy and audit envelope.",
+    "fractal_decomposition": "Every work item recursively follows define, discover, execute, verify and handoff.",
+    "federated_specialists": "Specialist sites own their domain data, calculations, methods, tests and releases.",
+    "integration": "Cross-site integration uses versioned contracts, registry IDs, provenance and stable URLs.",
+    "human_control": "External writes, commits, deployments, account changes and social publication require explicit human approval."
+  },
+  "core": {
+    "id": "main",
+    "url": "https://m-amin-saleh-ahmadi.github.io/",
+    "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "registries": [
+      "data/network-registry.json",
+      "data/domain-navigation.json",
+      "data/network-reference-graph.json",
+      "data/source-registry.json",
+      "intelligence/data/latest.json",
+      "data/agent-skills.json"
+    ],
+    "services": [
+      "agent-ui",
+      "orchestrator",
+      "policy-gateway",
+      "task-contract",
+      "audit-envelope",
+      "federated-search",
+      "fractal-search-index",
+      "bilingual-ranking",
+      "same-origin-page-crawler",
+      "versioned-domain-skill-registry"
+    ]
+  },
+  "specialist_nodes": [
+    {
+      "id": "main",
+      "label": "Singular Core",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "domains": [
+        "orchestration",
+        "identity",
+        "governance",
+        "federated-discovery"
+      ],
+      "capabilities": [
+        "task-routing",
+        "policy-gateway",
+        "shared-contract"
+      ],
+      "integration_mode": "canonical-control-plane",
+      "runtime_api": "worker-model-endpoint-pending-deployment",
+      "ownership": "central"
+    },
+    {
+      "id": "rd",
+      "label": "R&D",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "domains": [
+        "research",
+        "hydrology",
+        "geospatial",
+        "remote sensing"
+      ],
+      "capabilities": [
+        "research-synthesis",
+        "geoai",
+        "hydraulic-modelling"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    },
+    {
+      "id": "risk",
+      "label": "Risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "domains": [
+        "risk",
+        "probability",
+        "uncertainty",
+        "cascading hazards"
+      ],
+      "capabilities": [
+        "probabilistic-risk",
+        "fragility",
+        "aal"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    },
+    {
+      "id": "mhrp",
+      "label": "MHRP",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "domains": [
+        "drr",
+        "resilience",
+        "multi-hazard",
+        "recovery"
+      ],
+      "capabilities": [
+        "risk-reduction-planning",
+        "resilience"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    },
+    {
+      "id": "qc",
+      "label": "QC",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "domains": [
+        "coatings",
+        "corrosion",
+        "blasting",
+        "inspection"
+      ],
+      "capabilities": [
+        "coating-engineering",
+        "surface-preparation",
+        "inspection-calculators"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    },
+    {
+      "id": "cee",
+      "label": "CEE",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "domains": [
+        "civil engineering",
+        "building regulations",
+        "design",
+        "supervision",
+        "execution"
+      ],
+      "capabilities": [
+        "exam-tutoring",
+        "civil-calculations"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    },
+    {
+      "id": "fractal",
+      "label": "Fractal",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "domains": [
+        "systems engineering",
+        "project decomposition",
+        "integration"
+      ],
+      "capabilities": [
+        "wbs",
+        "dependency-mapping",
+        "systems-integration"
+      ],
+      "integration_mode": "registry-and-navigation",
+      "runtime_api": "not-advertised",
+      "ownership": "specialist-site"
+    }
+  ],
+  "task_contract": {
+    "version": "1.0.0",
+    "required": [
+      "task_id",
+      "parent_id",
+      "level",
+      "title",
+      "objective",
+      "owner",
+      "inputs",
+      "outputs",
+      "acceptance_criteria",
+      "dependencies",
+      "evidence",
+      "status",
+      "approval_required"
+    ],
+    "statuses": [
+      "proposed",
+      "ready",
+      "in_progress",
+      "blocked",
+      "review",
+      "approved",
+      "done",
+      "rejected"
+    ],
+    "lifecycle": [
+      "define",
+      "discover",
+      "execute",
+      "verify",
+      "handoff"
+    ],
+    "evidence_fields": [
+      "source_id",
+      "url",
+      "retrieved_at",
+      "method",
+      "limitations"
+    ]
+  },
+  "fractal_rules": {
+    "maxDepth": 4,
+    "maxNodes": 180,
+    "maxChildren": 8,
+    "recursive_template": [
+      "scope-and-acceptance",
+      "evidence-and-inputs",
+      "method-and-execution",
+      "validation-and-handoff"
+    ],
+    "invariants": [
+      "Every leaf has an owner and acceptance criteria.",
+      "Every external dependency is named.",
+      "Every result records assumptions and evidence.",
+      "Every write-capable operation is approval-gated.",
+      "Specialist ownership is preserved."
+    ]
+  },
+  "integration_contracts": [
+    {
+      "id": "network-registry-v1",
+      "owner": "main",
+      "purpose": "canonical site, repository and node identities"
+    },
+    {
+      "id": "domain-navigation-v1",
+      "owner": "main",
+      "purpose": "page and route catalogue"
+    },
+    {
+      "id": "network-reference-graph-v1",
+      "owner": "main",
+      "purpose": "curated cross-reference edges"
+    },
+    {
+      "id": "source-registry-v1",
+      "owner": "main",
+      "purpose": "public data/API and standards discovery"
+    },
+    {
+      "id": "research-feed-v1",
+      "owner": "main",
+      "purpose": "research discovery only"
+    }
+  ],
+  "governance": {
+    "no_secret_in_browser": true,
+    "no_arbitrary_shell": true,
+    "no_implicit_repository_writes": true,
+    "no_implicit_deployments": true,
+    "no_implicit_social_publication": true,
+    "no_paid_provider_activation_without_owner_approval": true,
+    "specialist_calculators_require_units_assumptions_and_validation": true
+  },
+  "integration_status": {
+    "last_reviewed": "2026-12-28",
+    "canonical_core": "active-in-repository",
+    "agent_ui": "implemented-on-feature-branch",
+    "fractal_planner": "implemented-and-tested",
+    "worker_model_adapter": "implemented-awaiting-owner-configuration",
+    "specialist_runtime_apis": "not-claimed-until-each-site-publishes-a-versioned-endpoint",
+    "cross_site_data_writes": "disabled",
+    "social_publication": "approval-gated"
+  },
+  "search_engine": {
+    "id": "masa-federated-search",
+    "version": "1.0.0",
+    "entry_points": [
+      "/hub/#search",
+      "/agent/"
+    ],
+    "index_sources": [
+      "data/domain-navigation.json",
+      "intelligence/data/latest.json",
+      "data/source-registry.json",
+      "same-origin route page title/meta/headings/body text",
+      "data/agent-skills.json"
+    ],
+    "retrieval": [
+      "weighted-field ranking",
+      "Persian/English normalization",
+      "curated bilingual synonym expansion",
+      "single-edit fuzzy matching",
+      "site and content-type filters"
+    ],
+    "limits": {
+      "max_crawled_pages": 180,
+      "concurrency": 5,
+      "page_timeout_ms": 4500,
+      "max_content_chars_per_page": 12000,
+      "max_results": 80
+    },
+    "privacy": {
+      "same_origin_only": true,
+      "credentials": "same-origin",
+      "no_query_persistence": true,
+      "no_external_search_proxy": true
+    },
+    "runtime": "client-side static index; no API key or paid search service required",
+    "method": "weighted lexical retrieval with curated synonym expansion and typo tolerance; no vector embeddings in this static release",
+    "semantic_embeddings": false
+  },
+  "deployment": {
+    "site_pages": "pending-merge-and-github-pages-deploy",
+    "worker_model_route": "pending-merge-and-authorized-worker-deploy",
+    "model_provider": "not-configured",
+    "credentials": "must-be-configured-server-side-by-owner",
+    "paid_services": "not-authorized"
+  },
+  "skill_contract": {
+    "version": "1.0.0",
+    "registry": "data/agent-skills.json",
+    "mode": "declarative-metadata",
+    "executable_code": false,
+    "required_fields": [
+      "id",
+      "version",
+      "title",
+      "owner",
+      "specialist_site",
+      "intents",
+      "required_inputs",
+      "deliverables",
+      "verification",
+      "allowed_tools",
+      "constraints"
+    ],
+    "principle": "Skill playbooks inform routing and validation; they do not imply live specialist API availability.",
+    "count": 9
+  },
+  "model_runtime": {
+    "protocol": "openai-compatible-chat-completions",
+    "provider": "owner-selected",
+    "status": "not-configured",
+    "native_vertex_ai_adapter": false,
+    "credential_storage": "Cloudflare Worker secrets only",
+    "maximum_provider_rounds": 4,
+    "maximum_tool_calls_per_round": 3,
+    "timeout_ms": 45000
+  }
+}

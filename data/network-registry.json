@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "network_name": "M.A.S.A. Engineering Intelligence",
   "sites": [
     {
@@ -230,6 +230,49 @@
         "funding",
         "jobs",
         "12-hour"
+      ]
+    },
+    {
+      "id": "autonomous-agent",
+      "name": "Autonomous Fractal Engineering Agent",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "scope": "Bounded task decomposition, specialist routing, verification and governed handoff.",
+      "tags": [
+        "agent",
+        "orchestration",
+        "fractal",
+        "WBS",
+        "specialist routing"
+      ]
+    },
+    {
+      "id": "federated-site-search",
+      "name": "Bilingual Intelligent Site Search",
+      "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
+      "scope": "Ranked search across same-origin site pages, route metadata, research records and public data/API catalogues.",
+      "tags": [
+        "search",
+        "weighted relevance ranking",
+        "Persian",
+        "English",
+        "fuzzy search",
+        "RAG discovery"
+      ]
+    },
+    {
+      "id": "agent-skill-registry",
+      "name": "Versioned Agent Skill Registry",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+      "scope": "Nine declarative specialist skill contracts including repository engineering; no executable code or implied live API.",
+      "tags": [
+        "agent skills",
+        "domain expertise",
+        "verification",
+        "governance",
+        "specialist routing",
+        "code quality",
+        "repository engineering",
+        "CI"
       ]
     }
   ],

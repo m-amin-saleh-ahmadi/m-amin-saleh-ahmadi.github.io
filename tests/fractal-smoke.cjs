@@ -18,7 +18,32 @@ const { chromium } = require('playwright');
     await page.locator('#edges').fill('A-B;B-C;C-D');
     await page.locator('#graphbtn').click();
     if ((await page.locator('#graphresult tbody tr').count()) !== 4) throw new Error('Network graph did not update from edge list');
+    await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
+    await page.locator('#global-query').waitFor({ state: 'visible' });
+    await page.locator('#masa-fractal-explorer .mfe-trigger').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('#mf-tree-root').waitFor({ state: 'attached', timeout: 15000 });
+    await page.waitForFunction(() => document.querySelector('#mf-tree-root')?.textContent?.includes('Bilingual Intelligent Site Search'), null, { timeout: 15000 });
+    await page.locator('#masa-fractal-explorer .mfe-trigger').click();
+    await page.locator('#masa-fractal-explorer .mfe-content details').first().waitFor({ state: 'attached', timeout: 15000 });
+    const treeText = await page.locator('#masa-fractal-explorer .mfe-content').textContent();
+    if (!treeText.includes('Autonomous Fractal Agent') || !treeText.includes('Intelligent federated search')) {
+      throw new Error('Recursive global explorer does not expose the canonical agent and search branches');
+    }
+    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست اولیه آماده است'), null, { timeout: 90000 });
+    await page.locator('#global-query').fill('سیلاب');
+    await page.locator('#global-results .result').first().waitFor({ state: 'visible', timeout: 15000 });
+    const searchText = await page.locator('#global-results').textContent();
+    if (!searchText.includes('Compound Flood Methods')) throw new Error('Bilingual Persian-to-English search did not retrieve the flood research page');
+    const resultHref = await page.locator('#global-results .result a').first().getAttribute('href');
+    if (!String(resultHref || '').startsWith('https://') && !String(resultHref || '').startsWith('http://')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
+    await page.goto('http://127.0.0.1:4173/agent/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#skill-status').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 9, null, { timeout: 15000 });
+    const skillText = await page.locator('#agents').textContent();
+    if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor')) {
+      throw new Error('The agent workspace did not render the specialist skill contracts');
+    }
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal systems smoke passed: loop gain and network centrality are interactive.');
+    console.log('Fractal smoke passed: calculations, network graph, recursive explorer, bilingual search and nine specialist skills.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

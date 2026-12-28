@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "updated": "2026-12-28",
   "title": "M.A.S.A. · Singular Fractal Federation",
-  "subtitle": "One canonical core · five autonomous specialist websites · shared root capabilities · complete repository and infrastructure inventory",
+  "subtitle": "One canonical core · five autonomous specialist websites · recursive agent and search services · shared root capabilities",
   "root": {
     "id": "fractal-core",
     "label": "M.A.S.A. · Singular Fractal Core",
@@ -86,6 +86,14 @@
         "kind": "domain",
         "children": [
           {
+            "id": "autonomous-agent",
+            "label": "Autonomous Fractal Agent & Intelligent Search",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+            "description": "Bounded recursive orchestration, specialist routing, task-contract validation and bilingual federated search over indexed site pages, research records and data/API catalogues."
+          },
+          {
             "id": "control-hub",
             "label": "Singular Control Hub",
             "kind": "control-plane",
@@ -132,6 +140,96 @@
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
             "description": "Public data sources, APIs and reproducible integration references."
+          },
+          {
+            "id": "federated-search",
+            "label": "Bilingual Intelligent Site Search",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
+            "description": "Shared Persian-English search across registered pages, same-origin content, research records and public data/API catalogues."
+          },
+          {
+            "id": "agent-skills",
+            "label": "Versioned Domain Skill Registry",
+            "kind": "capability",
+            "status": "active",
+            "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+            "description": "Eight declarative domain skill contracts with versioned intent triggers, required inputs, deliverables, verification and constraints.",
+            "children": [
+              {
+                "id": "skill-research-intelligence",
+                "label": "Research Intelligence Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-geospatial-remote-sensing",
+                "label": "Geospatial & Earth Observation Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-probabilistic-multi-hazard-risk",
+                "label": "Probabilistic Multi-Hazard Risk Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-resilience-drr-planning",
+                "label": "Resilience & DRR Planning Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-coatings-blasting-qc",
+                "label": "Coatings & Blasting QC Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-civil-engineering-exam-tutor",
+                "label": "Civil Engineering Exam Tutor Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-systems-engineering-integration",
+                "label": "Systems Engineering Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-governance-security",
+                "label": "Governance & Security Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://m-amin-saleh-ahmadi.github.io/control/",
+                "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-repository-engineering",
+                "label": "Repository Engineering & Code Quality Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                "description": "Code review, patch proposals, tests, CI evidence and approval-gated repository handoff."
+              }
+            ]
           }
         ]
       },

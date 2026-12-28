@@ -1,0 +1,28 @@
+name: M.A.S.A. Fractal Search QA
+on:
+  pull_request:
+    paths:
+      - "assets/js/masa-search-core.mjs"
+      - "assets/js/masa-fractal-search.js"
+      - "tests/fractal-search.test.mjs"
+      - "hub/index.html"
+      - "data/agent-skills.json"
+      - "data/agent-skills.json"
+  push:
+    branches: [main]
+    paths:
+      - "assets/js/masa-search-core.mjs"
+      - "assets/js/masa-fractal-search.js"
+      - "tests/fractal-search.test.mjs"
+      - "hub/index.html"
+      - "data/agent-skills.json"
+jobs:
+  search-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check assets/js/masa-search-core.mjs && node --check assets/js/masa-fractal-search.js && node --check assets/js/masa-domain-explorer.js
+      - run: node --test tests/fractal-search.test.mjs

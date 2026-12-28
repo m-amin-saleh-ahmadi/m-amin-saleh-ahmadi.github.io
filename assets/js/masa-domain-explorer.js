@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const ROOT="https://m-amin-saleh-ahmadi.github.io/";
+const ROOT=new URL(document.currentScript?.src||location.href).origin+"/";
 const DATA=ROOT+"data/domain-navigation.json";
 if(document.getElementById("masa-fractal-explorer"))return;
 const path=location.pathname;
@@ -15,15 +15,18 @@ const trigger=root.querySelector(".mfe-trigger"),close=root.querySelector(".mfe-
 function setOpen(v){root.classList.toggle("open",v);trigger.setAttribute("aria-expanded",String(v));trigger.querySelector("small").textContent=v?"CLOSE −":"OPEN ＋"}
 trigger.addEventListener("click",()=>setOpen(!root.classList.contains("open")));close.addEventListener("click",()=>setOpen(false));
 let registry=null;
-function linkUrl(site,p){if(/^https?:\/\//i.test(p))return p;return ROOT+site.base_path.replace(/^\//,"").replace(/\/$/,"")+(site.base_path==="/"?"":"/")+p.replace(/^\//,"")}
+function linkUrl(site,p){if(/^https?:\/\//i.test(p))return p;const base=String(site.base_path||"/").split("/").filter(Boolean).join("/");const leaf=String(p||"").split("/").filter(Boolean).join("/");return ROOT+(base?base+"/":"")+leaf}
+function itemCount(items){return(items||[]).reduce((n,x)=>n+(x.path?1:0)+itemCount(x.children),0)}
+function matches(item,q,section){if(!q)return true;const own=[item.label,item.path,item.description,item.keywords,section].filter(Boolean).join(" ").toLowerCase();return own.includes(q)||(item.children||[]).some(x=>matches(x,q,section))}
+function renderItems(items,site,q,section){return(items||[]).filter(x=>matches(x,q,section)).map(item=>{const label=esc(item.label||item.path||"Branch");const href=item.path?'<a href="'+esc(linkUrl(site,item.path))+'">'+label+' <small>↗</small></a>':"";const nested=item.children?.length?'<details class="mfe-branch" '+(q?'open':'')+'><summary>'+label+' <span>('+itemCount(item.children)+')</span></summary><div class="mfe-links">'+renderItems(item.children,site,q,section)+'</div></details>':"";return '<div class="mfe-item">'+href+nested+'</div>';}).join("")}
 function render(filter=""){
 if(!registry)return;
 const site=registry.sites.find(s=>s.id===id);if(!site){content.textContent="This site is not registered.";return}
 const q=filter.trim().toLowerCase();
-const sections=site.sections.map(section=>{const children=section.children.filter(item=>(item.label+" "+item.path+" "+section.label).toLowerCase().includes(q));if(!children.length)return "";const isTool=section.label==="Engineering computation & calculators";const items=children.map(item=>'<a href="'+esc(linkUrl(site,item.path))+'" data-search="'+esc((item.label+" "+item.path).toLowerCase())+'">'+esc(item.label)+' <small>↗</small></a>').join("");return '<details class="mfe-section" '+(q?'open':'')+'><summary>'+esc(section.label)+' <span>('+children.length+')</span></summary><div class="'+(isTool?'mfe-tools':'mfe-links')+'">'+items+'</div></details>'}).join("");
-const other=registry.sites.filter(s=>s.id!==id).map(s=>'<a href="'+esc(ROOT+s.base_path.replace(/^\//,""))+'">'+esc(s.label)+' ↗</a>').join("");
-const allLinks='<details '+(q?'open':'')+'><summary>Other specialist websites & network</summary><div class="mfe-links">'+other+'<a href="'+ROOT+'network/tree.html">Canonical fractal repository tree ↗</a><a href="'+ROOT+'network/">Interactive network map ↗</a><a href="'+ROOT+'hub/">Singular Control Hub ↗</a></div></details>';
-content.innerHTML='<div class="mfe-meta">'+site.sections.reduce((n,s)=>n+s.children.length,0)+' registered pages/routes · '+site.sections.length+' recursive branches · '+esc(site.label)+'</div>'+sections+allLinks;
+const sections=site.sections.map(section=>{const matchesInSection=(section.children||[]).filter(item=>matches(item,q,section.label));if(!matchesInSection.length)return "";const isTool=section.label==="Engineering computation & calculators";const items=renderItems(section.children,site,q,section.label);return '<details class="mfe-section" '+(q?'open':'')+'><summary>'+esc(section.label)+' <span>('+itemCount(matchesInSection)+')</span></summary><div class="'+(isTool?'mfe-tools':'mfe-links')+'">'+items+'</div></details>'}).join("");
+const other=registry.sites.filter(s=>s.id!==id).map(s=>'<a href="'+esc(ROOT+String(s.base_path||"/").split("/").filter(Boolean).join("/")+(s.base_path==="/"?"":"/"))+'">'+esc(s.label)+' ↗</a>').join("");
+const allLinks='<details '+(q?'open':'')+'><summary>Other specialist websites & network</summary><div class="mfe-links">'+other+'<a href="'+ROOT+'network/tree.html">Canonical fractal repository tree ↗</a><a href="'+ROOT+'network/">Interactive network map ↗</a><a href="'+ROOT+'hub/">Singular Control Hub ↗</a><a href="'+ROOT+'hub/#search">Intelligent federated search ↗</a><a href="'+ROOT+'agent/">Autonomous fractal agent ↗</a></div></details>';
+content.innerHTML='<div class="mfe-meta">'+site.sections.reduce((n,s)=>n+itemCount(s.children),0)+' registered routes · '+site.sections.length+' recursive branches · '+esc(site.label)+'</div>'+sections+allLinks;
 }
 fetch(DATA,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>{registry=data;render();}).catch(e=>{content.textContent="Navigation registry unavailable. Existing site navigation remains available. "+e.message;});
 search.addEventListener("input",()=>render(search.value));
