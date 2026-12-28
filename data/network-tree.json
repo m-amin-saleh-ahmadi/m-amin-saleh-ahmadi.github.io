@@ -188,7 +188,7 @@
             "kind": "capability",
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
-            "description": "Eight declarative domain skill contracts with versioned intent triggers, required inputs, deliverables, verification and constraints.",
+            "description": "Nine declarative domain skill contracts with versioned intent triggers, required inputs, deliverables, verification and constraints.",
             "children": [
               {
                 "id": "skill-research-intelligence",
