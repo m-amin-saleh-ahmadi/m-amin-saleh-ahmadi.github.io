@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check cloudflare/worker/src/index.js
-      - run: node --test cloudflare/worker/tests/worker.test.js
+      - run: node --experimental-default-type=module --check cloudflare/worker/src/index.js
+      - run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js
