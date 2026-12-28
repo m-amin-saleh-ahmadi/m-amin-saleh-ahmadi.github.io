@@ -85,6 +85,35 @@ assert repo_nodes["m-amin-saleh-ahmadi/masa-engineering-platform"].get("status")
 assert repo_nodes["m-amin-saleh-ahmadi/n8n-automation"].get("status") == "private-template"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi"].get("status") == "empty-reserved"
 assert repo_nodes["m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io"].get("status") == "empty-reserved"
+
+# Validate the versioned declarative agent skill registry and its graph/search integration.
+skills_doc = json.loads(Path("data/agent-skills.json").read_text(encoding="utf-8"))
+agent_system = json.loads(Path("data/agent-system.json").read_text(encoding="utf-8"))
+network_graph = json.loads(Path("data/network-reference-graph.json").read_text(encoding="utf-8"))
+network_registry = json.loads(Path("data/network-registry.json").read_text(encoding="utf-8"))
+skills = skills_doc.get("skills", [])
+skill_ids = [skill.get("id") for skill in skills]
+assert skills_doc.get("policy", {}).get("executable_code") is False, "Agent skills must remain declarative"
+assert len(skills) == 9 and len(skill_ids) == len(set(skill_ids)), "Expected nine unique declarative skills"
+assert agent_system.get("skill_contract", {}).get("count") == len(skills), "Agent system skill count is out of sync"
+assert "data/agent-skills.json" in agent_system.get("core", {}).get("registries", []), "Skill registry missing from agent core"
+assert "data/agent-skills.json" in agent_system.get("search_engine", {}).get("index_sources", []), "Skill registry missing from search index"
+allowed_tools = {"search_masa_network", "search_masa_sources", "search_masa_research", "search_masa_architecture", "search_masa_skills"}
+for skill in skills:
+    required_skill_fields = {"id", "version", "title", "owner", "specialist_site", "intents", "required_inputs", "deliverables", "verification", "allowed_tools", "constraints"}
+    assert required_skill_fields.issubset(skill), f"Incomplete skill contract: {skill.get('id')}"
+    assert set(skill["allowed_tools"]).issubset(allowed_tools), f"Unapproved tool in skill: {skill['id']}"
+    assert skill["required_inputs"] and skill["verification"] and skill["constraints"], f"Missing validation controls: {skill['id']}"
+    assert "skill-" + skill["id"] in tree_ids, f"Skill missing from fractal tree: {skill['id']}"
+assert {"autonomous-agent", "federated-search", "agent-skills"}.issubset(tree_ids), "Agent, search or skill-registry branch missing from fractal tree"
+graph_ids = [node.get("id") for node in network_graph.get("nodes", [])]
+assert len(graph_ids) == len(set(graph_ids)), "Duplicate network graph node IDs"
+graph_known = set(graph_ids)
+for edge in network_graph.get("edges", []):
+    assert edge.get("from") in graph_known and edge.get("to") in graph_known, f"Unknown graph edge endpoint: {edge}"
+capability_ids = {capability.get("id") for capability in network_registry.get("capabilities", [])}
+assert {"autonomous-agent", "federated-site-search", "agent-skill-registry"}.issubset(capability_ids), "Agent/search/skills missing from network registry"
+print(f"Agent registry valid: {len(skills)} declarative skills, {len(graph_ids)} graph nodes, {len(network_graph.get('edges', []))} graph edges.")
 print(f"Fractal federation valid: {len(nodes)} flow nodes, {len(tree)} tree edges, {len(patterns['capillary-mesh']['edges'])} capillary edges, {len(patterns)} patterns; {len(repo_nodes)} unique GitHub repositories and {len(tree_ids)} canonical tree nodes.")
 
 
