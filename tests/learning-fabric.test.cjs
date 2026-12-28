@@ -57,3 +57,27 @@ test('global footer loads contracts, core, bridge and learning stack on static s
  for(const file of sequence){const index=source.indexOf(file);assert.ok(index>previous,file+' is in ordered shared stack');previous=index;}
  assert.match(source,/loadLearningStack\(\);/);
 });
+
+
+test('module-specific statistical methods execute only when declared',async()=>{
+ const quality=await api.runStatisticalMethod('geospatial-data-hub','quality_scoring',{
+  rows:[{id:1,value:2},{id:2,value:null},{id:3,value:4}],requiredFields:['id','value']
+ });
+ assert.equal(quality.algorithm,'data_quality');
+ assert.equal(quality.result.missing_cells,1);
+ assert.equal(quality.result.completeness,5/6);
+ const forecast=await api.runStatisticalMethod('systems-planning','forecasting',{values:[2,4,6,8],window:2,horizon:2});
+ assert.deepEqual(Array.from(forecast.result.forecast),[7,7]);
+ const classifier=await api.runStatisticalMethod('research-intelligence','classification',{
+  features:[[-2],[-1],[1],[2]],targets:[0,0,1,1],options:{learningRate:.1,steps:2500}
+ });
+ assert.equal(classifier.algorithm,'binary_classification');
+ assert.ok(classifier.result.predictProba([[-2],[2]])[0]<.2);
+ await assert.rejects(()=>api.runStatisticalMethod('research-intelligence','poisson_models',{values:[1],exposure:2}),/not declared/i);
+});
+test('statistical method dispatcher validates domain inputs',async()=>{
+ const rate=await api.runStatisticalMethod('fractal-orchestration','anomaly_detection',{values:[1,1,1,10],threshold:1});
+ assert.equal(rate.result.at(-1).outlier,true);
+ const metrics=await api.runStatisticalMethod('geospatial-data-hub','outlier_detection',{values:[1,2,3]});
+ assert.equal(metrics.result.length,3);
+});
