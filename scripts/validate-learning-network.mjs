@@ -17,7 +17,7 @@ const common=new Set(registry.statistical_core),summary=[];
 for(const site of sites){
  const descriptor=descriptors.get(site.id);
  assert.ok(descriptor,"registry missing "+site.id);assert.equal(descriptor.profile,site.profile,"profile URL mismatch "+site.id);
- const profile=site.id==="main"?localMain:await fetch("https://raw.githubusercontent.com/m-amin-saleh-ahmadi/"+site.repo+"/main/data/learning-profile.json").then(async r=>{assert.ok(r.ok,"cannot fetch "+site.id+" profile: "+r.status);return r.json();});
+ const profile=site.id==="main"?localMain:await fetch("https://api.github.com/repos/m-amin-saleh-ahmadi/"+site.repo+"/contents/data/learning-profile.json?ref=main",{headers:{Accept:"application/vnd.github+json"}}).then(async r=>{assert.ok(r.ok,"cannot fetch "+site.id+" profile: "+r.status);const file=await r.json();return JSON.parse(Buffer.from(file.content,"base64").toString("utf8"));});
  assert.equal(profile.schema_version,"1.0.0");assert.equal(profile.site_id,site.id);
  assert.ok(Array.isArray(profile.modules)&&profile.modules.length>0,site.id+" has no modules");
  for(const method of common)assert.ok(profile.statistical_core.includes(method),site.id+" missing "+method);
