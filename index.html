@@ -979,7 +979,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
  };
  const target=document.getElementById('hubMap');
  let started=false;
- const start=()=>{if(started)return;started=true;window.MASA_loadLeaflet().then(boot).catch(error=>{const e=document.getElementById('hubStatus');if(e){e.textContent='GIS library load failed: '+error.message;e.style.color='#efad82';}console.error('M.A.S.A. lazy GIS initialization failed:',error);});};
+ const start=()=>{if(started)return;started=true;window.MASA_loadLeaflet().then(boot).catch(error=>{started=false;const e=document.getElementById('hubStatus');if(e){e.textContent='GIS library load failed — tap the map area to retry: '+error.message;e.style.color='#efad82';}target?.addEventListener('click',start,{once:true});console.error('M.A.S.A. lazy GIS initialization failed:',error);});};
  if(target&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();start();}},{rootMargin:'500px 0px'});observer.observe(target);}else start();
 })();
 
