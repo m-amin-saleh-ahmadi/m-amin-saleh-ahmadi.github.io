@@ -77,7 +77,8 @@ async function registerAdapter(moduleId,adapter){if(!await getModule(moduleId))t
 async function runModule(moduleId,input){const adapter=adapters.get(moduleId);if(!adapter)throw new Error('No executable adapter registered for module: '+moduleId);const result=await adapter.run(input);emit('module:result',{module_id:moduleId,result});return result;}
 async function fitModuleRegression(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitRidge(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
 async function fitModuleClassification(moduleId,features,targets,options={}){if(!await getModule(moduleId))throw new Error('Unknown learning module: '+moduleId);const model=fitLogistic(features,targets,options);emit('model:fitted',{module_id:moduleId,algorithm:model.algorithm,samples:targets.length});return model;}
-\nconst api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,listModules,getModule,supportsPhysics,registerAdapter,runModule,fitModuleRegression,fitModuleClassification,fitRidge,fitLogistic,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,createRunEnvelope,emit};
+
+const api={version:'1.0.0',root:ROOT,siteId,profileUrl,registryUrl:REGISTRY_URL,getRegistry,getProfile,status,listModules,getModule,supportsPhysics,registerAdapter,runModule,fitModuleRegression,fitModuleClassification,fitRidge,fitLogistic,regressionMetrics,gaussianNll,intervalCoverage,conformalRadius,assertNoLeakage,ewma,createRunEnvelope,emit};
 NS.Learning=api;
 Promise.all([getRegistry(),getProfile()]).then(()=>emit('ready',{site_id:siteId})).catch(error=>console.warn('M.A.S.A. Learning Fabric is not ready:',error));
 })();
