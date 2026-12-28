@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0.0",
+  "network": "M.A.S.A. Engine Federation",
+  "updated": "2026-12-29",
+  "operating_model": "federated-specialist-engines-with-explicit-browser-adapters",
+  "rules": [
+    "Registry metadata discovers engines; it does not prove runtime health or scientific validity.",
+    "Only modules that register an explicit adapter can be invoked through the runtime.",
+    "Engine execution is local to the loaded page and is never triggered by discovery.",
+    "Cross-module result sharing requires a complete v2 provenance envelope and a visible user confirmation.",
+    "No implicit unit conversion, CRS inference, calibration, model approval or publication is permitted.",
+    "Specialist engines remain authoritative for their domain and retain independent release cycles."
+  ],
+  "engines": [
+    {
+      "id": "shared-study-bus",
+      "name": "Shared Study Data Bus",
+      "site_id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "assets/js/masa-system-integration.js",
+      "runtime": "browser-local",
+      "status": "implemented",
+      "interfaces": [
+        "MASA_SYSTEM.getSnapshot",
+        "MASA_SYSTEM.publish",
+        "MASA_SYSTEM.publishLayer",
+        "MASA_SYSTEM.getLayer",
+        "MASA_SYSTEM.getLatestLayer"
+      ],
+      "inputs": [
+        "study-metadata",
+        "geojson-layer",
+        "calculation-summary"
+      ],
+      "outputs": [
+        "study-snapshot",
+        "geojson-layer-reference",
+        "event-lineage"
+      ],
+      "description": "Shared study manifest and IndexedDB geospatial layer hand-off within the same browser profile and GitHub Pages origin."
+    },
+    {
+      "id": "gis-spatial-workspace",
+      "name": "GIS Spatial Workspace",
+      "site_id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "index.html",
+      "runtime": "browser",
+      "status": "implemented",
+      "interfaces": [
+        "MASA_SYSTEM.publishLayer",
+        "masa:hub:aoi",
+        "masa:hub:registry",
+        "masa:gis:overlay"
+      ],
+      "inputs": [
+        "geojson",
+        "aoi",
+        "hazard-layer",
+        "exposure-layer"
+      ],
+      "outputs": [
+        "hazard-layer",
+        "exposure-layer",
+        "aoi-layer",
+        "overlay-summary"
+      ],
+      "description": "GIS intake, AOI and spatial layer publication to the shared study bus."
+    },
+    {
+      "id": "riskchanges-probabilistic",
+      "name": "RiskChanges Probabilistic Risk Engine",
+      "site_id": "risk",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "riskchanges/risk-resilience-engine.js",
+      "runtime": "browser-module",
+      "status": "implemented",
+      "interfaces": [
+        "MASARiskEngine"
+      ],
+      "inputs": [
+        "hazard-scenarios",
+        "exposure",
+        "vulnerability-functions",
+        "event-frequency"
+      ],
+      "outputs": [
+        "annual-average-loss",
+        "scenario-loss",
+        "uncertainty-summary"
+      ],
+      "description": "Domain-owned probabilistic risk calculations; model limitations and required inputs remain explicit."
+    },
+    {
+      "id": "riskchanges-ui",
+      "name": "RiskChanges Risk and Resilience Workflow",
+      "site_id": "risk",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "riskchanges/risk-resilience-ui.js",
+      "runtime": "browser-module",
+      "status": "implemented",
+      "interfaces": [
+        "masa:system:data",
+        "masa:risk:exposure",
+        "masa:risk:loss"
+      ],
+      "inputs": [
+        "shared-gis-layers",
+        "study-manifest"
+      ],
+      "outputs": [
+        "riskChangesRisk",
+        "riskChangesResilience",
+        "riskChangesUncertainty",
+        "riskChangesExposure"
+      ],
+      "description": "Imports compatible GIS layers, applies AOI workflow and publishes domain result summaries."
+    },
+    {
+      "id": "risk-studio-cba",
+      "name": "Risk Studio Cost-Benefit Analysis",
+      "site_id": "risk",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "assets/js/masa-risk-studio.js",
+      "runtime": "browser-module",
+      "status": "implemented",
+      "interfaces": [
+        "MASA_SYSTEM.publish",
+        "MASA_SYSTEM.getSnapshot"
+      ],
+      "inputs": [
+        "baseline-aal",
+        "residual-aal",
+        "intervention-cost",
+        "discount-rate"
+      ],
+      "outputs": [
+        "npv",
+        "bcr",
+        "cba-summary"
+      ],
+      "description": "Consumes RiskChanges baseline results through the shared study manifest; comparability must be reviewed."
+    },
+    {
+      "id": "riskchanges-workflow",
+      "name": "RiskChanges Systems Planning Workflow",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "assets/js/masa-riskchanges-workflow.js",
+      "runtime": "browser-module",
+      "status": "implemented",
+      "interfaces": [
+        "masa-riskchanges-workflow-v2"
+      ],
+      "inputs": [
+        "study-requirements",
+        "hazard-scenarios",
+        "exposure-summary",
+        "alternatives"
+      ],
+      "outputs": [
+        "planning-framework",
+        "kpi-register",
+        "intervention-screening"
+      ],
+      "description": "Structured DRR planning and intervention screening; values may be illustrative until replaced by verified project data."
+    },
+    {
+      "id": "learning-fabric",
+      "name": "Statistical and Physics-Informed Learning Fabric",
+      "site_id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "assets/js/masa-learning-fabric.js",
+      "runtime": "browser-module",
+      "status": "registered-adapter-pending",
+      "interfaces": [
+        "MASA.Learning"
+      ],
+      "inputs": [
+        "training-data",
+        "governing-equations",
+        "boundary-conditions",
+        "validation-splits"
+      ],
+      "outputs": [
+        "model-metrics",
+        "uncertainty",
+        "calibration-report"
+      ],
+      "description": "Shared learning interface; individual model availability and training status must be verified per method."
+    },
+    {
+      "id": "pinn-2d-shallow-water",
+      "name": "2-D Shallow-Water PINN Research Engine",
+      "site_id": "rd",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "source_path": "research/pinn-2d-shallow-water",
+      "runtime": "python-research",
+      "status": "proposed-open-pull-request",
+      "interfaces": [
+        "PDE-residual",
+        "observation-loss",
+        "feedback-assimilation"
+      ],
+      "inputs": [
+        "bathymetry",
+        "boundary-conditions",
+        "initial-conditions",
+        "observations"
+      ],
+      "outputs": [
+        "water-depth-field",
+        "velocity-field",
+        "holdout-metrics",
+        "conformal-intervals"
+      ],
+      "description": "Research implementation proposed in open PR #102; not treated as merged, trained or operational."
+    },
+    {
+      "id": "qc-coating-inspection",
+      "name": "QC Coatings and Inspection Engines",
+      "site_id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "source_path": null,
+      "runtime": "specialist-site",
+      "status": "specialist-adapter-pending",
+      "interfaces": [
+        "pending-explicit-adapter"
+      ],
+      "inputs": [
+        "asset-geometry",
+        "coating-system",
+        "surface-preparation",
+        "inspection-readings"
+      ],
+      "outputs": [
+        "area-takeoff",
+        "material-estimate",
+        "inspection-record",
+        "acceptance-assessment"
+      ],
+      "description": "QC retains exclusive ownership of coatings, blasting, corrosion and inspection calculations. Concrete engine adapters must be registered from the QC repository."
+    },
+    {
+      "id": "cee-civil-calculators",
+      "name": "CEE Civil Engineering Calculation and Exam Engines",
+      "site_id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "source_path": null,
+      "runtime": "specialist-site",
+      "status": "specialist-adapter-pending",
+      "interfaces": [
+        "pending-explicit-adapter"
+      ],
+      "inputs": [
+        "question-bank",
+        "code-edition",
+        "structural-inputs",
+        "calculation-case"
+      ],
+      "outputs": [
+        "worked-solution",
+        "exam-result",
+        "calculation-report"
+      ],
+      "description": "CEE retains exclusive ownership of Iranian civil engineering exam and learning calculations. Concrete engine adapters must be registered from the CEE repository."
+    },
+    {
+      "id": "mhrp-resilience-planning",
+      "name": "MHRP Resilience Planning Engines",
+      "site_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "source_path": null,
+      "runtime": "specialist-site",
+      "status": "specialist-adapter-pending",
+      "interfaces": [
+        "pending-explicit-adapter"
+      ],
+      "inputs": [
+        "multi-hazard-risk",
+        "capacity-indicators",
+        "intervention-options"
+      ],
+      "outputs": [
+        "resilience-pathway",
+        "priority-actions",
+        "monitoring-kpis"
+      ],
+      "description": "MHRP retains ownership of multi-hazard risk-reduction and resilience planning engines. Concrete adapters must be registered from the MHRP repository."
+    }
+  ],
+  "edges": [
+    {
+      "from": "gis-spatial-workspace",
+      "to": "shared-study-bus",
+      "relation": "publish-layer-and-aoi",
+      "mode": "browser-local",
+      "status": "implemented"
+    },
+    {
+      "from": "shared-study-bus",
+      "to": "riskchanges-ui",
+      "relation": "retrieve-hazard-exposure-aoi",
+      "mode": "browser-local",
+      "status": "implemented"
+    },
+    {
+      "from": "riskchanges-probabilistic",
+      "to": "shared-study-bus",
+      "relation": "publish-risk-summary",
+      "mode": "browser-local",
+      "status": "implemented"
+    },
+    {
+      "from": "shared-study-bus",
+      "to": "risk-studio-cba",
+      "relation": "import-baseline-aal",
+      "mode": "browser-local",
+      "status": "implemented"
+    },
+    {
+      "from": "riskchanges-workflow",
+      "to": "mhrp-resilience-planning",
+      "relation": "planning-method-alignment",
+      "mode": "reviewed-handoff",
+      "status": "contract-only"
+    },
+    {
+      "from": "riskchanges-probabilistic",
+      "to": "mhrp-resilience-planning",
+      "relation": "risk-indicator-handoff",
+      "mode": "reviewed-handoff",
+      "status": "contract-only"
+    },
+    {
+      "from": "riskchanges-probabilistic",
+      "to": "qc-coating-inspection",
+      "relation": "asset-criticality-and-risk-based-inspection",
+      "mode": "sanitized-reviewed-handoff",
+      "status": "contract-only"
+    },
+    {
+      "from": "learning-fabric",
+      "to": "riskchanges-probabilistic",
+      "relation": "validated-surrogate-or-uncertainty-method",
+      "mode": "adapter-required",
+      "status": "contract-only"
+    },
+    {
+      "from": "learning-fabric",
+      "to": "pinn-2d-shallow-water",
+      "relation": "physics-informed-training-and-calibration",
+      "mode": "adapter-required",
+      "status": "proposed"
+    },
+    {
+      "from": "cee-civil-calculators",
+      "to": "qc-coating-inspection",
+      "relation": "generalized-materials-and-inspection-education",
+      "mode": "sanitized-educational-reference",
+      "status": "contract-only"
+    },
+    {
+      "from": "gis-spatial-workspace",
+      "to": "mhrp-resilience-planning",
+      "relation": "spatial-evidence-handoff",
+      "mode": "reviewed-handoff",
+      "status": "contract-only"
+    },
+    {
+      "from": "riskchanges-probabilistic",
+      "to": "risk-studio-cba",
+      "relation": "aal-baseline-for-cost-benefit-analysis",
+      "mode": "browser-local",
+      "status": "implemented"
+    }
+  ]
+}
