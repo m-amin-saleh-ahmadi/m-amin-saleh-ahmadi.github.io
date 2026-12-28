@@ -29,6 +29,41 @@ const { chromium } = require('playwright');
     for (const phrase of ['Performance-Based Design','Mining','Agro-industry','PROMETHEE','Pareto','M.A.S.A.']) {
       if (!sdeBody.includes(phrase)) throw new Error('SDE portal is missing expected structural-engineering content: ' + phrase);
     }
+    await page.goto('http://127.0.0.1:4173/SDE/decision-lab.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#winner').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#criteria-body tr').length === 12
+      && document.querySelectorAll('#matrix-body tr').length === 12, null, { timeout: 10000 });
+    await page.locator('#method').selectOption('topsis');
+    await page.locator('#run').click();
+    await page.waitForFunction(() => document.querySelectorAll('#ranking .rankrow').length === 12, null, { timeout: 5000 });
+    await page.locator('#sensitivity-run').click();
+    await page.waitForFunction(() => document.querySelectorAll('#sensitivity-result .rankrow').length > 0, null, { timeout: 5000 });
+    await page.locator('#ahp-calc').click();
+    if (!(await page.locator('#ahp-status').textContent()).includes('CR =')) throw new Error('AHP consistency output missing');
+    await page.locator('#add-criterion').click();
+    if ((await page.locator('#criteria-body tr').count()) !== 13) throw new Error('Dynamic criterion creation failed');
+    await page.locator('#add-alternative').click();
+    if ((await page.locator('#matrix-body tr').count()) !== 13) throw new Error('Dynamic alternative creation failed');
+    await page.locator('#pareto-run').click();
+    if (!(await page.locator('#pareto-list').textContent()).trim()) throw new Error('Pareto set output missing');
+    const decisionDownload = page.waitForEvent('download');
+    await page.locator('#export-json').click();
+    const exportedDecision = await decisionDownload;
+    if (!exportedDecision.suggestedFilename().endsWith('.json')) throw new Error('Decision JSON export failed');
+
+    await page.goto('http://127.0.0.1:4173/SDE/project-workflow.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-key="project.name"]').fill('SDE Browser Validation Project');
+    await page.locator('[data-step="1"]').click();
+    await page.locator('[data-check="site.hazards"][value="earthquake"]').check();
+    await page.locator('[data-step="8"]').click();
+    await page.locator('#generate').click();
+    const projectRecord = JSON.parse(await page.locator('#summary').textContent());
+    if (projectRecord.project.name !== 'SDE Browser Validation Project'
+      || !projectRecord.site.hazards.includes('earthquake')
+      || !projectRecord.completion.stages_completed.length) {
+      throw new Error('SDE stage-gated project record did not capture user inputs and completion evidence');
+    }
+
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
