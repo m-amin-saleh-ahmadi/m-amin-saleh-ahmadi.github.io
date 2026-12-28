@@ -1751,7 +1751,7 @@
           },
           {
             "id": "agent-skills",
-            "label": "Versioned Domain Skill Registry",
+            "label": "Ten Versioned Domain Skill Contracts",
             "kind": "capability",
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
@@ -1828,6 +1828,13 @@
                 "status": "active",
                 "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                 "description": "Code review, patch proposals, tests, CI evidence and approval-gated repository handoff."
+              },
+              {
+                "id": "skill-structural-engineering-design",
+                "label": "Structural Systems Design & Performance-Based Engineering Skill",
+                "kind": "skill",
+                "status": "active",
+                "description": "Stage-gated structural design, performance objectives, industrial systems, MCDA, Pareto, PBD and lifecycle assurance."
               }
             ]
           }
