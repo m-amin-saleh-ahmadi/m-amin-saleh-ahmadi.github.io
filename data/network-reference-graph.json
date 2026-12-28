@@ -377,6 +377,14 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Shared scientific API integrations"
+    },
+    {
+      "id": "sde-mechanics-lab",
+      "kind": "tool",
+      "title": "SDE Structural Mechanics Laboratory",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Beam response, Euler buckling and cross-section properties"
     }
   ],
   "edges": [
@@ -1183,6 +1191,12 @@
       "to": "sde-open-api-lab",
       "rationale": "SDE reuses shared engineering computation and public scientific data services",
       "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-mechanics-lab",
+      "rationale": "SDE provides transparent closed-form structural mechanics screening tools",
+      "relation_type": "curated_child_route"
     }
   ],
   "updated": "2026-12-28"
