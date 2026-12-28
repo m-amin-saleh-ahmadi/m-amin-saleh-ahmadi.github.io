@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-tool-list a').length >= 30
       && document.querySelectorAll('#fractal-sites .fractal-site-title-link').length >= 7
       && document.querySelectorAll('#fractal-live-tree a.ft-node-label-link').length >= 5
-      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-channel').length === 15
+      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-channel').length === 17
       && document.querySelectorAll('#fractal-live-tree .ft-kind-social-cluster').length === 5, null, { timeout: 10000 });
     const directEntryLinks = await page.locator('#fractal-sites .fractal-tool-list a, #fractal-sites .fractal-site-title-link, #fractal-live-tree .ft-node[data-site-id] a.ft-node-label-link, #fractal-live-tree .ft-node[data-site-id] a.ft-leaf-link').evaluateAll(els =>
       els.map(a => ({ href: a.href, text: a.textContent.trim() }))
@@ -34,11 +34,11 @@ const { chromium } = require('playwright');
     }));
     if (mismatchedToolLinks.length) throw new Error('Tool chips do not route to their owning website: ' + mismatchedToolLinks.join(', '));
     const socialLinks = await page.locator('#fractal-social .fractal-social-card').evaluateAll(els => els.map(a => a.href));
-    if (socialLinks.length !== 15 || socialLinks.some(h => !h.startsWith('https://'))) throw new Error('Social channel registry is incomplete or contains an unsafe URL');
+    if (socialLinks.length !== 17 || socialLinks.some(h => !h.startsWith('https://'))) throw new Error('Social channel registry is incomplete or contains an unsafe URL');
     const socialTreeLinks = await page.locator('#fractal-live-tree .ft-kind-social-channel a.ft-leaf-link').count();
-    if (socialTreeLinks !== 15) throw new Error('The recursive social network tree does not link all 15 public profiles');
+    if (socialTreeLinks !== 17) throw new Error('The recursive social network tree does not link all 15 public profiles');
     const recursiveTreeText = await page.locator('#fractal-live-tree').textContent();
-    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil', 'LinkedIn', 'Mastodon', 'Substack', 'ResearchGate', 'Academia.edu', 'SlideShare', 'GitHub Pages']) {
+    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil', 'LinkedIn', 'Mastodon', 'Substack', 'ResearchGate', 'Academia.edu', 'SlideShare', 'Publons', 'DRI Connect', 'GitHub Pages']) {
       if (!recursiveTreeText.toLowerCase().includes(label.toLowerCase())) throw new Error('Recursive homepage tree is missing: ' + label);
     }
     await page.locator('[data-tree-action="expand"]').click();
