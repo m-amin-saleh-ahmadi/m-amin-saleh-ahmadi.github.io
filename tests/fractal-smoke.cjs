@@ -43,6 +43,27 @@ const { chromium } = require('playwright');
     if (!skillText.includes('Protective Coatings') || !skillText.includes('Civil Engineering Exam Tutor')) {
       throw new Error('The agent workspace did not render the specialist skill contracts');
     }
+    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.MASA?.Learning?.version === '1.0.0'
+      && window.MASA?.Interoperability?.schemaVersion === '2.0.0'
+      && window.MASA?.Singularity?.version === '1.0.0'
+      && window.MASA?.Federation?.schemaVersion === '2.0.0', null, { timeout: 30000 });
+    const learningStatus = await page.evaluate(() => window.MASA.Learning.status());
+    if (learningStatus.site_id !== 'main' || !learningStatus.profile_loaded || !learningStatus.registry_loaded) {
+      throw new Error('Shared Learning Fabric did not load the main profile and canonical registry');
+    }
+    const learnedPrediction = await page.evaluate(async () => {
+      const model = await window.MASA.Learning.runModule('fractal-orchestration', {
+        task: 'regression:fit',
+        features: [[0], [1], [2], [3]],
+        targets: [1, 3, 5, 7],
+        options: { alpha: 0, learningRate: 0.03, steps: 3000 }
+      });
+      return model.predict([[4]])[0];
+    });
+    if (Math.abs(learnedPrediction - 9) > 0.15) throw new Error('Module-level statistical learner returned an invalid regression result');
+    const physicsRoute = await page.evaluate(() => window.MASA.Learning.supportsPhysics('geospatial-data-hub', 'shallow_water_2d'));
+    if (!physicsRoute) throw new Error('Module-level physics plugin routing is unavailable');
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
     console.log('Fractal smoke passed: calculations, network graph, recursive explorer, bilingual search and nine specialist skills.');
   } finally { await browser.close(); }
