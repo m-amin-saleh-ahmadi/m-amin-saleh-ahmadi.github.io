@@ -1525,6 +1525,14 @@
                     "path": "open-data-api-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "description": "Reproducible public API integrations and data workflows."
+                  },
+                  {
+                    "id": "sde-mechanics-lab",
+                    "label": "Structural Mechanics Laboratory",
+                    "kind": "page",
+                    "path": "SDE/mechanics-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Simply supported beam response, ideal Euler column stability and symmetric section properties."
                   }
                 ]
               }
