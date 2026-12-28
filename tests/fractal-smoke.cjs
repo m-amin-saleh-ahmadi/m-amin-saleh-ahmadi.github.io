@@ -29,10 +29,16 @@ const { chromium } = require('playwright');
     );
     if (unlinkedSiteModules.length) throw new Error('Site-owned modules without direct entry links: ' + unlinkedSiteModules.slice(0, 10).join(', '));
     const mismatchedToolLinks = await page.locator('#fractal-sites .fractal-site-card').evaluateAll(cards => cards.flatMap(card => {
-      const root = card.querySelector('.fractal-site-title-link')?.href;
-      return [...card.querySelectorAll('.fractal-tool-list a')].filter(a => a.href !== root).map(a => a.textContent.trim());
+      const owner = card.dataset.siteId;
+      return [...card.querySelectorAll('.fractal-tool-list a')].filter(a =>
+        a.dataset.ownerSite !== owner || !a.href.startsWith('https://m-amin-saleh-ahmadi.github.io/')
+      ).map(a => a.textContent.trim());
     }));
-    if (mismatchedToolLinks.length) throw new Error('Tool chips do not route to their owning website: ' + mismatchedToolLinks.join(', '));
+    if (mismatchedToolLinks.length) throw new Error('Tool chips do not route to a safe canonical M.A.S.A. destination owned by their site card: ' + mismatchedToolLinks.join(', '));
+    const dedicatedToolRoutes = await page.locator('#fractal-sites .fractal-tool-list a').evaluateAll(els =>
+      els.filter(a => a.href !== a.closest('.fractal-site-card').querySelector('.fractal-site-title-link').href).length
+    );
+    if (dedicatedToolRoutes < 25) throw new Error('Too few tool chips resolve to dedicated tool pages instead of only site homepages');
     const socialLinks = await page.locator('#fractal-social .fractal-social-card').evaluateAll(els => els.map(a => a.href));
     if (socialLinks.length !== 17 || socialLinks.some(h => !h.startsWith('https://'))) throw new Error('Social channel registry is incomplete or contains an unsafe URL');
     const socialTreeLinks = await page.locator('#fractal-live-tree .ft-kind-social-channel a.ft-leaf-link').count();
