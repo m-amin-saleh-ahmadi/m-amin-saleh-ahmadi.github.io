@@ -220,6 +220,14 @@
                 "status": "active",
                 "url": "https://m-amin-saleh-ahmadi.github.io/control/",
                 "description": "Versioned metadata-only domain skill contract."
+              },
+              {
+                "id": "skill-repository-engineering",
+                "label": "Repository Engineering & Code Quality Skill",
+                "kind": "skill",
+                "status": "active",
+                "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                "description": "Code review, patch proposals, tests, CI evidence and approval-gated repository handoff."
               }
             ]
           }
