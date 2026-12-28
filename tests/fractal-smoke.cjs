@@ -64,6 +64,26 @@ const { chromium } = require('playwright');
       throw new Error('SDE stage-gated project record did not capture user inputs and completion evidence');
     }
 
+    await page.goto('http://127.0.0.1:4173/SDE/performance-matrix.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#rows tr').first().waitFor({ state: 'visible' });
+    await page.locator('#rows input[data-f="demand"]').first().fill('0.8');
+    await page.locator('#rows input[data-f="limit"]').first().fill('1.0');
+    await page.locator('#rows input[data-f="unit"]').first().fill('%');
+    await page.locator('#rows input[data-f="source"]').first().fill('Test criteria reference');
+    await page.locator('#evaluate').click();
+    if (!(await page.locator('#status-0').textContent()).includes('PASS')) throw new Error('PBD acceptance matrix numeric comparison failed');
+    await page.locator('#add').click();
+    if ((await page.locator('#rows tr').count()) !== 2) throw new Error('PBD acceptance row creation failed');
+
+    await page.goto('http://127.0.0.1:4173/SDE/load-takeoff.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#calc').click();
+    const loadTotal = await page.locator('#total').textContent();
+    if (!loadTotal || loadTotal === '—' || !Number.isFinite(Number(loadTotal))) throw new Error('Preliminary tributary load take-off did not calculate');
+    await page.locator('#factorG').fill('1.2');
+    await page.locator('#factorQ').fill('1.5');
+    await page.locator('#calc').click();
+    if ((await page.locator('#factored').textContent()) === 'Not entered') throw new Error('User-factor action arithmetic did not calculate');
+
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
