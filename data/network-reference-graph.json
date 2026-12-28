@@ -361,6 +361,22 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Shared scientific data and API route"
+    },
+    {
+      "id": "sde-engineering-lab",
+      "kind": "integration-route",
+      "title": "SDE Engineering Calculation Lab Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared engineering equations and worked examples"
+    },
+    {
+      "id": "sde-open-api-lab",
+      "kind": "integration-route",
+      "title": "SDE Scientific API Lab Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared scientific API integrations"
     }
   ],
   "edges": [
@@ -1154,6 +1170,18 @@
       "from": "sde",
       "to": "sde-data-hub",
       "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-engineering-lab",
+      "rationale": "SDE reuses shared engineering computation and public scientific data services",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-open-api-lab",
+      "rationale": "SDE reuses shared engineering computation and public scientific data services",
       "relation_type": "curated_cross_reference"
     }
   ],
