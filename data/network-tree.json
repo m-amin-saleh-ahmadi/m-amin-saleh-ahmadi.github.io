@@ -884,6 +884,76 @@
                 "site_id": "mhrp",
                 "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
                 "site_repository": "m-amin-saleh-ahmadi/MHRP"
+              },
+              {
+                "id": "section-mhrp-structural-risk-reduction",
+                "label": "Structural design, retrofit & multi-hazard risk reduction",
+                "kind": "domain-section",
+                "status": "active",
+                "description": "Core MHRP intervention pathway integrating structural design, retrofit, performance objectives, engineering verification and residual-risk feedback with SDE.",
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                "children": [
+                  {
+                    "id": "page-mhrp-structural-resilience",
+                    "label": "Structural resilience & risk-reduction assessment",
+                    "kind": "route",
+                    "status": "registered",
+                    "description": "MHRP asset and hazard context, structural mitigation brief, fragility screening and post-intervention residual-risk hand-off.",
+                    "path": "structural-resilience/",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+                    "source_path": "app/structural-resilience/page.js",
+                    "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-performance-design",
+                    "label": "Performance-based structural design",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "SDE analysis and performance criteria driven by MHRP hazard scenarios and risk targets.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-retrofit-options",
+                    "label": "Structural systems & retrofit alternatives",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Structural systems, strengthening, isolation, damping and retrofit alternatives for multi-hazard risk reduction.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-portfolio-selection",
+                    "label": "Structural intervention MCDA & Pareto selection",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Compare feasible structural interventions by risk reduction, lifecycle cost, equity, downtime and robustness.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-residual-risk-feedback",
+                    "label": "Residual risk & recovery feedback",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Return verified capacity, fragility, damage, service continuity and recovery evidence to MHRP for post-intervention reassessment.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  }
+                ]
               }
             ],
             "site_id": "mhrp",
