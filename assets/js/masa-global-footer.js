@@ -111,6 +111,8 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
   {title:'ResearchGate · Academic profile',url:'https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi'},
   {title:'Academia.edu · Academic profile',url:'https://tehran.academia.edu/aminsalehahmadiutacir'},
   {title:'SlideShare · Technical presentations',url:'https://es.slideshare.net/aminsalehahmadi'},
+  {title:'Publons · Researcher profile',url:'https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/'},
+  {title:'DRI Connect · Professional profile',url:'https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi'},
   {title:'GitHub Pages · M.A.S.A. Network',url:root}
  ]}
 ]};
@@ -153,7 +155,6 @@ const groups=[
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
   ['Substack','https://substack.com/profile/121726981','substack'],
-  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky'],
   ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky']
  ]},
  {title:'Professional profiles',links:[
