@@ -1036,6 +1036,64 @@
                     "kind": "integration"
                   }
                 ]
+              },
+              {
+                "id": "sde-interactive-tools",
+                "label": "Interactive engineering tools & project records",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-project-workflow",
+                    "label": "Stage-gated structural project workflow",
+                    "kind": "page",
+                    "path": "SDE/project-workflow.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates."
+                  },
+                  {
+                    "id": "sde-decision-lab",
+                    "label": "Structural MCDA & Pareto decision laboratory",
+                    "kind": "page",
+                    "path": "SDE/decision-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity."
+                  },
+                  {
+                    "id": "sde-systems-catalogue",
+                    "label": "Structural systems catalogue",
+                    "kind": "page",
+                    "path": "SDE/structural-systems.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-pbd",
+                    "label": "Performance-based design",
+                    "kind": "page",
+                    "path": "SDE/performance-based-design.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-methods",
+                    "label": "Decision methods reference",
+                    "kind": "page",
+                    "path": "SDE/decision-methods.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-industrial",
+                    "label": "Industrial, mining & agro-industry structures",
+                    "kind": "page",
+                    "path": "SDE/industrial-structures.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-lifecycle",
+                    "label": "Lifecycle engineering & assurance",
+                    "kind": "page",
+                    "path": "SDE/lifecycle-engineering.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  }
+                ]
               }
             ]
           }
