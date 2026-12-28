@@ -329,6 +329,14 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Tributary-area gravity action take-off worksheet"
+    },
+    {
+      "id": "sde-learning-profile",
+      "kind": "data-contract",
+      "title": "SDE Scientific Learning Profile",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "SDE statistical diagnostics and structural/material/geotechnical physics-plugin declarations"
     }
   ],
   "edges": [
@@ -1099,6 +1107,12 @@
       "to": "fractal",
       "rationale": "Asset decomposition, work breakdown, interface mapping and lifecycle coordination.",
       "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "sde-learning-profile",
+      "rationale": "SDE declares specialist learning modules and physics-plugin routing through the shared Learning Singularity",
+      "relation_type": "curated_data_contract"
     }
   ],
   "updated": "2026-12-28"
