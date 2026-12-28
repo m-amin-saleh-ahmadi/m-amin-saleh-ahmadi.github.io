@@ -6,6 +6,7 @@ on:
       - '.github/workflows/lighthouse-audit.yml'
       - 'index.html'
       - 'assets/js/masa-dynamic-network.js'
+      - 'assets/js/masa-global-footer.js'
       - 'assets/js/masa-accessibility.js'
       - 'assets/css/masa-dynamic-network.css'
   workflow_dispatch:
