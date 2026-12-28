@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "updated": "2026-12-29",
   "title": "M.A.S.A. Fractal · Singular System-of-Systems Federation",
-  "subtitle": "One singular root · autonomous specialist branches · recursive domain branches · 159 registered route leaves · governed lateral flows",
+  "subtitle": "One canonical root · seven specialist sites and workspaces · seventeen social and publishing profiles · recursive navigation · every site module linked to its owning website",
   "root": {
     "id": "fractal-core",
     "label": "ROOT · M.A.S.A. Fractal Core",
@@ -172,7 +172,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/advanced-research-lab.html",
                     "source_path": "advanced-research-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-dynamic-lab-html",
@@ -184,7 +186,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/dynamic-lab.html",
                     "source_path": "dynamic-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-field-methods-html",
@@ -196,7 +200,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/field-methods.html",
                     "source_path": "field-methods.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-framework-html",
@@ -208,7 +214,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/framework.html",
                     "source_path": "framework.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-poldokhtar-research-lab-html",
@@ -220,7 +228,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/poldokhtar-research-lab.html",
                     "source_path": "poldokhtar-research-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-research-briefs-2026-12-25-html",
@@ -232,7 +242,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/research-briefs-2026-12-25.html",
                     "source_path": "research-briefs-2026-12-25.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-research-knowledge-base-html",
@@ -244,7 +256,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/research-knowledge-base.html",
                     "source_path": "research-knowledge-base.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-research-methods-handbook-html",
@@ -256,7 +270,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/research-methods-handbook.html",
                     "source_path": "research-methods-handbook.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-research-operations-html",
@@ -268,7 +284,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/research-operations.html",
                     "source_path": "research-operations.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-research-2026-12-25-daily-research-engineering-brief-html",
@@ -280,9 +298,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/research/2026-12-25-daily-research-engineering-brief.html",
                     "source_path": "research/2026-12-25-daily-research-engineering-brief.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   }
-                ]
+                ],
+                "site_id": "rd",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "site_repository": "m-amin-saleh-ahmadi/R-D"
               },
               {
                 "id": "section-rd-engineering-computation-calculators",
@@ -301,9 +324,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/computational-workbench.html",
                     "source_path": "computational-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   }
-                ]
+                ],
+                "site_id": "rd",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "site_repository": "m-amin-saleh-ahmadi/R-D"
               },
               {
                 "id": "section-rd-core-pages-specialist-operations",
@@ -322,7 +350,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/engine/index.html",
                     "source_path": "engine/index.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-index-html",
@@ -334,9 +364,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/index.html",
                     "source_path": "index.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   }
-                ]
+                ],
+                "site_id": "rd",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "site_repository": "m-amin-saleh-ahmadi/R-D"
               },
               {
                 "id": "section-rd-geospatial-data-intelligence",
@@ -355,7 +390,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/geospatial.html",
                     "source_path": "geospatial.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-open-source-gis-index-html",
@@ -367,7 +404,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/open-source-gis/index.html",
                     "source_path": "open-source-gis/index.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   },
                   {
                     "id": "page-rd-open-source-gis-lab-html",
@@ -379,11 +418,19 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/R-D/open-source-gis/lab.html",
                     "source_path": "open-source-gis/lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
-                    "site_id": "rd"
+                    "site_id": "rd",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                    "site_repository": "m-amin-saleh-ahmadi/R-D"
                   }
-                ]
+                ],
+                "site_id": "rd",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+                "site_repository": "m-amin-saleh-ahmadi/R-D"
               }
-            ]
+            ],
+            "site_id": "rd",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+            "site_repository": "m-amin-saleh-ahmadi/R-D"
           },
           {
             "id": "risk",
@@ -411,7 +458,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/advanced-risk-lab.html",
                     "source_path": "advanced-risk-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-risk-engineering-manual-html",
@@ -423,7 +472,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/risk-engineering-manual.html",
                     "source_path": "risk-engineering-manual.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-risk-knowledge-base-html",
@@ -435,7 +486,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/risk-knowledge-base.html",
                     "source_path": "risk-knowledge-base.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-risk-operations-html",
@@ -447,7 +500,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/risk-operations.html",
                     "source_path": "risk-operations.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-van-westen-risk-studio-html",
@@ -459,9 +514,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/van-westen-risk-studio.html",
                     "source_path": "van-westen-risk-studio.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   }
-                ]
+                ],
+                "site_id": "risk",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                "site_repository": "m-amin-saleh-ahmadi/Risk"
               },
               {
                 "id": "section-risk-core-pages-specialist-operations",
@@ -480,7 +540,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/decision-lab.html",
                     "source_path": "decision-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-index-html",
@@ -492,9 +554,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/index.html",
                     "source_path": "index.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   }
-                ]
+                ],
+                "site_id": "risk",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                "site_repository": "m-amin-saleh-ahmadi/Risk"
               },
               {
                 "id": "section-risk-research-methods-learning",
@@ -513,7 +580,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/dynamic-lab.html",
                     "source_path": "dynamic-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   },
                   {
                     "id": "page-risk-research-2026-12-25-compound-flood-methods-html",
@@ -525,9 +594,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/research/2026-12-25-compound-flood-methods.html",
                     "source_path": "research/2026-12-25-compound-flood-methods.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   }
-                ]
+                ],
+                "site_id": "risk",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                "site_repository": "m-amin-saleh-ahmadi/Risk"
               },
               {
                 "id": "section-risk-engineering-computation-calculators",
@@ -546,11 +620,19 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/Risk/spatial-decision-workbench.html",
                     "source_path": "spatial-decision-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
-                    "site_id": "risk"
+                    "site_id": "risk",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                    "site_repository": "m-amin-saleh-ahmadi/Risk"
                   }
-                ]
+                ],
+                "site_id": "risk",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+                "site_repository": "m-amin-saleh-ahmadi/Risk"
               }
-            ]
+            ],
+            "site_id": "risk",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+            "site_repository": "m-amin-saleh-ahmadi/Risk"
           },
           {
             "id": "mhrp",
@@ -578,7 +660,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/mhrp-knowledge-base.html",
                     "source_path": "mhrp-knowledge-base.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-methodology-lab-html",
@@ -590,7 +674,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/methodology-lab.html",
                     "source_path": "public/methodology-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-mhrp-planning-guide-html",
@@ -602,7 +688,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/mhrp-planning-guide.html",
                     "source_path": "public/mhrp-planning-guide.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-learning",
@@ -614,7 +702,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/learning/",
                     "source_path": "app/learning/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-library",
@@ -626,9 +716,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/library/",
                     "source_path": "app/library/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
-                ]
+                ],
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP"
               },
               {
                 "id": "section-mhrp-core-pages-specialist-operations",
@@ -647,7 +742,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/advanced-resilience-lab.html",
                     "source_path": "public/advanced-resilience-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-articles-natech-kbs-2026-html",
@@ -659,7 +756,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/articles/natech-kbs-2026.html",
                     "source_path": "public/articles/natech-kbs-2026.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-engineering-handbook-html",
@@ -671,9 +770,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/engineering-handbook.html",
                     "source_path": "public/engineering-handbook.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
-                ]
+                ],
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP"
               },
               {
                 "id": "section-mhrp-geospatial-data-intelligence",
@@ -692,7 +796,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/intelligence-systems-workbench.html",
                     "source_path": "public/intelligence-systems-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-intelligence",
@@ -704,9 +810,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/intelligence/",
                     "source_path": "app/intelligence/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
-                ]
+                ],
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP"
               },
               {
                 "id": "section-mhrp-network-governance-integration",
@@ -725,7 +836,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/network-intelligence/",
                     "source_path": "app/network-intelligence/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   },
                   {
                     "id": "page-mhrp-social-intelligence",
@@ -737,9 +850,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/social-intelligence/",
                     "source_path": "app/social-intelligence/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
-                ]
+                ],
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP"
               },
               {
                 "id": "section-mhrp-engineering-computation-calculators",
@@ -758,16 +876,164 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/tools/",
                     "source_path": "app/tools/page.js",
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
-                    "site_id": "mhrp"
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  }
+                ],
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+              },
+              {
+                "id": "section-mhrp-structural-risk-reduction",
+                "label": "Structural design, retrofit & multi-hazard risk reduction",
+                "kind": "domain-section",
+                "status": "active",
+                "description": "Core MHRP intervention pathway integrating structural design, retrofit, performance objectives, engineering verification and residual-risk feedback with SDE.",
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                "children": [
+                  {
+                    "id": "page-mhrp-structural-resilience",
+                    "label": "Structural resilience & risk-reduction assessment",
+                    "kind": "route",
+                    "status": "registered",
+                    "description": "MHRP asset and hazard context, structural mitigation brief, fragility screening and post-intervention residual-risk hand-off.",
+                    "path": "structural-resilience/",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+                    "source_path": "app/structural-resilience/page.js",
+                    "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-performance-design",
+                    "label": "Performance-based structural design",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "SDE analysis and performance criteria driven by MHRP hazard scenarios and risk targets.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-retrofit-options",
+                    "label": "Structural systems & retrofit alternatives",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Structural systems, strengthening, isolation, damping and retrofit alternatives for multi-hazard risk reduction.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-sde-portfolio-selection",
+                    "label": "Structural intervention MCDA & Pareto selection",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Compare feasible structural interventions by risk reduction, lifecycle cost, equity, downtime and robustness.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-residual-risk-feedback",
+                    "label": "Residual risk & recovery feedback",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Return verified capacity, fragility, damage, service continuity and recovery evidence to MHRP for post-intervention reassessment.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  }
+                ]
+              },
+              {
+                "id": "section-mhrp-probabilistic-futures",
+                "label": "Probabilistic futures, anticipatory planning & decision intelligence",
+                "kind": "domain-section",
+                "status": "active",
+                "description": "Scenario-based environmental and multi-hazard foresight, evidence-updated probabilities, integrated mitigation portfolios, multi-criteria/multi-attribute appraisal, multi-objective Pareto analysis and adaptive governance.",
+                "site_id": "mhrp",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                "children": [
+                  {
+                    "id": "page-mhrp-future-foresight",
+                    "label": "Probabilistic Futures & Multi-Criteria Decision Lab",
+                    "kind": "route",
+                    "status": "registered",
+                    "description": "Editable scenario priors and evidence likelihood multipliers; probability-weighted intervention outcomes; weighted MCDA; expected regret; downside robustness and Pareto-efficient options.",
+                    "path": "future-foresight/",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "source_path": "app/future-foresight/page.js",
+                    "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-probabilistic-scenarios",
+                    "label": "Probabilistic environmental and multi-hazard scenarios",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Horizon scanning, alternative futures, scenario probabilities, compound hazards and evidence updates.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-integrated-mitigation-portfolios",
+                    "label": "Integrated mitigation portfolio generation",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Structural, nature-based, ecosystem, spatial, infrastructure, social, financial and anticipatory actions.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-mcda-mcdm",
+                    "label": "Multi-criteria and multi-attribute decision analysis",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Transparent criteria, weights, scenario-weighted performance, trade-off and regret analysis.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                  },
+                  {
+                    "id": "module-mhrp-pareto-robustness",
+                    "label": "Multi-objective Pareto and robust decision analysis",
+                    "kind": "module",
+                    "status": "active",
+                    "description": "Pareto dominance, downside performance, robustness across plausible futures and adaptive triggers.",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+                    "site_id": "mhrp",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
                   }
                 ]
               }
-            ]
+            ],
+            "site_id": "mhrp",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+            "site_repository": "m-amin-saleh-ahmadi/MHRP"
           },
           {
             "id": "fractal-workspace",
             "label": "Fractal · Systems Engineering",
-            "kind": "workspace",
+            "kind": "site",
             "status": "active",
             "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
             "description": "Recursive decomposition, interdisciplinary integration, WBS, CPM and delivery planning.",
@@ -779,9 +1045,15 @@
                 "kind": "workspace-scope",
                 "status": "active",
                 "description": "Workspace identity and systems-method scope. Its canonical browser routes are registered under the root portal domain sections.",
-                "children": []
+                "children": [],
+                "site_id": "fractal-workspace",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
-            ]
+            ],
+            "site_id": "fractal-workspace",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
           },
           {
             "id": "sde",
@@ -807,44 +1079,71 @@
                   {
                     "id": "sde-stage-1",
                     "label": "Brief & asset register",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-2",
                     "label": "Site / hazards / loads",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-3",
                     "label": "Concept alternatives",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-4",
                     "label": "Performance objectives",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-5",
                     "label": "Analysis & verification",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-6",
                     "label": "Optimisation & selection",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-7",
                     "label": "Detailing & construction assurance",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-stage-8",
                     "label": "Asset lifecycle",
-                    "kind": "stage"
+                    "kind": "stage",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "sde-structural-systems",
@@ -859,29 +1158,47 @@
                       {
                         "id": "sde-rc-mrf",
                         "label": "RC ductile moment frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-rc-shearwall",
                         "label": "RC shear walls and cores",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-rc-dual",
                         "label": "RC dual frame–wall systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-rc-pt",
                         "label": "RC flat slab and post-tensioned floors",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-rc-precast",
                         "label": "Precast frames, panels and tilt-up systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-2",
@@ -891,44 +1208,71 @@
                       {
                         "id": "sde-steel-mrf",
                         "label": "Steel moment-resisting frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-cbf",
                         "label": "Concentrically braced frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-ebf",
                         "label": "Eccentrically braced frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-brb",
                         "label": "Buckling-restrained braced frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-portal",
                         "label": "Portal and gable frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-crane",
                         "label": "Crane runway beams and gantries",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-piperack",
                         "label": "Pipe racks and multi-tier process frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-steel-conveyor",
                         "label": "Conveyor galleries and transfer towers",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-3",
@@ -938,19 +1282,31 @@
                       {
                         "id": "sde-composite-beams",
                         "label": "Composite beams and slabs",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-composite-cfst",
                         "label": "CFT / CFST composite columns",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-composite-hybrid",
                         "label": "Hybrid cores and composite frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-4",
@@ -960,19 +1316,31 @@
                       {
                         "id": "sde-precast-frame",
                         "label": "Precast moment and bearing frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-precast-panel",
                         "label": "Precast wall and floor panels",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-modular",
                         "label": "Modular and offsite assemblies",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-5",
@@ -982,24 +1350,39 @@
                       {
                         "id": "sde-timber-clt",
                         "label": "CLT shear-wall and diaphragm systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-timber-glulam",
                         "label": "Glulam frames and long-span members",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-timber-lvl",
                         "label": "LVL and engineered timber systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-masonry-confined",
                         "label": "Confined and reinforced masonry",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-6",
@@ -1009,34 +1392,55 @@
                       {
                         "id": "sde-truss",
                         "label": "Plane and space trusses",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-spaceframe",
                         "label": "Space frames and gridshells",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-shell",
                         "label": "Shells, domes and folded plates",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-cable",
                         "label": "Cable nets and cable-supported roofs",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-arch",
                         "label": "Arch and tied-arch systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-membrane",
                         "label": "Tensile membrane systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-7",
@@ -1046,24 +1450,39 @@
                       {
                         "id": "sde-tank",
                         "label": "Storage and process tanks",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-silo",
                         "label": "Silos, bins and hoppers",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-chimney",
                         "label": "Chimneys and industrial stacks",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-cooling-tower",
                         "label": "Cooling towers and tall shells",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-8",
@@ -1073,24 +1492,39 @@
                       {
                         "id": "sde-machine-support",
                         "label": "Machine and equipment support frames",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-machine-foundation",
                         "label": "Dynamic machine foundations and inertia blocks",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-crane-support",
                         "label": "Crane halls, runway supports and lifting beams",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-utility-support",
                         "label": "Utility racks, cable supports and pipe bridges",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-system-9",
@@ -1100,49 +1534,79 @@
                       {
                         "id": "sde-mine-headframe",
                         "label": "Mine headframes and hoist towers",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-mine-crusher",
                         "label": "Crusher and primary processing structures",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-mine-screen",
                         "label": "Screen decks and vibrating equipment supports",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-mine-mill",
                         "label": "Mill foundations and process platforms",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-mine-flotation",
                         "label": "Flotation, thickener and process towers",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-agro-elevator",
                         "label": "Grain elevator and bucket-elevator towers",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-agro-dryer",
                         "label": "Dryer, silo and bulk-storage structures",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-agro-coldstore",
                         "label": "Cold stores and food-processing halls",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-agro-bioenergy",
                         "label": "Biogas, biomass and bioenergy structures",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-foundation-systems",
@@ -1152,44 +1616,71 @@
                       {
                         "id": "sde-found-isolated",
                         "label": "Isolated and combined footings",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-raft",
                         "label": "Raft and mat foundations",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-pile",
                         "label": "Piles, drilled shafts and pile caps",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-pileraft",
                         "label": "Pile–raft systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-dynamic",
                         "label": "Dynamic and vibration-sensitive foundations",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-retaining",
                         "label": "Retaining walls and basement systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-excavation",
                         "label": "Braced excavations and deep foundations",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-found-ground",
                         "label": "Ground improvement and soil–structure interaction",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-highrise-systems",
@@ -1199,29 +1690,47 @@
                       {
                         "id": "sde-highrise-core",
                         "label": "Core–outrigger and belt-truss systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-highrise-tube",
                         "label": "Framed tube, tube-in-tube and bundled tube",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-highrise-diagrid",
                         "label": "Diagrid and mega-frame systems",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-highrise-damping",
                         "label": "Supplemental damping and isolation concepts",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-highrise-transfer",
                         "label": "Transfer structures and podium–tower interfaces",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-hazard-systems",
@@ -1231,41 +1740,68 @@
                       {
                         "id": "sde-hazard-seismic",
                         "label": "Seismic ductility, capacity design and resilience",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-wind",
                         "label": "Wind response, acceleration and serviceability",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-blast",
                         "label": "Blast, impact and accidental actions",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-fire",
                         "label": "Fire resistance and thermal actions",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-fatigue",
                         "label": "Fatigue, vibration and cyclic degradation",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-flood",
                         "label": "Flood, scour and debris-impact interfaces",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       },
                       {
                         "id": "sde-hazard-corrosion",
                         "label": "Corrosion, chemical exposure and durability",
-                        "kind": "system"
+                        "kind": "system",
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                       }
-                    ]
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "sde-performance-based-design",
@@ -1275,34 +1811,55 @@
                   {
                     "id": "sde-pbd-1",
                     "label": "Hazard-consistent demands",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-2",
                     "label": "Performance objectives & limit states",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-3",
                     "label": "Engineering demand parameters",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-4",
                     "label": "Acceptance criteria",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-5",
                     "label": "Nonlinear analysis & validation",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-6",
                     "label": "Reliability / fragility / recovery",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "sde-decision-science",
@@ -1312,34 +1869,55 @@
                   {
                     "id": "sde-mcda-1",
                     "label": "AHP / ANP / BWM",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mcda-2",
                     "label": "TOPSIS / PROMETHEE / ELECTRE",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mcda-3",
                     "label": "VIKOR / MOORA / WASPAS / COPRAS",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mcda-4",
                     "label": "Entropy / CRITIC weighting",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mcda-5",
                     "label": "Pareto fronts / NSGA-II / MOPSO",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mcda-6",
                     "label": "Sensitivity / uncertainty / robustness",
-                    "kind": "method"
+                    "kind": "method",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "sde-federation",
@@ -1349,34 +1927,55 @@
                   {
                     "id": "sde-federation-1",
                     "label": "R&D · GIS / FEM / PINN / scientific ML",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-federation-2",
                     "label": "Risk · reliability / fragility / MCDA",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-federation-3",
                     "label": "MHRP · multi-hazard / resilience",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-federation-4",
                     "label": "QC · corrosion / coatings / inspection",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-federation-5",
                     "label": "CEE · codes / civil engineering learning",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-federation-6",
                     "label": "Fractal · systems / recursive work breakdown",
-                    "kind": "integration"
+                    "kind": "integration",
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "sde-interactive-tools",
@@ -1392,7 +1991,9 @@
                     "description": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates.",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
-                    "source_path": "SDE/project-workflow.html"
+                    "source_path": "SDE/project-workflow.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-decision-lab",
@@ -1403,7 +2004,9 @@
                     "description": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity.",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
-                    "source_path": "SDE/decision-lab.html"
+                    "source_path": "SDE/decision-lab.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-systems-catalogue",
@@ -1413,7 +2016,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
-                    "source_path": "SDE/structural-systems.html"
+                    "source_path": "SDE/structural-systems.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd",
@@ -1423,7 +2028,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
-                    "source_path": "SDE/performance-based-design.html"
+                    "source_path": "SDE/performance-based-design.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-methods",
@@ -1433,7 +2040,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-methods.html",
-                    "source_path": "SDE/decision-methods.html"
+                    "source_path": "SDE/decision-methods.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-industrial",
@@ -1443,7 +2052,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/industrial-structures.html",
-                    "source_path": "SDE/industrial-structures.html"
+                    "source_path": "SDE/industrial-structures.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-lifecycle",
@@ -1453,7 +2064,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/lifecycle-engineering.html",
-                    "source_path": "SDE/lifecycle-engineering.html"
+                    "source_path": "SDE/lifecycle-engineering.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-pbd-matrix",
@@ -1464,7 +2077,9 @@
                     "description": "Editable performance-state, EDP, threshold and evidence register.",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
-                    "source_path": "SDE/performance-matrix.html"
+                    "source_path": "SDE/performance-matrix.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-load-takeoff",
@@ -1475,7 +2090,9 @@
                     "description": "Transparent tributary-area actions, layer self-weight and user-entered factors.",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
-                    "source_path": "SDE/load-takeoff.html"
+                    "source_path": "SDE/load-takeoff.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-learning-profile",
@@ -1485,7 +2102,9 @@
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation.",
                     "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-agent",
@@ -1496,7 +2115,9 @@
                     "description": "Structural engineering intent routing through the SDE declarative skill.",
                     "site_id": "sde",
                     "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/agent/"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-research-hub",
@@ -1507,7 +2128,9 @@
                     "description": "Research and standards discovery service.",
                     "site_id": "sde",
                     "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-data-hub",
@@ -1518,7 +2141,9 @@
                     "description": "Public datasets and scientific API discovery.",
                     "site_id": "sde",
                     "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-engineering-lab",
@@ -1529,7 +2154,9 @@
                     "description": "Shared engineering equations, calculations and worked examples.",
                     "site_id": "sde",
                     "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-open-api-lab",
@@ -1540,7 +2167,9 @@
                     "description": "Reproducible public API integrations and data workflows.",
                     "site_id": "sde",
                     "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html"
+                    "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "sde-mechanics-lab",
@@ -1551,7 +2180,9 @@
                     "description": "Simply supported beam response, ideal Euler column stability and symmetric section properties.",
                     "site_id": "sde",
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
-                    "source_path": "SDE/mechanics-lab.html"
+                    "source_path": "SDE/mechanics-lab.html",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "page-sde-index-html",
@@ -1563,7 +2194,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/SDE/index.html",
                     "source_path": "SDE/index.html",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde"
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   },
                   {
                     "id": "page-sde-integrated-multihazard-workbench-html",
@@ -1585,11 +2218,19 @@
                       "flood",
                       "multi-hazard",
                       "GIS fusion"
-                    ]
+                    ],
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
                   }
-                ]
+                ],
+                "site_id": "sde",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
-            ]
+            ],
+            "site_id": "sde",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
           }
         ]
       },
@@ -1624,7 +2265,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/advanced-coatings-lab.html",
                     "source_path": "advanced-coatings-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coating-field-manual-html",
@@ -1636,7 +2279,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coating-field-manual.html",
                     "source_path": "coating-field-manual.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coating-inspection-manual-html",
@@ -1648,7 +2293,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coating-inspection-manual.html",
                     "source_path": "coating-inspection-manual.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coating-lab-html",
@@ -1660,7 +2307,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coating-lab.html",
                     "source_path": "coating-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coating-qa-knowledge-base-html",
@@ -1672,7 +2321,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coating-qa-knowledge-base.html",
                     "source_path": "coating-qa-knowledge-base.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coating-science-lab-html",
@@ -1684,7 +2335,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coating-science-lab.html",
                     "source_path": "coating-science-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-coatings-computational-workbench-html",
@@ -1696,7 +2349,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/coatings-computational-workbench.html",
                     "source_path": "coatings-computational-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-engineering-calculators-html",
@@ -1708,7 +2363,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/engineering-calculators.html",
                     "source_path": "engineering-calculators.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-engineering-schematics-html",
@@ -1720,7 +2377,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/engineering-schematics.html",
                     "source_path": "engineering-schematics.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-geometry-coating-html",
@@ -1732,7 +2391,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/geometry-coating.html",
                     "source_path": "geometry-coating.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-geometry-components-html",
@@ -1744,7 +2405,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/geometry-components.html",
                     "source_path": "geometry-components.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-geometry-html",
@@ -1756,7 +2419,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/geometry.html",
                     "source_path": "geometry.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-material-traceability-html",
@@ -1768,7 +2433,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/material-traceability.html",
                     "source_path": "material-traceability.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-materials-html",
@@ -1780,7 +2447,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/materials.html",
                     "source_path": "materials.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-materials-advanced-mcda-html",
@@ -1792,7 +2461,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/materials/advanced-mcda.html",
                     "source_path": "materials/advanced-mcda.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-materials-index-html",
@@ -1804,7 +2475,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/materials/index.html",
                     "source_path": "materials/index.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-materials-material-selection-workbench-html",
@@ -1816,7 +2489,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/materials/material-selection-workbench.html",
                     "source_path": "materials/material-selection-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-steel-tables-html",
@@ -1828,7 +2503,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/steel-tables.html",
                     "source_path": "steel-tables.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-surface-area-html",
@@ -1840,7 +2517,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/surface-area.html",
                     "source_path": "surface-area.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-thickness-mapping-html",
@@ -1852,9 +2531,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/thickness-mapping.html",
                     "source_path": "thickness-mapping.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   }
-                ]
+                ],
+                "site_id": "qc",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                "site_repository": "m-amin-saleh-ahmadi/QC"
               },
               {
                 "id": "section-qc-core-pages-specialist-operations",
@@ -1873,7 +2557,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/cad-bim-takeoff.html",
                     "source_path": "cad-bim-takeoff.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-engineering-workspace-html",
@@ -1885,7 +2571,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/engineering-workspace.html",
                     "source_path": "engineering-workspace.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-engineering-html",
@@ -1897,7 +2585,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/engineering.html",
                     "source_path": "engineering.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-index-html",
@@ -1909,9 +2599,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/index.html",
                     "source_path": "index.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   }
-                ]
+                ],
+                "site_id": "qc",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                "site_repository": "m-amin-saleh-ahmadi/QC"
               },
               {
                 "id": "section-qc-research-methods-learning",
@@ -1930,7 +2625,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/dynamic-lab.html",
                     "source_path": "dynamic-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-fractal-qms-html",
@@ -1942,7 +2639,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/fractal-qms.html",
                     "source_path": "fractal-qms.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-quality-management-html",
@@ -1954,7 +2653,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/quality-management.html",
                     "source_path": "quality-management.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-research-iso-22500-2026-mfl-html",
@@ -1966,9 +2667,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/research/iso-22500-2026-mfl.html",
                     "source_path": "research/iso-22500-2026-mfl.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   }
-                ]
+                ],
+                "site_id": "qc",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                "site_repository": "m-amin-saleh-ahmadi/QC"
               },
               {
                 "id": "section-qc-network-governance-integration",
@@ -1987,7 +2693,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/quality-control-library.html",
                     "source_path": "quality-control-library.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   },
                   {
                     "id": "page-qc-quality-control-html",
@@ -1999,11 +2707,19 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/QC/quality-control.html",
                     "source_path": "quality-control.html",
                     "source_repository": "m-amin-saleh-ahmadi/QC",
-                    "site_id": "qc"
+                    "site_id": "qc",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                    "site_repository": "m-amin-saleh-ahmadi/QC"
                   }
-                ]
+                ],
+                "site_id": "qc",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+                "site_repository": "m-amin-saleh-ahmadi/QC"
               }
-            ]
+            ],
+            "site_id": "qc",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+            "site_repository": "m-amin-saleh-ahmadi/QC"
           },
           {
             "id": "cee",
@@ -2031,7 +2747,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/advanced-civil-lab.html",
                     "source_path": "advanced-civil-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-calculators-html",
@@ -2043,7 +2761,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/calculators.html",
                     "source_path": "calculators.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-civil-computational-workbench-html",
@@ -2055,7 +2775,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/civil-computational-workbench.html",
                     "source_path": "civil-computational-workbench.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-civil-engineering-knowledge-base-html",
@@ -2067,7 +2789,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/civil-engineering-knowledge-base.html",
                     "source_path": "civil-engineering-knowledge-base.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-civil-engineering-manual-html",
@@ -2079,9 +2803,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/civil-engineering-manual.html",
                     "source_path": "civil-engineering-manual.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   }
-                ]
+                ],
+                "site_id": "cee",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                "site_repository": "m-amin-saleh-ahmadi/CEE"
               },
               {
                 "id": "section-cee-research-methods-learning",
@@ -2100,7 +2829,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/advanced-methodology.html",
                     "source_path": "advanced-methodology.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-dynamic-lab-html",
@@ -2112,7 +2843,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/dynamic-lab.html",
                     "source_path": "dynamic-lab.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-engineering-library-html",
@@ -2124,7 +2857,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/engineering-library.html",
                     "source_path": "engineering-library.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-engineering-problem-manual-html",
@@ -2136,7 +2871,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/engineering-problem-manual.html",
                     "source_path": "engineering-problem-manual.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-guide-html",
@@ -2148,7 +2885,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/guide.html",
                     "source_path": "guide.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-resources-html",
@@ -2160,7 +2899,9 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/resources.html",
                     "source_path": "resources.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   },
                   {
                     "id": "page-cee-worked-examples-html",
@@ -2172,9 +2913,14 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/worked-examples.html",
                     "source_path": "worked-examples.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   }
-                ]
+                ],
+                "site_id": "cee",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                "site_repository": "m-amin-saleh-ahmadi/CEE"
               },
               {
                 "id": "section-cee-core-pages-specialist-operations",
@@ -2193,11 +2939,19 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/CEE/index.html",
                     "source_path": "index.html",
                     "source_repository": "m-amin-saleh-ahmadi/CEE",
-                    "site_id": "cee"
+                    "site_id": "cee",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                    "site_repository": "m-amin-saleh-ahmadi/CEE"
                   }
-                ]
+                ],
+                "site_id": "cee",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+                "site_repository": "m-amin-saleh-ahmadi/CEE"
               }
-            ]
+            ],
+            "site_id": "cee",
+            "site_url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+            "site_repository": "m-amin-saleh-ahmadi/CEE"
           }
         ]
       },
@@ -2421,108 +3175,221 @@
       },
       {
         "id": "identity-domain",
-        "label": "BRANCH · Professional identity & social channels",
+        "label": "BRANCH · Professional identity, social & publishing network",
         "kind": "domain",
         "children": [
           {
-            "id": "github-profile",
-            "label": "GitHub · Source repositories",
-            "kind": "profile",
-            "status": "active",
-            "url": "https://github.com/m-amin-saleh-ahmadi",
-            "description": "Canonical GitHub profile and repository index; each repository is represented once in its owning website or infrastructure branch."
+            "id": "social-professional",
+            "kind": "social-cluster",
+            "label": "Professional identity & career network",
+            "description": "Platform cluster within the M.A.S.A. identity and publishing network.",
+            "children": [
+              {
+                "id": "linkedin",
+                "label": "LinkedIn · Professional Profile",
+                "kind": "social-channel",
+                "platform": "linkedin",
+                "status": "public-profile",
+                "url": "https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
+                "description": "Professional engineering, research and career updates",
+                "write_readiness": "blocked: Buffer queue paused and API credits 0"
+              }
+            ]
           },
           {
-            "id": "linkedin",
-            "label": "LinkedIn · Professional profile",
-            "kind": "social-channel",
-            "platform": "linkedin",
-            "status": "public-profile",
-            "url": "https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7",
-            "description": "Official public profile; social publication remains approval-gated."
+            "id": "social-research-publishing",
+            "kind": "social-cluster",
+            "label": "Research & technical publishing",
+            "description": "Platform cluster within the M.A.S.A. identity and publishing network.",
+            "children": [
+              {
+                "id": "substack",
+                "label": "Substack · Disaster Engineering",
+                "kind": "social-channel",
+                "platform": "substack",
+                "status": "public-profile",
+                "url": "https://substack.com/profile/121726981",
+                "description": "Long-form research and technical explainers",
+                "write_readiness": "blocked: Buffer API credits 0"
+              },
+              {
+                "id": "researchgate",
+                "label": "ResearchGate · Academic Profile",
+                "kind": "social-channel",
+                "platform": "researchgate",
+                "status": "public-profile",
+                "url": "https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi",
+                "description": "Academic profile, publications and research collaboration",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "academia",
+                "label": "Academia.edu · Academic Profile",
+                "kind": "social-channel",
+                "platform": "academia.edu",
+                "status": "public-profile",
+                "url": "https://tehran.academia.edu/aminsalehahmadiutacir",
+                "description": "Academic profile and scholarly material",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "slideshare",
+                "label": "SlideShare · Technical Presentations",
+                "kind": "social-channel",
+                "platform": "slideshare",
+                "status": "public-profile",
+                "url": "https://es.slideshare.net/aminsalehahmadi",
+                "description": "Engineering presentations and technical learning materials",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "publons",
+                "label": "Publons · Researcher Profile",
+                "kind": "social-channel",
+                "platform": "publons",
+                "status": "public-profile",
+                "url": "https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/",
+                "description": "Researcher identity and scholarly review activity",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "dri-connect",
+                "label": "DRI Connect · Professional Profile",
+                "kind": "social-channel",
+                "platform": "dri connect",
+                "status": "public-profile",
+                "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
+                "description": "Disaster risk reduction professional community and profile",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              }
+            ]
           },
           {
-            "id": "telegram-disaster",
-            "label": "Telegram · Disaster Engineering",
-            "kind": "social-channel",
-            "platform": "telegram",
-            "status": "public-profile",
-            "url": "https://t.me/disaster_engineering",
-            "description": "Official public profile; social publication remains approval-gated."
+            "id": "social-visual-media",
+            "kind": "social-cluster",
+            "label": "Visual communication & video",
+            "description": "Platform cluster within the M.A.S.A. identity and publishing network.",
+            "children": [
+              {
+                "id": "instagram-disasters",
+                "label": "Instagram · Disasters Engineering",
+                "kind": "social-channel",
+                "platform": "instagram",
+                "status": "public-profile",
+                "url": "https://www.instagram.com/disasters.engineering/",
+                "description": "Maps, diagrams, carousels and visual explainers",
+                "write_readiness": "blocked: connection not verified"
+              },
+              {
+                "id": "instagram-qc",
+                "label": "Instagram · M.A.S.A. QC",
+                "kind": "social-channel",
+                "platform": "instagram",
+                "status": "public-profile",
+                "url": "https://www.instagram.com/m.a.s.a.qc/",
+                "description": "Coatings, blasting, inspection, corrosion and QC visuals",
+                "write_readiness": "blocked: connection not verified"
+              },
+              {
+                "id": "tiktok",
+                "label": "TikTok · Disasters Engineering",
+                "kind": "social-channel",
+                "platform": "tiktok",
+                "status": "public-profile",
+                "url": "https://www.tiktok.com/@Disasters_Engineering",
+                "description": "Short engineering explainers",
+                "write_readiness": "blocked: connection not verified"
+              },
+              {
+                "id": "youtube",
+                "label": "YouTube · Mohammad Amin Saleh Ahmadi",
+                "kind": "social-channel",
+                "platform": "youtube",
+                "status": "public-profile",
+                "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
+                "description": "Technical videos, tutorials and research explainers",
+                "write_readiness": "blocked: connected channel ID not reconciled to supplied handle"
+              }
+            ]
           },
           {
-            "id": "telegram-rehab",
-            "label": "Telegram · Rehabilitation / SHM",
-            "kind": "social-channel",
-            "platform": "telegram",
-            "status": "public-profile",
-            "url": "https://t.me/rehabillation",
-            "description": "Official public profile; social publication remains approval-gated."
+            "id": "social-messaging-community",
+            "kind": "social-cluster",
+            "label": "Messaging & technical communities",
+            "description": "Platform cluster within the M.A.S.A. identity and publishing network.",
+            "children": [
+              {
+                "id": "mastodon",
+                "label": "Mastodon · Disasters",
+                "kind": "social-channel",
+                "platform": "mastodon",
+                "status": "public-profile",
+                "url": "https://techhub.social/@Disasters",
+                "description": "Open-source GIS, research and engineering communities",
+                "write_readiness": "blocked: Buffer API credits 0"
+              },
+              {
+                "id": "bluesky",
+                "label": "Bluesky · Disasters Engineering",
+                "kind": "social-channel",
+                "platform": "bluesky",
+                "status": "public-profile",
+                "url": "https://bsky.app/profile/disasters.bsky.social",
+                "description": "Research and open-source geospatial tools",
+                "write_readiness": "blocked: identity mismatch; observed connected handle disasters-engineer.bsky.social"
+              },
+              {
+                "id": "telegram-disaster",
+                "label": "Telegram · Disaster Engineering",
+                "kind": "social-channel",
+                "platform": "telegram",
+                "status": "public-profile",
+                "url": "https://t.me/disaster_engineering",
+                "description": "DRR, multi-hazard risk, resilience and planning",
+                "write_readiness": "profile-only; M.A.S.A. Telegram publishing is restricted exclusively to @rehabillation"
+              },
+              {
+                "id": "telegram-rehab",
+                "label": "Telegram · Rehabilitation / SHM",
+                "kind": "social-channel",
+                "platform": "telegram",
+                "status": "public-profile",
+                "url": "https://t.me/rehabillation",
+                "description": "Structural health monitoring, inspection and sensing",
+                "write_readiness": "sole permitted Telegram destination; live administrator and can_post_messages preflight required before each write"
+              }
+            ]
           },
           {
-            "id": "instagram-disasters",
-            "label": "Instagram · Disasters Engineering",
-            "kind": "social-channel",
-            "platform": "instagram",
-            "status": "public-profile",
-            "url": "https://www.instagram.com/disasters.engineering/",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "instagram-qc",
-            "label": "Instagram · M.A.S.A. QC",
-            "kind": "social-channel",
-            "platform": "instagram",
-            "status": "public-profile",
-            "url": "https://www.instagram.com/m.a.s.a.qc/",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "tiktok",
-            "label": "TikTok · Disasters Engineering",
-            "kind": "social-channel",
-            "platform": "tiktok",
-            "status": "public-profile",
-            "url": "https://www.tiktok.com/@Disasters_Engineering",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "youtube",
-            "label": "YouTube · Mohammad Amin Saleh Ahmadi",
-            "kind": "social-channel",
-            "platform": "youtube",
-            "status": "public-profile",
-            "url": "https://www.youtube.com/@mohammad.amin.saleh.ahmadi",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "mastodon",
-            "label": "Mastodon · Disasters",
-            "kind": "social-channel",
-            "platform": "mastodon",
-            "status": "public-profile",
-            "url": "https://techhub.social/@Disasters",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "substack",
-            "label": "Substack · Disaster Engineering",
-            "kind": "social-channel",
-            "platform": "substack",
-            "status": "public-profile",
-            "url": "https://substack.com/profile/121726981",
-            "description": "Official public profile; social publication remains approval-gated."
-          },
-          {
-            "id": "bluesky",
-            "label": "Bluesky · Disasters Engineering",
-            "kind": "social-channel",
-            "platform": "bluesky",
-            "status": "public-profile",
-            "url": "https://bsky.app/profile/disasters.bsky.social",
-            "description": "Official public profile; social publication remains approval-gated."
+            "id": "social-open-source-owned",
+            "kind": "social-cluster",
+            "label": "Open-source & owned publishing infrastructure",
+            "description": "Platform cluster within the M.A.S.A. identity and publishing network.",
+            "children": [
+              {
+                "id": "github-pages",
+                "label": "GitHub Pages · Canonical publishing",
+                "kind": "social-channel",
+                "platform": "github pages",
+                "status": "public-profile",
+                "url": "https://m-amin-saleh-ahmadi.github.io/",
+                "description": "Canonical articles, tools and specialist website publishing",
+                "write_readiness": "canonical website publishing target"
+              },
+              {
+                "id": "github-profile",
+                "label": "GitHub · Source Profile",
+                "kind": "social-channel",
+                "platform": "github",
+                "status": "public-profile",
+                "url": "https://github.com/m-amin-saleh-ahmadi",
+                "description": "Open-source repositories, issue tracking and project source code",
+                "write_readiness": "profile link; repository write access separately verified"
+              }
+            ]
           }
-        ]
+        ],
+        "description": "One identity layer with distinct professional, research, visual, community, open-source and owned-publishing channels. Public profile links are separated from publishing authorization."
       },
       {
         "id": "verified-engineering-fruits",
@@ -2581,7 +3448,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/404.html",
                 "source_path": "404.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-apify-index-html",
@@ -2593,7 +3462,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/apify/index.html",
                 "source_path": "apify/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-control-index-html",
@@ -2605,7 +3476,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/control/index.html",
                 "source_path": "control/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-calculators-html",
@@ -2617,7 +3490,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub-calculators.html",
                 "source_path": "data-hub-calculators.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-science-html",
@@ -2629,7 +3504,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub-science.html",
                 "source_path": "data-hub-science.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-data-hub-html",
@@ -2641,7 +3518,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
                 "source_path": "data-hub.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-github-platform-html",
@@ -2653,7 +3532,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/github-platform.html",
                 "source_path": "github-platform.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-hub-index-html",
@@ -2665,7 +3546,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/hub/index.html",
                 "source_path": "hub/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-network-index-html",
@@ -2677,7 +3560,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/network/index.html",
                 "source_path": "network/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-network-tree-html",
@@ -2689,7 +3574,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/network/tree.html",
                 "source_path": "network/tree.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-operator-workspace-html",
@@ -2701,7 +3588,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/operator-workspace.html",
                 "source_path": "operator-workspace.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-ai-hub-html",
@@ -2713,7 +3602,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-ai-hub.html",
                 "source_path": "platform/geospatial-ai-hub.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-sites-html",
@@ -2725,7 +3616,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/sites.html",
                 "source_path": "sites.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-control-center-html",
@@ -2737,7 +3630,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/control-center.html",
                 "source_path": "social/control-center.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-index-html",
@@ -2749,7 +3644,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/index.html",
                 "source_path": "social/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-social-intelligence-html",
@@ -2761,7 +3658,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/social/intelligence.html",
                 "source_path": "social/intelligence.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-telegram-index-html",
@@ -2773,7 +3672,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/telegram/index.html",
                 "source_path": "telegram/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-agent",
@@ -2785,7 +3686,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
                 "source_path": "agent/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-singular-control-center-index-html",
@@ -2797,7 +3700,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/singular-control-center/index.html",
                 "source_path": "Fractal/singular-control-center/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -2818,7 +3723,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/engineering-handbook.html",
                 "source_path": "engineering-handbook.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-free-toolchain-html",
@@ -2830,7 +3737,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/free-toolchain.html",
                 "source_path": "free-toolchain.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-index-html",
@@ -2842,7 +3751,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/index.html",
                 "source_path": "index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-masa-index-html",
@@ -2854,7 +3765,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/masa/index.html",
                 "source_path": "masa/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-index-html",
@@ -2866,7 +3779,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/index.html",
                 "source_path": "platform/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-sharepoint-workflow-html",
@@ -2878,7 +3793,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/sharepoint-workflow.html",
                 "source_path": "platform/sharepoint-workflow.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-sharepoint-templates-index-html",
@@ -2890,7 +3807,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/sharepoint/templates/index.html",
                 "source_path": "sharepoint/templates/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-advanced-systems-lab-html",
@@ -2902,7 +3821,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/advanced-systems-lab.html",
                 "source_path": "Fractal/advanced-systems-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-index-html",
@@ -2914,7 +3835,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/index.html",
                 "source_path": "Fractal/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-systems-lab-html",
@@ -2926,7 +3849,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/systems-lab.html",
                 "source_path": "Fractal/systems-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -2947,7 +3872,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-25.html",
                 "source_path": "daily-research-brief-2026-12-25.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-daily-research-news-html",
@@ -2959,7 +3886,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
                 "source_path": "daily-research-news.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-learning-path-html",
@@ -2971,7 +3900,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/learning-path.html",
                 "source_path": "platform/learning-path.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-methodology-html",
@@ -2983,7 +3914,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/methodology.html",
                 "source_path": "platform/methodology.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-operations-html",
@@ -2995,7 +3928,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/operations.html",
                 "source_path": "platform/operations.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-private-thesis-research-html",
@@ -3007,7 +3942,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/private-thesis-research.html",
                 "source_path": "platform/private-thesis-research.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-research-evidence-visual-atlas-html",
@@ -3019,7 +3956,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/research-evidence-visual-atlas.html",
                 "source_path": "platform/research-evidence-visual-atlas.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-scientific-methods-html",
@@ -3031,7 +3970,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/scientific-methods.html",
                 "source_path": "platform/scientific-methods.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-science-library-html",
@@ -3043,7 +3984,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/science-library.html",
                 "source_path": "Fractal/science-library.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-fractal-systems-thinking-manual-html",
@@ -3055,7 +3998,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/systems-thinking-manual.html",
                 "source_path": "Fractal/systems-thinking-manual.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3076,7 +4021,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/advanced-engineering-lab.html",
                 "source_path": "advanced-engineering-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-calculators-html",
@@ -3088,7 +4035,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/calculators.html",
                 "source_path": "calculators.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-engineering-lab-html",
@@ -3100,7 +4049,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
                 "source_path": "engineering-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-meyerhof-bearing-capacity-html",
@@ -3112,7 +4063,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/meyerhof-bearing-capacity.html",
                 "source_path": "platform/meyerhof-bearing-capacity.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-primary-consolidation-html",
@@ -3124,7 +4077,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/primary-consolidation.html",
                 "source_path": "platform/primary-consolidation.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-structural-design-html",
@@ -3136,7 +4091,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/structural-design.html",
                 "source_path": "platform/structural-design.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-systems-workbench-html",
@@ -3148,7 +4105,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/systems-workbench.html",
                 "source_path": "systems-workbench.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3169,7 +4128,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/intelligence/index.html",
                 "source_path": "intelligence/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-open-data-api-lab-html",
@@ -3181,7 +4142,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
                 "source_path": "open-data-api-lab.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-catalog-html",
@@ -3193,7 +4156,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/catalog.html",
                 "source_path": "platform/catalog.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-digital-twin-html",
@@ -3205,7 +4170,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/digital-twin.html",
                 "source_path": "platform/digital-twin.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-data-fusion-html",
@@ -3217,7 +4184,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-data-fusion.html",
                 "source_path": "platform/geospatial-data-fusion.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-geospatial-engine-html",
@@ -3229,7 +4198,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/geospatial-engine.html",
                 "source_path": "platform/geospatial-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-multihazard-gisbim-mcdm-html",
@@ -3241,7 +4212,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/multihazard-gisbim-mcdm.html",
                 "source_path": "platform/multihazard-gisbim-mcdm.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           },
@@ -3262,7 +4235,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/elastic-settlement.html",
                 "source_path": "platform/elastic-settlement.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-event-risk-engine-html",
@@ -3274,7 +4249,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/event-risk-engine.html",
                 "source_path": "platform/event-risk-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-fragility-fitting-html",
@@ -3286,7 +4263,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/fragility-fitting.html",
                 "source_path": "platform/fragility-fitting.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-fragility-functions-html",
@@ -3298,7 +4277,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/fragility-functions.html",
                 "source_path": "platform/fragility-functions.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-global-multihazard-model-html",
@@ -3310,7 +4291,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/global-multihazard-model.html",
                 "source_path": "platform/global-multihazard-model.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-loss-recovery-analysis-html",
@@ -3322,7 +4305,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/loss-recovery-analysis.html",
                 "source_path": "platform/loss-recovery-analysis.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-multihazard-performance-engine-html",
@@ -3334,7 +4319,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/multihazard-performance-engine.html",
                 "source_path": "platform/multihazard-performance-engine.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-performance-based-multihazard-html",
@@ -3346,7 +4333,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/performance-based-multihazard.html",
                 "source_path": "platform/performance-based-multihazard.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-reliability-analysis-html",
@@ -3358,7 +4347,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/reliability-analysis.html",
                 "source_path": "platform/reliability-analysis.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-platform-van-westen-integrated-risk-studio-html",
@@ -3370,7 +4361,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/platform/van-westen-integrated-risk-studio.html",
                 "source_path": "platform/van-westen-integrated-risk-studio.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-riskchanges-engineering-risk-resilience-html",
@@ -3382,7 +4375,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/riskchanges/engineering-risk-resilience.html",
                 "source_path": "riskchanges/engineering-risk-resilience.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               },
               {
                 "id": "page-portal-riskchanges-index-html",
@@ -3394,7 +4389,9 @@
                 "url": "https://m-amin-saleh-ahmadi.github.io/riskchanges/index.html",
                 "source_path": "riskchanges/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                "site_id": "portal"
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
               }
             ]
           }

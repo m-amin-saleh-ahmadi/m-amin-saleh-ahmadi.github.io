@@ -304,6 +304,36 @@
         "repository engineering",
         "CI"
       ]
+    },
+    {
+      "id": "structural-risk-reduction",
+      "name": "Structural Design & Retrofit for Multi-Hazard Risk Reduction",
+      "scope": "MHRP planning pathway integrating SDE performance-based design, strengthening, retrofit selection, engineering verification and residual-risk feedback.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
+      "tags": [
+        "MHRP",
+        "SDE",
+        "structural design",
+        "retrofit",
+        "multi-hazard",
+        "residual risk"
+      ]
+    },
+    {
+      "id": "probabilistic-futures-mcda",
+      "name": "Probabilistic Futures & Integrated Multi-Criteria Risk Reduction",
+      "scope": "MHRP anticipatory planning and decision intelligence: probabilistic environmental/multi-hazard scenarios, evidence-updated scenario weights, integrated mitigation portfolios, multi-criteria/multi-attribute appraisal, multi-objective Pareto analysis and adaptive governance.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "tags": [
+        "probabilistic foresight",
+        "environmental risk",
+        "multi-hazard",
+        "MCDA",
+        "MCDM",
+        "multi-objective",
+        "Pareto",
+        "robust decisions"
+      ]
     }
   ],
   "social_channels": [
@@ -390,7 +420,7 @@
       "brand": "Disasters Engineering",
       "url": "https://t.me/disaster_engineering",
       "scope": "DRR, multi-hazard risk, resilience and planning",
-      "write_readiness": "blocked until live bot administrator and can_post_messages preflight"
+      "write_readiness": "profile-only; M.A.S.A. Telegram publishing is restricted exclusively to @rehabillation"
     },
     {
       "id": "telegram-shm",
@@ -399,7 +429,7 @@
       "brand": "Disasters Engineering",
       "url": "https://t.me/rehabillation",
       "scope": "Structural health monitoring, inspection and sensing",
-      "write_readiness": "live preflight required before write"
+      "write_readiness": "sole permitted Telegram destination; live administrator and can_post_messages preflight required before each write"
     },
     {
       "id": "github-pages",
@@ -445,6 +475,26 @@
       "url": "https://github.com/m-amin-saleh-ahmadi",
       "scope": "Open-source repositories, issue tracking and project source code",
       "write_readiness": "profile link; repository write access separately verified"
+    },
+    {
+      "id": "publons",
+      "name": "Publons · Researcher Profile",
+      "platform": "Publons",
+      "brand": "Disasters Engineering",
+      "url": "https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/",
+      "scope": "Researcher identity and scholarly review activity",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed",
+      "verification": "legacy professional-profile link in shared footer; not independently verified"
+    },
+    {
+      "id": "dri-connect",
+      "name": "DRI Connect · Professional Profile",
+      "platform": "DRI Connect",
+      "brand": "Disasters Engineering",
+      "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
+      "scope": "Disaster risk reduction professional community and profile",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed",
+      "verification": "legacy professional-profile link in shared footer; not independently verified"
     }
   ],
   "brand_branches": [

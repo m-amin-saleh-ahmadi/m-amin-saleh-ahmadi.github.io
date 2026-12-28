@@ -117,7 +117,8 @@
     "fick_diffusion_1d",
     "arrhenius_cure_kinetics",
     "terzaghi_consolidation_1d",
-    "darcy_seepage_2d"
+    "darcy_seepage_2d",
+    "shallow_water_2d"
   ],
   "governance": {
     "training_status": "framework-and-tests-only",

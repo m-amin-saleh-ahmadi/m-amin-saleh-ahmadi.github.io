@@ -3,15 +3,65 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  page.on('pageerror', e => { errors.push(e.message); console.error('[browser-pageerror]', e.message); });
+  page.on('console', msg => { if (msg.type() === 'error') console.error('[browser-console-error]', msg.text()); });
   try {
 
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.locator('#fractal-ecosystem').waitFor({ state: 'visible' });
-    await page.locator('#fractal-sites .fractal-site-card').first().waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7, null, { timeout: 20000 }).catch(async error => {
+      const diagnostic = await page.evaluate(() => ({
+        title: document.title,
+        scripts: [...document.scripts].map(x => x.src).filter(Boolean),
+        siteHost: !!document.querySelector('#fractal-sites'),
+        siteCards: document.querySelectorAll('#fractal-sites .fractal-site-card').length,
+        statsHost: !!document.querySelector('#fractal-stats'),
+        body: document.body.innerText.slice(0, 900)
+      }));
+      throw new Error('Specialist site cards failed to render: ' + JSON.stringify(diagnostic) + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
+    });
     await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7
       && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
       && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-live-tree .ft-node').length > 100 && document.querySelectorAll('#fractal-live-tree a.ft-node-link').length > 50, null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-tool-list a').length >= 30
+      && document.querySelectorAll('#fractal-sites .fractal-site-title-link').length >= 7
+      && document.querySelectorAll('#fractal-live-tree a.ft-node-label-link').length >= 5
+      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-channel').length === 17
+      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-cluster').length === 5, null, { timeout: 10000 });
+    const directEntryLinks = await page.locator('#fractal-sites .fractal-tool-list a, #fractal-sites .fractal-site-title-link, #fractal-live-tree .ft-node[data-site-id] a.ft-node-label-link, #fractal-live-tree .ft-node[data-site-id] a.ft-leaf-link').evaluateAll(els =>
+      els.map(a => ({ href: a.href, text: a.textContent.trim() }))
+    );
+    if (directEntryLinks.some(a => !a.href.startsWith('https://m-amin-saleh-ahmadi.github.io/'))) {
+      throw new Error('A direct-entry module/tool link points outside the validated M.A.S.A. site network');
+    }
+    const unlinkedSiteModules = await page.locator('#fractal-live-tree .ft-node[data-site-id]').evaluateAll(nodes =>
+      nodes.filter(n => !n.querySelector(':scope > details > summary > a.ft-node-label-link,:scope > .ft-leaf-row > a.ft-leaf-link')).map(n => n.textContent.trim())
+    );
+    if (unlinkedSiteModules.length) throw new Error('Site-owned modules without direct entry links: ' + unlinkedSiteModules.slice(0, 10).join(', '));
+    const mismatchedToolLinks = await page.locator('#fractal-sites .fractal-site-card').evaluateAll(cards => cards.flatMap(card => {
+      const owner = card.dataset.siteId;
+      return [...card.querySelectorAll('.fractal-tool-list a')].filter(a =>
+        a.dataset.ownerSite !== owner || !a.href.startsWith('https://m-amin-saleh-ahmadi.github.io/')
+      ).map(a => a.textContent.trim());
+    }));
+    if (mismatchedToolLinks.length) throw new Error('Tool chips do not route to a safe canonical M.A.S.A. destination owned by their site card: ' + mismatchedToolLinks.join(', '));
+    const dedicatedToolRoutes = await page.locator('#fractal-sites .fractal-tool-list a').evaluateAll(els =>
+      els.filter(a => a.href !== a.closest('.fractal-site-card').querySelector('.fractal-site-title-link').href).length
+    );
+    if (dedicatedToolRoutes < 25) throw new Error('Too few tool chips resolve to dedicated tool pages instead of only site homepages');
+    const socialLinks = await page.locator('#fractal-social .fractal-social-card').evaluateAll(els => els.map(a => a.href));
+    if (socialLinks.length !== 17 || socialLinks.some(h => !h.startsWith('https://'))) throw new Error('Social channel registry is incomplete or contains an unsafe URL');
+    const socialTreeLinks = await page.locator('#fractal-live-tree .ft-kind-social-channel a.ft-leaf-link').count();
+    if (socialTreeLinks !== 17) throw new Error('The recursive social network tree does not link all 15 public profiles');
+    const recursiveTreeText = await page.locator('#fractal-live-tree').textContent();
+    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil', 'LinkedIn', 'Mastodon', 'Substack', 'ResearchGate', 'Academia.edu', 'SlideShare', 'Publons', 'DRI Connect', 'GitHub Pages']) {
+      if (!recursiveTreeText.toLowerCase().includes(label.toLowerCase())) throw new Error('Recursive homepage tree is missing: ' + label);
+    }
+    await page.locator('[data-tree-action="expand"]').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('#fractal-live-tree details')].every(d => d.open), null, { timeout: 5000 });
+    await page.locator('[data-tree-action="collapse"]').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('#fractal-live-tree details')].every(d => !d.open), null, { timeout: 5000 });
     const homeTree = await page.locator('#fractal-sites').textContent();
     for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal', 'SDE']) {
       if (!homeTree.includes(label)) throw new Error('Homepage fractal tree is missing branch: ' + label);

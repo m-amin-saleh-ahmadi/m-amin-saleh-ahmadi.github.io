@@ -98,7 +98,7 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
  ]},
  {title:'Professional identity & public channels',url:'https://github.com/m-amin-saleh-ahmadi',children:[
   {title:'GitHub · Source repositories',url:'https://github.com/m-amin-saleh-ahmadi'},
-  {title:'LinkedIn · Professional profile',url:'https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7'},
+  {title:'LinkedIn · Professional profile',url:'https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7'},
   {title:'Telegram · Disaster Engineering',url:'https://t.me/disaster_engineering'},
   {title:'Telegram · Rehabilitation',url:'https://t.me/rehabillation'},
   {title:'Instagram · Disasters Engineering',url:'https://www.instagram.com/disasters.engineering/'},
@@ -107,15 +107,22 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
   {title:'YouTube · Mohammad Amin Saleh Ahmadi',url:'https://www.youtube.com/@mohammad.amin.saleh.ahmadi'},
   {title:'Mastodon · Disasters',url:'https://techhub.social/@Disasters'},
   {title:'Substack · Disaster Engineering',url:'https://substack.com/profile/121726981'},
-  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'}
+  {title:'Bluesky · Disasters Engineering',url:'https://bsky.app/profile/disasters.bsky.social'},
+  {title:'ResearchGate · Academic profile',url:'https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi'},
+  {title:'Academia.edu · Academic profile',url:'https://tehran.academia.edu/aminsalehahmadiutacir'},
+  {title:'SlideShare · Technical presentations',url:'https://es.slideshare.net/aminsalehahmadi'},
+  {title:'Publons · Researcher profile',url:'https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/'},
+  {title:'DRI Connect · Professional profile',url:'https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi'},
+  {title:'GitHub Pages · M.A.S.A. Network',url:root}
  ]}
 ]};
-const treeNode=n=>{const title=n.title||n.label||n.id||'Node';const label=n.url?'<a href="'+esc(n.url)+'">'+esc(title)+'</a>':'<span class="mf-tree-label">'+esc(title)+'</span>';const status=n.status?'<small class="mf-tree-status mf-status-'+esc(n.status)+'">'+esc(n.status)+'</small>':'';const repo=n.repository?'<small class="mf-tree-repo">'+esc(n.repository)+'</small>':'';const children=n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'';return '<li class="mf-tree-node mf-kind-'+esc(n.kind||'node')+'">'+label+status+repo+children+'</li>';};
+const treeUrl=n=>{try{const u=new URL(n.url||n.site_url||'',root);return u.protocol==='https:'?u.href:null;}catch(_){return null;}};
+const treeNode=n=>{const title=n.title||n.label||n.id||'Node';const href=treeUrl(n);const label=href?'<a href="'+esc(href)+'" title="'+(n.url?'Open registered route':'Open owning specialist website')+'">'+esc(title)+' ↗</a>':'<span class="mf-tree-label">'+esc(title)+'</span>';const status=n.status?'<small class="mf-tree-status mf-status-'+esc(n.status)+'">'+esc(n.status)+'</small>':'';const repo=n.repository||n.site_repository?'<small class="mf-tree-repo">'+esc(n.repository||n.site_repository)+'</small>':'';const children=n.children&&n.children.length?'<ul>'+n.children.map(treeNode).join('')+'</ul>':'';return '<li class="mf-tree-node mf-kind-'+esc(n.kind||'node')+'">'+label+status+repo+children+'</li>';};
 async function loadCanonicalFooterTree(){const host=document.getElementById('mf-tree-root');if(!host||typeof fetch!=='function')return;try{const response=await fetch(root+'data/network-tree.json',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();const canonical={...data.root,title:data.root.label,children:data.root.children};host.innerHTML=treeNode(canonical);const heading=document.querySelector('.mf-fractal .mf-section-head span');if(heading)heading.textContent='Canonical registry · all public, private and reserved repositories';}catch(error){console.warn('M.A.S.A. canonical tree fallback:',error);}}
 
 const tools=[
  {title:'Integrated Engineering Lab',url:root+'engineering-lab.html',icon:'∑',desc:'Risk calculations, equations and engineering examples.'},
- {title:'Learning Singularity · Statistical + Physics AI',url:root+'learning/',icon:'∑',desc:'Shared statistical learning, calibrated uncertainty, PINN plugins and model governance across all six sites.'},
+ {title:'Learning Singularity · Statistical + Physics AI',url:root+'learning/',icon:'∑',desc:'Shared statistical learning, calibrated uncertainty, PINN plugins and model governance across all seven specialist websites.'},
  {title:'R-D Field Methods',url:root+'R-D/field-methods.html',icon:'⌁',desc:'Rainfall–runoff modelling, methodology and unit checks.'},
  {title:'Risk Decision Lab',url:root+'Risk/decision-lab.html',icon:'◈',desc:'Economic appraisal of risk reduction and scenarios.'},
  {title:'QC Coating Science Lab',url:root+'QC/coating-science-lab.html',icon:'✓',desc:'Coating consumption, WFT/DFT and dew-point calculations.'},
@@ -148,17 +155,17 @@ const groups=[
   ['YouTube','https://www.youtube.com/@mohammad.amin.saleh.ahmadi','youtube'],
   ['Mastodon','https://techhub.social/@Disasters','mastodon'],
   ['Substack','https://substack.com/profile/121726981','substack'],
-  ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky'],
   ['Bluesky · Disasters Engineering','https://bsky.app/profile/disasters.bsky.social','bluesky']
  ]},
  {title:'Professional profiles',links:[
   ['GitHub','https://github.com/m-amin-saleh-ahmadi','github'],
-  ['LinkedIn','https://ir.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
+  ['LinkedIn','https://www.linkedin.com/in/mohammad-amin-saleh-ahmadi-681a10a7','linkedin'],
   ['ResearchGate','https://www.researchgate.net/profile/Mohammad_Amin_Saleh_Ahmadi','researchgate'],
   ['Publons','https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/','publons'],
   ['Academia.edu','https://tehran.academia.edu/aminsalehahmadiutacir','academiaedu'],
   ['SlideShare','https://es.slideshare.net/aminsalehahmadi','slideshare'],
-  ['DRI Connect','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link']
+  ['DRI Connect','https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi','link'],
+  ['GitHub Pages · M.A.S.A. Network',root,'github']
  ]}
 ];
 
