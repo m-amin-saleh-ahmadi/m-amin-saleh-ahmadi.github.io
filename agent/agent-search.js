@@ -1,7 +1,8 @@
 import {searchDocuments,sanitizeSearchUrl} from "../assets/js/masa-search-core.mjs";
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=location.origin+"/";
-const safeUrl=value=>sanitizeSearchUrl(value,root);\nconst esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=value=>sanitizeSearchUrl(value,root);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let docs=[],ready=false;
 const route=(site,path)=>{if(/^https?:/i.test(path||""))return path;const b=String(site.base_path||"/").split("/").filter(Boolean).join("/");return root+(b?b+"/":"")+String(path||"").split("/").filter(Boolean).join("/")};
 function flatten(items,site,section=""){(items||[]).forEach(x=>{if(x.path)docs.push({kind:"page",title:x.label||x.path,site:site.label,siteId:site.id==="portal"?"main":site.id,section,url:route(site,x.path),content:[x.description,x.keywords,x.summary].filter(Boolean).join(" "),tags:x.tags||[]});if(x.children)flatten(x.children,site,x.label||section);});}
