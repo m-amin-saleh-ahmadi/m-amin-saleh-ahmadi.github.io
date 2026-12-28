@@ -1551,6 +1551,21 @@
               "site_id": "mhrp"
             }
           ]
+        },
+        {
+          "id": "probabilistic-futures",
+          "label": "Probabilistic futures, anticipatory planning & decision intelligence",
+          "children": [
+            {
+              "label": "Probabilistic Futures & Multi-Criteria Decision Lab",
+              "path": "future-foresight/",
+              "kind": "route",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+              "source_repository": "m-amin-saleh-ahmadi/MHRP",
+              "source_path": "app/future-foresight/page.js",
+              "site_id": "mhrp"
+            }
+          ]
         }
       ]
     },
