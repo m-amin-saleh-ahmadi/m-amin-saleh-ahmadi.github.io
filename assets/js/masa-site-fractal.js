@@ -40,7 +40,7 @@ async function init(){
  try{
  const res=await fetch(ROOT+'data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
  let node=id==='main'?data.root:find(data.root,id);
- if(!node&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
+ if((!node||!(node.children||[]).length)&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
  if(!node)throw Error('No matching branch in canonical network tree');
  const branches=id==='main'?(node.children||[]):(node.children||[]);
  treeHost.innerHTML=branches.map(n=>nodeHtml(n,m.repo,0)).join('')||'<div class="sf-empty">This branch has no registered descendants yet. Its public website remains available from the link above.</div>';
