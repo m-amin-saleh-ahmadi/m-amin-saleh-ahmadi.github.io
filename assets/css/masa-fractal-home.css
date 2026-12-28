@@ -127,3 +127,5 @@
 .ft-tree-note{margin:13px 0 0;padding:10px 12px;border-left:2px solid #c6a05a;background:#29241733;color:#9fb2bb;font-size:8px;line-height:1.7}
 @media(max-width:720px){.ft-toolbar{align-items:flex-start}.ft-toolbar-actions{width:100%}.ft-toolbar-actions button,.ft-toolbar-actions>a{flex:1;text-align:center}.ft-tree-list{margin-left:8px;padding-left:15px}.ft-node:before{left:-16px;width:15px}.ft-node details>summary{font-size:9px;padding:7px}.ft-node-kind{font-size:6px}.ft-root-card{align-items:flex-start;flex-wrap:wrap}.ft-root-link{margin-left:51px}}
 @media(prefers-reduced-motion:no-preference){.ft-node details>summary,.ft-leaf-row{transition:border-color .16s ease,background .16s ease}.ft-node details[open]>ul{animation:ftReveal .16s ease-out}@keyframes ftReveal{from{opacity:.55;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}}
+
+.ft-shortcut-heading{padding:18px 0 9px;color:#7ebbc5;font:9px "DM Mono",monospace;letter-spacing:.14em}
