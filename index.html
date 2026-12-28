@@ -725,7 +725,7 @@ function output(id,html){$(id).innerHTML=html}
 function mapInit(){
  if(document.getElementById('observatory')&&getComputedStyle(document.getElementById('observatory')).display==='none')return;
  const status=$('mapStatus'),badge=$('mapBadge');
- if(!window.L){status.textContent='Map library unavailable — check network/CDN access';badge.textContent='MAP LIBRARY ERROR';$('hazardMap').innerHTML='<div style="padding:28px;color:#b8cbd8">Leaflet could not load. Check network access to unpkg.com and reload this page. Other calculators remain available.</div>';return}
+ if(!window.L){status.textContent='Loading map library on demand…';window.MASA_loadLeaflet().then(mapInit).catch(error=>{status.textContent='Map library unavailable — '+error.message;badge.textContent='MAP LIBRARY ERROR';$('hazardMap').innerHTML='<div style="padding:28px;color:#b8cbd8">Leaflet could not load. Check network access and tap the map area to retry. Other calculators remain available.</div>';$('hazardMap').addEventListener('click',()=>window.MASA_loadLeaflet().then(mapInit).catch(console.error),{once:true});});return}
  const map=L.map('hazardMap',{worldCopyJump:true}).setView([25,15],2);
  const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
  const gibsDate=()=>{const d=new Date();d.setUTCDate(d.getUTCDate()-2);return d.toISOString().slice(0,10)};
