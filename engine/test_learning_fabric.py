@@ -14,7 +14,7 @@ class StatisticalLearningTests(unittest.TestCase):
 
     def test_nll_coverage_and_conformal(self):
         self.assertTrue(math.isfinite(gaussian_nll([1,2],[1,2],[.5,.5])))
-        self.assertEqual(interval_coverage([1,2],[0,3],[2,4])["coverage"],1)
+        self.assertEqual(interval_coverage([1,2],[0,1.5],[1.5,2.5])["coverage"],1)
         self.assertEqual(conformal_radius([1,2,3,4],.25),4)
 
     def test_leakage_guard(self):
