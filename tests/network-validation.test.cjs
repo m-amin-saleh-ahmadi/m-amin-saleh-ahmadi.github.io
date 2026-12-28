@@ -23,7 +23,7 @@ assert.ok(singularity.includes('getRegistry') && singularity.includes('getGraph'
 assert.ok(singularity.includes('function search(') && singularity.includes('function related('),'Singularity core search and graph traversal missing');
 assert.ok(singularity.includes('subscribe') && singularity.includes('notify'),'Singularity event interface missing');
 const singularityDocs = fs.readFileSync('docs/SINGULARITY_CORE_INTEGRATION.md','utf8');
-for (const term of ['Interoperability contract','GitHub Pages is the only website hosting target','exact content item and exact destination','DRY_RUN=true']) {
+for (const term of ['Interoperability contract','GitHub Pages is the canonical public entry point','exact content item and exact destination','DRY_RUN=true']) {
   assert.ok(singularityDocs.includes(term),'Singularity governance or contract missing: '+term);
 }
 const directory = fs.readFileSync('sites.html', 'utf8');
