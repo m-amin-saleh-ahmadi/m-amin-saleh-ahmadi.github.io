@@ -196,6 +196,10 @@
         [
           "knowledge-domain",
           "agent-skills"
+        ],
+        [
+          "agent-skills",
+          "skill-repository-engineering"
         ]
       ]
     },
@@ -848,6 +852,12 @@
       "kind": "skill-registry",
       "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
       "scope": "Versioned declarative specialist skill contracts"
+    },
+    {
+      "id": "skill-repository-engineering",
+      "kind": "declarative-skill",
+      "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Repository Engineering & Code Quality Skill owned by main portal"
     }
   ],
   "boundaries": {
