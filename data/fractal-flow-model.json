@@ -1,9 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "network": "M.A.S.A. Engineering Intelligence",
+  "network": "M.A.S.A. Fractal · Singular System-of-Systems Federation",
   "updated": "2026-12-28",
   "operating_mode": "federated-static-sites-with-explicit-adapters",
   "notes": [
+    "The canonical website tree is organized as one root, one integration trunk, specialist branches, connected leaves and traceable engineering outputs; the exact parent-child topology is mirrored here and validated by CI.",
     "The canonical repository tree is data/network-tree.json; its parent-child edges are mirrored exactly by the branching-tree pattern in this flow model and checked by CI.",
     "Navigation and registry edges are discovery/routing relationships unless an adapter is explicitly identified.",
     "No shared database or authenticated cross-site write path is implied.",
@@ -17,6 +18,26 @@
       "purpose": "ownership-and-decomposition",
       "root": "fractal-core",
       "parent_child_edges": [
+        [
+          "fractal-core",
+          "singularity-integration-trunk"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-identity"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-contracts"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-orchestration"
+        ],
+        [
+          "singularity-integration-trunk",
+          "integration-governance"
+        ],
         [
           "fractal-core",
           "research-domain"
@@ -55,6 +76,10 @@
         ],
         [
           "knowledge-domain",
+          "autonomous-agent"
+        ],
+        [
+          "knowledge-domain",
           "control-hub"
         ],
         [
@@ -76,6 +101,50 @@
         [
           "knowledge-domain",
           "data-hub"
+        ],
+        [
+          "knowledge-domain",
+          "federated-search"
+        ],
+        [
+          "knowledge-domain",
+          "agent-skills"
+        ],
+        [
+          "agent-skills",
+          "skill-research-intelligence"
+        ],
+        [
+          "agent-skills",
+          "skill-geospatial-remote-sensing"
+        ],
+        [
+          "agent-skills",
+          "skill-probabilistic-multi-hazard-risk"
+        ],
+        [
+          "agent-skills",
+          "skill-resilience-drr-planning"
+        ],
+        [
+          "agent-skills",
+          "skill-coatings-blasting-qc"
+        ],
+        [
+          "agent-skills",
+          "skill-civil-engineering-exam-tutor"
+        ],
+        [
+          "agent-skills",
+          "skill-systems-engineering-integration"
+        ],
+        [
+          "agent-skills",
+          "skill-governance-security"
+        ],
+        [
+          "agent-skills",
+          "skill-repository-engineering"
         ],
         [
           "fractal-core",
@@ -154,52 +223,28 @@
           "bluesky"
         ],
         [
-          "knowledge-domain",
-          "autonomous-agent"
+          "fractal-core",
+          "verified-engineering-fruits"
         ],
         [
-          "knowledge-domain",
-          "federated-search"
+          "verified-engineering-fruits",
+          "fruit-research"
         ],
         [
-          "agent-skills",
-          "skill-research-intelligence"
+          "verified-engineering-fruits",
+          "fruit-risk"
         ],
         [
-          "agent-skills",
-          "skill-geospatial-remote-sensing"
+          "verified-engineering-fruits",
+          "fruit-qc"
         ],
         [
-          "agent-skills",
-          "skill-probabilistic-multi-hazard-risk"
+          "verified-engineering-fruits",
+          "fruit-cee"
         ],
         [
-          "agent-skills",
-          "skill-resilience-drr-planning"
-        ],
-        [
-          "agent-skills",
-          "skill-coatings-blasting-qc"
-        ],
-        [
-          "agent-skills",
-          "skill-civil-engineering-exam-tutor"
-        ],
-        [
-          "agent-skills",
-          "skill-systems-engineering-integration"
-        ],
-        [
-          "agent-skills",
-          "skill-governance-security"
-        ],
-        [
-          "knowledge-domain",
-          "agent-skills"
-        ],
-        [
-          "agent-skills",
-          "skill-repository-engineering"
+          "verified-engineering-fruits",
+          "fruit-mhrp"
         ]
       ]
     },
@@ -858,6 +903,61 @@
       "kind": "declarative-skill",
       "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Repository Engineering & Code Quality Skill owned by main portal"
+    },
+    {
+      "id": "singularity-integration-trunk",
+      "kind": "trunk",
+      "scope": "Shared integration spine: identity, navigation, governance, data contracts, event exchange, verification and specialist orchestration."
+    },
+    {
+      "id": "integration-identity",
+      "kind": "stem",
+      "scope": "One canonical M.A.S.A. identity and site registry."
+    },
+    {
+      "id": "integration-contracts",
+      "kind": "stem",
+      "scope": "Typed data exchange, provenance, versioning and schema validation."
+    },
+    {
+      "id": "integration-orchestration",
+      "kind": "stem",
+      "scope": "Bounded routing across independent specialist domains."
+    },
+    {
+      "id": "integration-governance",
+      "kind": "stem",
+      "scope": "Access boundaries, traceability, validation and approval gates."
+    },
+    {
+      "id": "verified-engineering-fruits",
+      "kind": "fruit",
+      "scope": "Evidence-bearing outputs produced by connected specialist branches; each output remains traceable to its source data, model and responsible review."
+    },
+    {
+      "id": "fruit-research",
+      "kind": "fruit",
+      "scope": "Research briefs & reproducible scientific evidence"
+    },
+    {
+      "id": "fruit-risk",
+      "kind": "fruit",
+      "scope": "Risk, resilience & mitigation decision records"
+    },
+    {
+      "id": "fruit-qc",
+      "kind": "fruit",
+      "scope": "Coatings QA/QC inspection & acceptance records"
+    },
+    {
+      "id": "fruit-cee",
+      "kind": "fruit",
+      "scope": "CEE learning, examination & worked-solution records"
+    },
+    {
+      "id": "fruit-mhrp",
+      "kind": "fruit",
+      "scope": "Multi-hazard risk-reduction plans & impact evidence"
     }
   ],
   "boundaries": {
