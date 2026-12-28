@@ -1092,6 +1092,22 @@
                     "kind": "page",
                     "path": "SDE/lifecycle-engineering.html",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+                  },
+                  {
+                    "id": "sde-pbd-matrix",
+                    "label": "Performance-Based Design Acceptance Matrix",
+                    "kind": "page",
+                    "path": "SDE/performance-matrix.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Editable performance-state, EDP, threshold and evidence register."
+                  },
+                  {
+                    "id": "sde-load-takeoff",
+                    "label": "Preliminary Tributary Load Take-off",
+                    "kind": "page",
+                    "path": "SDE/load-takeoff.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Transparent tributary-area actions, layer self-weight and user-entered factors."
                   }
                 ]
               }
