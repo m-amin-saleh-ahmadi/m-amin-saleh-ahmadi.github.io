@@ -8,7 +8,8 @@ const tools={
  mhrp:['DRR & resilience planning','Multi-hazard / multi-risk assessment','PDNA · damage & loss pathways','Sendai-aligned planning','Exposure / vulnerability / capacity','Knowledge & impact pathways'],
  qc:['Coating area & geometry take-off','Abrasive blasting / surface preparation','DFT · WFT · coverage & consumption','Salt / profile / climate inspection','Pull-off · MEK · NDT / QA','AMPP-oriented coatings workflows'],
  cee:['Timed multiple-choice examinations','محاسبات · نظارت · اجرا','Building-code and standard references','Formula sheets & calculators','Worked examples & distractor analysis','Progress and performance review'],
- fractal:['Fractal decomposition & recursive WBS','System-of-systems integration','CPM · dependencies · critical path','Singularity / interface governance','River, capillary & feedback patterns','Cross-domain architecture'],\n sde:['Structural system alternatives','Performance-Based Design','MCDM / MCDA decision lab','Multi-objective optimisation','Reliability & uncertainty','Industrial / mining / agro-industry']
+ fractal:['Fractal decomposition & recursive WBS','System-of-systems integration','CPM · dependencies · critical path','Singularity / interface governance','River, capillary & feedback patterns','Cross-domain architecture'],
+ sde:['Structural system alternatives','Performance-Based Design','MCDM / MCDA decision lab','Multi-objective optimisation','Reliability & uncertainty','Industrial / mining / agro-industry']
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
