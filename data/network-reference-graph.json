@@ -292,7 +292,7 @@
       "kind": "agent-skill"
     },
     {
-      "id": "site-sde",
+      "id": "sde",
       "kind": "site",
       "label": "SDE · Structural Design & Engineering Intelligence",
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
@@ -1044,72 +1044,72 @@
     },
     {
       "from": "main",
-      "to": "site-sde",
+      "to": "sde",
       "rationale": "Central portal exposes the specialist structural engineering branch",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "risk",
       "rationale": "Structural system selection uses probabilistic reliability, uncertainty and decision analytics",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "sde-project-workflow",
       "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
       "relation_type": "curated_child_route"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "sde-decision-lab",
       "rationale": "SDE specialist branch exposes a dedicated interactive engineering tool",
       "relation_type": "curated_child_route"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "sde-pbd-matrix",
       "rationale": "SDE exposes an interactive structural engineering work package",
       "relation_type": "curated_child_route"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "sde-load-takeoff",
       "rationale": "SDE exposes an interactive structural engineering work package",
       "relation_type": "curated_child_route"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "rd",
       "rationale": "GIS/EO, computational methods, FEM workflows and physics-informed research support SDE analysis planning.",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "mhrp",
       "rationale": "Hazard scenarios, cascading impacts and continuity requirements for structural assets.",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "qc",
       "rationale": "Durability, protective systems, inspection and asset-integrity requirements.",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "cee",
       "rationale": "Civil engineering concepts, structural code literacy and professional learning.",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "fractal",
       "rationale": "Asset decomposition, work breakdown, interface mapping and lifecycle coordination.",
       "relation_type": "curated_cross_reference"
     },
     {
-      "from": "site-sde",
+      "from": "sde",
       "to": "sde-learning-profile",
       "rationale": "SDE declares specialist learning modules and physics-plugin routing through the shared Learning Singularity",
       "relation_type": "curated_data_contract"
