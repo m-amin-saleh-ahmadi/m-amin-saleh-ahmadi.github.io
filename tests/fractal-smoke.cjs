@@ -9,22 +9,22 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.locator('#fractal-ecosystem').waitFor({ state: 'visible' });
     await page.locator('#fractal-sites .fractal-site-card').first().waitFor({ state: 'visible' });
-    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 6
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7
       && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
       && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
     const homeTree = await page.locator('#fractal-sites').textContent();
-    for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal']) {
+    for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal', 'SDE']) {
       if (!homeTree.includes(label)) throw new Error('Homepage fractal tree is missing branch: ' + label);
     }
 
     await page.goto('http://127.0.0.1:4173/SDE/', { waitUntil: 'domcontentloaded' });
     await page.locator('#decision-table').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#criteria tr').length === 8, null, { timeout: 10000 });
-    const initialSdeRank = (await page.locator('#best-name').textContent()).trim();
+    const initialSdeRank = (await page.locator('#ranking').textContent()).trim();
     await page.locator('[data-w="0"]').fill('45');
     await page.locator('[data-s="0-0"]').fill('1');
     await page.locator('#recalc').click();
-    await page.waitForFunction((initial) => document.querySelector('#best-name')?.textContent?.trim() !== initial, initialSdeRank, { timeout: 5000 });
+    await page.waitForFunction((initial) => document.querySelector('#ranking')?.textContent?.trim() !== initial, initialSdeRank, { timeout: 5000 });
     const sdeBody = await page.locator('body').textContent();
     for (const phrase of ['Performance-Based Design','Mining','Agro-industry','PROMETHEE','Pareto','M.A.S.A.']) {
       if (!sdeBody.includes(phrase)) throw new Error('SDE portal is missing expected structural-engineering content: ' + phrase);
