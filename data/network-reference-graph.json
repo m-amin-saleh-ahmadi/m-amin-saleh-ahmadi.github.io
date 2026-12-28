@@ -290,6 +290,13 @@
       "url": "https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Code proposals, tests and PR workflow; human approval required",
       "kind": "agent-skill"
+    },
+    {
+      "id": "site-sde",
+      "kind": "site",
+      "label": "SDE · Structural Design & Engineering Intelligence",
+      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+      "scope": "Performance-based structural design, industrial systems and decision science"
     }
   ],
   "edges": [
@@ -994,6 +1001,18 @@
       "to": "main",
       "rationale": "Repository engineering work is owned by the canonical main portal and repository governance.",
       "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "site-main",
+      "to": "site-sde",
+      "relation": "hosts-specialist-route",
+      "mode": "navigation"
+    },
+    {
+      "from": "site-sde",
+      "to": "site-risk",
+      "relation": "uses-risk-and-decision-science",
+      "mode": "capability"
     }
   ],
   "updated": "2026-12-28"
