@@ -1517,6 +1517,10 @@
         [
           "section-portal-hazard-risk-resilience",
           "page-portal-riskchanges-index-html"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-mechanics-lab"
         ]
       ]
     },
@@ -3876,6 +3880,11 @@
       "id": "sde-open-api-lab",
       "kind": "integration-route",
       "scope": "Shared scientific API integrations"
+    },
+    {
+      "id": "sde-mechanics-lab",
+      "kind": "tool",
+      "scope": "Beam response, Euler column stability and section properties"
     }
   ],
   "boundaries": {
