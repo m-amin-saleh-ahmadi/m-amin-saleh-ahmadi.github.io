@@ -192,6 +192,10 @@
         [
           "agent-skills",
           "skill-governance-security"
+        ],
+        [
+          "knowledge-domain",
+          "agent-skills"
         ]
       ]
     },
@@ -838,6 +842,12 @@
       "kind": "declarative-skill",
       "url": "https://m-amin-saleh-ahmadi.github.io/control/",
       "scope": "Governance & Security Skill owned by main"
+    },
+    {
+      "id": "agent-skills",
+      "kind": "skill-registry",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+      "scope": "Versioned declarative specialist skill contracts"
     }
   ],
   "boundaries": {
