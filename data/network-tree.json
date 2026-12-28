@@ -1108,6 +1108,14 @@
                     "path": "SDE/load-takeoff.html",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "description": "Transparent tributary-area actions, layer self-weight and user-entered factors."
+                  },
+                  {
+                    "id": "sde-learning-profile",
+                    "label": "SDE Scientific Learning Profile",
+                    "kind": "page",
+                    "path": "SDE/data/learning-profile.json",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation."
                   }
                 ]
               }
