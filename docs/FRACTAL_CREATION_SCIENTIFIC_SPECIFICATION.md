@@ -133,6 +133,22 @@ where all terms use consistent volume units and the control-volume definition is
 
 Do not promote the model to operational use solely because its training loss is low. Require independent baselines, holdout performance, physical consistency, uncertainty calibration, domain-expert review and a rollback path. If data are sparse, boundary conditions are uncertain or the solver baseline is not credible, keep the PINN as exploratory research.
 
+### 5.5 Statistical learning and feedback assimilation
+
+The executable research engine is in `engine/pinn/feedback_learning.py`. It couples the physical residuals above to a heteroscedastic observation model. For normalized target vector y and predicted mean μ with predicted log variance s=log(σ²), the observation objective is:
+
+\[
+\mathcal L_{NLL}=\frac{1}{2N}\sum_{i,k}\left[e^{-s_{ik}}(y_{ik}-\mu_{ik})^2+s_{ik}\right]
+\]
+
+The model therefore learns both the state estimate and observation-dependent aleatoric variance. It also learns bounded task log-weights to balance normalized data, PDE, initial, boundary and regularization losses. The validation partition is untouched during optimization.
+
+A split-conformal multiplier is calculated from standardized absolute residuals on independent validation observations. Prediction intervals are then reported as μ ± qσ. This gives a finite-sample marginal calibration procedure under exchangeability; it does not guarantee conditional coverage under spatial/temporal dependence or distribution shift. Use event- or time-blocked holdouts and report empirical coverage by event, location and depth regime.
+
+Feedback assimilation is versioned, not an online uncontrolled weight update: validate provenance/units/CRS/time, reject invalid or duplicate samples, append only accepted new training rows to the original training set, preserve the original validation partition, warm-start a new checkpoint, and write an immutable run manifest. Any change in model, forcing, domain or preprocessing requires a new validation cycle. No automatic retraining, publication or model promotion occurs.
+
+Implementation scope in this first engine is deliberately bounded: constant Manning roughness and constant bed slopes, a shallow-water PINN, heteroscedastic observation uncertainty and split-conformal calibration. Spatially varying topography, ensemble epistemic uncertainty, wet/dry fronts and solver coupling require further verification before inclusion.
+
 ## 6. Planning and scheduling are separate from PINN
 
 The PINN estimates a physical state and its uncertainty. It does not choose project priorities or resource allocations. Represent work as a precedence graph \(G_p=(J,A)\), with activity durations, resource demands, calendars, constraints, owners and risk.
