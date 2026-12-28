@@ -21,6 +21,8 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
     await page.locator('#global-query').waitFor({ state: 'visible' });
     await page.locator('#masa-fractal-explorer .mfe-trigger').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('#mf-tree-root').waitFor({ state: 'attached', timeout: 15000 });
+    await page.waitForFunction(() => document.querySelector('#mf-tree-root')?.textContent?.includes('Bilingual Intelligent Site Search'), null, { timeout: 15000 });
     await page.locator('#masa-fractal-explorer .mfe-trigger').click();
     await page.locator('#masa-fractal-explorer .mfe-content details').first().waitFor({ state: 'attached', timeout: 15000 });
     const treeText = await page.locator('#masa-fractal-explorer .mfe-content').textContent();
