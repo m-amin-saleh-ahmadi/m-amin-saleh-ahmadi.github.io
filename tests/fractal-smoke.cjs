@@ -16,7 +16,27 @@ const { chromium } = require('playwright');
     for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal']) {
       if (!homeTree.includes(label)) throw new Error('Homepage fractal tree is missing branch: ' + label);
     }
-    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=rd', { waitUntil: 'domcontentloaded' });
+
+    await page.goto('http://127.0.0.1:4173/SDE/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#decision-table').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#criteria tr').length === 8, null, { timeout: 10000 });
+    const initialSdeRank = (await page.locator('#best-name').textContent()).trim();
+    await page.locator('[data-w="0"]').fill('45');
+    await page.locator('[data-s="0-0"]').fill('1');
+    await page.locator('#recalc').click();
+    await page.waitForFunction((initial) => document.querySelector('#best-name')?.textContent?.trim() !== initial, initialSdeRank, { timeout: 5000 });
+    const sdeBody = await page.locator('body').textContent();
+    for (const phrase of ['Performance-Based Design','Mining','Agro-industry','PROMETHEE','Pareto','M.A.S.A.']) {
+      if (!sdeBody.includes(phrase)) throw new Error('SDE portal is missing expected structural-engineering content: ' + phrase);
+    }
+    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
+    const sdeTreeText = await page.locator('#sf-tree').textContent();
+    if (!sdeTreeText.includes('Performance-Based Design') || !sdeTreeText.includes('Structural system alternatives')) {
+      throw new Error('SDE fractal tree did not expose performance-based design and system alternatives');
+    }
+\n    await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=rd', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('R&D'), null, { timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll('#sf-tree .sf-node').length >= 3, null, { timeout: 15000 });
     const rdTree = await page.locator('#sf-tree').textContent();
