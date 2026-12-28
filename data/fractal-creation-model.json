@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "masa-fractal-creation-pinn",
+  "updated": "2026-12-28",
+  "title": "M.A.S.A. Fractal Creation & Intelligence System",
+  "status": "architecture-and-interactive-prototype",
+  "implementation_boundary": {
+    "live_pinn_training": false,
+    "live_cross_site_event_bus": false,
+    "live_scheduler": false,
+    "note": "This model defines the architecture, contracts, planning logic and UI. PINN training, production adapters, automatic execution and live telemetry require separate implementation, data, validation and authorization."
+  },
+  "layers": [
+    {
+      "id": "roots",
+      "label": "Roots · Root-cause intelligence",
+      "role": "Problem framing, causal analysis, evidence and uncertainty",
+      "components": [
+        "5 Whys",
+        "Ishikawa / Fishbone",
+        "Fault Tree Analysis",
+        "Event Tree Analysis",
+        "FMEA",
+        "Bow-tie",
+        "Causal graph",
+        "Evidence and provenance registry"
+      ],
+      "outputs": [
+        "causal hypotheses",
+        "root-cause register",
+        "assumption ledger",
+        "intervention candidates"
+      ]
+    },
+    {
+      "id": "trunk",
+      "label": "Trunk · River evidence pipeline",
+      "role": "Controlled movement of evidence through quality gates",
+      "stages": [
+        "headwaters",
+        "intake-and-capture",
+        "normalization-and-harmonization",
+        "quality-confluence",
+        "scope-routing-gate",
+        "specialist-channels",
+        "delta-outputs",
+        "audit-and-renewal"
+      ]
+    },
+    {
+      "id": "meander",
+      "label": "Meander · Dynamic feedback and rerouting",
+      "role": "Iterative analysis, branching hypotheses, convergence and rework",
+      "loops": [
+        "new evidence changes posterior belief",
+        "quality failure routes to intake or normalization",
+        "model residuals trigger recalibration or model review",
+        "delivery feedback updates priorities and the next schedule"
+      ],
+      "guardrails": [
+        "no silent imputation of critical missing data",
+        "preserve raw inputs and lineage",
+        "human approval for external publication and consequential actions"
+      ]
+    },
+    {
+      "id": "branches",
+      "label": "Branches · Autonomous specialist sites",
+      "role": "Independent specialist logic and release ownership",
+      "sites": [
+        {
+          "id": "portal",
+          "name": "Main Portal / Fractal Core",
+          "url": "https://m-amin-saleh-ahmadi.github.io/",
+          "scope": "Identity, registry, network control, navigation and shared intelligence"
+        },
+        {
+          "id": "rd",
+          "name": "R&D",
+          "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+          "scope": "Research, hydrology, GIS/EO, computational methods and PINN experiments"
+        },
+        {
+          "id": "risk",
+          "name": "Risk",
+          "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+          "scope": "Hazard, exposure, vulnerability, uncertainty and risk decisions"
+        },
+        {
+          "id": "mhrp",
+          "name": "MHRP",
+          "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+          "scope": "DRR planning, resilience, impacts and recovery"
+        },
+        {
+          "id": "qc",
+          "name": "QC",
+          "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+          "scope": "Coatings, blasting, inspection, corrosion and asset integrity"
+        },
+        {
+          "id": "cee",
+          "name": "CEE",
+          "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+          "scope": "Iranian civil engineering examinations: محاسبات، نظارت، اجرا"
+        }
+      ]
+    },
+    {
+      "id": "capillaries",
+      "label": "Capillaries · Typed interoperability",
+      "role": "Versioned, least-privilege exchanges",
+      "contracts": [
+        "stable node and artifact IDs",
+        "schema version and timestamp",
+        "source references and provenance",
+        "units, CRS and temporal scope",
+        "method/software version",
+        "parameters, assumptions and uncertainty",
+        "validation and approval status"
+      ],
+      "modes": [
+        "curated-reference",
+        "scope-limited-reference",
+        "human-reviewed-handoff",
+        "adapter-validated-transfer"
+      ]
+    },
+    {
+      "id": "leaves",
+      "label": "Leaves · Observability and feedback",
+      "role": "Measurable state and diagnostics",
+      "metrics": [
+        "model residual and held-out error",
+        "data completeness and freshness",
+        "API availability and latency",
+        "schedule variance and milestone status",
+        "calculation regression and dimensional checks",
+        "user feedback and task completion",
+        "uncertainty calibration and drift"
+      ]
+    },
+    {
+      "id": "fruits",
+      "label": "Fruits · Verified deliverables",
+      "role": "Traceable outputs and reusable knowledge",
+      "outputs": [
+        "scientific and engineering reports",
+        "maps, charts and interactive dashboards",
+        "validated calculations and simulation results",
+        "WBS, CPM and rolling schedules",
+        "model cards and validation reports",
+        "versioned software releases and learning assets"
+      ]
+    }
+  ],
+  "river": {
+    "stages": [
+      {
+        "id": "headwaters",
+        "name": "Headwaters",
+        "purpose": "Define question, decision context, source and ownership"
+      },
+      {
+        "id": "intake-and-capture",
+        "name": "Intake & capture",
+        "purpose": "Capture raw evidence, source ID, timestamp, licence and scope"
+      },
+      {
+        "id": "normalization-and-harmonization",
+        "name": "Normalization",
+        "purpose": "Harmonize schema, units, CRS, time and identifiers"
+      },
+      {
+        "id": "quality-confluence",
+        "name": "Quality confluence",
+        "purpose": "Run schema, completeness, plausibility and provenance checks"
+      },
+      {
+        "id": "scope-routing-gate",
+        "name": "Scope routing gate",
+        "purpose": "Route only permitted and relevant evidence to a specialist"
+      },
+      {
+        "id": "specialist-channels",
+        "name": "Specialist channels",
+        "purpose": "Execute domain-owned models and calculations"
+      },
+      {
+        "id": "delta-outputs",
+        "name": "Delta outputs",
+        "purpose": "Publish controlled reports, maps, schedules and artifacts"
+      },
+      {
+        "id": "audit-and-renewal",
+        "name": "Audit & renewal",
+        "purpose": "Record outcomes, feedback, model versions and next-cycle changes"
+      }
+    ],
+    "meander_rules": [
+      "branch hypotheses when evidence conflicts",
+      "revisit upstream stages when validation fails",
+      "compare model outputs against independent observations",
+      "re-plan when constraints, risks or actual progress change"
+    ]
+  },
+  "pinn": {
+    "status": "specification-only",
+    "candidate_first_model": "2D shallow-water equations for a bounded, well-defined hydrodynamic case in R&D",
+    "governing_equations": [
+      "continuity equation",
+      "x-momentum equation",
+      "y-momentum equation"
+    ],
+    "loss_terms": [
+      "observation/data loss",
+      "PDE residual loss",
+      "initial-condition loss",
+      "boundary-condition loss",
+      "regularization and physical-constraint loss"
+    ],
+    "validation": [
+      "independent spatial/temporal holdout",
+      "baseline comparison against numerical solver or trusted reference",
+      "mass conservation and boundary checks",
+      "residual maps and sensitivity analysis",
+      "uncertainty calibration",
+      "reproducible model card"
+    ],
+    "deployment_gate": "No model is promoted to operational use until data rights, boundary conditions, benchmark comparisons, uncertainty and domain review are documented.",
+    "downstream": "PINN estimates physical state and uncertainty; a separate optimization engine (CP-SAT/MILP or multi-objective optimization) and rolling scheduler (MPC where appropriate) determine actions and timing."
+  },
+  "planning": {
+    "horizon_weeks": 12,
+    "cadence": "weekly review; milestone evidence at each phase gate",
+    "phases": [
+      {
+        "id": "p1",
+        "name": "Roots & contracts",
+        "weeks": "1–2",
+        "deliverables": [
+          "causal register",
+          "source/provenance envelope",
+          "data contracts",
+          "acceptance criteria"
+        ]
+      },
+      {
+        "id": "p2",
+        "name": "River & branches",
+        "weeks": "3–4",
+        "deliverables": [
+          "pipeline state model",
+          "specialist routing rules",
+          "capillary permissions",
+          "failure/retry paths"
+        ]
+      },
+      {
+        "id": "p3",
+        "name": "Leaves & fruits",
+        "weeks": "5–6",
+        "deliverables": [
+          "KPI definitions",
+          "dashboard and artifact templates",
+          "traceable output registry"
+        ]
+      },
+      {
+        "id": "p4",
+        "name": "PINN research prototype",
+        "weeks": "7–10",
+        "deliverables": [
+          "bounded benchmark case",
+          "training and validation notebook",
+          "model card",
+          "uncertainty report"
+        ]
+      },
+      {
+        "id": "p5",
+        "name": "Closed-loop planning",
+        "weeks": "11–12",
+        "deliverables": [
+          "WBS/CPM baseline",
+          "rolling scheduler prototype",
+          "feedback and audit cycle",
+          "release readiness review"
+        ]
+      }
+    ],
+    "replanning_triggers": [
+      "new high-quality evidence",
+      "failed validation gate",
+      "material model drift",
+      "scope or resource change",
+      "milestone variance beyond approved tolerance"
+    ]
+  },
+  "acceptance_gates": [
+    "Every node has a stable ID, owner, scope and status",
+    "Every data hand-off has a schema, provenance and permission mode",
+    "Critical units, CRS and time references are explicit",
+    "Invalid evidence is blocked or visibly quarantined",
+    "PINN is compared with independent baselines and held-out observations",
+    "Optimization constraints and schedule assumptions are auditable",
+    "External publication and consequential actions require human approval",
+    "Deployment, runtime smoke testing and scientific validation remain separate states"
+  ]
+}
