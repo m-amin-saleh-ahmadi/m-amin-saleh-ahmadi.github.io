@@ -13,6 +13,15 @@ const { chromium } = require('playwright');
       && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
       && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
     await page.waitForFunction(() => document.querySelectorAll('#fractal-live-tree .ft-node').length > 100 && document.querySelectorAll('#fractal-live-tree a.ft-node-link').length > 50, null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-tool-list a').length >= 30
+      && document.querySelectorAll('#fractal-sites .fractal-site-title-link').length >= 7
+      && document.querySelectorAll('#fractal-live-tree a.ft-node-label-link').length >= 5, null, { timeout: 10000 });
+    const directEntryLinks = await page.locator('#fractal-sites .fractal-tool-list a, #fractal-sites .fractal-site-title-link, #fractal-live-tree a.ft-node-label-link').evaluateAll(els =>
+      els.map(a => ({ href: a.href, text: a.textContent.trim() }))
+    );
+    if (directEntryLinks.some(a => !a.href.startsWith('https://m-amin-saleh-ahmadi.github.io/'))) {
+      throw new Error('A direct-entry module/tool link points outside the validated M.A.S.A. site network');
+    }
     const recursiveTreeText = await page.locator('#fractal-live-tree').textContent();
     for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil']) {
       if (!recursiveTreeText.toLowerCase().includes(label.toLowerCase())) throw new Error('Recursive homepage tree is missing: ' + label);
