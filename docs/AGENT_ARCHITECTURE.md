@@ -56,3 +56,8 @@ The deterministic browser planner provides bounded fractal decomposition and con
 ## Upstream reference
 
 See [Agent Engineer concept alignment](./AGENT_ENGINEER_ALIGNMENT.md) for the source repository classification, concept-to-implementation mapping, and explicit boundaries around persistent memory, vector retrieval, MCP/A2A and write-capable tools.
+
+
+## Declarative specialist skills
+
+`data/agent-skills.json` is the versioned domain-skill registry. It defines eight metadata-only skill contracts for research intelligence, geospatial analysis, probabilistic risk, resilience planning, coatings/QC, civil-exam tutoring, systems engineering and governance. The Agent workspace renders these contracts, both search surfaces index them, and the Worker exposes them through the fifth fixed read-only tool `search_masa_skills`. These records are guidance and validation metadata, not executable code or proof of a live specialist API.
