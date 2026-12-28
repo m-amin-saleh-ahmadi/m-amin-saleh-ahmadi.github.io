@@ -216,9 +216,13 @@ class PhysicsInformedMLP:
             layers.extend((nn.Linear(current,width),nn.Tanh())); current=width
         layers.append(nn.Linear(current,output_dim*(2 if uncertainty_head else 1)))
         class Network(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.net=nn.Sequential(*layers)
+                self.uncertainty_head=uncertainty_head
             def forward(self, coordinates):
-                raw=nn.Sequential(*layers)(coordinates)
-                if uncertainty_head:
+                raw=self.net(coordinates)
+                if self.uncertainty_head:
                     mean,logvar=raw.chunk(2,dim=-1)
                     return {"mean":mean,"log_variance":logvar.clamp(-20,20)}
                 return {"mean":raw,"log_variance":torch.zeros_like(raw)}
