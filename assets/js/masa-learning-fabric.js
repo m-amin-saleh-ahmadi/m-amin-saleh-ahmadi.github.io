@@ -86,7 +86,7 @@ const METHOD_ALIASES={
  quality_scoring:'data_quality',outlier_detection:'outlier_detection',spatiotemporal_validation:'outlier_detection',spatiotemporal_anomaly:'outlier_detection',
  forecasting:'rolling_forecast',uncertainty_estimation:'uncertainty_analysis',drift_detection:'change_detection',calibration_monitoring:'conformal_calibration',
  time_series_forecasting:'rolling_forecast',residual_diagnostics:'residual_diagnostics',regression:'ridge_regression',
- change_detection:'change_detection',spatiotemporal_anomaly:'spatiotemporal_anomaly',uncertainty_propagation:'uncertainty_analysis',
+ change_detection:'change_detection',uncertainty_propagation:'uncertainty_analysis',
  spatial_interpolation:'idw_interpolation',parameter_estimation:'ridge_regression',calibration:'conformal_calibration',data_quality:'data_quality',
  poisson_models:'poisson_rate',bayesian_rate_estimation:'poisson_rate',logistic_regression:'binary_classification',
  lognormal_fragility:'lognormal_fragility',conformal_intervals:'conformal_calibration',bootstrap:'bootstrap_mean',
