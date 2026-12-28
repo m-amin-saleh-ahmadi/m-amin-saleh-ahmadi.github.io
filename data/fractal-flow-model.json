@@ -156,6 +156,10 @@
         [
           "knowledge-domain",
           "autonomous-agent"
+        ],
+        [
+          "knowledge-domain",
+          "federated-search"
         ]
       ]
     },
@@ -748,6 +752,12 @@
       "kind": "control-capability",
       "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
       "scope": "Bounded fractal task decomposition, specialist routing, validation and governed handoff"
+    },
+    {
+      "id": "federated-search",
+      "kind": "knowledge-capability",
+      "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
+      "scope": "Bilingual weighted retrieval across canonical site content, research records and public data/API sources"
     }
   ],
   "boundaries": {
