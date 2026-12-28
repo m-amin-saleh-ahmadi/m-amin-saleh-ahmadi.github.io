@@ -437,7 +437,16 @@
         "کارخانه",
         "معدن",
         "کشت و صنعت",
-        "طراحی عملکردی"
+        "طراحی عملکردی",
+        "structural capacity screening",
+        "foundation bearing capacity",
+        "load path and action envelope",
+        "lateral force resisting system",
+        "seismic base isolation",
+        "supplemental energy dissipation",
+        "flood load and protection",
+        "multi-hazard performance assessment",
+        "site-specific hazard data fusion"
       ],
       "required_inputs": [
         "project brief and asset function",
@@ -460,7 +469,13 @@
         "weight sensitivity and robustness report",
         "PBD acceptance register",
         "preliminary tributary action take-off",
-        "construction assurance and lifecycle evidence plan"
+        "construction assurance and lifecycle evidence plan",
+        "transparent preliminary steel and reinforced-concrete resistance screens",
+        "Terzaghi-form shallow-foundation bearing-capacity screen with user-supplied factors",
+        "isolation and viscous-damper equivalent-linear parameter screens",
+        "hydrostatic, drag and buoyancy action components",
+        "multi-hazard EDP acceptance matrix with explicit interaction assumptions",
+        "site evidence manifest and local GeoJSON/CSV visualisation"
       ],
       "verification": [
         "verify code edition, adoption, amendments and jurisdictional precedence",
@@ -468,7 +483,11 @@
         "keep mandatory safety and legal constraints outside compensatory ranking",
         "document normalisation, weights, preference thresholds and rank sensitivity",
         "independently validate structural models, software settings and analysis assumptions",
-        "separate arithmetic screening from code checks, nonlinear analysis and professional certification"
+        "separate arithmetic screening from code checks, nonlinear analysis and professional certification",
+        "validate all engineering equations, units, idealisations and excluded limit states before project use",
+        "keep hazard-specific site data separate from structural response and consequence models",
+        "verify CRS, dates, resolution, uncertainty and provenance before fusing geospatial layers",
+        "do not interpret browser screening outputs as final member, foundation or flood-protection design"
       ],
       "allowed_tools": [
         "sde_project_workflow",

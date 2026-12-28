@@ -76,6 +76,26 @@
         "heat_diffusion_1d"
       ],
       "learning_mode": "statistical-monitoring-with-physics-informed-diagnostics"
+    },
+    {
+      "id": "multi-hazard-structural-design",
+      "name": "Integrated structural actions, resistance, foundations, seismic protection, flood actions and multi-hazard performance",
+      "statistical": [
+        "uncertainty_analysis",
+        "sensitivity_analysis",
+        "reliability_analysis",
+        "scenario_analysis",
+        "robust_ranking"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d",
+        "shallow_water_2d",
+        "darcy_seepage_2d",
+        "terzaghi_consolidation_1d"
+      ],
+      "learning_mode": "physics-informed-model-routing-with-site-data-provenance-and-independent-verification"
     }
   ],
   "statistical_core": [

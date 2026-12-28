@@ -125,7 +125,7 @@
       "short": "SDE",
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-      "scope": "Performance-based structural design, building and industrial systems, structural optimisation and multi-criteria decision intelligence",
+      "scope": "Structural systems, preliminary resistance and action analysis, performance-based design, seismic protection, flood resilience and multi-hazard site intelligence.",
       "tags": [
         "structural engineering",
         "PBD",
@@ -137,7 +137,16 @@
         "MCDM",
         "multi-objective optimisation",
         "reliability",
-        "FEM"
+        "FEM",
+        "structural capacity",
+        "load analysis",
+        "foundation bearing",
+        "lateral force resisting systems",
+        "seismic isolation",
+        "energy dissipation",
+        "flood protection",
+        "multi-hazard performance",
+        "site data fusion"
       ]
     }
   ],
