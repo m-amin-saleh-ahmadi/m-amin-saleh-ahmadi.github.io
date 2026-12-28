@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "updated": "2026-12-29",
   "title": "M.A.S.A. Fractal · Singular System-of-Systems Federation",
-  "subtitle": "One canonical root · seven specialist sites and workspaces · fifteen social and publishing profiles · recursive navigation · every site module linked to its owning website",
+  "subtitle": "One canonical root · seven specialist sites and workspaces · seventeen social and publishing profiles · recursive navigation · every site module linked to its owning website",
   "root": {
     "id": "fractal-core",
     "label": "ROOT · M.A.S.A. Fractal Core",
@@ -3100,6 +3100,26 @@
                 "status": "public-profile",
                 "url": "https://es.slideshare.net/aminsalehahmadi",
                 "description": "Engineering presentations and technical learning materials",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "publons",
+                "label": "Publons · Researcher Profile",
+                "kind": "social-channel",
+                "platform": "publons",
+                "status": "public-profile",
+                "url": "https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/",
+                "description": "Researcher identity and scholarly review activity",
+                "write_readiness": "profile link only; no connected publishing adapter confirmed"
+              },
+              {
+                "id": "dri-connect",
+                "label": "DRI Connect · Professional Profile",
+                "kind": "social-channel",
+                "platform": "dri connect",
+                "status": "public-profile",
+                "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
+                "description": "Disaster risk reduction professional community and profile",
                 "write_readiness": "profile link only; no connected publishing adapter confirmed"
               }
             ]
