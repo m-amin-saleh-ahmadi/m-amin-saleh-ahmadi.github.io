@@ -52,7 +52,7 @@
 
     buttons.forEach((button) => {
       if (hasName(button)) return;
-      const visibleText = (button.innerText || button.textContent || '').replace(/\s+/g, ' ').trim();
+      const visibleText = (button.textContent || '').replace(/\s+/g, ' ').trim();
       if (visibleText && !/^[↑↓×✕⌕＋↻⌖⋯⋮]+$/.test(visibleText)) return;
 
       let name = button.getAttribute('title') || button.getAttribute('data-label') || '';
