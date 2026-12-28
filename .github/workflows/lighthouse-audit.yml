@@ -34,7 +34,6 @@ jobs:
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
               "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-home.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
               "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-search.js || true
             if grep -q 'data-masa-network-static="true"' /tmp/masa-home.html 2>/dev/null \
               && grep -q 'id="masa-dynamic-search"' /tmp/masa-home.html 2>/dev/null \
