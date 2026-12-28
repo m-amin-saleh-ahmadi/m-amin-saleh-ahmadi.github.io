@@ -810,6 +810,235 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "sde",
+            "label": "SDE · Structural Design & Engineering Intelligence",
+            "kind": "site",
+            "status": "active",
+            "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+            "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
+            "description": "Performance-based structural design and decision intelligence for buildings, industrial facilities, factories, mines, energy, infrastructure and agro-industry.",
+            "tags": [
+              "PBD",
+              "PBSD",
+              "MCDM",
+              "multi-objective optimisation",
+              "FEM",
+              "reliability"
+            ],
+            "children": [
+              {
+                "id": "sde-project-lifecycle",
+                "label": "Project lifecycle & design stages",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-stage-1",
+                    "label": "Brief & asset register",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-2",
+                    "label": "Site / hazards / loads",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-3",
+                    "label": "Concept alternatives",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-4",
+                    "label": "Performance objectives",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-5",
+                    "label": "Analysis & verification",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-6",
+                    "label": "Optimisation & selection",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-7",
+                    "label": "Detailing & construction assurance",
+                    "kind": "stage"
+                  },
+                  {
+                    "id": "sde-stage-8",
+                    "label": "Asset lifecycle",
+                    "kind": "stage"
+                  }
+                ]
+              },
+              {
+                "id": "sde-structural-systems",
+                "label": "Structural system alternatives",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-system-1",
+                    "label": "RC frames / walls / dual systems",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-2",
+                    "label": "Steel frames / braced systems",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-3",
+                    "label": "Composite & hybrid systems",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-4",
+                    "label": "Precast / prestressed systems",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-5",
+                    "label": "Timber & masonry systems",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-6",
+                    "label": "Trusses / space frames / shells",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-7",
+                    "label": "Tanks / silos / chimneys",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-8",
+                    "label": "Pipe racks / cranes / equipment supports",
+                    "kind": "system"
+                  },
+                  {
+                    "id": "sde-system-9",
+                    "label": "Mining / agro-industrial systems",
+                    "kind": "system"
+                  }
+                ]
+              },
+              {
+                "id": "sde-performance-based-design",
+                "label": "Performance-Based Design & Assessment",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-pbd-1",
+                    "label": "Hazard-consistent demands",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-pbd-2",
+                    "label": "Performance objectives & limit states",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-pbd-3",
+                    "label": "Engineering demand parameters",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-pbd-4",
+                    "label": "Acceptance criteria",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-pbd-5",
+                    "label": "Nonlinear analysis & validation",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-pbd-6",
+                    "label": "Reliability / fragility / recovery",
+                    "kind": "method"
+                  }
+                ]
+              },
+              {
+                "id": "sde-decision-science",
+                "label": "MCDM / MCDA & multi-objective optimisation",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-mcda-1",
+                    "label": "AHP / ANP / BWM",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-mcda-2",
+                    "label": "TOPSIS / PROMETHEE / ELECTRE",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-mcda-3",
+                    "label": "VIKOR / MOORA / WASPAS / COPRAS",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-mcda-4",
+                    "label": "Entropy / CRITIC weighting",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-mcda-5",
+                    "label": "Pareto fronts / NSGA-II / MOPSO",
+                    "kind": "method"
+                  },
+                  {
+                    "id": "sde-mcda-6",
+                    "label": "Sensitivity / uncertainty / robustness",
+                    "kind": "method"
+                  }
+                ]
+              },
+              {
+                "id": "sde-federation",
+                "label": "Federated M.A.S.A. integrations",
+                "kind": "domain",
+                "children": [
+                  {
+                    "id": "sde-federation-1",
+                    "label": "R&D · GIS / FEM / PINN / scientific ML",
+                    "kind": "integration"
+                  },
+                  {
+                    "id": "sde-federation-2",
+                    "label": "Risk · reliability / fragility / MCDA",
+                    "kind": "integration"
+                  },
+                  {
+                    "id": "sde-federation-3",
+                    "label": "MHRP · multi-hazard / resilience",
+                    "kind": "integration"
+                  },
+                  {
+                    "id": "sde-federation-4",
+                    "label": "QC · corrosion / coatings / inspection",
+                    "kind": "integration"
+                  },
+                  {
+                    "id": "sde-federation-5",
+                    "label": "CEE · codes / civil engineering learning",
+                    "kind": "integration"
+                  },
+                  {
+                    "id": "sde-federation-6",
+                    "label": "Fractal · systems / recursive work breakdown",
+                    "kind": "integration"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
