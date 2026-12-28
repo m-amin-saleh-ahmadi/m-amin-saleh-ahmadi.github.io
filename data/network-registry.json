@@ -318,6 +318,22 @@
         "multi-hazard",
         "residual risk"
       ]
+    },
+    {
+      "id": "probabilistic-futures-mcda",
+      "name": "Probabilistic Futures & Integrated Multi-Criteria Risk Reduction",
+      "scope": "MHRP anticipatory planning and decision intelligence: probabilistic environmental/multi-hazard scenarios, evidence-updated scenario weights, integrated mitigation portfolios, multi-criteria/multi-attribute appraisal, multi-objective Pareto analysis and adaptive governance.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
+      "tags": [
+        "probabilistic foresight",
+        "environmental risk",
+        "multi-hazard",
+        "MCDA",
+        "MCDM",
+        "multi-objective",
+        "Pareto",
+        "robust decisions"
+      ]
     }
   ],
   "social_channels": [
