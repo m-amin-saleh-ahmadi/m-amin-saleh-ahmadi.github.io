@@ -305,13 +305,27 @@ export default {
               const scalars = Object.entries(value).filter(([,v]) => ["string","number"].includes(typeof v)).map(([k,v]) => k + ": " + v);
               const haystack = scalars.join(" ").toLowerCase();
               if (haystack.includes(query) && scalars.length) {
-                records.push({
+                const record = {
                   title: value.title || value.name || value.label || value.short || value.id || "M.A.S.A. record",
                   type: value.type || value.category || value.kind || name,
-                  url: value.url || value.href || null,
+                  url: value.url || value.href || value.specialist_site || null,
                   path: value.path || null,
                   summary: value.summary || value.description || value.organization || value.coverage || scalars.slice(0,5).join(" · ")
-                });
+                };
+                if (name === "search_masa_skills" && typeof value.id === "string" && Array.isArray(value.required_inputs)) {
+                  Object.assign(record, {
+                    version: value.version || null,
+                    owner: value.owner || null,
+                    specialist_site: value.specialist_site || null,
+                    intents: value.intents || [],
+                    required_inputs: value.required_inputs,
+                    deliverables: value.deliverables || [],
+                    verification: value.verification || [],
+                    allowed_tools: value.allowed_tools || [],
+                    constraints: value.constraints || []
+                  });
+                }
+                records.push(record);
               }
               for (const child of Object.values(value)) {
                 if (child && typeof child === "object") visit(child);
