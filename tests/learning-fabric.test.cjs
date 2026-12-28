@@ -81,3 +81,12 @@ test('statistical method dispatcher validates domain inputs',async()=>{
  const metrics=await api.runStatisticalMethod('geospatial-data-hub','outlier_detection',{values:[1,2,3]});
  assert.equal(metrics.result.length,3);
 });
+
+
+test('Bayesian evidence fusion uses prior odds and independent likelihood ratios',async()=>{
+ const result=await api.runStatisticalMethod('fractal-orchestration','bayesian_evidence_fusion',{
+  priorProbability:.2,likelihoodRatios:[3,2]
+ });
+ assert.ok(Math.abs(result.result.posterior_probability-.6)<1e-12);
+ assert.equal(result.result.assumption,'conditionally independent evidence given the hypothesis');
+});
