@@ -1,20 +1,53 @@
 {
   "schema_version": "1.0.0",
   "updated": "2026-12-28",
-  "title": "M.A.S.A. · Singular Fractal Federation",
-  "subtitle": "One canonical core · five autonomous specialist websites · recursive agent and search services · shared root capabilities",
+  "title": "M.A.S.A. Fractal · Singular System-of-Systems Federation",
+  "subtitle": "One root · one integration trunk · specialist branches · connected leaves · verified engineering fruits",
   "root": {
     "id": "fractal-core",
-    "label": "M.A.S.A. · Singular Fractal Core",
+    "label": "ROOT · M.A.S.A. Fractal Core",
     "kind": "core",
     "status": "active",
-    "description": "Single canonical identity, registry, navigation, governance and orchestration core. Every active website, private infrastructure repository and reserved empty repository is represented exactly once in the repository topology.",
+    "description": "Canonical identity, shared governance, system integration and orchestration root for the M.A.S.A. engineering system of systems.",
     "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
     "url": "https://m-amin-saleh-ahmadi.github.io/",
     "children": [
       {
+        "id": "singularity-integration-trunk",
+        "label": "TRUNK · Singularity & System-of-Systems Integration",
+        "kind": "trunk",
+        "status": "active",
+        "description": "Shared integration spine: identity, navigation, governance, data contracts, event exchange, verification and specialist orchestration.",
+        "children": [
+          {
+            "id": "integration-identity",
+            "label": "Shared identity & canonical registry",
+            "kind": "stem",
+            "description": "One canonical M.A.S.A. identity and site registry."
+          },
+          {
+            "id": "integration-contracts",
+            "label": "Interoperability contracts & shared data bus",
+            "kind": "stem",
+            "description": "Typed data exchange, provenance, versioning and schema validation."
+          },
+          {
+            "id": "integration-orchestration",
+            "label": "Federation & specialist orchestration",
+            "kind": "stem",
+            "description": "Bounded routing across independent specialist domains."
+          },
+          {
+            "id": "integration-governance",
+            "label": "Governance, security & human approval",
+            "kind": "stem",
+            "description": "Access boundaries, traceability, validation and approval gates."
+          }
+        ]
+      },
+      {
         "id": "research-domain",
-        "label": "Science, hazards & systems",
+        "label": "BRANCH · Science, hazards & systems",
         "kind": "domain",
         "children": [
           {
@@ -57,7 +90,7 @@
       },
       {
         "id": "applied-domain",
-        "label": "Applied engineering & professional learning",
+        "label": "BRANCH · Applied engineering & professional learning",
         "kind": "domain",
         "children": [
           {
@@ -82,7 +115,7 @@
       },
       {
         "id": "knowledge-domain",
-        "label": "Shared knowledge & data infrastructure",
+        "label": "BRANCH · Shared knowledge & data infrastructure",
         "kind": "domain",
         "children": [
           {
@@ -235,7 +268,7 @@
       },
       {
         "id": "automation-domain",
-        "label": "Automation & repository infrastructure",
+        "label": "BRANCH · Automation & repository infrastructure",
         "kind": "domain",
         "children": [
           {
@@ -268,7 +301,7 @@
       },
       {
         "id": "reserved-domain",
-        "label": "Reserved / empty repositories · not live sites",
+        "label": "BRANCH · Reserved / empty repositories · not live sites",
         "kind": "domain",
         "children": [
           {
@@ -293,7 +326,7 @@
       },
       {
         "id": "identity-domain",
-        "label": "Professional identity & social channels",
+        "label": "BRANCH · Professional identity & social channels",
         "kind": "domain",
         "children": [
           {
@@ -393,6 +426,39 @@
             "status": "public-profile",
             "url": "https://bsky.app/profile/disasters.bsky.social",
             "description": "Official public profile; social publication remains approval-gated."
+          }
+        ]
+      },
+      {
+        "id": "verified-engineering-fruits",
+        "label": "FRUITS · Verified engineering outputs",
+        "kind": "fruit",
+        "description": "Evidence-bearing outputs produced by connected specialist branches; each output remains traceable to its source data, model and responsible review.",
+        "children": [
+          {
+            "id": "fruit-research",
+            "label": "Research briefs & reproducible scientific evidence",
+            "kind": "fruit"
+          },
+          {
+            "id": "fruit-risk",
+            "label": "Risk, resilience & mitigation decision records",
+            "kind": "fruit"
+          },
+          {
+            "id": "fruit-qc",
+            "label": "Coatings QA/QC inspection & acceptance records",
+            "kind": "fruit"
+          },
+          {
+            "id": "fruit-cee",
+            "label": "CEE learning, examination & worked-solution records",
+            "kind": "fruit"
+          },
+          {
+            "id": "fruit-mhrp",
+            "label": "Multi-hazard risk-reduction plans & impact evidence",
+            "kind": "fruit"
           }
         ]
       }
