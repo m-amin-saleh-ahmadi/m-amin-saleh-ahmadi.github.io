@@ -36,7 +36,7 @@ assert.ok(footer.includes('masa:runtime:ready') && footer.includes('masa:runtime
 for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/','./SDE/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
-for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'"]) {
+for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'","url:root+'SDE/'"]) {
   assert.ok(footer.includes(path), 'Global footer missing ' + path);
 }
 const registry = JSON.parse(fs.readFileSync('data/network-registry.json','utf8'));
