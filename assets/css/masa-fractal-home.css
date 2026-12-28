@@ -138,3 +138,12 @@
 .fractal-tool-list a{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid #31566a;border-radius:6px;background:#10283a;color:#a9d8df;text-decoration:none;font-size:8px;line-height:1.45}
 .fractal-tool-list a:hover{border-color:#68bfc2;background:#16384a;color:#e5ffff}
 .fractal-site-title-link{border:0}
+
+/* Site-owned fractal leaves are direct entry points, not decorative labels. */
+.ft-leaf-row>.ft-leaf-link{flex:1;min-width:0;color:#c5e3e7;text-decoration:none;border-bottom:1px dotted #477f8c;line-height:1.55}
+.ft-leaf-row>.ft-leaf-link:hover{color:#8ce4df;border-bottom-style:solid}
+.ft-node-label-link,.ft-leaf-link,.fractal-site-title-link,.fractal-tool-list a,.fractal-capability,.fractal-social-card{cursor:pointer}
+.ft-node-label-link:focus-visible,.ft-leaf-link:focus-visible,.fractal-site-title-link:focus-visible,.fractal-tool-list a:focus-visible,.fractal-capability:focus-visible,.fractal-social-card:focus-visible{outline:2px solid #78d7d2;outline-offset:3px;border-radius:4px}
+.ft-node[data-site-id] .ft-leaf-row{border-left:2px solid #4b9d9a}
+.ft-node[data-site-id] .ft-node-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ft-node[data-site-id] .ft-node-meta .ft-node-link{color:#9ed7d9}
