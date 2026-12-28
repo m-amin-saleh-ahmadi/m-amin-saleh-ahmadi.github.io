@@ -58,7 +58,7 @@ jobs:
               --preset=desktop \
               --throttling-method=simulate \
               --chrome-flags='--headless --no-sandbox --disable-extensions --disable-background-networking --disable-dev-shm-usage --no-first-run' \
-              --output=json --output=html \
+              --output=json --output=html --save-assets \
               --output-path="./artifacts/lighthouse-${run}"
           done
       - name: Compare median scores with supplied baseline
