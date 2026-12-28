@@ -343,7 +343,8 @@
       "allowed_tools",
       "constraints"
     ],
-    "principle": "Skill playbooks inform routing and validation; they do not imply live specialist API availability."
+    "principle": "Skill playbooks inform routing and validation; they do not imply live specialist API availability.",
+    "count": 9
   },
   "model_runtime": {
     "protocol": "openai-compatible-chat-completions",
