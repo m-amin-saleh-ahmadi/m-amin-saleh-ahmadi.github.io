@@ -2,7 +2,8 @@ import {searchDocuments,normalizeSearchText,sanitizeSearchUrl} from "./masa-sear
 (()=>{"use strict";
 const $=id=>document.getElementById(id),ROOT=location.origin+"/";
 const routeUrl=(site,path)=>{if(/^https?:/i.test(path||""))return path;const base=String(site.base_path||"/").split("/").filter(Boolean).join("/");const leaf=String(path||"").split("/").filter(Boolean).join("/");return ROOT+(base?base+"/":"")+leaf;};
-const safeUrl=value=>sanitizeSearchUrl(value,ROOT);\nconst esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=value=>sanitizeSearchUrl(value,ROOT);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let docs=[],indexedPages=0,ready=false,timer=null;
 async function json(path){const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw Error(path+" HTTP "+r.status);return r.json();}
 function flatten(items,site,section=""){(items||[]).forEach(x=>{if(x.path)docs.push({kind:"page",title:x.label||x.path,label:x.label||x.path,path:x.path,url:routeUrl(site,x.path),site:site.label,siteId:site.id,section,tags:x.tags||[],content:[x.description,x.keywords,x.summary].filter(Boolean).join(" ")});if(x.children)flatten(x.children,site,x.label||section);});}
