@@ -12,6 +12,35 @@ const tools={
  sde:['Structural system alternatives','Performance-Based Design','MCDM / MCDA decision lab','Multi-objective optimisation','Reliability & uncertainty','Industrial / mining / agro-industry']
 };
 const $=id=>document.getElementById(id);
+const safeRoute=raw=>{try{const u=new URL(raw,ROOT);return u.protocol==='https:'&&u.hostname==='m-amin-saleh-ahmadi.github.io'?u.href:null;}catch{return null;}};
+const nodeTotal=n=>1+(n.children||[]).reduce((sum,c)=>sum+nodeTotal(c),0);
+const routeTotal=n=>(safeRoute(n.url)?1:0)+(n.children||[]).reduce((sum,c)=>sum+routeTotal(c),0);
+function treeNode(n,depth=0){
+ const children=Array.isArray(n.children)?n.children:[],kind=String(n.kind||'node').toLowerCase().replace(/[^a-z0-9-]/g,'-'),label=esc(n.label||n.id||'Unnamed node'),url=safeRoute(n.url),repo=esc(n.repository||n.source_repository||''),status=esc(n.status||'registered');
+ if(children.length){
+  const open=depth===0&&kind==='trunk'?' open':'';
+  return '<li class="ft-node ft-kind-'+kind+'" data-node-search="'+esc((n.label||'')+' '+(n.description||'')+' '+repo).toLowerCase()+'"><details'+open+'><summary><span class="ft-node-label">'+label+'</span><span class="ft-node-kind">'+esc(kind.replace(/-/g,' '))+'</span><span class="ft-node-kind">'+children.length+' branches</span></summary><div class="ft-node-meta">'+(repo?'<small>'+repo+'</small>':'')+(url?'<a class="ft-node-link" href="'+esc(url)+'">Open branch ↗</a>':'')+'<span>'+status+'</span></div><ul class="ft-tree-list">'+children.map(c=>treeNode(c,depth+1)).join('')+'</ul></details></li>';
+ }
+ return '<li class="ft-node ft-kind-'+kind+'" data-node-search="'+esc((n.label||'')+' '+(n.description||'')+' '+repo).toLowerCase()+'"><div class="ft-leaf-row"><span>'+label+'</span><span class="ft-node-kind">'+esc(kind.replace(/-/g,' '))+'</span>'+(url?'<a class="ft-node-link" href="'+esc(url)+'">Open ↗</a>':'<span class="ft-node-kind">'+status+'</span>')+'</div></li>';
+}
+function renderTree(tree){
+ const host=$('fractal-live-tree');if(!host||!tree?.root)return;
+ const root=tree.root,children=root.children||[],rootUrl=safeRoute(root.url);
+ host.innerHTML='<div class="ft-root-card"><span class="ft-root-icon">M</span><div class="ft-root-copy"><small>ROOT · CANONICAL IDENTITY</small><strong>'+esc(root.label||'M.A.S.A. Fractal Core')+'</strong><p>'+esc(root.description||'Governance, integration, specialist engineering and research.')+'</p></div>'+(rootUrl?'<a class="ft-root-link" href="'+esc(rootUrl)+'">Open root ↗</a>':'')+'</div><ul class="ft-tree-list ft-root-list">'+children.map(n=>treeNode(n,0)).join('')+'</ul>';
+ const nodes=nodeTotal(root),routes=routeTotal(root);
+ const note=document.querySelector('.ft-tree-note');if(note)note.textContent=nodes.toLocaleString()+' registered nodes · '+routes.toLocaleString()+' directly linked routes · source: data/network-tree.json. Expand branches to navigate to specialist pages and tools.';
+}
+function filterTree(q){
+ const host=$('fractal-live-tree');if(!host)return;
+ const query=q.trim().toLowerCase(),items=[...host.querySelectorAll('.ft-node')];
+ if(!query){items.forEach(li=>li.hidden=false);return;}
+ for(let i=items.length-1;i>=0;i--){
+  const li=items[i],own=(li.dataset.nodeSearch||li.textContent).toLowerCase(),children=[...li.querySelectorAll(':scope > details > ul > li')],childVisible=children.some(c=>!c.hidden);
+  li.hidden=!own.includes(query)&&!childVisible;
+  if(childVisible){const d=li.querySelector(':scope > details');if(d)d.open=true;}
+ }
+}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallbackRepos=[
  {repository:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io',visibility:'public',role:'Canonical GitHub Pages root',site_url:ROOT},
@@ -55,9 +84,10 @@ function filter(q){
 async function init(){
  try{
  const [r,t]=await Promise.all([fetch('data/network-registry.json',{cache:'no-cache'}),fetch('data/network-tree.json',{cache:'no-cache'})]);
- if(!r.ok||!t.ok)throw Error('Network registry unavailable');
- const reg=await r.json();renderSites(reg);renderCapabilities(reg);renderSocial(reg);renderRepos(reg);
+ if(!r.ok||!t.ok)throw Error('Network registry or recursive tree unavailable');
+ const [reg,tree]=await Promise.all([r.json(),t.json()]);renderSites(reg);renderCapabilities(reg);renderSocial(reg);renderRepos(reg);renderTree(tree);
  }catch(e){console.warn('Fractal registry fallback:',e);renderSites({sites:[{id:'rd',name:'R&D',short:'R&D',repository:'m-amin-saleh-ahmadi/R-D',url:ROOT+'R-D/',scope:'Research, hydrology, geospatial science and computational modelling',tags:[]},{id:'risk',name:'Risk',short:'Risk',repository:'m-amin-saleh-ahmadi/Risk',url:ROOT+'Risk/',scope:'Probabilistic risk, uncertainty and decision support',tags:[]},{id:'mhrp',name:'MHRP',short:'MHRP',repository:'m-amin-saleh-ahmadi/MHRP',url:ROOT+'MHRP/',scope:'Multi-hazard risk planning and resilience',tags:[]},{id:'qc',name:'QC',short:'QC',repository:'m-amin-saleh-ahmadi/QC',url:ROOT+'QC/',scope:'Coatings, blasting and inspection',tags:[]},{id:'cee',name:'CEE',short:'CEE',repository:'m-amin-saleh-ahmadi/CEE',url:ROOT+'CEE/',scope:'Civil engineering exams',tags:[]},{id:'fractal',name:'Fractal',short:'Fractal',repository:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io',url:ROOT+'Fractal/',scope:'Fractal systems engineering',tags:[]},{id:'sde',name:'Structural Design & Engineering Intelligence',short:'SDE',repository:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io',url:ROOT+'SDE/',scope:'Performance-based structural design, industrial and mining systems, project workflow, PBD acceptance, load take-off and multi-criteria decision intelligence',tags:[]}]});}
 }
-document.addEventListener('DOMContentLoaded',()=>{init();const f=$('fractal-filter');if(f)f.addEventListener('input',()=>filter(f.value));});
+document.addEventListener('DOMContentLoaded',()=>{init();const f=$('fractal-filter');if(f)f.addEventListener('input',()=>{filter(f.value);filterTree(f.value);});
+ document.querySelectorAll('[data-tree-action]').forEach(button=>button.addEventListener('click',()=>{const open=button.dataset.treeAction==='expand';document.querySelectorAll('#fractal-live-tree details').forEach(d=>d.open=open);}));});
 })();
