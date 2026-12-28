@@ -882,47 +882,416 @@
                   {
                     "id": "sde-system-1",
                     "label": "RC frames / walls / dual systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-rc-mrf",
+                        "label": "RC ductile moment frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-shearwall",
+                        "label": "RC shear walls and cores",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-dual",
+                        "label": "RC dual frame–wall systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-pt",
+                        "label": "RC flat slab and post-tensioned floors",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-rc-precast",
+                        "label": "Precast frames, panels and tilt-up systems",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-2",
                     "label": "Steel frames / braced systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-steel-mrf",
+                        "label": "Steel moment-resisting frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-cbf",
+                        "label": "Concentrically braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-ebf",
+                        "label": "Eccentrically braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-brb",
+                        "label": "Buckling-restrained braced frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-portal",
+                        "label": "Portal and gable frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-crane",
+                        "label": "Crane runway beams and gantries",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-piperack",
+                        "label": "Pipe racks and multi-tier process frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-steel-conveyor",
+                        "label": "Conveyor galleries and transfer towers",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-3",
                     "label": "Composite & hybrid systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-composite-beams",
+                        "label": "Composite beams and slabs",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-composite-cfst",
+                        "label": "CFT / CFST composite columns",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-composite-hybrid",
+                        "label": "Hybrid cores and composite frames",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-4",
                     "label": "Precast / prestressed systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-precast-frame",
+                        "label": "Precast moment and bearing frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-precast-panel",
+                        "label": "Precast wall and floor panels",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-modular",
+                        "label": "Modular and offsite assemblies",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-5",
                     "label": "Timber & masonry systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-timber-clt",
+                        "label": "CLT shear-wall and diaphragm systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-timber-glulam",
+                        "label": "Glulam frames and long-span members",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-timber-lvl",
+                        "label": "LVL and engineered timber systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-masonry-confined",
+                        "label": "Confined and reinforced masonry",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-6",
                     "label": "Trusses / space frames / shells",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-truss",
+                        "label": "Plane and space trusses",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-spaceframe",
+                        "label": "Space frames and gridshells",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-shell",
+                        "label": "Shells, domes and folded plates",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-cable",
+                        "label": "Cable nets and cable-supported roofs",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-arch",
+                        "label": "Arch and tied-arch systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-membrane",
+                        "label": "Tensile membrane systems",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-7",
                     "label": "Tanks / silos / chimneys",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-tank",
+                        "label": "Storage and process tanks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-silo",
+                        "label": "Silos, bins and hoppers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-chimney",
+                        "label": "Chimneys and industrial stacks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-cooling-tower",
+                        "label": "Cooling towers and tall shells",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-8",
                     "label": "Pipe racks / cranes / equipment supports",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-machine-support",
+                        "label": "Machine and equipment support frames",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-machine-foundation",
+                        "label": "Dynamic machine foundations and inertia blocks",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-crane-support",
+                        "label": "Crane halls, runway supports and lifting beams",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-utility-support",
+                        "label": "Utility racks, cable supports and pipe bridges",
+                        "kind": "system"
+                      }
+                    ]
                   },
                   {
                     "id": "sde-system-9",
                     "label": "Mining / agro-industrial systems",
-                    "kind": "system"
+                    "kind": "system",
+                    "children": [
+                      {
+                        "id": "sde-mine-headframe",
+                        "label": "Mine headframes and hoist towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-crusher",
+                        "label": "Crusher and primary processing structures",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-screen",
+                        "label": "Screen decks and vibrating equipment supports",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-mill",
+                        "label": "Mill foundations and process platforms",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-mine-flotation",
+                        "label": "Flotation, thickener and process towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-elevator",
+                        "label": "Grain elevator and bucket-elevator towers",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-dryer",
+                        "label": "Dryer, silo and bulk-storage structures",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-coldstore",
+                        "label": "Cold stores and food-processing halls",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-agro-bioenergy",
+                        "label": "Biogas, biomass and bioenergy structures",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-foundation-systems",
+                    "label": "Foundation & ground-interface systems",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-found-isolated",
+                        "label": "Isolated and combined footings",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-raft",
+                        "label": "Raft and mat foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-pile",
+                        "label": "Piles, drilled shafts and pile caps",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-pileraft",
+                        "label": "Pile–raft systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-dynamic",
+                        "label": "Dynamic and vibration-sensitive foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-retaining",
+                        "label": "Retaining walls and basement systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-excavation",
+                        "label": "Braced excavations and deep foundations",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-found-ground",
+                        "label": "Ground improvement and soil–structure interaction",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-highrise-systems",
+                    "label": "Tall-building and high-rise systems",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-highrise-core",
+                        "label": "Core–outrigger and belt-truss systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-tube",
+                        "label": "Framed tube, tube-in-tube and bundled tube",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-diagrid",
+                        "label": "Diagrid and mega-frame systems",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-damping",
+                        "label": "Supplemental damping and isolation concepts",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-highrise-transfer",
+                        "label": "Transfer structures and podium–tower interfaces",
+                        "kind": "system"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sde-hazard-systems",
+                    "label": "Hazard, robustness and performance-control strategies",
+                    "kind": "domain",
+                    "children": [
+                      {
+                        "id": "sde-hazard-seismic",
+                        "label": "Seismic ductility, capacity design and resilience",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-wind",
+                        "label": "Wind response, acceleration and serviceability",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-blast",
+                        "label": "Blast, impact and accidental actions",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-fire",
+                        "label": "Fire resistance and thermal actions",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-fatigue",
+                        "label": "Fatigue, vibration and cyclic degradation",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-flood",
+                        "label": "Flood, scour and debris-impact interfaces",
+                        "kind": "system"
+                      },
+                      {
+                        "id": "sde-hazard-corrosion",
+                        "label": "Corrosion, chemical exposure and durability",
+                        "kind": "system"
+                      }
+                    ]
                   }
                 ]
               },
