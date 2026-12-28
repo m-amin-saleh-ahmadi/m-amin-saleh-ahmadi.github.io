@@ -51,3 +51,8 @@ The deterministic browser planner provides bounded fractal decomposition and con
 - Every branch repeats the same lifecycle and contract shape, including a dedicated verification branch; specialist dependencies are a directed acyclic graph. Recursion is bounded by `maxDepth`, `maxNodes` and `maxChildren` to prevent unbounded task explosion.
 - Specialist sites remain autonomous. The root integrates their identities and dependency edges; graph edges are curated discovery relationships, not claims of live runtime/API connectivity.
 - CI tests specialist routing, recursion limits, graph traversal, parent-child invariants and static UI integration.
+
+
+## Upstream reference
+
+See [Agent Engineer concept alignment](./AGENT_ENGINEER_ALIGNMENT.md) for the source repository classification, concept-to-implementation mapping, and explicit boundaries around persistent memory, vector retrieval, MCP/A2A and write-capable tools.
