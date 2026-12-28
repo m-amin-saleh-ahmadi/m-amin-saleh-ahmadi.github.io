@@ -143,7 +143,7 @@ The executable research engine is in `engine/pinn/feedback_learning.py`. It coup
 
 The model therefore learns both the state estimate and observation-dependent aleatoric variance. It also learns bounded task log-weights to balance normalized data, PDE, initial, boundary and regularization losses. The validation partition is untouched during optimization.
 
-A split-conformal multiplier is calculated from standardized absolute residuals on independent validation observations. Prediction intervals are then reported as μ ± qσ. This gives a finite-sample marginal calibration procedure under exchangeability; it does not guarantee conditional coverage under spatial/temporal dependence or distribution shift. Use event- or time-blocked holdouts and report empirical coverage by event, location and depth regime.
+A split-conformal multiplier is calculated from the maximum standardized absolute error across h/u/v for each independent validation row. The resulting simultaneous state intervals are reported as μ ± qσ. This gives finite-sample marginal calibration under exchangeability; it does not guarantee conditional coverage under spatial/temporal dependence or distribution shift. Use event- or time-blocked holdouts and report empirical coverage by event, location and depth regime.
 
 Feedback assimilation is versioned, not an online uncontrolled weight update: validate provenance/units/CRS/time, reject invalid or duplicate samples, append only accepted new training rows to the original training set, preserve the original validation partition, warm-start a new checkpoint, and write an immutable run manifest. Any change in model, forcing, domain or preprocessing requires a new validation cycle. No automatic retraining, publication or model promotion occurs.
 
