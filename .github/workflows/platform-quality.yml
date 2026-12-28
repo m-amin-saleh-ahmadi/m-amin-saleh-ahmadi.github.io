@@ -2,10 +2,10 @@ name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'assets/js/**', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'data/engine-federation-registry.json', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'tests/engine-federation.test.cjs', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
-    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'data/engine-federation-registry.json', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'tests/engine-federation.test.cjs', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -39,6 +39,10 @@ jobs:
           node --check riskchanges/risk-resilience-ui.js
           node tests/risk-studio.test.js
           node tests/shared-study-contract.test.js
+      - name: Check engine federation runtime
+        run: |
+          node --check assets/js/masa-engine-federation.js
+          node tests/engine-federation.test.cjs
       - name: Check Cloudflare Worker JavaScript
         run: node --check cloudflare/worker/src/index.js
       - name: Check integrated API resource contract
