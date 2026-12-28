@@ -18,7 +18,8 @@
       "data/domain-navigation.json",
       "data/network-reference-graph.json",
       "data/source-registry.json",
-      "intelligence/data/latest.json"
+      "intelligence/data/latest.json",
+      "data/agent-skills.json"
     ],
     "services": [
       "agent-ui",
@@ -29,7 +30,8 @@
       "federated-search",
       "fractal-search-index",
       "bilingual-ranking",
-      "same-origin-page-crawler"
+      "same-origin-page-crawler",
+      "versioned-domain-skill-registry"
     ]
   },
   "specialist_nodes": [
@@ -321,5 +323,25 @@
     "model_provider": "not-configured",
     "credentials": "must-be-configured-server-side-by-owner",
     "paid_services": "not-authorized"
+  },
+  "skill_contract": {
+    "version": "1.0.0",
+    "registry": "data/agent-skills.json",
+    "mode": "declarative-metadata",
+    "executable_code": false,
+    "required_fields": [
+      "id",
+      "version",
+      "title",
+      "owner",
+      "specialist_site",
+      "intents",
+      "required_inputs",
+      "deliverables",
+      "verification",
+      "allowed_tools",
+      "constraints"
+    ],
+    "principle": "Skill playbooks inform routing and validation; they do not imply live specialist API availability."
   }
 }
