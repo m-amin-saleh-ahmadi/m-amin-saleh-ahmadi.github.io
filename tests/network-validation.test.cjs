@@ -62,6 +62,8 @@ const contractContext = { window: { MASA: {} }, Date, JSON, Set, TypeError, Obje
 vm.runInNewContext(contractSource,contractContext);
 const interop = contractContext.window.MASA.Interoperability;
 assert.equal(interop.schemaVersion,'2.0.0','Interoperability schema version mismatch');
+assert.ok(fs.readFileSync('assets/js/masa-singularity-contracts.js','utf8').includes("'sde'"),'SDE source identity is not registered in interoperability contracts');
+
 const envelope = interop.createEnvelope({
   record_id:'qc-thickness-001', source_site:'qc', created_at:'2026-12-27T00:00:00.000Z',
   units:{thickness:'micrometre',area:'m2'}, method:'UT thickness survey',
@@ -70,6 +72,9 @@ const envelope = interop.createEnvelope({
   provenance:{sources:[{id:'inspection-sheet-001'}]}, validation_status:'pending'
 });
 assert.equal(interop.validateEnvelope(envelope).valid,true,'Valid QC result envelope rejected');
+const sdeEnvelope=interop.createEnvelope({record_id:'sde-local-001',source_site:'sde',created_at:'2026-12-28T00:00:00.000Z',units:{score:'relative'},method:'SDE decision screen',assumptions:['Illustrative ordinal values'],data:{rank:1},provenance:{sources:[{id:'sde-decision-lab'}]},validation_status:'pending'});
+assert.equal(interop.validateEnvelope(sdeEnvelope).valid,true,'SDE result envelope was rejected by the federation contract');
+
 assert.equal(interop.validateEnvelope({...envelope,created_at:'27 Dec 2026'}).valid,false,'Non-ISO timestamp must be rejected');
 assert.equal(interop.validateEnvelope({...envelope,data:undefined}).valid,false,'Undefined result payload must be rejected');
 assert.equal(interop.validateEnvelope({...envelope,assumptions:[42]}).valid,false,'Non-text assumptions must be rejected');
@@ -86,6 +91,7 @@ assert.throws(()=>interop.toFeatureCollection({...envelope,units:{thickness:' '}
 assert.doesNotThrow(()=>JSON.parse(interop.serialize(envelope)),'Valid envelope serialization failed');
 const envelopeSchema = JSON.parse(fs.readFileSync('data/schemas/masa-result-envelope-v2.schema.json','utf8'));
 assert.equal(envelopeSchema.properties.schema_version.const,'2.0.0','JSON Schema version mismatch');
+assert.ok(envelopeSchema.properties.source_site.enum.includes('sde'),'Result envelope JSON Schema does not include SDE source identity');
 assert.ok(envelopeSchema.required.includes('provenance')&&envelopeSchema.required.includes('units'),'JSON Schema omits provenance or units');
 
 
@@ -120,7 +126,7 @@ const sdeKernel = fs.readFileSync('SDE/assets/js/sde-decision-kernel.js','utf8')
 assert.ok(sdeKernel.includes("case'topsis'") && sdeKernel.includes("case'vikor'") && sdeKernel.includes("case'promethee'") && sdeKernel.includes("case'electre'") && sdeKernel.includes("case'copras'"),'SDE decision kernel is missing implemented ranking methods');
 assert.ok(sdeKernel.includes('function pareto(') && sdeKernel.includes('function sensitivity(') && sdeKernel.includes('function ahpWeights('),'SDE Pareto, sensitivity or AHP module missing');
 const sdeWorkflow = fs.readFileSync('SDE/project-workflow.html','utf8');
-for (const term of ['GATE 00','GATE 08','design-basis','hazards','Performance-Based Design','decision-lab.html']) assert.ok(sdeWorkflow.includes(term),'SDE project workflow missing '+term);
+for (const term of ['GATE 00','GATE 08','design-basis','hazards','Performance-Based Design','decision-lab.html','Share project record to M.A.S.A. local federation']) assert.ok(sdeWorkflow.includes(term),'SDE project workflow missing '+term);
 const sdeDecision = fs.readFileSync('SDE/decision-lab.html','utf8');
 for (const term of ['TOPSIS','PROMETHEE II','ELECTRE III-style','AHP','Pareto','Monte Carlo','Export full decision record']) assert.ok(sdeDecision.includes(term),'SDE decision laboratory missing '+term);
 const sdeTree = JSON.parse(fs.readFileSync('data/network-tree.json','utf8'));
@@ -134,8 +140,8 @@ assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/decision-lab.html
 console.log('SDE validation passed: interactive workflow, nine-method decision kernel, recursive route registration and sitemap.');
 
 const pbdMatrix = fs.readFileSync('SDE/performance-matrix.html','utf8');
-for (const term of ['EDP','acceptance limit','PASS · NUMERIC COMPARISON','Export register JSON']) assert.ok(pbdMatrix.includes(term),'SDE PBD matrix missing '+term);
+for (const term of ['EDP','acceptance limit','PASS · NUMERIC COMPARISON','Export register JSON','Share to M.A.S.A. local federation']) assert.ok(pbdMatrix.includes(term),'SDE PBD matrix missing '+term);
 const loadTakeoff = fs.readFileSync('SDE/load-takeoff.html','utf8');
-for (const term of ['Tributary area A','layer_self_weight_kN_m2','user_factor_G','No automatic code combination']) assert.ok(loadTakeoff.includes(term),'SDE load take-off missing '+term);
+for (const term of ['Tributary area A','layer_self_weight_kN_m2','user_factor_G','No automatic code combination','Share to M.A.S.A. local federation']) assert.ok(loadTakeoff.includes(term),'SDE load take-off missing '+term);
 for (const id of ['sde-pbd-matrix','sde-load-takeoff']) assert.ok(locate(sdeTree.root,id),'Canonical fractal tree missing '+id);
 assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/performance-matrix.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/load-takeoff.html'),'SDE PBD or load tools missing from sitemap');
