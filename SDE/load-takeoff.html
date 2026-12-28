@@ -13,7 +13,7 @@
 <div class="field"><label>User-specified factor γQ (no default)</label><input id="factorQ" type="number" min="0" step="any" placeholder="Enter code-derived value"></div>
 <div class="field"><label>Project / floor / roof identifier</label><input id="label" type="text" placeholder="e.g. Level 02 — process mezzanine"></div>
 <div class="field"><label>Source / standard / edition / clause</label><input id="source" type="text" placeholder="Enter verified source reference"></div>
-</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="calc">Calculate take-off</button><button class="btn" id="export">Export calculation record JSON</button><button class="btn" id="print">Print</button></div></section>
+</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" id="calc">Calculate take-off</button><button class="btn" id="export">Export calculation record JSON</button><button class="btn primary" id="share">Share to M.A.S.A. local federation</button><button class="btn" id="print">Print</button></div></section>
 <section class="panel"><div class="eyebrow">RESULTS / ARITHMETIC ONLY</div><h2>Characteristic and user-factored action totals</h2><div class="result">
 <article><span class="tag">Layer self-weight</span><strong id="layer">—</strong><small>kN/m²</small></article>
 <article><span class="tag">Total permanent Gk</span><strong id="g">—</strong><small>kN/m²</small></article>
@@ -23,7 +23,7 @@
 <article><span class="tag">Line action (Gk + Qk) × b</span><strong id="line">—</strong><small>kN/m</small></article>
 <article><span class="tag">User-factored area action</span><strong id="factored">—</strong><small>kN/m²</small></article>
 <article><span class="tag">User-factored patch action</span><strong id="factored-total">—</strong><small>kN</small></article>
-</div><p id="status" class="hint">Enter project values and calculate. The optional factored result appears only when both user-specified factors are entered.</p><pre id="record" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;color:#b9dbe5"></pre></section>
+</div><p id="status" class="hint">Enter project values and calculate. The optional factored result appears only when both user-specified factors are entered.</p><p id="share-status" class="hint">Local browser sharing is explicit; nothing is uploaded to a server.</p><pre id="record" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;color:#b9dbe5"></pre></section>
 <footer class="footer">SDE · Preliminary action take-off. Equations: layer self-weight = γ × t / 1000; total permanent action = Gk + layer self-weight; patch action = area × surface action; line action = tributary width × surface action. Verify load paths, tributary widths, local load distribution, eccentricity, dynamic amplification, combination rules and code factors independently.</footer></main>
 <script>
 (function(){
@@ -36,6 +36,6 @@ last=v;[['layer',layer],['g',g],['q',q],['service',service],['total',total],['li
 $('status').textContent=factored===null?'Characteristic action totals calculated. Factored result withheld until both γG and γQ are entered.':'Arithmetic complete using the factors supplied by the user; verify the combination against the governing code.';
 $('record').textContent=JSON.stringify(v,null,2);}
 function download(){if(!last)calc();if(!last)return;const u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sde-preliminary-load-takeoff.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-$('calc').onclick=calc;$('export').onclick=download;$('print').onclick=()=>window.print();document.querySelectorAll('input').forEach(x=>x.addEventListener('change',calc));calc();
+$('calc').onclick=calc;$('share').onclick=()=>{try{if(!last)calc();const f=window.MASA&&window.MASA.Federation;if(!f)throw Error('M.A.S.A. federation runtime unavailable');const rec=f.publishResult({record_id:'sde-load-'+Date.now(),source_site:'sde',created_at:new Date().toISOString(),units:{area:'m2',width:'m',surface_action:'kN/m2',patch_action:'kN',line_action:'kN/m'},method:'SDE preliminary tributary load take-off',assumptions:last.assumptions,data:last,provenance:{sources:[{id:'SDE Preliminary Load Take-off v1.0.0'}]},validation_status:'pending'});$('share-status').textContent='Shared locally: '+rec.record_id+' · pending validation.';}catch(e){$('share-status').textContent='Not shared: '+e.message;}};$('export').onclick=download;$('print').onclick=()=>window.print();document.querySelectorAll('input').forEach(x=>x.addEventListener('change',calc));calc();
 })();
 </script></body></html>
