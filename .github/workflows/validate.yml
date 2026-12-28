@@ -19,6 +19,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate main portal scripts and Lighthouse remediations
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          blocks = re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.I | re.S)
+          written = 0
+          for index, block in enumerate(blocks):
+              if block.strip():
+                  Path(f'/tmp/masa-portal-{index}.js').write_text(block, encoding='utf-8')
+                  written += 1
+          assert written, 'No inline portal scripts were found'
+          assert 'assets/js/masa-accessibility.js' in html, 'Accessibility helper is not included'
+          assert 'href="/favicon.svg"' in html, 'Site favicon is not linked'
+          leaflet = html.find('leaflet@1.9.4/dist/leaflet.js')
+          georaster_layer = html.find('georaster-layer-for-leaflet@4.1.2')
+          assert 0 <= leaflet < georaster_layer, 'Leaflet must load before GeoRasterLayer'
+          print(f'Extracted {written} inline script blocks; resource order and accessibility hooks verified.')
+          PY
+          for script in /tmp/masa-portal-*.js; do node --check "$script"; done
+          node --check assets/js/masa-accessibility.js
       - name: Test Telegram publisher input validation
         run: python3 -m unittest discover -s tests -p 'test_telegram_publish.py' -v
       - name: Validate portal structure and network navigation
