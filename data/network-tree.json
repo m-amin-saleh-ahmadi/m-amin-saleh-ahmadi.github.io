@@ -1509,6 +1509,22 @@
                     "path": "data-hub.html",
                     "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                     "description": "Public datasets and scientific API discovery."
+                  },
+                  {
+                    "id": "sde-engineering-lab",
+                    "label": "Integrated Engineering Calculation Lab",
+                    "kind": "page",
+                    "path": "engineering-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Shared engineering equations, calculations and worked examples."
+                  },
+                  {
+                    "id": "sde-open-api-lab",
+                    "label": "Open Scientific API Lab",
+                    "kind": "page",
+                    "path": "open-data-api-lab.html",
+                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                    "description": "Reproducible public API integrations and data workflows."
                   }
                 ]
               }
