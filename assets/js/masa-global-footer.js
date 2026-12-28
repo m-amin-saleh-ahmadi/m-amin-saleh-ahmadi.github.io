@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const root='https://m-amin-saleh-ahmadi.github.io/';
+const root=location.origin+'/';
 function loadFractalExplorer(){if(document.getElementById('masa-fractal-explorer')||document.querySelector('script[data-masa-fractal-explorer]'))return;const script=document.createElement('script');script.src=root+'assets/js/masa-domain-explorer.js';script.defer=true;script.dataset.masaFractalExplorer='true';document.head.appendChild(script);}
 
 const websites=[
