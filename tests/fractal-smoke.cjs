@@ -91,6 +91,28 @@ const { chromium } = require('playwright');
     await page.locator('#calc').click();
     if ((await page.locator('#factored').textContent()) === 'Not entered') throw new Error('User-factor action arithmetic did not calculate');
 
+    await page.goto('http://127.0.0.1:4173/SDE/mechanics-lab.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('#b-L').fill('6');
+    await page.locator('#b-w').fill('10');
+    await page.locator('#b-P').fill('20');
+    await page.locator('#b-E').fill('200');
+    await page.locator('#b-I').fill('800000000');
+    await page.locator('#beam-calc').click();
+    if (Math.abs(Number(await page.locator('#b-V').textContent()) - 40) > 0.001
+      || Math.abs(Number(await page.locator('#b-M').textContent()) - 75) > 0.001
+      || !(Number(await page.locator('#b-d').textContent()) > 0)) throw new Error('Beam response closed-form calculation failed');
+    await page.locator('#c-L').fill('3');
+    await page.locator('#c-K').fill('1');
+    await page.locator('#c-E').fill('200');
+    await page.locator('#c-I').fill('8000000');
+    await page.locator('#c-A').fill('5000');
+    await page.locator('#column-calc').click();
+    if (!(Number(await page.locator('#c-P').textContent()) > 0)) throw new Error('Euler column critical load calculation failed');
+    await page.locator('#s-b').fill('300');
+    await page.locator('#s-h').fill('500');
+    await page.locator('#section-calc').click();
+    if (Math.abs(Number(await page.locator('#s-A').textContent()) - 150000) > 0.001) throw new Error('Rectangle section property calculation failed');
+
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=sde', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('SDE'), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector('#sf-tools')?.textContent?.includes('MCDM Decision Lab'), null, { timeout: 10000 });
