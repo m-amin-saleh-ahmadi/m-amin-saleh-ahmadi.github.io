@@ -291,7 +291,8 @@
       "data/domain-navigation.json",
       "intelligence/data/latest.json",
       "data/source-registry.json",
-      "same-origin route page title/meta/headings/body text"
+      "same-origin route page title/meta/headings/body text",
+      "data/agent-skills.json"
     ],
     "retrieval": [
       "weighted-field ranking",
