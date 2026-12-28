@@ -976,7 +976,7 @@ $('gisHazardFile').addEventListener('change',e=>e.target.files[0]&&load(e.target
   const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='masa-data-provenance-manifest.json';a.click();URL.revokeObjectURL(a.href);
  };
  refreshEvents();
- window.dispatchEvent(new Event('masa:map-ready'));
+ document.dispatchEvent(new Event('masa:map-ready'));
  };
  const target=document.getElementById('hubMap');
  let started=false;
