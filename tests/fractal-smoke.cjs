@@ -15,15 +15,30 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelectorAll('#fractal-live-tree .ft-node').length > 100 && document.querySelectorAll('#fractal-live-tree a.ft-node-link').length > 50, null, { timeout: 20000 });
     await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-tool-list a').length >= 30
       && document.querySelectorAll('#fractal-sites .fractal-site-title-link').length >= 7
-      && document.querySelectorAll('#fractal-live-tree a.ft-node-label-link').length >= 5, null, { timeout: 10000 });
-    const directEntryLinks = await page.locator('#fractal-sites .fractal-tool-list a, #fractal-sites .fractal-site-title-link, #fractal-live-tree a.ft-node-label-link').evaluateAll(els =>
+      && document.querySelectorAll('#fractal-live-tree a.ft-node-label-link').length >= 5
+      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-channel').length === 15
+      && document.querySelectorAll('#fractal-live-tree .ft-kind-social-cluster').length === 5, null, { timeout: 10000 });
+    const directEntryLinks = await page.locator('#fractal-sites .fractal-tool-list a, #fractal-sites .fractal-site-title-link, #fractal-live-tree .ft-node[data-site-id] a.ft-node-label-link, #fractal-live-tree .ft-node[data-site-id] a.ft-leaf-link').evaluateAll(els =>
       els.map(a => ({ href: a.href, text: a.textContent.trim() }))
     );
     if (directEntryLinks.some(a => !a.href.startsWith('https://m-amin-saleh-ahmadi.github.io/'))) {
       throw new Error('A direct-entry module/tool link points outside the validated M.A.S.A. site network');
     }
+    const unlinkedSiteModules = await page.locator('#fractal-live-tree .ft-node[data-site-id]').evaluateAll(nodes =>
+      nodes.filter(n => !n.querySelector('a.ft-node-label-link,a.ft-leaf-link,a.ft-node-link')).map(n => n.textContent.trim())
+    );
+    if (unlinkedSiteModules.length) throw new Error('Site-owned modules without direct entry links: ' + unlinkedSiteModules.slice(0, 10).join(', '));
+    const mismatchedToolLinks = await page.locator('#fractal-sites .fractal-site-card').evaluateAll(cards => cards.flatMap(card => {
+      const root = card.querySelector('.fractal-site-title-link')?.href;
+      return [...card.querySelectorAll('.fractal-tool-list a')].filter(a => a.href !== root).map(a => a.textContent.trim());
+    }));
+    if (mismatchedToolLinks.length) throw new Error('Tool chips do not route to their owning website: ' + mismatchedToolLinks.join(', '));
+    const socialLinks = await page.locator('#fractal-social .fractal-social-card').evaluateAll(els => els.map(a => a.href));
+    if (socialLinks.length !== 15 || socialLinks.some(h => !h.startsWith('https://'))) throw new Error('Social channel registry is incomplete or contains an unsafe URL');
+    const socialTreeLinks = await page.locator('#fractal-live-tree .ft-kind-social-channel a.ft-leaf-link').count();
+    if (socialTreeLinks !== 15) throw new Error('The recursive social network tree does not link all 15 public profiles');
     const recursiveTreeText = await page.locator('#fractal-live-tree').textContent();
-    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil']) {
+    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil', 'LinkedIn', 'Mastodon', 'Substack', 'ResearchGate', 'Academia.edu', 'SlideShare', 'GitHub Pages']) {
       if (!recursiveTreeText.toLowerCase().includes(label.toLowerCase())) throw new Error('Recursive homepage tree is missing: ' + label);
     }
     await page.locator('[data-tree-action="expand"]').click();
