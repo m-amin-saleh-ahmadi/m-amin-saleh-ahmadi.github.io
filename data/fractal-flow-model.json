@@ -855,6 +855,14 @@
           "sde-data-hub"
         ],
         [
+          "sde-interactive-tools",
+          "sde-engineering-lab"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-open-api-lab"
+        ],
+        [
           "fractal-core",
           "applied-domain"
         ],
@@ -3858,6 +3866,16 @@
       "id": "sde-hazard-corrosion",
       "kind": "system",
       "scope": "Corrosion, chemical exposure and durability"
+    },
+    {
+      "id": "sde-engineering-lab",
+      "kind": "integration-route",
+      "scope": "Shared engineering equations and worked examples"
+    },
+    {
+      "id": "sde-open-api-lab",
+      "kind": "integration-route",
+      "scope": "Shared scientific API integrations"
     }
   ],
   "boundaries": {
