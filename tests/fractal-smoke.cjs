@@ -29,7 +29,7 @@ const { chromium } = require('playwright');
     if (!treeText.includes('Autonomous Fractal Agent') || !treeText.includes('Intelligent federated search')) {
       throw new Error('Recursive global explorer does not expose the canonical agent and search branches');
     }
-    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست هوشمند آماده است'), null, { timeout: 90000 });
+    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست اولیه آماده است'), null, { timeout: 90000 });
     await page.locator('#global-query').fill('سیلاب');
     await page.locator('#global-results .result').first().waitFor({ state: 'visible', timeout: 15000 });
     const searchText = await page.locator('#global-results').textContent();
