@@ -11,6 +11,17 @@ const meta={
  cee:{title:'CEE · Civil Engineering Examinations',desc:'Iranian Building Engineering examinations: design (محاسبات), supervision (نظارت) and execution (اجرا).',url:ROOT+'CEE/',repo:'m-amin-saleh-ahmadi/CEE'},
  fractal:{title:'Fractal · Systems Engineering',desc:'Recursive decomposition, WBS, CPM, singularity, integration architecture and interdisciplinary systems planning.',url:ROOT+'Fractal/',repo:'m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io'}
 };
+
+const toolCatalog={
+ main:[['Singular Control Hub','Federation governance, site status and orchestration','hub/'],['Bilingual Site Search','Cross-site discovery and semantic routing','hub/#search'],['Open Data & API Hub','Public datasets, source registry and API catalogues','data-hub.html'],['Research Intelligence','Papers, news and funded opportunity discovery','intelligence/'],['Autonomous Fractal Agent','Bounded decomposition and specialist routing','agent/'],['Social Intelligence Hub','Channel registry and editorial distribution governance','social/']],
+ rd:[['Advanced Research Lab','Reproducible research, modelling and scientific workflows','R-D/advanced-research-lab.html'],['Computational Workbench','Numerical and computational engineering','R-D/computational-workbench.html'],['Geospatial & EO','GIS, satellite data and remote-sensing workflows','R-D/geospatial.html'],['Field Methods','Field data, observation and research protocols','R-D/field-methods.html'],['PINN / Physics-informed learning','PDE-constrained forward and inverse modelling','network/creation-tree.html#pinn'],['Statistical Learning','Regression, probabilistic inference and calibration','network/creation-tree.html#statistical-learning']],
+ risk:[['Advanced Risk Lab','Probabilistic and multi-hazard risk analysis','Risk/advanced-risk-lab.html'],['Decision Lab','MCDA, alternatives and decision support','Risk/decision-lab.html'],['Spatial Decision Workbench','Spatial criteria and site suitability','Risk/spatial-decision-workbench.html'],['Van Westen Risk Studio','Hazard, exposure, vulnerability and risk workflow','Risk/van-westen-risk-studio.html'],['RiskChanges','Spatial risk and resilience engine','riskchanges/']],
+ mhrp:[['Methodology Lab','Multi-hazard risk planning methodology','MHRP/methodology-lab.html'],['Planning Guide','Risk-informed planning and resilience pathways','MHRP/mhrp-planning-guide.html'],['Advanced Resilience Lab','Resilience assessment and recovery pathways','MHRP/advanced-resilience-lab.html'],['Scientific Tools','Planning and calculation tool collection','MHRP/tools/'],['Knowledge Base','DRR and multi-hazard knowledge integration','MHRP/mhrp-knowledge-base.html']],
+ qc:[['Advanced Coatings Lab','Coating system design and technical calculations','QC/advanced-coatings-lab.html'],['Geometry Take-off','Paintable area and component geometry','QC/geometry-coating.html'],['Engineering Calculators','DFT/WFT, consumption and engineering calculations','QC/engineering-calculators.html'],['Inspection Manual','Surface preparation, coating inspection and acceptance','QC/coating-inspection-manual.html'],['Coating Science Lab','Materials, defects and performance','QC/coating-science-lab.html']],
+ cee:[['Advanced Civil Lab','Engineering learning and exam practice','CEE/advanced-civil-lab.html'],['Timed Exam & Learning','Design, supervision and execution exam pathways','CEE/'],['Calculators','Civil engineering formula and calculation tools','CEE/calculators.html'],['Worked Examples','Stepwise solutions and engineering reasoning','CEE/worked-examples.html'],['Technical Guide','Codes, standards and equations','CEE/guide.html']],
+ fractal:[['Systems Workbench','Recursive WBS, system boundaries and integration','systems-workbench.html'],['Fractal Creation Tree','Tree, river, capillary and feedback architecture','network/creation-tree.html'],['Repository & Network Tree','Repository and website topology','network/tree.html'],['Network Map','Interactive site and social network map','network/'],['Singular Control Hub','Governed cross-domain coordination','hub/']]
+};
+
 const fallback={
  fractal:[{id:'systems-workbench',label:'Systems Workbench',kind:'page',description:'System decomposition, interfaces, work packages and planning.',url:ROOT+'systems-workbench.html'},{id:'fractal-create',label:'Fractal Creation Tree',kind:'page',description:'Recursive network topology, river and capillary patterns.',url:ROOT+'network/creation-tree.html'},{id:'network-map',label:'Fractal Network Map',kind:'page',description:'Sites, repositories and social channels.',url:ROOT+'network/'},{id:'singular-hub',label:'Singular Control Hub',kind:'page',description:'Governed orchestration, registry and cross-domain search.',url:ROOT+'hub/'}]
 };
@@ -37,10 +48,14 @@ function nodeHtml(n,repo,depth){
 async function init(){
  const m=meta[id]||meta.rd;title.textContent=m.title;desc.textContent=m.desc;
  document.getElementById('sf-actions').innerHTML='<a href="'+esc(m.url)+'">Open live website ↗</a><a href="https://github.com/'+esc(m.repo)+'" target="_blank" rel="noopener">Source repository ↗</a><a href="../network/tree.html">Full network tree ↗</a>';
+
+ const toolsHost=document.getElementById('sf-tools');
+ toolsHost.innerHTML=(toolCatalog[id]||[]).map(t=>'<a class="sf-tool-card" href="'+esc(ROOT+t[2])+'"><strong>'+esc(t[0])+'</strong><small>'+esc(t[1])+'</small><span>Open tool / branch ↗</span></a>').join('');
+
  try{
  const res=await fetch(ROOT+'data/network-tree.json',{cache:'no-cache'});if(!res.ok)throw Error('Network tree request failed');const data=await res.json();
  let node=id==='main'?data.root:find(data.root,id);
- if(!node&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
+ if((!node||!(node.children||[]).length)&&fallback[id])node={id:id,label:m.title,description:m.desc,children:fallback[id]};
  if(!node)throw Error('No matching branch in canonical network tree');
  const branches=id==='main'?(node.children||[]):(node.children||[]);
  treeHost.innerHTML=branches.map(n=>nodeHtml(n,m.repo,0)).join('')||'<div class="sf-empty">This branch has no registered descendants yet. Its public website remains available from the link above.</div>';
