@@ -31,4 +31,4 @@ jobs:
       - name: Compile PINN engine
         run: python -m py_compile engine/pinn/feedback_learning.py
       - name: Run physics and feedback tests
-        run: python -m unittest tests/test_pinn_feedback_learning.py -v
+        run: python tests/test_pinn_feedback_learning.py -v
