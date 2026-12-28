@@ -248,7 +248,7 @@ function ensureNetworkBar(){
  }
  const menus=[
   {label:'M.A.S.A.Fractal',key:'fractal',heading:'FRACTAL CORE · ROOT & SYSTEMS NETWORK',links:[
-   ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Creation Tree · PINN & Planning',root+'network/creation-tree.html'],['Autonomous Fractal Agent',root+'agent/']['Singular Control Hub',root+'hub/']
+   ['Main portal',root],['Fractal systems workspace',root+'Fractal/'],['Interactive network map',root+'network/'],['Website & repository tree',root+'network/tree.html'],['Creation Tree · PINN & Planning',root+'network/creation-tree.html'],['Autonomous Fractal Agent',root+'agent/'],['Singular Control Hub',root+'hub/']
   ]},
   {label:'R&D',key:'rd',heading:'RESEARCH & DEVELOPMENT · SCIENCE WORKSPACE',links:[
    ['R&D Overview',root+'R-D/'],['Field Methods',root+'R-D/field-methods.html'],['Scientific Methods',root+'platform/scientific-methods.html'],['Geospatial Data Fusion',root+'platform/geospatial-data-fusion.html'],['GIS–BIM Multi-Hazard Modelling',root+'platform/multihazard-gisbim-mcdm.html'],['Research Evidence Atlas',root+'platform/research-evidence-visual-atlas.html']
