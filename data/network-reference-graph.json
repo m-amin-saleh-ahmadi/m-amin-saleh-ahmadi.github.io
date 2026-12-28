@@ -337,6 +337,30 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "SDE statistical diagnostics and structural/material/geotechnical physics-plugin declarations"
+    },
+    {
+      "id": "sde-agent",
+      "kind": "integration-route",
+      "title": "SDE Agent Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Structural engineering request routing through SDE specialist skill"
+    },
+    {
+      "id": "sde-research-hub",
+      "kind": "integration-route",
+      "title": "SDE Research Hub Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared research and standards discovery route"
+    },
+    {
+      "id": "sde-data-hub",
+      "kind": "integration-route",
+      "title": "SDE Scientific Data Hub Route",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Shared scientific data and API route"
     }
   ],
   "edges": [
@@ -1113,6 +1137,24 @@
       "to": "sde-learning-profile",
       "rationale": "SDE declares specialist learning modules and physics-plugin routing through the shared Learning Singularity",
       "relation_type": "curated_data_contract"
+    },
+    {
+      "from": "sde",
+      "to": "sde-agent",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-research-hub",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "sde",
+      "to": "sde-data-hub",
+      "rationale": "SDE reuses a shared M.A.S.A. research, data or agent capability",
+      "relation_type": "curated_cross_reference"
     }
   ],
   "updated": "2026-12-28"
