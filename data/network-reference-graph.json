@@ -1069,6 +1069,36 @@
       "to": "sde-load-takeoff",
       "rationale": "SDE exposes an interactive structural engineering work package",
       "relation_type": "curated_child_route"
+    },
+    {
+      "from": "site-sde",
+      "to": "rd",
+      "rationale": "GIS/EO, computational methods, FEM workflows and physics-informed research support SDE analysis planning.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "mhrp",
+      "rationale": "Hazard scenarios, cascading impacts and continuity requirements for structural assets.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "qc",
+      "rationale": "Durability, protective systems, inspection and asset-integrity requirements.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "cee",
+      "rationale": "Civil engineering concepts, structural code literacy and professional learning.",
+      "relation_type": "curated_cross_reference"
+    },
+    {
+      "from": "site-sde",
+      "to": "fractal",
+      "rationale": "Asset decomposition, work breakdown, interface mapping and lifecycle coordination.",
+      "relation_type": "curated_cross_reference"
     }
   ],
   "updated": "2026-12-28"
