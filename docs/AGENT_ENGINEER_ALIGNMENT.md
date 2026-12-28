@@ -8,7 +8,7 @@
 
 | Upstream concept | M.A.S.A. implementation | Current boundary |
 |---|---|---|
-| Agent fundamentals and reasoning | One canonical orchestrator with deterministic bounded task decomposition | The LLM is optional until the owner configures a provider |
+| Agent fundamentals and reasoning | One canonical orchestrator with deterministic bounded task decomposition | The LLM is optional until the owner configures an OpenAI-compatible Chat Completions provider; native Vertex AI/ADK integration is not implemented |
 | Tools and function calling | Five fixed Worker tools for public network, source, research, architecture and skill registries | Read-only; no arbitrary URL, shell or write tool |
 | Agentic patterns | Bounded model/tool loop with explicit tool-call/reply pairing | Four provider rounds; at most three tool calls per round |
 | Planning and reasoning | Fractal WBS task contract with owner, dependencies, inputs, outputs, acceptance criteria and verification | Planner is deterministic; it does not prove that an external action has happened |
