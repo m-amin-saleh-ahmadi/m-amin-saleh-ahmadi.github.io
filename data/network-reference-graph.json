@@ -220,6 +220,69 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/hub/#search",
       "scope": "Persian-English ranked search over canonical pages, research records and data/API catalogues",
       "kind": "knowledge-service"
+    },
+    {
+      "id": "agent-skills",
+      "title": "Versioned Domain Skill Registry",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+      "scope": "Declarative specialist skill contracts with inputs, outputs, verification and constraints",
+      "kind": "agent-skill-registry"
+    },
+    {
+      "id": "skill-research-intelligence",
+      "title": "Research Intelligence Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "scope": "Declarative skill contract; owner rd",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-geospatial-remote-sensing",
+      "title": "Geospatial & Earth Observation Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "scope": "Declarative skill contract; owner rd",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-probabilistic-multi-hazard-risk",
+      "title": "Probabilistic Multi-Hazard Risk Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "scope": "Declarative skill contract; owner risk",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-resilience-drr-planning",
+      "title": "Resilience & DRR Planning Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "scope": "Declarative skill contract; owner mhrp",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-coatings-blasting-qc",
+      "title": "Coatings & Blasting QC Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "scope": "Declarative skill contract; owner qc",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-civil-engineering-exam-tutor",
+      "title": "Civil Engineering Exam Tutor Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "scope": "Declarative skill contract; owner cee",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-systems-engineering-integration",
+      "title": "Systems Engineering Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "scope": "Declarative skill contract; owner fractal",
+      "kind": "agent-skill"
+    },
+    {
+      "id": "skill-governance-security",
+      "title": "Governance & Security Skill",
+      "url": "https://m-amin-saleh-ahmadi.github.io/control/",
+      "scope": "Declarative skill contract; owner main",
+      "kind": "agent-skill"
     }
   ],
   "edges": [
@@ -810,6 +873,108 @@
       "to": "federated-search",
       "rationale": "The agent workspace reuses the canonical ranking core and registry-backed search records.",
       "relation_type": "knowledge_service"
+    },
+    {
+      "from": "agent",
+      "to": "agent-skills",
+      "rationale": "The orchestrator uses versioned declarative skills to scope and validate specialist work packages.",
+      "relation_type": "skill_registry"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-research-intelligence",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-research-intelligence",
+      "to": "rd",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-geospatial-remote-sensing",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-geospatial-remote-sensing",
+      "to": "rd",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-probabilistic-multi-hazard-risk",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-probabilistic-multi-hazard-risk",
+      "to": "risk",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-resilience-drr-planning",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-resilience-drr-planning",
+      "to": "mhrp",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-coatings-blasting-qc",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-coatings-blasting-qc",
+      "to": "qc",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-civil-engineering-exam-tutor",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-civil-engineering-exam-tutor",
+      "to": "cee",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-systems-engineering-integration",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-systems-engineering-integration",
+      "to": "fractal",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
+    },
+    {
+      "from": "agent-skills",
+      "to": "skill-governance-security",
+      "rationale": "Versioned skill module within the central specialist skill registry.",
+      "relation_type": "skill_definition"
+    },
+    {
+      "from": "skill-governance-security",
+      "to": "main",
+      "rationale": "Skill contract is owned by this specialist domain.",
+      "relation_type": "specialist_ownership"
     }
   ],
   "updated": "2026-12-28"
