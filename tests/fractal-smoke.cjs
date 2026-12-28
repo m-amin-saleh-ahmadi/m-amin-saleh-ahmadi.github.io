@@ -12,6 +12,15 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelectorAll('#fractal-sites .fractal-site-card').length >= 7
       && document.querySelectorAll('#fractal-capabilities .fractal-capability').length >= 10
       && document.querySelectorAll('#fractal-social .fractal-social-card').length >= 12, null, { timeout: 20000 });
+    await page.waitForFunction(() => document.querySelectorAll('#fractal-live-tree .ft-node').length > 100 && document.querySelectorAll('#fractal-live-tree a.ft-node-link').length > 50, null, { timeout: 20000 });
+    const recursiveTreeText = await page.locator('#fractal-live-tree').textContent();
+    for (const label of ['M.A.S.A.', 'Research', 'Advanced Research Lab', 'Coating', 'Civil']) {
+      if (!recursiveTreeText.toLowerCase().includes(label.toLowerCase())) throw new Error('Recursive homepage tree is missing: ' + label);
+    }
+    await page.locator('[data-tree-action="expand"]').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('#fractal-live-tree details')].every(d => d.open), null, { timeout: 5000 });
+    await page.locator('[data-tree-action="collapse"]').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('#fractal-live-tree details')].every(d => !d.open), null, { timeout: 5000 });
     const homeTree = await page.locator('#fractal-sites').textContent();
     for (const label of ['R&D', 'Risk', 'MHRP', 'QC', 'CEE', 'Fractal', 'SDE']) {
       if (!homeTree.includes(label)) throw new Error('Homepage fractal tree is missing branch: ' + label);
