@@ -40,3 +40,5 @@ The workflow is manual-dispatch only. To authorize a production deployment, ente
 
 ### Guarded deployment
 Use `.github/workflows/deploy-masa-cloudflare-worker.yml` only after reviewing the code and adding the Cloudflare account credentials and API token as repository Actions secrets. Type `DEPLOY` into its manual confirmation field to authorize production deployment. To activate model inference in the same deployment, also add the three `MASA_MODEL_*` secrets. Without them the Worker can be deployed but the model route intentionally returns HTTP 503. Never paste secrets into chat or commit them.
+
+Provider compatibility: this Worker currently speaks the OpenAI Chat Completions request/response format. A native Vertex AI/Google ADK adapter is not implemented. If the owner selects Vertex AI, an authenticated adapter and its Google Cloud identity/permission model must be designed and tested before enabling it.
