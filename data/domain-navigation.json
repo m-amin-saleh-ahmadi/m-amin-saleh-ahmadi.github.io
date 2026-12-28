@@ -989,6 +989,16 @@
               "label": "Lifecycle Engineering & Assurance",
               "path": "lifecycle-engineering.html",
               "kind": "page"
+            },
+            {
+              "label": "Stage-gated Project Workflow",
+              "path": "project-workflow.html",
+              "kind": "page"
+            },
+            {
+              "label": "Advanced Structural Decision Laboratory",
+              "path": "decision-lab.html",
+              "kind": "page"
             }
           ]
         }
