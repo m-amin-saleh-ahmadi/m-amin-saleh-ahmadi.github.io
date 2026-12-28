@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+<title id="title">M.A.S.A. Engineering Intelligence</title>
+<rect width="64" height="64" rx="14" fill="#0b1d30"/>
+<path d="M12 45V19h8l12 15 12-15h8v26h-8V31L32 44 20 31v14z" fill="#55d5c7"/>
+<path d="M10 52h44" stroke="#69aee0" stroke-width="2" stroke-linecap="round"/>
+</svg>
