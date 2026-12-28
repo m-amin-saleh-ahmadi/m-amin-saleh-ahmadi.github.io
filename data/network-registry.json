@@ -445,6 +445,26 @@
       "url": "https://github.com/m-amin-saleh-ahmadi",
       "scope": "Open-source repositories, issue tracking and project source code",
       "write_readiness": "profile link; repository write access separately verified"
+    },
+    {
+      "id": "publons",
+      "name": "Publons · Researcher Profile",
+      "platform": "Publons",
+      "brand": "Disasters Engineering",
+      "url": "https://publons.com/researcher/1611609/mohammad-amin-saleh-ahmadi/",
+      "scope": "Researcher identity and scholarly review activity",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed",
+      "verification": "legacy professional-profile link in shared footer; not independently verified"
+    },
+    {
+      "id": "dri-connect",
+      "name": "DRI Connect · Professional Profile",
+      "platform": "DRI Connect",
+      "brand": "Disasters Engineering",
+      "url": "https://driconnect.cdri.world/my-profile/849-mohammad-amin-saleh-ahmadi",
+      "scope": "Disaster risk reduction professional community and profile",
+      "write_readiness": "profile link only; no connected publishing adapter confirmed",
+      "verification": "legacy professional-profile link in shared footer; not independently verified"
     }
   ],
   "brand_branches": [
