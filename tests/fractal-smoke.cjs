@@ -35,7 +35,7 @@ const { chromium } = require('playwright');
     const searchText = await page.locator('#global-results').textContent();
     if (!searchText.includes('Compound Flood Methods')) throw new Error('Bilingual Persian-to-English search did not retrieve the flood research page');
     const resultHref = await page.locator('#global-results .result a').first().getAttribute('href');
-    if (!/^https?:\\/\\//i.test(resultHref || '')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
+    if (!String(resultHref || '').startsWith('https://') && !String(resultHref || '').startsWith('http://')) throw new Error('Search result URL is not an allowed HTTP(S) destination');
     await page.goto('http://127.0.0.1:4173/agent/', { waitUntil: 'domcontentloaded' });
     await page.locator('#skill-status').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#agents .skill-card').length === 9, null, { timeout: 15000 });
