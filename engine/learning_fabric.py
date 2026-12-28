@@ -273,6 +273,57 @@ def arrhenius_cure_residual(degree_of_cure, coordinates, temperature_kelvin,
     return dadt - rate * remaining.pow(reaction_order)
 
 
+def evaluate_physics_residual(plugin_id: str, **kwargs):
+    """Dispatch a registered domain physics residual by stable plugin ID.
+
+    Each caller remains responsible for SI units, coordinate conventions,
+    material/constitutive parameters, initial/boundary conditions and scaling.
+    """
+    if plugin_id in ("heat_diffusion_1d", "fick_diffusion_1d"):
+        return diffusion_residual(kwargs["field"], kwargs["coordinates"],
+                                  kwargs["diffusivity"], kwargs.get("source", 0.0))
+    if plugin_id == "terzaghi_consolidation_1d":
+        return terzaghi_consolidation_residual(kwargs["excess_pore_pressure"],
+            kwargs["coordinates"], kwargs["coefficient_of_consolidation"])
+    if plugin_id == "darcy_seepage_2d":
+        return darcy_seepage_residual(kwargs["hydraulic_head"], kwargs["coordinates"],
+            kwargs["conductivity_x"], kwargs["conductivity_z"])
+    if plugin_id == "elasticity_1d":
+        return elasticity_residual(kwargs["displacement"], kwargs["coordinates"],
+            kwargs["young_modulus"], kwargs.get("density", 0.0), kwargs.get("body_force", 0.0))
+    if plugin_id == "euler_bernoulli_beam_1d":
+        return euler_bernoulli_residual(kwargs["deflection"], kwargs["coordinates"],
+            kwargs["flexural_rigidity"], kwargs.get("load", 0.0))
+    if plugin_id == "wave_equation_1d":
+        return wave_equation_residual(kwargs["displacement"], kwargs["coordinates"],
+            kwargs["wave_speed"], kwargs.get("source", 0.0))
+    if plugin_id == "arrhenius_cure_kinetics":
+        return arrhenius_cure_residual(kwargs["degree_of_cure"], kwargs["coordinates"],
+            kwargs["temperature_kelvin"], kwargs["pre_exponential"],
+            kwargs["activation_energy"], kwargs.get("reaction_order", 1.0),
+            kwargs.get("gas_constant", 8.314462618))
+    if plugin_id == "shallow_water_2d":
+        model = kwargs["model"]
+        return model.physics_residuals(kwargs["coordinates"], kwargs["bed_gradient"],
+            kwargs["roughness"], kwargs.get("rainfall"), kwargs.get("infiltration"),
+            kwargs.get("source"))
+    raise KeyError("Unknown physics plugin: " + str(plugin_id))
+
+
+def train_physics_informed_step(model, optimizer, loss_terms, max_grad_norm: float = 1.0):
+    """One reproducible optimizer step for any model using the shared hybrid loss contract."""
+    torch = _torch()
+    if "total" not in loss_terms or not torch.isfinite(loss_terms["total"]).item():
+        raise ValueError("loss_terms must contain a finite total loss")
+    if max_grad_norm <= 0:
+        raise ValueError("max_grad_norm must be positive")
+    optimizer.zero_grad(set_to_none=True)
+    loss_terms["total"].backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=max_grad_norm)
+    optimizer.step()
+    return {name: float(value.detach().cpu()) for name, value in loss_terms.items()}
+
+
 def hybrid_loss(observation_mean, observation_log_variance, observations,
                 physics_residuals=(), initial_residuals=(), boundary_residuals=(),
                 weights: Mapping[str,float] | None = None) -> dict:
