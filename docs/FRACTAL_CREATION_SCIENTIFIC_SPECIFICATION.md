@@ -193,3 +193,26 @@ The twelve-week roadmap is a planning hypothesis, not a guaranteed delivery date
 ## 10. Explicit non-claims
 
 At this revision, the architecture and interactive page are implemented, but the following are **not** claimed as operational: trained PINN; live telemetry across all sites; server-side event bus; automatic cross-site writes; production scheduler/MPC; continuously synchronized external intelligence. These require separate code, credentials, data rights, runtime infrastructure, tests and explicit authorization.
+
+
+## 9. Executable hybrid physics/statistical feedback implementation
+
+The repository now includes an executable PyTorch research engine at engine/pinn_feedback.py, dependency-light tests at engine/test_pinn_feedback.py, and the operator/training contract at engine/PINN_FEEDBACK_README.md.
+
+### 9.1 Physical learning
+
+The coordinate network maps (x,y,t) to water depth and depth-averaged velocities. A softplus transform keeps predicted depth positive. Automatic differentiation evaluates the shallow-water continuity equation and conservative x/y momentum equations, including bed slope, Manning friction and a documented wet/dry regularization. Initial and boundary observations can be supplied as explicit penalty sets. The implementation expects consistent SI inputs and caller-defined nondimensionalization; it does not guess units, coordinate systems, vertical datums or boundary conditions.
+
+### 9.2 Statistical learning
+
+A separate output head estimates log observation variance for depth and velocity. The observation objective is a heteroscedastic Gaussian negative log-likelihood, rather than a plain squared-error-only fit. Validation reports bias, MAE, RMSE, Gaussian NLL and empirical prediction-interval coverage. This head estimates aleatoric uncertainty only; epistemic uncertainty requires independently trained ensembles or another justified method.
+
+### 9.3 Feedback and adaptive learning
+
+The feedback controller maintains an exponential moving average of training loss components and returns bounded, normalized weights. Residual-adaptive collocation probabilities concentrate additional samples in high-residual regions while preserving a uniform exploration floor. Validation diagnostics can trigger uncertainty-model review or a PDE-fit/resampling review. These are diagnostic actions, not autonomous deployment commands.
+
+The feedback loop is deliberately leakage-safe: only training observations and training collocation residuals may affect weights or sampling probabilities. Event- and space-time-blocked holdouts remain untouched until evaluation. A failed holdout, conservation, calibration or benchmark gate triggers diagnosis; it does not silently promote or overwrite a model. Retain prior checkpoints and record data, code, configuration and model hashes.
+
+### 9.4 Implementation boundary and promotion
+
+The code and unit tests are implemented, but no project-specific dataset, trained checkpoint, numerical benchmark, field validation or operational PINN is claimed. Training requires a licensed and versioned dataset, bathymetry, roughness, forcing, initial and boundary conditions, declared normalization scales, a trusted independent solver baseline and a reproducible compute environment. Promotion additionally requires mass-balance and positivity checks, event holdouts, calibrated uncertainty, robustness/domain-shift analysis, expert review and rollback capability.
