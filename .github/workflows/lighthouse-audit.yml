@@ -1,0 +1,97 @@
+name: Clean-browser Lighthouse audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lighthouse-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lighthouse-clean-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lighthouse:
+    name: Lighthouse 13.6.0 (clean Chrome, desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify target site is reachable
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 3 --retry-all-errors --output /dev/null https://m-amin-saleh-ahmadi.github.io/
+      - name: Run three clean-browser Lighthouse audits
+        run: |
+          mkdir -p artifacts
+          for run in 1 2 3; do
+            echo "Running Lighthouse sample ${run}/3"
+            npx --yes lighthouse@13.6.0 https://m-amin-saleh-ahmadi.github.io/ \
+              --preset=desktop \
+              --throttling-method=simulate \
+              --chrome-flags='--headless --no-sandbox --disable-extensions --disable-background-networking --disable-dev-shm-usage --no-first-run' \
+              --output=json --output=html \
+              --output-path="./artifacts/lighthouse-${run}"
+          done
+      - name: Compare median scores with supplied baseline
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = 'artifacts';
+          const files = fs.readdirSync(dir).filter(x => x.endsWith('.report.json')).sort();
+          if (files.length !== 3) throw new Error(`Expected 3 JSON reports, found ${files.length}: ${files.join(', ')}`);
+          const reports = files.map(file => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
+          const median = values => values.slice().sort((a,b)=>a-b)[Math.floor(values.length/2)];
+          const score = (report, key) => report.categories?.[key]?.score == null ? null : Math.round(report.categories[key].score * 100);
+          const baseline = { performance: 6, accessibility: 83, 'best-practices': 96 };
+          const categories = ['performance','accessibility','best-practices','seo','agentic-browsing'];
+          const metricKeys = ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'];
+          const fmt = v => v == null ? 'not reported' : (typeof v === 'number' ? (v < 1 ? v.toFixed(3) : `${(v/1000).toFixed(2)} s`) : String(v));
+          const rows = [];
+          rows.push('# Clean-browser Lighthouse audit');
+          rows.push('');
+          rows.push(`- Target: https://m-amin-saleh-ahmadi.github.io/`);
+          rows.push(`- Lighthouse: ${reports[0].lighthouseVersion || '13.6.0'}; samples: ${reports.length}; preset: desktop; extensions disabled.`);
+          rows.push(`- Run time: ${new Date().toISOString()}`);
+          rows.push('');
+          rows.push('| Category | Baseline /100 | New median /100 | Change |');
+          rows.push('|---|---:|---:|---:|');
+          for (const key of categories) {
+            const vals = reports.map(r => score(r,key)).filter(v => v != null);
+            if (!vals.length) continue;
+            const current = median(vals);
+            const old = baseline[key];
+            rows.push(`| ${key} | ${old == null ? '—' : old} | ${current} | ${old == null ? '—' : `${current-old>0?'+':''}${current-old}`} |`);
+          }
+          rows.push('');
+          rows.push('## Median key metrics');
+          rows.push('| Metric | Median |');
+          rows.push('|---|---:|');
+          for (const key of metricKeys) {
+            const vals = reports.map(r => r.audits?.[key]?.numericValue).filter(v => typeof v === 'number');
+            if (vals.length) rows.push(`| ${key} | ${fmt(median(vals))} |`);
+          }
+          rows.push('');
+          rows.push('## Failed audits in median-score sample');
+          const medReport = reports.slice().sort((a,b)=>(score(a,'performance')??0)-(score(b,'performance')??0))[1];
+          const failed = Object.entries(medReport.audits || {}).filter(([,a]) => a.score === 0 && a.scoreDisplayMode !== 'notApplicable' && a.scoreDisplayMode !== 'manual');
+          if (!failed.length) rows.push('- None.');
+          else for (const [id,a] of failed.slice(0,30)) rows.push(`- **${a.title || id}** (${id})${a.displayValue ? ` — ${a.displayValue}` : ''}`);
+          rows.push('');
+          rows.push('The previous report was collected with browser extensions present. These new runs use fresh headless Chrome profiles with extensions disabled. Score changes are indicative, not a perfectly controlled comparison, because runner hardware and network conditions differ.');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, rows.join('\n') + '\n');
+          console.log(rows.join('\n'));
+          NODE
+      - name: Upload full Lighthouse reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-clean-browser-reports
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
