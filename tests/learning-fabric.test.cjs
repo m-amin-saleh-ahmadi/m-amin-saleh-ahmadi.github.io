@@ -38,3 +38,22 @@ test('EWMA preserves sample count and profile loads',async()=>{
  assert.equal(api.ewma([1,2,3],.5).length,3);
  const p=await api.getProfile();assert.equal(p.site_id,'main');assert.equal(p.modules.length,5);
 });
+
+test('shared time-series and anomaly methods',()=>{
+ assert.deepEqual(Array.from(api.ewma([1,2,3],.5)),[1,1.5,2.25]);
+ assert.equal(api.zscoreOutliers([1,1,1,10],1).at(-1).outlier,true);
+ assert.deepEqual(Array.from(api.rollingMeanForecast([1,2,3,4],2,3)),[3.5,3.5,3.5]);
+});
+test('module runner exposes statistical and physics capabilities',async()=>{
+ const caps=await api.runModule('geospatial-data-hub');
+ assert.ok(caps.statistical_methods.includes('quality_scoring'));
+ const physics=await api.runModule('geospatial-data-hub',{task:'physics:capabilities'});
+ assert.ok(physics.physics_plugins.includes('shallow_water_2d'));
+});
+test('global footer loads contracts, core, bridge and learning stack on static sites',()=>{
+ const source=fs.readFileSync('assets/js/masa-global-footer.js','utf8');
+ const sequence=['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-learning-fabric.js'];
+ let previous=-1;
+ for(const file of sequence){const index=source.indexOf(file);assert.ok(index>previous,file+' is in ordered shared stack');previous=index;}
+ assert.match(source,/loadLearningStack\(\);/);
+});
