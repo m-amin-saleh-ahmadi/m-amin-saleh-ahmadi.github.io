@@ -258,6 +258,19 @@
         "fuzzy search",
         "RAG discovery"
       ]
+    },
+    {
+      "id": "agent-skill-registry",
+      "name": "Versioned Agent Skill Registry",
+      "url": "https://m-amin-saleh-ahmadi.github.io/data/agent-skills.json",
+      "scope": "Eight declarative specialist skill contracts; no executable code or implied live API.",
+      "tags": [
+        "agent skills",
+        "domain expertise",
+        "verification",
+        "governance",
+        "specialist routing"
+      ]
     }
   ],
   "social_channels": [
