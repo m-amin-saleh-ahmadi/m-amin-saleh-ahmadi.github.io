@@ -24,5 +24,5 @@ el('meanderRules',m.river.meander_rules.map((x,i)=>'<div class="node"><b>Feedbac
 el('plan',m.planning.phases.map(x=>'<article class="phase"><div class="weeks">WEEKS '+x.weeks+'</div><h3>'+x.name+'</h3><ul>'+x.deliverables.map(d=>'<li>'+d+'</li>').join('')+'</ul></article>').join(''));
 el('gates',m.acceptance_gates.map((x,i)=>'<div class="node"><b>Gate '+(i+1)+'</b><small>'+x+'</small></div>').join(''));
 document.querySelectorAll('[data-layer]').forEach(x=>{x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label','Architecture layer: '+x.querySelector('h3').textContent);x.addEventListener('click',()=>{document.querySelectorAll('[data-layer]').forEach(y=>y.style.boxShadow='none');x.style.boxShadow='0 0 0 2px #79d5df'})});
-}boot().catch(e=>{document.querySelector('main').insertAdjacentHTML('beforeend','<p class="notice">'+e.message+'</p>')});
+}boot().catch(e=>{const notice=document.createElement('p');notice.className='notice';notice.textContent=String(e&&e.message?e.message:'Unexpected model-loading error');document.querySelector('main').appendChild(notice)});
 </script><script src="../assets/js/masa-global-footer.js" defer></script></body></html>
