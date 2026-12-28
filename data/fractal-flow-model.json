@@ -1217,6 +1217,10 @@
         [
           "section-portal-hazard-risk-resilience",
           "page-portal-riskchanges-index-html"
+        ],
+        [
+          "sde-interactive-tools",
+          "sde-learning-profile"
         ]
       ]
     },
@@ -3201,6 +3205,11 @@
       "id": "skill-structural-engineering-design",
       "kind": "skill",
       "scope": "Stage-gated structural design, performance objectives, industrial systems, MCDA, Pareto, PBD and lifecycle assurance."
+    },
+    {
+      "id": "sde-learning-profile",
+      "kind": "data-contract",
+      "scope": "SDE specialist statistical and physics-plugin learning profile"
     }
   ],
   "boundaries": {
