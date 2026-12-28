@@ -151,6 +151,74 @@ for site in sites:
 assert all(any(s["label"] == "Engineering computation & calculators" for s in site["sections"]) for site in sites), "Missing calculator branch"
 print(f"Domain navigation valid: {len(sites)} sites, {route_count} registered routes.")
 
+# Validate full route-to-tree coverage and canonical URL/source ownership.
+route_index = {}
+def collect_route_leaves(node):
+    if node.get("kind") in {"page", "route"} and node.get("path"):
+        repository = node.get("source_repository")
+        path = node["path"]
+        site_id = node.get("site_id")
+        if not site_id:
+            if repository == "m-amin-saleh-ahmadi/R-D":
+                site_id = "rd"
+            elif repository == "m-amin-saleh-ahmadi/Risk":
+                site_id = "risk"
+            elif repository == "m-amin-saleh-ahmadi/MHRP":
+                site_id = "mhrp"
+            elif repository == "m-amin-saleh-ahmadi/QC":
+                site_id = "qc"
+            elif repository == "m-amin-saleh-ahmadi/CEE":
+                site_id = "cee"
+            elif repository == "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io":
+                site_id = "sde" if path.startswith("SDE/") else "portal"
+        if site_id == "sde" and path.startswith("SDE/"):
+            path = path[4:]
+        if site_id:
+            route_index.setdefault((site_id, path), []).append(node)
+    for child in node.get("children", []):
+        collect_route_leaves(child)
+
+collect_route_leaves(tree_doc["root"])
+expected_route_keys = set()
+canonical_root = "https://m-amin-saleh-ahmadi.github.io"
+site_repositories = {
+    "portal": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "rd": "m-amin-saleh-ahmadi/R-D",
+    "risk": "m-amin-saleh-ahmadi/Risk",
+    "qc": "m-amin-saleh-ahmadi/QC",
+    "cee": "m-amin-saleh-ahmadi/CEE",
+    "mhrp": "m-amin-saleh-ahmadi/MHRP",
+    "sde": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+}
+for site in sites:
+    sid = site["id"]
+    base = site["base_path"]
+    for section in site.get("sections", []):
+        def check_routes(items):
+            for page in items:
+                path = page.get("path")
+                if path:
+                    key = (sid, path)
+                    expected_route_keys.add(key)
+                    matches = route_index.get(key, [])
+                    assert len(matches) == 1, f"Route must appear exactly once in fractal tree: {sid}/{path}; found {len(matches)}"
+                    node = matches[0]
+                    route_prefix = "/" if base == "/" else base.rstrip("/") + "/"
+                    expected_url = canonical_root + route_prefix + path.lstrip("/")
+                    expected_source_path = page.get("source_path", path)
+                    assert node.get("url") == expected_url, f"Non-canonical route URL: {sid}/{path}"
+                    assert node.get("source_repository") == site_repositories[sid], f"Wrong repository owner: {sid}/{path}"
+                    assert node.get("source_path") == expected_source_path, f"Wrong source path: {sid}/{path}"
+                    assert node.get("site_id") == sid, f"Wrong site owner: {sid}/{path}"
+                check_routes(page.get("children", []))
+        check_routes(section.get("children", []))
+assert set(route_index) == expected_route_keys, (
+    f"Tree contains unregistered or missing route leaves. "
+    f"Missing={expected_route_keys - set(route_index)}, extra={set(route_index) - expected_route_keys}"
+)
+print(f"Fractal route coverage valid: {len(expected_route_keys)} canonical routes represented exactly once with canonical URLs and source ownership.")
+
+
 
 # Validate the generated XML sitemap against every route in the canonical registry.
 import xml.etree.ElementTree as ET
