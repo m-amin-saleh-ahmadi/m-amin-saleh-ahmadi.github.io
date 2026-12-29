@@ -7,7 +7,8 @@ function loadLearningStack(){
   ['Interoperability',()=>!!NS.Interoperability,'masa-singularity-contracts.js'],
   ['Singularity',()=>!!NS.Singularity,'masa-singularity-core.js'],
   ['Federation',()=>!!NS.Federation,'masa-federation-bridge.js'],
-  ['Learning',()=>!!NS.Learning,'masa-learning-fabric.js']
+  ['Learning',()=>!!NS.Learning,'masa-learning-fabric.js'],
+  ['Cognitive',()=>!!NS.Cognitive,'masa-cognitive-core.js']
  ];
  const load=step=>new Promise(resolve=>{
   if(step[1]())return resolve();
