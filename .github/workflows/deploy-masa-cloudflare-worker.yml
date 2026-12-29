@@ -53,6 +53,15 @@ jobs:
             echo "model_configured=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Apply versioned D1 migrations
+        if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/worker
+          command: d1 migrations apply masa-db --remote
+
       - name: Deploy Worker and bind API_TOKEN secret
         if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
