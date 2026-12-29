@@ -23,7 +23,8 @@ class CollectorQualityTests(unittest.TestCase):
 
     def test_future_date_window_matches_ci_validation(self):
         self.assertTrue(collect.in_window((collect.NOW + timedelta(hours=11)).isoformat()))
-        self.assertFalse(collect.in_window((collect.NOW + timedelta(hours=13)).isoformat()))
+        self.assertTrue(collect.in_window((collect.NOW + timedelta(hours=12)).isoformat()))
+        self.assertFalse(collect.in_window((collect.NOW + timedelta(hours=12, seconds=1)).isoformat()))
 
     def test_record_preserves_doi_authors_publisher_and_type(self):
         item = collect.rec(
