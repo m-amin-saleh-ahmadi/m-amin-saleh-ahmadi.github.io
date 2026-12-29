@@ -1,4 +1,3 @@
-PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS studies (
   study_id TEXT PRIMARY KEY,
@@ -215,7 +214,6 @@ CREATE INDEX IF NOT EXISTS idx_exposure_summaries_study ON exposure_summaries(st
 
 -- Singular cognitive federation tables and canonical seed data.
 -- M.A.S.A. singular cognitive fabric: persistent, typed and auditable federation stores.
-PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS cognitive_nodes (
   node_id TEXT PRIMARY KEY,
