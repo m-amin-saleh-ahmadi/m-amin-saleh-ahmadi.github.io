@@ -60,3 +60,8 @@ The root `intelligence/` portal provides searchable scholarly metadata, speciali
 ## 9. Operational states
 
 Always distinguish: discovered, researched, drafted, validated, approved, queued, scheduled, published, blocked and failed. A commit is not a deployment; a queued post is not a publication; a connected account is not proof of write permission. Reconcile results with GitHub Actions, GitHub Pages and the per-platform publication ledger.
+
+
+## Fractal tree deep-link contract
+
+The central tree (`data/network-tree.json`) is the single ownership hierarchy. The explorer assigns a stable fragment identifier to every node and exposes a direct node link; canonical public routes and repository/source-file links are shown whenever the registry provides them. Cross-domain relationships remain in the reference graph and do not create multiple parents. SDE is owned by MHRP and is deployed at `/MHRP/sde/`.

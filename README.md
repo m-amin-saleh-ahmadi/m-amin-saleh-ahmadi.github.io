@@ -40,7 +40,7 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Social destination registry: `content/social/platform-registry.json`
 - Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
 
-The network has one core, six autonomous specialist websites, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
+The network has one core, five independent specialist websites plus MHRP, the SDE structural-engineering child module under MHRP, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
 
 ## Public website network
 
@@ -52,6 +52,7 @@ The network has one core, six autonomous specialist websites, the Fractal system
 | QC | https://m-amin-saleh-ahmadi.github.io/QC/ | `QC` | Coating, corrosion, inspection and engineering QC |
 | CEE | https://m-amin-saleh-ahmadi.github.io/CEE/ | `CEE` | Civil engineering exam learning and worked solutions |
 | MHRP | https://m-amin-saleh-ahmadi.github.io/MHRP/ | `MHRP` | Global multi-hazard knowledge, data and impacts |
+| SDE (MHRP child module) | https://m-amin-saleh-ahmadi.github.io/MHRP/sde/ | `MHRP/public/sde/` | Structural design, performance-based engineering and verification; subordinate to MHRP |
 | Fractal | https://m-amin-saleh-ahmadi.github.io/Fractal/ | Root repository `Fractal/` folder | Systems engineering and decision intelligence |
 
 Fractal is a subdirectory of the root repository, not a separate GitHub repository.
