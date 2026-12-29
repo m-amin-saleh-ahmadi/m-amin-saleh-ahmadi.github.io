@@ -51,6 +51,8 @@ footer{margin-top:60px}
 <div class="stat"><strong id="node-count">52</strong><span>Knowledge graph nodes</span></div>
 <div class="stat"><strong id="edge-count">55</strong><span>Typed graph edges</span></div>
 <div class="stat"><strong id="transfer-count">7</strong><span>Governed transfer routes</span></div>
+<div class="stat"><strong id="local-exchange-count">—</strong><span>Same-browser shared records</span></div>
+<div class="stat"><strong id="learning-method-count">—</strong><span>Statistical methods / physics plugins</span></div>
 </section>
 <h2>Fractal specialist network</h2>
 <p class="section-note">The root control plane coordinates the network. SDE is a child module of MHRP. Every other specialist retains its own methods, datasets, tests and release cycle.</p>
@@ -71,21 +73,29 @@ footer{margin-top:60px}
 <div class="panel" style="overflow:auto"><table><thead><tr><th>Upstream module</th><th>Downstream module</th><th>Relation</th></tr></thead><tbody id="dependency-rows"><tr><td>main:fractal-orchestration</td><td>main:federation-observability</td><td>execution dependency</td></tr><tr><td>rd:hydrology-flood</td><td>mhrp:multi-hazard-synthesis</td><td>execution dependency</td></tr><tr><td>rd:geospatial-earth-observation</td><td>mhrp:multi-hazard-synthesis</td><td>execution dependency</td></tr><tr><td>risk:hazard-frequency</td><td>risk:loss-and-uncertainty</td><td>execution dependency</td></tr><tr><td>risk:fragility-vulnerability</td><td>risk:loss-and-uncertainty</td><td>execution dependency</td></tr><tr><td>risk:loss-and-uncertainty</td><td>mhrp:probabilistic-futures-and-decisions</td><td>execution dependency</td></tr><tr><td>risk:cascading-risk</td><td>mhrp:multi-hazard-synthesis</td><td>execution dependency</td></tr><tr><td>mhrp:multi-hazard-synthesis</td><td>mhrp:resilience-pathways</td><td>execution dependency</td></tr><tr><td>mhrp:structural-resilience-and-recovery</td><td>sde:performance-response</td><td>execution dependency</td></tr><tr><td>qc:corrosion-diffusion</td><td>risk:loss-and-uncertainty</td><td>execution dependency</td></tr><tr><td>qc:coating-inspection</td><td>risk:loss-and-uncertainty</td><td>execution dependency</td></tr><tr><td>fractal:recursive-decomposition</td><td>main:fractal-orchestration</td><td>execution dependency</td></tr></tbody></table></div>
 <h2>Runtime and validation status</h2>
 <div class="panel">
-<p id="backend-status">Static registry is available. Persistent D1 writes are not active yet; the Cloudflare API token needs Account → D1 → Edit permission. Until then, cross-site event ingestion and durable feedback storage remain disabled.</p>
-<p class="small">The versioned registry and graph are publicly readable. Persistent D1 graph/event storage is implemented behind the protected Cloudflare Worker API, but becomes live only after its guarded migration and deployment workflow is run. GitHub Pages does not itself execute Python or provide cross-device writes.</p>
+<p id="backend-status">Static registry is available. Persistent D1 writes are not active yet; the Cloudflare API token needs Account → D1 → Edit permission. Same-origin browser exchange is available in one browser profile; server-side event ingestion and durable feedback storage remain disabled.</p>
+<p id="federation-status" class="small">Checking same-origin cross-site exchange…</p>
+<p id="learning-status" class="small">Checking specialist learning profile…</p>
+<p class="small">The versioned registry and graph are publicly readable. Persistent D1 graph/event storage is implemented behind the protected Cloudflare Worker API, but becomes live only after its guarded migration and deployment workflow is run. GitHub Pages does not itself execute Python or provide cross-device writes. Browser exchange is shared across site paths on the same origin and browser profile only.</p>
 <p class="small">No trained model weights, real project datasets or field-validated operational forecasts are implied by this architecture.</p>
 </div>
 </main>
+<script src="../assets/js/masa-singularity-contracts.js"></script>
+<script src="../assets/js/masa-federation-bridge.js"></script>
+<script src="../assets/js/masa-learning-fabric.js"></script>
 <script src="../assets/js/masa-cognitive-core.js"></script>
+<script src="../assets/js/masa-federated-site.js"></script>
 <script>
 (async()=>{
  const $=id=>document.getElementById(id);
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
-  const [registry,graph,status]=await Promise.all([window.MASA.Cognitive.getRegistry(),window.MASA.Cognitive.getGraph(),window.MASA.Cognitive.getStatus()]);
-  $('site-count').textContent=status.sites;$('module-count').textContent=status.modules;$('node-count').textContent=status.knowledge_nodes;$('edge-count').textContent=status.knowledge_edges;$('transfer-count').textContent=registry.transfers.length;
+  const [registry,graph,status,federated]=await Promise.all([window.MASA.Cognitive.getRegistry(),window.MASA.Cognitive.getGraph(),window.MASA.Cognitive.getStatus(),window.MASA.FederatedSite.getStatus()]);
+  $('site-count').textContent=status.sites;$('module-count').textContent=status.modules;$('node-count').textContent=status.knowledge_nodes;$('edge-count').textContent=status.knowledge_edges;$('transfer-count').textContent=registry.transfers.length;$('local-exchange-count').textContent=federated.local_exchange.record_count;$('learning-method-count').textContent=federated.statistical_methods+' / '+federated.physics_plugins;
   $('runtime-status').textContent='Registry online · '+status.runtime_mode;
   $('backend-status').textContent=status.persistent_api_configured?'Persistent D1 metadata API configured.':'Static registry active; persistent D1 API is not configured in this browser runtime.';
+  $('federation-status').textContent='Cross-site browser exchange: '+federated.local_exchange.storage+' · '+federated.local_exchange.record_count+' records · '+federated.local_exchange.scope+'.';
+  $('learning-status').textContent='Active site: '+federated.site_id+' · '+federated.site_modules+' specialist modules · '+federated.statistical_methods+' statistical methods · '+federated.physics_plugins+' physics plugins · trained weights: '+federated.trained_weights+' · field validated: '+federated.field_validated+'.';
   const grid=$('site-grid');
   function renderSites(filter=''){
    const q=filter.toLowerCase();

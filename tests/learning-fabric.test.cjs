@@ -52,7 +52,7 @@ test('module runner exposes statistical and physics capabilities',async()=>{
 });
 test('global footer loads contracts, core, bridge and learning stack on static sites',()=>{
  const source=fs.readFileSync('assets/js/masa-global-footer.js','utf8');
- const sequence=['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-learning-fabric.js','masa-cognitive-core.js'];
+ const sequence=['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-learning-fabric.js','masa-cognitive-core.js','masa-federated-site.js'];
  let previous=-1;
  for(const file of sequence){const index=source.indexOf(file);assert.ok(index>previous,file+' is in ordered shared stack');previous=index;}
  assert.match(source,/loadLearningStack\(\);/);
@@ -89,6 +89,20 @@ test('Bayesian evidence fusion uses prior odds and independent likelihood ratios
  });
  assert.ok(Math.abs(result.result.posterior_probability-.6)<1e-12);
  assert.equal(result.result.assumption,'conditionally independent evidence given the hypothesis');
+});
+
+const fractalWindow={MASA:{},dispatchEvent:e=>events.push(e)};
+const fractalContext={window:fractalWindow,location:{pathname:'/Fractal/'},CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},
+ fetch:async url=>({ok:true,json:async()=>url.includes('learning-fabric-registry')?registry:profile}),
+ console,Promise,Set,Map,Math,Array,Number,Object,Error,TypeError,Date};
+vm.runInNewContext(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8'),fractalContext);
+const fractalApi=fractalWindow.MASA.Learning;
+test('Fractal systems branch uses the canonical root learning profile',async()=>{
+ const state=await fractalApi.status();
+ assert.equal(state.site_id,'fractal');
+ assert.equal(state.profile_site_id,'main');
+ assert.equal(state.site_name,'Fractal Systems Engineering');
+ assert.equal(state.module_count,5);
 });
 
 const sdeProfile=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
