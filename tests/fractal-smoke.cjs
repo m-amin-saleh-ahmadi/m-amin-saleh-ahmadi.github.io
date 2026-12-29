@@ -235,6 +235,13 @@ const { chromium } = require('playwright');
     await page.locator('#graphbtn').click();
     if ((await page.locator('#graphresult tbody tr').count()) !== 4) throw new Error('Network graph did not update from edge list');
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
+    await page.locator('#federation-health-list .card').first().waitFor({ state: 'attached', timeout: 60000 });
+    await page.waitForFunction(() => document.querySelectorAll('#federation-health-list .card').length === 6
+      && document.querySelector('#federation-health-meta')?.textContent?.includes('6 از 6 گره معتبر'), null, { timeout: 60000 });
+    const federationStatuses = await page.locator('#federation-health-list .tag').allTextContents();
+    if (federationStatuses.length !== 6 || federationStatuses.some(status => status.trim() !== 'قرارداد معتبر')) {
+      throw new Error('The live federation health panel did not validate all six canonical node contracts');
+    }
     await page.locator('#global-query').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#federation-health-list .card').length === 6, null, { timeout: 30000 });
     const federationPanelText = await page.locator('#federation-health').textContent();
