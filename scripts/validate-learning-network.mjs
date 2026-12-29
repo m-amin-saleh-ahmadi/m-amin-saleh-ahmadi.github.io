@@ -11,7 +11,7 @@ const sites = [
  {id:"mhrp",repo:"MHRP",profile:root+"MHRP/data/learning-profile.json"},
  {id:"qc",repo:"QC",profile:root+"QC/data/learning-profile.json"},
  {id:"cee",repo:"CEE",profile:root+"CEE/data/learning-profile.json"},
- {id:"sde",repo:"SDE",profile:root+"SDE/data/learning-profile.json"}
+ {id:"sde",repo:"MHRP",profile:root+"MHRP/sde/data/learning-profile.json"}
 ];
 const descriptors=new Map(registry.sites.map(x=>[x.id,x]));
 const plugins=new Set(registry.physics_plugins.map(x=>x.id));
