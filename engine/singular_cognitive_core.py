@@ -89,11 +89,18 @@ class FederatedModuleRegistry:
         self.sites={s["id"]:s for s in document.get("sites",[])}
         if len(self.sites)!=len(document.get("sites",[])): raise ValueError("Duplicate site IDs")
         self.modules={}
+        self.module_contracts=document.get("module_contracts",{})
+        allowed_physics={item["id"] for item in document.get("learning",{}).get("physics_plugins",[])}
         for site in document["sites"]:
             for module_id in site["modules"]:
                 key=f'{site["id"]}:{module_id}'
                 if key in self.modules: raise ValueError("Duplicate module key")
-                self.modules[key]=Module(key,site["id"],module_id)
+                contract=self.module_contracts.get(key)
+                if not isinstance(contract,dict): raise ValueError(f"Missing module learning contract: {key}")
+                plugins=tuple(contract.get("physics",[]))
+                unknown=set(plugins)-allowed_physics
+                if unknown: raise ValueError(f"Unknown physics plugins for {key}: {sorted(unknown)}")
+                self.modules[key]=Module(key,site["id"],module_id,physics_plugins=plugins)
         for parent,child in ((s["parent"],s["id"]) for s in document["sites"] if s.get("parent")):
             if parent not in self.sites: raise ValueError(f"Unknown parent site: {parent}")
         self.dependencies={key:set() for key in self.modules}
@@ -239,8 +246,15 @@ class SingularCognitiveCore:
         item={"feedback":feedback,"weights":weights,"verification_status":"verified"}
         self.shared_memory["feedback"].append(item); self.ledger.append("verified_learning_feedback",item)
         return weights
-    def evaluate_physics(self, residuals: dict[str,float], tolerances: dict[str,float]) -> dict[str,Any]:
-        result=self.physics.evaluate(residuals,tolerances); self.ledger.append("physics_gate_evaluated",result); return result
+    def evaluate_physics(self, module_key: str, plugin_id: str, residuals: dict[str,float], tolerances: dict[str,float]) -> dict[str,Any]:
+        module=self.registry.modules.get(module_key)
+        if module is None: raise KeyError(module_key)
+        if plugin_id not in module.physics_plugins:
+            raise PermissionError(f"Physics plugin {plugin_id} is not registered for {module_key}")
+        result=self.physics.evaluate(residuals,tolerances)
+        result.update({"module_key":module_key,"physics_plugin":plugin_id})
+        self.ledger.append("physics_gate_evaluated",result)
+        return result
     def run_cycle(self, handlers: dict[str,Callable[[dict[str,Any]],ModuleOutcome]], priorities=None) -> dict[str,Any]:
         plan=self.schedule(priorities); results={}
         context={"registry":self.registry,"graph":self.graph,"memory":self.shared_memory,"results":results}
