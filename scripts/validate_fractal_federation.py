@@ -105,7 +105,7 @@ assert site_by_id["qc"]["repository"].endswith("/QC") and site_by_id["cee"]["rep
 module_keys = {f'{site["id"]}:{module}' for site in cognitive_sites for module in site.get("modules", [])}
 assert len(module_keys) == sum(len(site.get("modules", [])) for site in cognitive_sites), "Duplicate module key"
 assert set(cognitive_registry.get("module_contracts", {})) == module_keys, "Every specialist module requires one learning contract"
-allowed_physics = {plugin["id"] for plugin in cognitive_registry.get("learning", {}).get("physics_plugins", [])}
+allowed_physics = set(cognitive_registry.get("learning", {}).get("physics_plugins", []))
 for module_key, contract in cognitive_registry["module_contracts"].items():
     assert isinstance(contract.get("statistical"), list) and isinstance(contract.get("physics"), list)
     assert set(contract["physics"]).issubset(allowed_physics), f"Unregistered physics plugin in {module_key}"
