@@ -142,6 +142,15 @@
       "profile": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
     },
     {
+      "id": "fractal",
+      "name": "Fractal Systems Engineering",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/data/learning-profile.json",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "parent": "main",
+      "role": "recursive-systems-orchestration"
+    },
+    {
       "id": "sde",
       "name": "SDE · Structural Design & Engineering Intelligence",
       "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
