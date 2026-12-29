@@ -14,7 +14,8 @@ permissions:
   contents: write
   pull-requests: write
 concurrency:
-  group: research-intelligence-harvester
+  # Isolate PR validation from scheduled/main publishing runs so queued PR checks cannot be displaced.
+  group: research-intelligence-harvester-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   collect-and-publish:
@@ -64,7 +65,7 @@ jobs:
               try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
               except ValueError: d=parsedate_to_datetime(value)
               if d.tzinfo is None: d=d.replace(tzinfo=timezone.utc)
-              assert d <= now.replace(hour=23,minute=59,second=59,microsecond=999999), x.get("title")
+              assert d <= now, x.get("title")  # Future-dated records are excluded by collect.py in_window()
           print("Validated",len(p["records"]),"discovery records and geographic/date policy")
           PY
       - name: Stage protected-branch update PR

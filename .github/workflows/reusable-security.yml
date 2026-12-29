@@ -8,12 +8,23 @@ on:
         required: false
         type: string
         default: javascript-typescript
+      run_dependency_review:
+        description: Run dependency review when repository plan supports the dependency graph feature.
+        required: false
+        type: boolean
+        default: true
+      run_codeql:
+        description: Run CodeQL upload when code scanning is enabled for the repository.
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
   codeql:
+    if: inputs.run_codeql && github.repository_visibility == 'public'
     name: CodeQL static analysis
     runs-on: ubuntu-latest
     permissions:
@@ -33,7 +44,7 @@ jobs:
 
   dependency-review:
     name: Dependency review
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && inputs.run_dependency_review && github.repository_visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       contents: read
