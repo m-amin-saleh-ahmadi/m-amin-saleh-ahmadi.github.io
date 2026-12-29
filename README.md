@@ -40,7 +40,7 @@ This repository is the canonical root GitHub Pages site for the M.A.S.A. enginee
 - Social destination registry: `content/social/platform-registry.json`
 - Architecture contract: `docs/NETWORK_INTEGRATION_ARCHITECTURE.md`
 
-The network has one core, five independent specialist websites plus MHRP, the SDE structural-engineering child module under MHRP, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
+The network has one core, five independent specialist websites (R&D, Risk, MHRP, QC and CEE), the SDE structural-engineering child module under MHRP, the Fractal systems workspace, brand-specific editorial branches, and independently permissioned social platform leaves. Shared navigation and search connect the sites; the registry and graph preserve explicit routing and provenance. GitHub Pages is the sole hosting target.
 
 ## Public website network
 
