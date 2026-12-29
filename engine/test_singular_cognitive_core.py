@@ -17,6 +17,20 @@ class SingularCognitiveCoreTests(unittest.TestCase):
         self.assertEqual(r.sites["sde"]["parent"],"mhrp")
         self.assertGreaterEqual(len(r.modules),30)
 
+    def test_module_contracts_route_only_registered_physics_plugins(self):
+        qc=self.core.registry.modules["qc:corrosion-diffusion"]
+        sde=self.core.registry.modules["sde:performance-response"]
+        self.assertIn("fick_diffusion_1d",qc.physics_plugins)
+        self.assertIn("elasticity_1d",sde.physics_plugins)
+        self.assertEqual(self.core.registry.modules["cee:adaptive-exam"].physics_plugins,())
+
+    def test_physics_gate_is_scoped_to_module_plugin(self):
+        with self.assertRaises(PermissionError):
+            self.core.evaluate_physics("cee:adaptive-exam","shallow_water_2d",{"mass":.01},{"mass":.1})
+        result=self.core.evaluate_physics("rd:hydrology-flood","shallow_water_2d",{"mass":.01},{"mass":.1})
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["module_key"],"rd:hydrology-flood")
+
     def test_dependency_graph_is_acyclic_and_scheduler_respects_dependencies(self):
         plan=self.core.schedule()
         positions={item["module_key"]:i for i,item in enumerate(plan)}
