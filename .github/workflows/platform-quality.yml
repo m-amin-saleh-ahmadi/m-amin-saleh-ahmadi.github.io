@@ -2,10 +2,10 @@ name: Platform and geospatial API quality checks
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'assets/js/**', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'data/engine-federation-registry.json', 'riskchanges/**', 'tests/risk-studio.test.js', 'tests/shared-study-contract.test.js', 'tests/engine-federation.test.cjs', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
   pull_request:
     branches: [main]
-    paths: ['platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
+    paths: ['index.html', 'assets/js/**', 'data/engine-federation-registry.json', 'tests/engine-federation.test.cjs', 'platform/**', 'docs/**', 'raster-service/**', 'sharepoint/**', 'scripts/**', '.github/workflows/platform-quality.yml']
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -34,6 +34,8 @@ jobs:
         run: |
           node --check assets/js/masa-riskchanges-workflow.js
           node --check assets/js/masa-system-integration.js
+          node --check assets/js/masa-engine-federation.js
+          node tests/engine-federation.test.cjs
           node --check assets/js/masa-risk-studio.js
           node --check riskchanges/risk-resilience-engine.js
           node --check riskchanges/risk-resilience-ui.js
