@@ -35,7 +35,7 @@ Bearer-authenticated server endpoints:
 - `POST /api/cognitive/models/{id}/promote` — require independent validation evidence; approval additionally requires explicit human approval.
 - `GET /api/cognitive/audit` — authenticated audit trail.
 
-No browser token is used. New events and feedback are not trusted learning signals until independently reviewed. Model promotion is never automatic. The migration and API become persistent in production only after the manual workflow is run with `confirm_production=DEPLOY` and configured Cloudflare/GitHub secrets.
+No browser token is used. New events and feedback are not trusted learning signals until independently reviewed. Model promotion is never automatic. The push workflow attempts schema/migration and Worker deployment when Worker files change; the separate guarded manual workflow requires `confirm_production=DEPLOY`. Both require Cloudflare D1 edit permission and configured secrets.
 
 ## Autonomous agent runtime
 - `POST /api/agent/run` is bearer-authenticated and origin-restricted.
