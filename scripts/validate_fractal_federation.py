@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the M.A.S.A. fractal federation's typed topology and data-flow model."""
 import json
+import sqlite3
 from pathlib import Path
 
 model = json.loads(Path("data/fractal-flow-model.json").read_text(encoding="utf-8"))
@@ -293,3 +294,22 @@ assert set(actual_urls) == expected_urls, (
     f"extra={set(actual_urls) - expected_urls}"
 )
 print(f"XML sitemap valid: {len(actual_urls)} unique URLs match the seven-site canonical route registry.")
+
+# Execute the D1 bootstrap and versioned migration against SQLite in-memory to
+# catch malformed SQL, seed-order/FK errors and incomplete persistence schemas.
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")
+db.executescript(Path("cloudflare/worker/schema.sql").read_text(encoding="utf-8"))
+db.executescript(Path("cloudflare/worker/migrations/0002_singular_cognitive_fabric.sql").read_text(encoding="utf-8"))
+expected_tables = {"cognitive_nodes", "cognitive_edges", "cognitive_events", "cognitive_models", "cognitive_feedback", "cognitive_audit_log"}
+actual_tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+assert expected_tables.issubset(actual_tables), "D1 cognitive persistence tables are incomplete"
+node_count = db.execute("SELECT COUNT(*) FROM cognitive_nodes").fetchone()[0]
+edge_count = db.execute("SELECT COUNT(*) FROM cognitive_edges").fetchone()[0]
+assert node_count >= len(module_keys) + len(site_ids), "D1 seed is missing site or module nodes"
+assert edge_count >= len(cognitive_registry["dependencies"]) + len(cognitive_registry["transfers"]), "D1 seed is missing dependency or transfer edges"
+assert db.execute("SELECT parent_node_id FROM cognitive_nodes WHERE node_id='sde'").fetchone()[0] == "mhrp"
+assert db.execute("SELECT COUNT(*) FROM cognitive_edges WHERE from_node_id='qc' AND to_node_id='cee' AND data_class='public-generic-methods-only'").fetchone()[0] == 1
+assert not list(db.execute("PRAGMA foreign_key_check")), "D1 graph seed violates a foreign key"
+print(f"D1 schema and migration valid: {node_count} nodes, {edge_count} typed edges.")
+db.close()
