@@ -8,7 +8,7 @@ function runtime(path='/'){
  const events=[];
  const window={MASA:{
   Cognitive:{getStatus:async()=>({sites:8,modules:36,knowledge_nodes:40,knowledge_edges:80,persistent_api_configured:false,runtime_mode:'versioned-static-registry'}),findSite:async id=>({id,modules:Array(id==='fractal'?2:5).fill('module')})},
-  Learning:{status:async()=>({module_count:5,statistical_methods:Array(9).fill('method'),physics_plugins:Array(3).fill('plugin'),trained_weights:false,field_validated:false,training_status:'framework-and-tests-only'}),createRunEnvelope:async input=>({schema_version:'2.0.0',source_site:siteFor(path),validation_status:'pending',record_id:input.record_id})},
+  Learning:{status:async()=>({module_count:5,profile_site_id:path.startsWith('/Fractal/')?'main':siteFor(path),statistical_methods:Array(9).fill('method'),physics_plugins:Array(3).fill('plugin'),trained_weights:false,field_validated:false,training_status:'framework-and-tests-only'}),createRunEnvelope:async input=>({schema_version:'2.0.0',source_site:siteFor(path),validation_status:'pending',record_id:input.record_id})},
   Federation:{status:()=>({persistent:true,recordCount:2,storage:'same-origin localStorage'}),list:()=>[{record_id:'r1'}],publishResult:envelope=>envelope}
  },dispatchEvent:event=>events.push(event)};
  vm.runInNewContext(source,{window,location:{pathname:path},CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},Promise,Error,String});
