@@ -91,6 +91,46 @@ skills_doc = json.loads(Path("data/agent-skills.json").read_text(encoding="utf-8
 agent_system = json.loads(Path("data/agent-system.json").read_text(encoding="utf-8"))
 network_graph = json.loads(Path("data/network-reference-graph.json").read_text(encoding="utf-8"))
 network_registry = json.loads(Path("data/network-registry.json").read_text(encoding="utf-8"))
+
+# Validate the singular cognitive module registry and semantic knowledge graph.
+cognitive_registry = json.loads(Path("data/singular-cognitive-registry.json").read_text(encoding="utf-8"))
+knowledge_graph = json.loads(Path("data/knowledge-graph.json").read_text(encoding="utf-8"))
+cognitive_sites = cognitive_registry.get("sites", [])
+site_ids = [site.get("id") for site in cognitive_sites]
+assert len(site_ids) == len(set(site_ids)), "Duplicate cognitive site IDs"
+assert set(site_ids) == {"main", "rd", "risk", "mhrp", "sde", "qc", "cee", "fractal"}
+site_by_id = {site["id"]: site for site in cognitive_sites}
+assert site_by_id["sde"]["parent"] == "mhrp", "SDE must remain a child of MHRP"
+assert site_by_id["qc"]["repository"].endswith("/QC") and site_by_id["cee"]["repository"].endswith("/CEE")
+module_keys = {f'{site["id"]}:{module}' for site in cognitive_sites for module in site.get("modules", [])}
+assert len(module_keys) == sum(len(site.get("modules", [])) for site in cognitive_sites), "Duplicate module key"
+deps = {key: set() for key in module_keys}
+for source, target in cognitive_registry.get("dependencies", []):
+    assert source in module_keys and target in module_keys, f"Unknown module dependency: {source}->{target}"
+    deps[target].add(source)
+remaining, visited = set(module_keys), set()
+while remaining:
+    ready = sorted(key for key in remaining if deps[key].issubset(visited))
+    assert ready, "Cognitive module dependency graph contains a cycle"
+    visited.update(ready)
+    remaining.difference_update(ready)
+for transfer in cognitive_registry.get("transfers", []):
+    assert transfer.get("from") in site_by_id and transfer.get("to") in site_by_id
+    assert transfer.get("relation") and transfer.get("data_class") and transfer.get("requirements")
+assert not any(t["from"] == "qc" and t["to"] == "cee" and t["data_class"] != "public-generic-methods-only"
+               for t in cognitive_registry["transfers"]), "QC project records must not flow into CEE"
+graph_nodes = knowledge_graph.get("nodes", [])
+graph_ids = [node.get("id") for node in graph_nodes]
+assert len(graph_ids) == len(set(graph_ids)), "Duplicate knowledge graph node IDs"
+known_graph_nodes = set(graph_ids)
+assert set(site_ids).issubset(known_graph_nodes)
+assert module_keys.issubset(known_graph_nodes), "Knowledge graph is missing specialist module nodes"
+for edge in knowledge_graph.get("edges", []):
+    assert edge.get("from") in known_graph_nodes and edge.get("to") in known_graph_nodes
+    assert edge.get("relation") and edge.get("direction")
+assert cognitive_registry.get("learning", {}).get("promotion", "").startswith("No automatic model promotion")
+assert cognitive_registry.get("governance", {}).get("automatic_promotion") is False
+print(f"Singular cognitive registry valid: {len(site_ids)} sites, {len(module_keys)} specialist modules, {len(knowledge_graph.get('edges', []))} typed graph edges.")
 skills = skills_doc.get("skills", [])
 skill_ids = [skill.get("id") for skill in skills]
 assert skills_doc.get("policy", {}).get("executable_code") is False, "Agent skills must remain declarative"
