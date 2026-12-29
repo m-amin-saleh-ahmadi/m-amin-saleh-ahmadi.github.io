@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "system_id": "masa-singular-fractal-agent",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "principles": {
     "singular_core": "One canonical control plane, shared identity, registries, task contract, policy and audit envelope.",
     "fractal_decomposition": "Every work item recursively follows define, discover, execute, verify and handoff.",
@@ -19,7 +19,10 @@
       "data/network-reference-graph.json",
       "data/source-registry.json",
       "intelligence/data/latest.json",
-      "data/agent-skills.json"
+      "data/agent-skills.json",
+      "data/singular-cognitive-registry.json",
+      "data/knowledge-graph.json",
+      "data/learning-fabric-registry.json"
     ],
     "services": [
       "agent-ui",
@@ -31,8 +34,16 @@
       "fractal-search-index",
       "bilingual-ranking",
       "same-origin-page-crawler",
-      "versioned-domain-skill-registry"
-    ]
+      "versioned-domain-skill-registry",
+      "singular-cognitive-core",
+      "federated-knowledge-graph",
+      "adaptive-module-scheduler",
+      "verified-cross-module-learning",
+      "physics-residual-governance",
+      "model-lifecycle-governance",
+      "persistent-audit-ledger"
+    ],
+    "runtime_api": "Cloudflare Worker protected cognitive API; D1 migration and guarded deployment pending"
   },
   "specialist_nodes": [
     {
@@ -71,8 +82,8 @@
         "geoai",
         "hydraulic-modelling"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -91,8 +102,8 @@
         "fragility",
         "aal"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -110,8 +121,8 @@
         "risk-reduction-planning",
         "resilience"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -130,8 +141,8 @@
         "surface-preparation",
         "inspection-calculators"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -150,8 +161,8 @@
         "exam-tutoring",
         "civil-calculations"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -169,8 +180,8 @@
         "dependency-mapping",
         "systems-integration"
       ],
-      "integration_mode": "registry-and-navigation",
-      "runtime_api": "not-advertised",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     },
     {
@@ -194,8 +205,8 @@
         "pbd-acceptance-register",
         "preliminary-load-takeoff"
       ],
-      "integration_mode": "registry-navigation-and-local-result-envelope",
-      "runtime_api": "browser-side-tools-and-governed-local-federation",
+      "integration_mode": "versioned-registry-and-typed-federated-contract",
+      "runtime_api": "protected-cognitive-api-pending-guarded-deployment",
       "ownership": "specialist-site"
     }
   ],
