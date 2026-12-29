@@ -123,9 +123,9 @@
       "id": "sde",
       "name": "Structural Design & Engineering Intelligence",
       "short": "SDE",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-      "scope": "Structural systems, preliminary resistance and action analysis, performance-based design, seismic protection, flood resilience and multi-hazard site intelligence.",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "scope": "Subordinate MHRP engineering branch: structural systems, performance-based design, calculations, retrofit, verification and structural resilience.",
       "tags": [
         "structural engineering",
         "PBD",
@@ -147,7 +147,9 @@
         "flood protection",
         "multi-hazard performance",
         "site data fusion"
-      ]
+      ],
+      "kind": "child-module",
+      "parent": "mhrp"
     }
   ],
   "capabilities": [

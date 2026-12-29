@@ -293,16 +293,18 @@
     },
     {
       "id": "sde",
-      "kind": "site",
-      "label": "SDE · Structural Design & Engineering Intelligence",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-      "scope": "Performance-based structural design, industrial systems and decision science"
+      "kind": "child-module",
+      "label": "SDE · Structural Design & Engineering (MHRP child branch)",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "scope": "MHRP-owned specialist branch for performance-based structural design, industrial systems, calculations, retrofit, verification and multi-hazard resilience.",
+      "parent": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP"
     },
     {
       "id": "sde-project-workflow",
       "kind": "tool",
       "title": "SDE Project Workflow",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/project-workflow.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Stage-gated project brief and structural design-basis capture"
     },
@@ -310,7 +312,7 @@
       "id": "sde-decision-lab",
       "kind": "tool",
       "title": "SDE Structural Decision Laboratory",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-lab.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Nine-method MCDA, AHP, Pareto and sensitivity analysis"
     },
@@ -318,7 +320,7 @@
       "id": "sde-pbd-matrix",
       "kind": "tool",
       "title": "SDE PBD Acceptance Matrix",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-matrix.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Editable performance objectives, EDP thresholds and evidence register"
     },
@@ -326,7 +328,7 @@
       "id": "sde-load-takeoff",
       "kind": "tool",
       "title": "SDE Preliminary Load Take-off",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/load-takeoff.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Tributary-area gravity action take-off worksheet"
     },
@@ -334,7 +336,7 @@
       "id": "sde-learning-profile",
       "kind": "data-contract",
       "title": "SDE Scientific Learning Profile",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "SDE statistical diagnostics and structural/material/geotechnical physics-plugin declarations"
     },
@@ -382,7 +384,7 @@
       "id": "sde-mechanics-lab",
       "kind": "tool",
       "title": "SDE Structural Mechanics Laboratory",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/mechanics-lab.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Beam response, Euler buckling and cross-section properties"
     }
@@ -1091,12 +1093,6 @@
       "relation_type": "specialist_ownership"
     },
     {
-      "from": "main",
-      "to": "sde",
-      "rationale": "Central portal exposes the specialist structural engineering branch",
-      "relation_type": "curated_cross_reference"
-    },
-    {
       "from": "sde",
       "to": "risk",
       "rationale": "Structural system selection uses probabilistic reliability, uncertainty and decision analytics",
@@ -1135,8 +1131,8 @@
     {
       "from": "sde",
       "to": "mhrp",
-      "rationale": "Hazard scenarios, cascading impacts and continuity requirements for structural assets.",
-      "relation_type": "curated_cross_reference"
+      "rationale": "SDE returns reviewed structural performance, vulnerability, retrofit and verification evidence to its MHRP parent.",
+      "relation_type": "evidence_feedback"
     },
     {
       "from": "sde",
@@ -1197,7 +1193,13 @@
       "to": "sde-mechanics-lab",
       "rationale": "SDE provides transparent closed-form structural mechanics screening tools",
       "relation_type": "curated_child_route"
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "rationale": "SDE is the subordinate structural engineering, design, calculation and verification branch of MHRP.",
+      "relation_type": "fractal_child"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
