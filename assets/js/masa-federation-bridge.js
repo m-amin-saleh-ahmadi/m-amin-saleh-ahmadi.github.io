@@ -38,7 +38,7 @@ function subscribe(callback){
  if(typeof callback!=='function')throw new TypeError('Subscriber must be a function');
  subscribers.add(callback);return()=>subscribers.delete(callback);
 }
-function status(){const records=read();return{schemaVersion:VERSION,storage:persistent?'same-origin localStorage':'tab memory fallback',persistent,recordCount:records.length,scope:'This browser profile on m-amin-saleh-ahmadi.github.io only; no server upload'};}
+function status(){const records=read();return{schemaVersion:VERSION,storage:persistent?'same-origin localStorage':'tab memory fallback',persistent,recordCount:records.length,scope:'Shared across M.A.S.A. path sites on this origin and browser profile; not cross-device or server persistence'};}
 function prepare(detail){
  if(!detail||typeof detail!=='object')return;
  pending=clone(detail);
@@ -70,7 +70,8 @@ function render(){
  body.replaceChildren();
  const scope=el('p',{},state.recordCount+' record(s) · '+state.storage+'.');scope.style.cssText='color:#c1d1dc;margin:4px 0 8px';
  body.append(scope);
- const note=el('p',{},'Exchange is local to this browser and this GitHub Pages domain. Nothing is uploaded to a server.');note.style.cssText='color:#9db3c1;margin:0 0 8px;font-size:11px';body.append(note);
+ const core=el('p',{id:'masa-federation-core-status'},'Central cognitive registry loading…');core.style.cssText='color:#9edfd4;margin:0 0 8px;font-size:11px';body.append(core);
+ const note=el('p',{},'Shared across M.A.S.A. site paths in this browser profile. Not uploaded to a server or synced across devices.');note.style.cssText='color:#9db3c1;margin:0 0 8px;font-size:11px';body.append(note);
  if(pending){
   const box=el('div');box.style.cssText='border:1px solid #4d899b;border-radius:8px;padding:9px;margin:8px 0';
   const label=el('p',{},'A result is ready to share from '+(pending.source_site||'this module')+'.');label.style.margin='0 0 8px';
@@ -88,6 +89,7 @@ function render(){
 }
 function start(){
  NS.Federation={schemaVersion:VERSION,publishResult,list,get,subscribe,status,prepare};
+ window.addEventListener('masa:federated-site:ready',event=>{const target=document.getElementById('masa-federation-core-status');if(target){const d=event.detail||{};target.textContent=(d.site_id||'site')+' · '+(d.site_modules||0)+' modules · '+(d.statistical_methods||0)+' statistical methods · '+(d.physics_plugins||0)+' physics plugins';}});
  window.addEventListener('storage',event=>{if(event.key===KEY){emit('masa:federation:records-updated',{records:list()});render();}});
  window.addEventListener('masa:result-ready',event=>prepare(event.detail));
  window.addEventListener('masa:federation:record-shared',()=>render());
