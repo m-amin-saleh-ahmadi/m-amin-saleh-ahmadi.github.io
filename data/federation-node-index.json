@@ -6,7 +6,7 @@
   "source_of_truth": "Each descriptor remains owned by its repository; this index is read-only discovery metadata.",
   "nodes": [
     {
-      "node_id": "main",
+      "node_id": "fractal-core",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "url": "https://m-amin-saleh-ahmadi.github.io/",
       "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/data/masa-node.json",
