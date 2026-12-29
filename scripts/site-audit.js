@@ -4,20 +4,18 @@ const path = require('node:path');
 const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 
-const roots = ['index.html', 'platform', 'riskchanges', 'QC', 'sharepoint/templates'];
+const excludedDirectories = new Set(['.git', 'node_modules', 'vendor', 'dist', 'build', 'coverage', '.next']);
 const htmlFiles = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory() && excludedDirectories.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) htmlFiles.push(full);
   }
 }
-for (const root of roots) {
-  if (!fs.existsSync(root)) continue;
-  if (fs.statSync(root).isDirectory()) walk(root);
-  else htmlFiles.push(root);
-}
+walk(process.cwd());
+htmlFiles.sort();
 function markupOnly(source) {
   return source.replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
