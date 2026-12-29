@@ -112,6 +112,43 @@ function parseJsonColumns(row, fields) {
   return out;
 }
 
+
+const COGNITIVE_SITES = new Set(["main","rd","risk","mhrp","sde","qc","cee","fractal"]);
+const ZERO_HASH = "0".repeat(64);
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+function canonicalJson(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  if (isRecord(value)) return "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonicalJson(value[key])).join(",") + "}";
+  return JSON.stringify(value);
+}
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+async function appendCognitiveAudit(env, eventType, siteId, artifactId, payload, eventRecord = null) {
+  const latest = await env.DB.prepare("SELECT event_hash FROM cognitive_audit_log ORDER BY sequence DESC LIMIT 1").first();
+  const previous = latest?.event_hash || ZERO_HASH;
+  const eventId = eventRecord?.event_id || crypto.randomUUID();
+  const body = { event_id: eventId, event_type: eventType, actor_site: siteId, artifact_id: artifactId || null, payload, previous_hash: previous };
+  const hash = await sha256Hex(canonicalJson(body));
+  const audit = env.DB.prepare(
+    "INSERT INTO cognitive_audit_log (event_type,actor_site,artifact_id,payload_json,previous_hash,event_hash) SELECT ?,?,?,?,?,? WHERE COALESCE((SELECT event_hash FROM cognitive_audit_log ORDER BY sequence DESC LIMIT 1), ?) = ?"
+  ).bind(eventType, siteId, artifactId || null, JSON.stringify(payload), previous, hash, ZERO_HASH, previous);
+  if (eventRecord) {
+    const event = env.DB.prepare(
+      "INSERT INTO cognitive_events (event_id,site_id,module_id,event_type,artifact_id,schema_version,payload_json,provenance_json,validation_status,previous_hash,event_hash) SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM cognitive_audit_log WHERE event_hash=?)"
+    ).bind(eventId, siteId, eventRecord.module_id || null, eventType, artifactId || null,
+      eventRecord.schema_version, JSON.stringify(payload), JSON.stringify(eventRecord.provenance),
+      eventRecord.validation_status || "pending", previous, hash, hash);
+    const results = await env.DB.batch([audit, event]);
+    if (!(results?.[0]?.meta?.changes > 0)) throw httpError("Concurrent audit write; retry the request.", 409);
+  } else {
+    const result = await audit.run();
+    if (!(result?.meta?.changes > 0)) throw httpError("Concurrent audit write; retry the request.", 409);
+  }
+  return { event_id: eventId, previous_hash: previous, event_hash: hash };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -141,9 +178,129 @@ export default {
     }
 
     if (!allowedOrigin(origin, env)) return json({ error: "Origin is not allowed." }, 403);
+
+    // Public, read-only metadata endpoints. No project records, private feedback or credentials are exposed.
+    if (url.pathname === "/api/cognitive/graph" && request.method === "GET") {
+      const [nodes, edges] = await Promise.all([
+        env.DB.prepare("SELECT node_id,site_id,module_id,node_type,label,repository,canonical_url,parent_node_id,contract_version,status,metadata_json,updated_at FROM cognitive_nodes WHERE status!='retired' ORDER BY site_id,node_id").all(),
+        env.DB.prepare("SELECT edge_id,from_node_id,to_node_id,relation,data_class,contract_version,metadata_json FROM cognitive_edges ORDER BY from_node_id,to_node_id,relation").all()
+      ]);
+      return json({ schema_version: "1.0.0", nodes: (nodes.results || []).map(x => parseJsonColumns(x, ["metadata_json"])), edges: (edges.results || []).map(x => parseJsonColumns(x, ["metadata_json"])) }, 200, cors);
+    }
+    if (url.pathname === "/api/cognitive/models" && request.method === "GET") {
+      const result = await env.DB.prepare("SELECT model_id,owner_site,domain,model_type,framework,version,lifecycle_status,model_card_url,artifact_sha256,metrics_json,physics_constraints_json,updated_at FROM cognitive_models WHERE lifecycle_status='approved' ORDER BY owner_site,model_id").all();
+      return json({ items: (result.results || []).map(x => parseJsonColumns(x, ["metrics_json","physics_constraints_json"])) }, 200, cors);
+    }
+    if (url.pathname === "/api/cognitive/health" && request.method === "GET") {
+      const [nodes, edges, events, models, feedback] = await Promise.all([
+        env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_nodes").first(),
+        env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_edges").first(),
+        env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_events").first(),
+        env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_models").first(),
+        env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_feedback WHERE verification_status='verified'").first()
+      ]);
+      return json({ status: "ok", storage: "Cloudflare D1", counts: { nodes: nodes?.count || 0, edges: edges?.count || 0, events: events?.count || 0, models: models?.count || 0, verified_feedback: feedback?.count || 0 } }, 200, cors);
+    }
+
     if (!authorized(request, env)) return json({ error: "Unauthorized. Configure a Worker secret named API_TOKEN and send Authorization: Bearer <token>." }, 401, cors);
 
     try {
+      if (url.pathname === "/api/cognitive/nodes" && request.method === "POST") {
+        const body = await bodyJson(request);
+        const id = String(body.node_id || "").trim();
+        const site = String(body.site_id || "").trim();
+        const label = String(body.label || "").trim();
+        if (!/^[a-z0-9][a-z0-9:_-]{1,119}$/.test(id) || !COGNITIVE_SITES.has(site) || label.length < 2 || label.length > 200) return json({ error: "Invalid cognitive node identity." }, 422, cors);
+        const parent = body.parent_node_id ? String(body.parent_node_id) : null;
+        if (parent === id) return json({ error: "A node cannot be its own parent." }, 422, cors);
+        if (parent && !(await env.DB.prepare("SELECT node_id FROM cognitive_nodes WHERE node_id=?").bind(parent).first())) return json({ error: "Parent node not found." }, 422, cors);
+        await env.DB.prepare("INSERT INTO cognitive_nodes (node_id,site_id,module_id,node_type,label,repository,canonical_url,parent_node_id,contract_version,status,metadata_json,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(node_id) DO UPDATE SET site_id=excluded.site_id,module_id=excluded.module_id,node_type=excluded.node_type,label=excluded.label,repository=excluded.repository,canonical_url=excluded.canonical_url,parent_node_id=excluded.parent_node_id,contract_version=excluded.contract_version,status=excluded.status,metadata_json=excluded.metadata_json,updated_at=CURRENT_TIMESTAMP")
+          .bind(id,site,body.module_id||null,body.node_type||"module",label,body.repository||null,body.canonical_url||null,parent,body.contract_version||"1.0.0",body.status||"registered",JSON.stringify(isRecord(body.metadata)?body.metadata:{})).run();
+        const audit = await appendCognitiveAudit(env,"node_registered",site,id,{node_id:id,label,parent_node_id:parent});
+        return json({ node_id:id, created:true, audit },201,cors);
+      }
+
+      if (url.pathname === "/api/cognitive/edges" && request.method === "POST") {
+        const body = await bodyJson(request);
+        const from = String(body.from_node_id||"").trim(), to = String(body.to_node_id||"").trim();
+        const relation = String(body.relation||"").trim(), dataClass = String(body.data_class||"metadata-only").trim();
+        if (!from || !to || from===to || relation.length<2 || relation.length>120 || dataClass.length<2 || dataClass.length>120) return json({error:"Invalid typed cognitive edge."},422,cors);
+        const endpoints = await env.DB.prepare("SELECT COUNT(*) AS count FROM cognitive_nodes WHERE node_id IN (?,?)").bind(from,to).first();
+        if (Number(endpoints?.count||0)!==2) return json({error:"Both edge endpoints must be registered."},422,cors);
+        const id = body.edge_id || crypto.randomUUID();
+        await env.DB.prepare("INSERT INTO cognitive_edges (edge_id,from_node_id,to_node_id,relation,data_class,contract_version,metadata_json) VALUES (?,?,?,?,?,?,?) ON CONFLICT(from_node_id,to_node_id,relation,data_class) DO NOTHING")
+          .bind(id,from,to,relation,dataClass,body.contract_version||"1.0.0",JSON.stringify(isRecord(body.metadata)?body.metadata:{})).run();
+        const audit = await appendCognitiveAudit(env,"typed_edge_registered",body.actor_site||"main",id,{from,to,relation,data_class:dataClass});
+        return json({edge_id:id,created:true,audit},201,cors);
+      }
+
+      if (url.pathname === "/api/cognitive/events" && request.method === "POST") {
+        const body = await bodyJson(request);
+        const site = String(body.site_id||"").trim();
+        const eventType = String(body.event_type||"").trim();
+        const provenance = isRecord(body.provenance)?body.provenance:{};
+        if (!COGNITIVE_SITES.has(site) || eventType.length<2 || eventType.length>120 || !isRecord(body.payload) || !Array.isArray(provenance.source_refs) || !provenance.source_refs.length) return json({error:"Event requires registered site, event type, object payload and provenance.source_refs."},422,cors);
+        if (body.validation_status && body.validation_status!=="pending") return json({error:"New events must enter as pending; validation is a separate review action."},422,cors);
+        const artifact = body.artifact_id ? String(body.artifact_id) : null;
+        const audit = await appendCognitiveAudit(env,eventType,site,artifact,body.payload,{event_id:body.event_id,module_id:body.module_id,schema_version:body.schema_version||"1.0.0",provenance,validation_status:"pending"});
+        return json({event_id:audit.event_id,validation_status:"pending",audit},201,cors);
+      }
+
+      if (url.pathname === "/api/cognitive/models" && request.method === "POST") {
+        const body = await bodyJson(request);
+        const id = String(body.model_id||"").trim(), owner=String(body.owner_site||"").trim(), domain=String(body.domain||"").trim(), version=String(body.version||"").trim();
+        if (!id || id.length>160 || !COGNITIVE_SITES.has(owner) || !domain || !version || !["candidate"].includes(body.lifecycle_status||"candidate")) return json({error:"Models must be registered as a candidate with a registered owner site."},422,cors);
+        await env.DB.prepare("INSERT INTO cognitive_models (model_id,owner_site,domain,model_type,framework,version,lifecycle_status,model_card_url,artifact_sha256,metrics_json,validation_json,physics_constraints_json,data_lineage_json) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .bind(id,owner,domain,body.model_type||"statistical",body.framework||null,version,"candidate",body.model_card_url||null,body.artifact_sha256||null,JSON.stringify(body.metrics||{}),JSON.stringify(body.validation||{}),JSON.stringify(body.physics_constraints||{}),JSON.stringify(body.data_lineage||{})).run();
+        const audit=await appendCognitiveAudit(env,"model_candidate_registered",owner,id,{model_id:id,domain,version});
+        return json({model_id:id,lifecycle_status:"candidate",audit},201,cors);
+      }
+
+      if (url.pathname === "/api/cognitive/feedback" && request.method === "POST") {
+        const body=await bodyJson(request);
+        const model=String(body.model_id||"").trim(),site=String(body.source_site||"").trim(),task=String(body.task_domain||"").trim(),metric=String(body.metric_name||"").trim(),units=String(body.units||"").trim(),value=Number(body.metric_value);
+        if (!model || !COGNITIVE_SITES.has(site) || !task || !metric || !units || !Number.isFinite(value) || value<0) return json({error:"Feedback requires model, registered site, task domain, non-negative metric and units."},422,cors);
+        const feedbackId=body.feedback_id||crypto.randomUUID();
+        await env.DB.prepare("INSERT INTO cognitive_feedback (feedback_id,model_id,source_site,task_domain,metric_name,metric_value,units,verification_status,evidence_event_id,metadata_json) VALUES (?,?,?,?,?,?,?,?,?,?)")
+          .bind(feedbackId,model,site,task,metric,value,units,"pending",body.evidence_event_id||null,JSON.stringify(isRecord(body.metadata)?body.metadata:{})).run();
+        const audit=await appendCognitiveAudit(env,"feedback_received",site,feedbackId,{model_id:model,task_domain:task,metric_name:metric,metric_value:value,units,verification_status:"pending"});
+        return json({feedback_id:feedbackId,verification_status:"pending",audit},201,cors);
+      }
+
+      const verifyFeedbackMatch=url.pathname.match(/^\/api\/cognitive\/feedback\/([a-zA-Z0-9:_-]+)\/verify$/);
+      if (verifyFeedbackMatch && request.method === "POST") {
+        const body=await bodyJson(request), verifier=String(body.verifier||"").trim(), evidence=String(body.evidence_event_id||"").trim();
+        if (verifier.length<2 || !evidence) return json({error:"Verification requires verifier and evidence_event_id."},422,cors);
+        const result=await env.DB.prepare("UPDATE cognitive_feedback SET verification_status='verified',verifier=?,evidence_event_id=? WHERE feedback_id=? AND verification_status='pending'").bind(verifier,evidence,verifyFeedbackMatch[1]).run();
+        if (!(result?.meta?.changes>0)) return json({error:"Pending feedback not found or already reviewed."},404,cors);
+        const audit=await appendCognitiveAudit(env,"feedback_verified", "main", verifyFeedbackMatch[1], {verifier,evidence_event_id:evidence});
+        return json({feedback_id:verifyFeedbackMatch[1],verification_status:"verified",audit},200,cors);
+      }
+
+      const promoteModelMatch=url.pathname.match(/^\/api\/cognitive\/models\/([a-zA-Z0-9:_-]+)\/promote$/);
+      if (promoteModelMatch && request.method === "POST") {
+        const body=await bodyJson(request), target=body.target, evidence=isRecord(body.evidence)?body.evidence:{};
+        if (!["validated","approved","deprecated"].includes(target)) return json({error:"Unsupported model lifecycle transition."},422,cors);
+        const current=await env.DB.prepare("SELECT * FROM cognitive_models WHERE model_id=?").bind(promoteModelMatch[1]).first();
+        if (!current) return json({error:"Model not found."},404,cors);
+        if (target==="validated") {
+          const required=["train_data_hash","validation_data_hash","metrics","calibration_passed","leakage_check_passed","independent_validation_passed","reproducibility_record","model_card_url","artifact_sha256"];
+          const missing=required.filter(k=>evidence[k]===undefined || evidence[k]===null || evidence[k]==="");
+          if (missing.length || evidence.train_data_hash===evidence.validation_data_hash || evidence.calibration_passed!==true || evidence.leakage_check_passed!==true || evidence.independent_validation_passed!==true || (evidence.physics_model && evidence.physics_residuals_passed!==true)) return json({error:"Model validation evidence is incomplete or failed.",missing},422,cors);
+        }
+        if (target==="approved" && (current.lifecycle_status!=="validated" || body.human_approved!==true || String(body.approver||"").trim().length<2)) return json({error:"Approval requires a validated model and explicit named human approval."},403,cors);
+        const validation=JSON.stringify({...evidence,approver:body.approver||null});
+        await env.DB.prepare("UPDATE cognitive_models SET lifecycle_status=?,validation_json=?,updated_at=CURRENT_TIMESTAMP WHERE model_id=?").bind(target,validation,promoteModelMatch[1]).run();
+        const audit=await appendCognitiveAudit(env,"model_lifecycle_changed",current.owner_site,promoteModelMatch[1],{target,approver:body.approver||null});
+        return json({model_id:promoteModelMatch[1],lifecycle_status:target,audit},200,cors);
+      }
+
+      if (url.pathname === "/api/cognitive/audit" && request.method === "GET") {
+        const limit=Math.max(1,Math.min(Number(url.searchParams.get("limit")||50),100));
+        const result=await env.DB.prepare("SELECT sequence,event_type,actor_site,artifact_id,payload_json,previous_hash,event_hash,created_at FROM cognitive_audit_log ORDER BY sequence DESC LIMIT ?").bind(limit).all();
+        return json({items:(result.results||[]).map(x=>parseJsonColumns(x,["payload_json"]))},200,cors);
+      }
+
       if (url.pathname === "/api/studies" && request.method === "GET") {
         const limit = Math.max(1, Math.min(Number(url.searchParams.get("limit") || 100), 200));
         const result = await env.DB.prepare(
