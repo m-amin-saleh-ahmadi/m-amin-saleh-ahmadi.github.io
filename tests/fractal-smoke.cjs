@@ -188,6 +188,21 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=main', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#sf-title')?.textContent?.includes('M.A.S.A.'), null, { timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll('#sf-tree .sf-node').length >= 2, null, { timeout: 15000 });
+    for (const branch of [
+      { id: 'risk', title: 'Risk & Decision Science', route: 'Risk/' },
+      { id: 'mhrp', title: 'Multi-Hazard Risk Planning', route: 'MHRP/' },
+      { id: 'qc', title: 'Coatings & Inspection Engineering', route: 'QC/' },
+      { id: 'cee', title: 'Civil Engineering Examinations', route: 'CEE/' }
+    ]) {
+      await page.goto('http://127.0.0.1:4173/network/site-fractal.html?site=' + branch.id, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction((expected) => document.querySelector('#sf-title')?.textContent?.includes(expected), branch.title, { timeout: 15000 });
+      await page.waitForFunction(() => document.querySelectorAll('#sf-tools .sf-tool-card').length >= 4, null, { timeout: 15000 });
+      await page.waitForFunction(() => document.querySelector('#sf-tree')?.textContent?.trim().length > 20, null, { timeout: 15000 });
+      const directUrl = await page.locator('#sf-actions a').first().getAttribute('href');
+      if (directUrl !== 'https://m-amin-saleh-ahmadi.github.io/' + branch.route) {
+        throw new Error(branch.id + ' specialist branch resolves to the wrong canonical destination: ' + directUrl);
+      }
+    }
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
 
     await page.goto('http://127.0.0.1:4173/Fractal/systems-lab.html', { waitUntil: 'domcontentloaded' });
@@ -250,6 +265,6 @@ const { chromium } = require('playwright');
     const physicsRoute = await page.evaluate(() => window.MASA.Learning.supportsPhysics('geospatial-data-hub', 'shallow_water_2d'));
     if (!physicsRoute) throw new Error('Module-level physics plugin routing is unavailable');
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal smoke passed: calculations, network graph, recursive explorer, bilingual search and nine specialist skills.');
+    console.log('Fractal smoke passed: calculations, all seven specialist branches, recursive explorer, bilingual search and nine specialist skills.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

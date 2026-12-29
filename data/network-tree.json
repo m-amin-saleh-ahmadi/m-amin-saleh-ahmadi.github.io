@@ -1053,7 +1053,8 @@
             ],
             "site_id": "fractal-workspace",
             "site_url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
-            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
           },
           {
             "id": "sde",
@@ -2230,7 +2231,8 @@
             ],
             "site_id": "sde",
             "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
           }
         ]
       },
