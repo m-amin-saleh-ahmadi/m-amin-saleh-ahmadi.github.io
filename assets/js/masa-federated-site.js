@@ -9,9 +9,10 @@ let statusPromise=null;
 async function getStatus(options={}){
  if(options.refresh)statusPromise=null;
  if(!statusPromise)statusPromise=(async()=>{
-  const [cognitive,learning]=await Promise.all([
+  const [cognitive,learning,siteRecord]=await Promise.all([
    NS.Cognitive?.getStatus?NS.Cognitive.getStatus():Promise.reject(new Error('Cognitive registry client unavailable')),
-   NS.Learning?.status?NS.Learning.status():Promise.reject(new Error('Learning profile client unavailable'))
+   NS.Learning?.status?NS.Learning.status():Promise.reject(new Error('Learning profile client unavailable')),
+   NS.Cognitive?.findSite?NS.Cognitive.findSite(siteId):Promise.resolve(null)
   ]);
   const federation=NS.Federation?.status?NS.Federation.status():{persistent:false,recordCount:0,storage:'unavailable'};
   const result={
@@ -20,7 +21,9 @@ async function getStatus(options={}){
    registered_modules:cognitive.modules,
    knowledge_nodes:cognitive.knowledge_nodes,
    knowledge_edges:cognitive.knowledge_edges,
-   site_modules:learning.module_count,
+   site_modules:Array.isArray(siteRecord?.modules)?siteRecord.modules.length:learning.module_count,
+   learning_profile_modules:learning.module_count,
+   learning_profile_site_id:learning.profile_site_id||siteId,
    statistical_methods:(learning.statistical_methods||[]).length,
    physics_plugins:(learning.physics_plugins||[]).length,
    physics_plugin_ids:learning.physics_plugins||[],
