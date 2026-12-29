@@ -12,6 +12,8 @@ on:
       - "learning/index.html"
       - "data/learning-profile.json"
       - "data/learning-fabric-registry.json"
+      - "data/singular-cognitive-registry.json"
+      - "SDE/data/learning-profile.json"
       - ".github/workflows/learning-fabric-tests.yml"
   pull_request:
     paths:
