@@ -13,6 +13,9 @@ on:
       - "engine/test_learning_physics.py"
       - "assets/js/masa-learning-fabric.js"
       - "assets/js/masa-global-footer.js"
+      - "assets/js/masa-federated-site.js"
+      - "assets/js/masa-federation-bridge.js"
+      - "tests/federated-site-bootstrap.test.cjs"
       - "tests/learning-fabric.test.cjs"
       - "scripts/validate-learning-network.mjs"
       - "learning/index.html"
@@ -43,7 +46,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node --test tests/learning-fabric.test.cjs tests/cognitive-core-client.test.cjs
+      - run: node --test tests/learning-fabric.test.cjs tests/cognitive-core-client.test.cjs tests/federated-site-bootstrap.test.cjs
       - run: node scripts/validate-learning-network.mjs
   statistical:
     runs-on: ubuntu-latest
