@@ -2,7 +2,7 @@
 const NS=window.MASA=window.MASA||{};
 if(NS.Federation&&NS.Federation.schemaVersion)return;
 const VERSION='2.0.0',KEY='masa:singularity:records:v2',MAX_RECORDS=50,MAX_BYTES=500000;
-let memory=[],pending=null,subscribers=new Set(),persistent=true;
+let memory=[],pending=null,subscribers=new Set(),persistent=true,coreStatus=null;
 const clone=v=>JSON.parse(JSON.stringify(v));
 function storage(){try{return window.localStorage;}catch(_){persistent=false;return null;}}
 function read(){
@@ -70,7 +70,7 @@ function render(){
  body.replaceChildren();
  const scope=el('p',{},state.recordCount+' record(s) · '+state.storage+'.');scope.style.cssText='color:#c1d1dc;margin:4px 0 8px';
  body.append(scope);
- const core=el('p',{id:'masa-federation-core-status'},'Central cognitive registry loading…');core.style.cssText='color:#9edfd4;margin:0 0 8px;font-size:11px';body.append(core);
+ const core=el('p',{id:'masa-federation-core-status'},coreStatus?((coreStatus.site_id||'site')+' · '+(coreStatus.site_modules||0)+' modules · '+(coreStatus.statistical_methods||0)+' statistical methods · '+(coreStatus.physics_plugins||0)+' physics plugins'):'Central cognitive registry loading…');core.style.cssText='color:#9edfd4;margin:0 0 8px;font-size:11px';body.append(core);
  const note=el('p',{},'Shared across M.A.S.A. site paths in this browser profile. Not uploaded to a server or synced across devices.');note.style.cssText='color:#9db3c1;margin:0 0 8px;font-size:11px';body.append(note);
  if(pending){
   const box=el('div');box.style.cssText='border:1px solid #4d899b;border-radius:8px;padding:9px;margin:8px 0';
@@ -89,7 +89,7 @@ function render(){
 }
 function start(){
  NS.Federation={schemaVersion:VERSION,publishResult,list,get,subscribe,status,prepare};
- window.addEventListener('masa:federated-site:ready',event=>{const target=document.getElementById('masa-federation-core-status');if(target){const d=event.detail||{};target.textContent=(d.site_id||'site')+' · '+(d.site_modules||0)+' modules · '+(d.statistical_methods||0)+' statistical methods · '+(d.physics_plugins||0)+' physics plugins';}});
+ window.addEventListener('masa:federated-site:ready',event=>{coreStatus=event.detail||null;render();});
  window.addEventListener('storage',event=>{if(event.key===KEY){emit('masa:federation:records-updated',{records:list()});render();}});
  window.addEventListener('masa:result-ready',event=>prepare(event.detail));
  window.addEventListener('masa:federation:record-shared',()=>render());
