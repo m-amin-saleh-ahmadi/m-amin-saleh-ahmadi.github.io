@@ -19,8 +19,8 @@ The central repository is the network control plane. It owns the canonical feder
 3. Rank only currently executable modules using criticality, expected impact, uncertainty, freshness and compute cost. Dependencies always take precedence.
 4. Execute connected specialist adapters in their owning domains; absent adapters are marked `blocked_no_handler`, never simulated as successful.
 5. Collect typed outcomes with units, provenance, assumptions, uncertainty, model version and validation state.
-6. Apply statistical ensemble updates only from independently verified feedback on compatible tasks and units.
-7. Apply physics residual gates only to modules with defensible governing equations, constitutive laws, units and initial/boundary conditions.
+6. Call the shared `engine/learning_fabric.py` regression, Gaussian NLL, interval coverage, conformal calibration and leakage-guard primitives; apply statistical ensemble updates only from independently verified feedback on compatible tasks and units.
+7. Route physics only through module-declared plugins; connect `engine/pinn_feedback.py` for verified adaptive PINN loss weights and residual-based sampling, then apply residual gates only where governing equations, constitutive laws, units and initial/boundary conditions are defensible.
 8. Persist an audit event and produce a screening-only report. Operational decisions remain gated by specialist validation and human approval.
 
 ## Cross-module learning policy
