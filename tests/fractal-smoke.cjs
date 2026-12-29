@@ -257,7 +257,7 @@ const { chromium } = require('playwright');
     if (!treeText.includes('Autonomous Fractal Agent') || !treeText.includes('Intelligent federated search')) {
       throw new Error('Recursive global explorer does not expose the canonical agent and search branches');
     }
-    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست اولیه آماده است'), null, { timeout: 90000 }).catch(async error => {
+    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست آماده است'), null, { timeout: 90000 }).catch(async error => {
       const status = await page.locator('#search-status').textContent().catch(() => 'status element missing');
       throw new Error('Federated search did not initialize; status=' + status + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
     });
