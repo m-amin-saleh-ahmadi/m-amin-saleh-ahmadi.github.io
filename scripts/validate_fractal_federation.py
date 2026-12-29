@@ -130,7 +130,7 @@ assert "domain-navigation-registry" in known and "engineering-calculation-contra
 # Validate the canonical domain-navigation registry.
 nav = json.loads(Path("data/domain-navigation.json").read_text(encoding="utf-8"))
 assert nav.get("schema_version") == "1.1.0"
-expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/", "sde": "/SDE/"}
+expected_sites = {"portal": "/", "rd": "/R-D/", "risk": "/Risk/", "qc": "/QC/", "cee": "/CEE/", "mhrp": "/MHRP/", "sde": "/MHRP/sde/"}
 sites = nav.get("sites", [])
 assert {s.get("id") for s in sites} == set(expected_sites), "Expected seven canonical site routes"
 route_count = 0
@@ -188,7 +188,7 @@ site_repositories = {
     "qc": "m-amin-saleh-ahmadi/QC",
     "cee": "m-amin-saleh-ahmadi/CEE",
     "mhrp": "m-amin-saleh-ahmadi/MHRP",
-    "sde": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+    "sde": "m-amin-saleh-ahmadi/MHRP",
 }
 for site in sites:
     sid = site["id"]
