@@ -35,7 +35,7 @@ Validation requires disjoint train/validation data hashes, metrics, calibration,
 - `engine/singular_cognitive_core.py` provides deterministic scheduling, provenance validation, typed transfers, verified learning and model governance.
 - `cloudflare/worker/migrations/0002_singular_cognitive_fabric.sql` adds persistent D1 stores for graph records, model cards, feedback and audit events.
 - Worker API writes require bearer authentication; public reads expose only approved metadata.
-- The Worker migration and deployment remain behind the existing manual `DEPLOY` confirmation and configured GitHub Actions secrets. No secret is placed in browser code.
+- The push deployment workflow attempts D1 schema/migration and Worker deployment when Worker files change; a separate manual workflow requires explicit `DEPLOY` confirmation. No secret is placed in browser code.
 - GitHub Pages does not run Python or provide cross-device server persistence by itself.
 
 ## Honest deployment status
