@@ -92,7 +92,7 @@ for (const file of htmlFiles) {
     const type = (attrs.match(/\btype\s*=\s*["']([^"']+)["']/i) || [])[1] || 'text/javascript';
     if (!/(?:java|ecma)script|module/i.test(type) || /json/i.test(type)) continue;
     const extension = /module/i.test(type) ? '.mjs' : '.js';
-    const temp = path.join(os.tmpdir(), 'masa-inline-' + Buffer.from(file + ':' + htmlFiles.indexOf(file)).toString('hex') + extension);
+    const temp = path.join(os.tmpdir(), 'masa-inline-' + String(htmlFiles.indexOf(file)) + extension);
     fs.writeFileSync(temp, code);
     const check = spawnSync(process.execPath, ['--check', temp], { encoding: 'utf8' });
     fs.rmSync(temp, { force: true });
