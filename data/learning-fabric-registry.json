@@ -155,9 +155,9 @@
     "real_project_datasets_connected": false,
     "field_validation_complete": false,
     "automatic_promotion": false,
-    "server_side_event_bus": "D1 schema and protected endpoints implemented; not live until guarded deployment",
+    "server_side_event_bus": "Worker API tests pass; production deployment blocked by Cloudflare D1 API authorization code 10000",
     "local_browser_exchange_only": true,
-    "persistent_knowledge_store": "D1 migration implemented; deployment pending",
+    "persistent_knowledge_store": "D1 schema and protected API implemented; production migration blocked until Cloudflare API token has Account D1 Edit permission",
     "cross_module_feedback": "verified-only contract implemented; no production training claimed"
   },
   "cognitive_core": {
