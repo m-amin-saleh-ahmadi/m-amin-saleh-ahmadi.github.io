@@ -7,7 +7,7 @@ const source=fs.readFileSync('assets/js/masa-federated-site.js','utf8');
 function runtime(path='/'){
  const events=[];
  const window={MASA:{
-  Cognitive:{getStatus:async()=>({sites:8,modules:36,knowledge_nodes:40,knowledge_edges:80,persistent_api_configured:false,runtime_mode:'versioned-static-registry'})},
+  Cognitive:{getStatus:async()=>({sites:8,modules:36,knowledge_nodes:40,knowledge_edges:80,persistent_api_configured:false,runtime_mode:'versioned-static-registry'}),findSite:async id=>({id,modules:Array(id==='fractal'?2:5).fill('module')})},
   Learning:{status:async()=>({module_count:5,statistical_methods:Array(9).fill('method'),physics_plugins:Array(3).fill('plugin'),trained_weights:false,field_validated:false,training_status:'framework-and-tests-only'}),createRunEnvelope:async input=>({schema_version:'2.0.0',source_site:siteFor(path),validation_status:'pending',record_id:input.record_id})},
   Federation:{status:()=>({persistent:true,recordCount:2,storage:'same-origin localStorage'}),list:()=>[{record_id:'r1'}],publishResult:envelope=>envelope}
  },dispatchEvent:event=>events.push(event)};
@@ -42,6 +42,14 @@ test('federated status distinguishes same-origin browser exchange from server pe
  assert.equal(status.local_exchange.persistent,true);
  assert.equal(status.server_api_configured,false);
  assert.equal(status.trained_weights,false);
+});
+
+test('Fractal reports its own registry modules while reusing root learning capabilities',async()=>{
+ const {api}=runtime('/Fractal/');
+ const status=await api.getStatus();
+ assert.equal(status.site_id,'fractal');
+ assert.equal(status.site_modules,2);
+ assert.equal(status.learning_profile_site_id,'main');
 });
 
 test('federated result submission remains pending and is bound to the active site',async()=>{
