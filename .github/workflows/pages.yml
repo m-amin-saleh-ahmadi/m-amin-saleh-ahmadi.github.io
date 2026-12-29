@@ -23,6 +23,7 @@ jobs:
       - name: Inject universal fractal network shell into every HTML page
         run: |
           python3 - <<'PY'
+          import os
           from pathlib import Path
           tag = '<script src="https://m-amin-saleh-ahmadi.github.io/assets/js/masa-global-footer.js" defer></script>'
           excluded = {'.git', 'node_modules', 'out', '_site'}
@@ -55,6 +56,16 @@ jobs:
               page.write_text(source, encoding='utf-8')
               dynamic_changed += 1
           print(f'Dynamic network search injected into {dynamic_changed} HTML pages.')
+          build_sha = os.environ.get('GITHUB_SHA', 'unknown')
+          home = Path('index.html')
+          home_source = home.read_text(encoding='utf-8')
+          build_marker = f'<meta name="masa-build-sha" content="{build_sha}">'
+          if '</head>' not in home_source:
+              raise SystemExit('Homepage is missing </head>; cannot stamp the deployment SHA.')
+          if build_marker not in home_source:
+              home_source = home_source.replace('</head>', build_marker + '\\n</head>', 1)
+              home.write_text(home_source, encoding='utf-8')
+          print(f'Homepage deployment marker stamped with {build_sha}.')
           PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
