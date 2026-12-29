@@ -58,7 +58,7 @@ test('MCDA methods reject invalid directions and strategy coefficients',()=>{
 });
 test('AHP consistency uses criterion-count-specific random indices through 15',()=>{
  const matrix=Array.from({length:11},(_,i)=>Array.from({length:11},(_,j)=>i===j?1:1));
- const r=E.ahpWeights(matrix);assert.equal(r.consistencyRatio,0);assert.equal(r.consistent,true);
+ const r=E.ahpWeights(matrix);assert.equal(r.consistencyRatio,0);assert.equal(r.consistent,true);assert.throws(()=>E.ahpWeights(Array.from({length:16},(_,i)=>Array.from({length:16},(_,j)=>i===j?1:1))),/2–15/);
 });
 
 test('VIKOR returns a complete ordered ranking',()=>{
