@@ -1,6 +1,7 @@
 """Offline quality tests for the research discovery collector."""
 import sys
 import unittest
+from datetime import timedelta
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import collect
@@ -19,6 +20,10 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertIsNotNone(dt)
         self.assertEqual(dt.tzinfo, collect.timezone.utc)
         self.assertEqual(dt.hour, 15)
+
+    def test_future_date_window_matches_ci_validation(self):
+        self.assertTrue(collect.in_window((collect.NOW + timedelta(hours=11)).isoformat()))
+        self.assertFalse(collect.in_window((collect.NOW + timedelta(hours=13)).isoformat()))
 
     def test_record_preserves_doi_authors_publisher_and_type(self):
         item = collect.rec(
