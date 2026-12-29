@@ -39,7 +39,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, re
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timezone
           from email.utils import parsedate_to_datetime
           p=json.load(open("intelligence/data/latest.json",encoding="utf-8"))
           assert p["schema_version"] == "1.2.0"
@@ -64,7 +64,7 @@ jobs:
               try: d=datetime.fromisoformat(value.replace("Z","+00:00"))
               except ValueError: d=parsedate_to_datetime(value)
               if d.tzinfo is None: d=d.replace(tzinfo=timezone.utc)
-              assert d <= now + timedelta(hours=12), x.get("title")  # Must match collect.py in_window()
+              assert d <= now, x.get("title")  # Future-dated records are excluded by collect.py in_window()
           print("Validated",len(p["records"]),"discovery records and geographic/date policy")
           PY
       - name: Stage protected-branch update PR
