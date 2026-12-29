@@ -142,6 +142,15 @@
       "profile": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
     },
     {
+      "id": "fractal",
+      "name": "Fractal Systems Engineering",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/data/learning-profile.json",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "parent": "main",
+      "role": "recursive-systems-orchestration"
+    },
+    {
       "id": "sde",
       "name": "SDE · Structural Design & Engineering Intelligence",
       "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
@@ -155,10 +164,11 @@
     "real_project_datasets_connected": false,
     "field_validation_complete": false,
     "automatic_promotion": false,
-    "server_side_event_bus": "Worker API tests pass; production deployment blocked by Cloudflare D1 API authorization code 10000",
+    "server_side_event_bus": "Worker API and D1 schema implemented; production activation remains blocked until Cloudflare Account D1 Edit permission is granted and guarded deployment succeeds.",
     "local_browser_exchange_only": true,
     "persistent_knowledge_store": "D1 schema and protected API implemented; production migration blocked until Cloudflare API token has Account D1 Edit permission",
-    "cross_module_feedback": "verified-only contract implemented; no production training claimed"
+    "cross_module_feedback": "verified-only contract implemented; no production training claimed",
+    "browser_exchange_scope": "Same-origin path sites share localStorage only within the same browser profile; no cross-device or server persistence."
   },
   "cognitive_core": {
     "id": "masa-singular-cognitive-core",
