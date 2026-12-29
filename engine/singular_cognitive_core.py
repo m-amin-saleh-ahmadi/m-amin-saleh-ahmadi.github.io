@@ -98,7 +98,7 @@ class FederatedModuleRegistry:
         if len(self.sites)!=len(document.get("sites",[])): raise ValueError("Duplicate site IDs")
         self.modules={}
         self.module_contracts=document.get("module_contracts",{})
-        allowed_physics={item["id"] for item in document.get("learning",{}).get("physics_plugins",[])}
+        allowed_physics=set(document.get("learning",{}).get("physics_plugins",[]))
         for site in document["sites"]:
             for module_id in site["modules"]:
                 key=f'{site["id"]}:{module_id}'
