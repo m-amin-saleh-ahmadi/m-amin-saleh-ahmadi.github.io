@@ -53,6 +53,15 @@ jobs:
             echo "model_configured=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Bootstrap D1 schema idempotently
+        if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/worker
+          command: d1 execute masa-db --remote --file=schema.sql
+
       - name: Apply versioned D1 migrations
         if: inputs.confirm_production == 'DEPLOY' && steps.credentials.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
