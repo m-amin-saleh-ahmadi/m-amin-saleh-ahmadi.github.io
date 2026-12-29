@@ -7,6 +7,7 @@ compatibility_date = "2026-12-21"
 binding = "DB"
 database_name = "masa-db"
 database_id = "9a2c8cce-51c0-4ddd-8f8e-8417b032c2ce"
+migrations_dir = "migrations"
 
 [vars]
 APP_ENV = "production"
