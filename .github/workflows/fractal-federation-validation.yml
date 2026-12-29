@@ -5,6 +5,7 @@ on:
     paths:
       - 'data/fractal-flow-model.json'
       - 'scripts/validate_fractal_federation.py'
+      - 'scripts/validate_federation_parent_alignment.py'
       - 'docs/FRACTAL_FEDERATION_ARCHITECTURE.md'
       - 'data/network-tree.json'
       - 'data/masa-node.json'
@@ -53,3 +54,5 @@ jobs:
         run: node --check assets/js/masa-singularity-core.js
       - name: Validate fractal federation, route registry and XML sitemap
         run: python scripts/validate_fractal_federation.py
+      - name: Verify node-index parents against canonical tree
+        run: python scripts/validate_federation_parent_alignment.py
