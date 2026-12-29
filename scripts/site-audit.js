@@ -16,6 +16,16 @@ function walk(dir) {
 }
 walk(process.cwd());
 htmlFiles.sort();
+const federatedSitePrefixes = new Set();
+const registryPath = path.join(process.cwd(), 'data', 'network-registry.json');
+if (fs.existsSync(registryPath)) {
+  const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  for (const site of registry.sites || []) {
+    if (!site.url || !site.repository || site.repository === 'm-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io') continue;
+    const prefix = new URL(site.url).pathname.replace(/^\\/+|\\/+$/g, '').split('/')[0];
+    if (prefix) federatedSitePrefixes.add(prefix);
+  }
+}
 function markupOnly(source) {
   return source.replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
@@ -72,6 +82,9 @@ for (const file of htmlFiles) {
         if (!seen.has(fragment)) errors.push(file + ': missing local anchor ' + value);
         continue;
       }
+      const pathname = value.split('#')[0].split('?')[0];
+      const firstSegment = pathname.replace(/^\\.\\//, '').replace(/^\\//, '').split('/')[0];
+      if (federatedSitePrefixes.has(firstSegment)) continue;
       const target = resolveLocalTarget(file, value);
       if (!fs.existsSync(target)) {
         errors.push(file + ': missing local ' + kind + ' target ' + value);
