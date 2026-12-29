@@ -42,6 +42,8 @@ function makeCognitiveEnv() {
               if (sql.includes("COUNT(*) AS count")) return {count:0};
               if (sql.includes("SELECT event_hash FROM cognitive_audit_log")) return null;
               if (sql.includes("SELECT node_id FROM cognitive_nodes")) return {node_id:args[0]};
+              if (sql.includes("SELECT model_id FROM cognitive_models")) return {model_id:args[0]};
+              if (sql.includes("SELECT event_id FROM cognitive_events")) return {event_id:args[0]};
               return null;
             },
             run: async () => ({meta:{changes:1}})
@@ -418,4 +420,27 @@ test("cognitive model intake only accepts candidate status", async () => {
     body:JSON.stringify({model_id:"qc-corrosion-v1",owner_site:"qc",domain:"corrosion",version:"1.0",lifecycle_status:"approved"})
   }),env);
   assert.equal(response.status,422);
+});
+
+test("cognitive event review requires independent validation evidence", async () => {
+  const env=makeCognitiveEnv();
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/events/event-123/review",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({reviewer:"Engineering reviewer",validation_status:"validated",
+      evidence:{provenance_verified:true,units_verified:true,domain_validation_passed:true,independent_review:true}})
+  }),env);
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(body.validation_status,"validated");
+});
+
+test("cognitive feedback is recorded pending and needs validated evidence to verify", async () => {
+  const env=makeCognitiveEnv();
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/feedback",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({model_id:"model-1",source_site:"qc",task_domain:"corrosion",metric_name:"rmse",metric_value:.12,units:"dimensionless"})
+  }),env);
+  const body=await response.json();
+  assert.equal(response.status,201);
+  assert.equal(body.verification_status,"pending");
 });
