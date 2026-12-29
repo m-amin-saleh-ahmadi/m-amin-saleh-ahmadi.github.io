@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const hub=fs.readFileSync('data-hub-calculators.html','utf8');
-const hubScript=hub.match(/<script>\\s*([\\s\\S]*?)<\\/script>/i);
+const hubScript=hub.match(/<script>\s*([\s\S]*?)<\/script>/i);
 assert.ok(hubScript,'data hub inline script missing');
 const elements=new Map();
 const get=id=>{if(!elements.has(id))elements.set(id,{value:'',innerHTML:'',onclick:null});return elements.get(id);};
@@ -22,7 +22,7 @@ set('s',-.001);get('calc-manning').onclick();assert.match(out('manning-out'),/ن
 set('x1',.8);set('w1',.5);set('x2',.6);set('w2',.2);set('x3',.7);set('w3',.3);get('calc-index').onclick();assert.match(out('index-out'),/0.73/);
 set('x1','');get('calc-index').onclick();assert.match(out('index-out'),/الزامی/);
 const lab=fs.readFileSync('engineering-lab.html','utf8');
-const inline=[...lab.matchAll(/<script>\\s*([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]).find(s=>s.includes('const read=id=>'));
+const inline=[...lab.matchAll(/<script>\s*([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes('const read=id=>'));
 assert.ok(inline,'integrated engineering lab calculator script missing');
 const inputs=new Map();
 const input=id=>{if(!inputs.has(id))inputs.set(id,{value:''});return inputs.get(id);};
