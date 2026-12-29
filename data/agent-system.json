@@ -43,7 +43,7 @@
       "model-lifecycle-governance",
       "persistent-audit-ledger"
     ],
-    "runtime_api": "Cloudflare Worker protected cognitive API; D1 migration and guarded deployment pending"
+    "runtime_api": "Protected Cloudflare Worker cognitive API implemented; D1 activation blocked until Cloudflare API token has Account D1 Edit permission"
   },
   "specialist_nodes": [
     {

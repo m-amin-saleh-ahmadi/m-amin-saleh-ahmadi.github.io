@@ -1,5 +1,4 @@
 -- M.A.S.A. singular cognitive fabric: persistent, typed and auditable federation stores.
-PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS cognitive_nodes (
   node_id TEXT PRIMARY KEY,

@@ -35,7 +35,7 @@ Bearer-authenticated server endpoints:
 - `POST /api/cognitive/models/{id}/promote` — require independent validation evidence; approval additionally requires explicit human approval.
 - `GET /api/cognitive/audit` — authenticated audit trail.
 
-No browser token is used. New events and feedback are not trusted learning signals until independently reviewed. Model promotion is never automatic. The migration and API become persistent in production only after the manual workflow is run with `confirm_production=DEPLOY` and configured Cloudflare/GitHub secrets.
+No browser token is used. New events and feedback are not trusted learning signals until independently reviewed. Model promotion is never automatic. The push workflow attempts schema/migration and Worker deployment when Worker files change; the separate guarded manual workflow requires `confirm_production=DEPLOY`. Both require Cloudflare D1 edit permission and configured secrets.
 
 ## Autonomous agent runtime
 - `POST /api/agent/run` is bearer-authenticated and origin-restricted.
@@ -61,3 +61,7 @@ No browser token is used. New events and feedback are not trusted learning signa
 Use `.github/workflows/deploy-masa-cloudflare-worker.yml` only after reviewing the code and adding the Cloudflare account credentials and API token as repository Actions secrets. Type `DEPLOY` into its manual confirmation field to authorize production deployment. To activate model inference in the same deployment, also add the three `MASA_MODEL_*` secrets. Without them the Worker can be deployed but the model route intentionally returns HTTP 503. Never paste secrets into chat or commit them.
 
 Provider compatibility: this Worker currently speaks the OpenAI Chat Completions request/response format. A native Vertex AI/Google ADK adapter is not implemented. If the owner selects Vertex AI, an authenticated adapter and its Google Cloud identity/permission model must be designed and tested before enabling it.
+
+
+## Production D1 permission prerequisite
+The repository's push deployment workflow applies `schema.sql` and then the versioned D1 migration before deploying the Worker. The 2026-12-29 deployment attempt authenticated to Cloudflare but the D1 import endpoint returned API authorization code `10000`; the Worker deployment was therefore correctly skipped. The Cloudflare API token must include **Account → D1 → Edit** permission for the `masa-db` database. The token value is never printed or embedded in client code. After updating the token permission, rerun the Worker deployment workflow; do not bypass the schema step.

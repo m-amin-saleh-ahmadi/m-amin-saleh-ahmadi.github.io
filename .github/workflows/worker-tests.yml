@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "cloudflare/worker/**"
+      - "tests/cognitive-d1-schema.test.cjs"
       - ".github/workflows/worker-tests.yml"
   push:
     branches:
       - main
     paths:
       - "cloudflare/worker/**"
+      - "tests/cognitive-d1-schema.test.cjs"
       - ".github/workflows/worker-tests.yml"
 
 permissions:
@@ -28,4 +30,4 @@ jobs:
       - name: Validate Worker JavaScript syntax
         run: node --check cloudflare/worker/src/index.js
       - name: Run Worker API security tests
-        run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js
+        run: node --experimental-default-type=module --test cloudflare/worker/tests/worker.test.js tests/cognitive-d1-schema.test.cjs

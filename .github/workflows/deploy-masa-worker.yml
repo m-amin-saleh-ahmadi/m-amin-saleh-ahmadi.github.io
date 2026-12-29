@@ -54,6 +54,12 @@ jobs:
         run: |
           npx --yes wrangler@4 d1 execute masa-db --remote --file=cloudflare/worker/schema.sql --config=cloudflare/worker/wrangler.toml
 
+      - name: Apply versioned D1 migrations
+        env:
+          CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
+        run: |
+          npx --yes wrangler@4 d1 migrations apply masa-db --remote --config=cloudflare/worker/wrangler.toml
+
       - name: Set API token secret
         env:
           CLOUDFLARE_ACCOUNT_ID: "96ee4194427f528299f9c23b06b06acd"
