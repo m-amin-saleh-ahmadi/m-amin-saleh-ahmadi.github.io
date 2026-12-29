@@ -1,7 +1,7 @@
-import { test } from "node:test";
-import assert from "node:assert/strict";
-import fs from "node:fs";
-import vm from "node:vm";
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
 
 const source=fs.readFileSync("assets/js/masa-cognitive-core.js","utf8");
 const registry=JSON.parse(fs.readFileSync("data/singular-cognitive-registry.json","utf8"));
