@@ -6,6 +6,20 @@ const { chromium } = require('playwright');
   page.on('pageerror', e => { errors.push(e.message); console.error('[browser-pageerror]', e.message); });
   page.on('console', msg => { if (msg.type() === 'error') console.error('[browser-console-error]', msg.text()); });
   try {
+    const routeCases = [
+      { source: '/undefined', target: '/' },
+      { source: '/null', target: '/' },
+      { source: '/network/relations.html', target: '/network/tree.html' },
+      { source: '/masa-academic-website/', target: '/social/intelligence.html' },
+      { source: '/masa-physics-informed-riskchanges/', target: '/MHRP/singular-risk-engine/' }
+    ];
+    for (const route of routeCases) {
+      const response = await page.goto('http://127.0.0.1:4173' + route.source, { waitUntil: 'domcontentloaded' });
+      await page.waitForURL(url => url.pathname === route.target, { timeout: 10000 });
+      if (!response || response.status() >= 400) {
+        throw new Error('Legacy route did not return a successful navigation response: ' + route.source);
+      }
+    }
 
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.locator('#fractal-ecosystem').waitFor({ state: 'visible' });
