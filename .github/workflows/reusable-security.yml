@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   codeql:
-    if: inputs.run_codeql
+    if: inputs.run_codeql && github.repository_visibility == 'public'
     name: CodeQL static analysis
     runs-on: ubuntu-latest
     permissions:
@@ -44,7 +44,7 @@ jobs:
 
   dependency-review:
     name: Dependency review
-    if: github.event_name == 'pull_request' && inputs.run_dependency_review
+    if: github.event_name == 'pull_request' && inputs.run_dependency_review && github.repository_visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       contents: read
