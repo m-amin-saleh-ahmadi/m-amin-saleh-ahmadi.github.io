@@ -41,7 +41,26 @@ test('Entropy weights are normalized',()=>{
 test('Pareto front excludes dominated alternatives',()=>{
  assert.deepEqual(E.paretoFront([[9,4],[8,5],[6,7]],['benefit','cost']),[1]);
 });
-test('VIKOR returns a complete ordered ranking',()=>{
+
+test('normalized physical indices reject out-of-range values instead of clipping',()=>{
+ assert.throws(()=>E.calculate('riskindex',{hazard:1.2,exposure:.5,vulnerability:.5,capacity:.2}),/within/);
+ assert.throws(()=>E.calculate('cascade',{p:.5,q:1.1,steps:2}),/within/);
+ assert.throws(()=>E.calculate('resilience',{robustness:6,redundancy:1,resourcefulness:1,rapidity:1}),/within/);
+});
+test('Magnus dew-point calculation rejects temperatures outside its supported range',()=>{
+ assert.throws(()=>E.calculate('dewpoint',{temp:-243.12,rh:50}),/−45/);
+ assert.ok(Number.isFinite(E.calculate('dewpoint',{temp:-5,rh:80}).value));
+});
+test('MCDA methods reject invalid directions and strategy coefficients',()=>{
+ assert.throws(()=>E.topsis([[1,2],[3,4]],[.5,.5],['benefit','other']),/direction/);
+ assert.throws(()=>E.entropyWeights([[1,2],[2,1]],['benefit','other']),/Directions/);
+ assert.throws(()=>E.vikor([[1,2],[3,4]],[.5,.5],['benefit','cost'],NaN),/finite/);
+});
+test('AHP consistency uses criterion-count-specific random indices through 15',()=>{
+ const matrix=Array.from({length:11},(_,i)=>Array.from({length:11},(_,j)=>i===j?1:1));
+ const r=E.ahpWeights(matrix);assert.equal(r.consistencyRatio,0);assert.equal(r.consistent,true);
+});
+\ntest('VIKOR returns a complete ordered ranking',()=>{
  const r=E.vikor([[9,2],[6,5],[7,4]],[.5,.5],['benefit','cost']);
  assert.equal(r.length,3);
  assert.ok(r[0].Q<=r[1].Q&&r[1].Q<=r[2].Q);
