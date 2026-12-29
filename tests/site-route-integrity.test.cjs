@@ -33,7 +33,7 @@ test('known legacy routes have explicit maintained destinations', () => {
 
 test('fractal tree rejects missing and stringified nullish URLs instead of creating /undefined links', () => {
   const treeScript = fs.readFileSync('assets/js/masa-fractal-home.js', 'utf8');
-  assert.match(treeScript, /typeof raw!==\x27string\x27\|\|!raw\.trim\(\)\|\/\^\(undefined\|null\)\$\/i\.test\(raw\.trim\(\)\)/);
+  assert.ok(treeScript.includes("typeof raw!=='string'||!raw.trim()||/^(undefined|null)$/i.test(raw.trim())"));
 });
 
 test('fractal tree uses a named region rather than an invalid ARIA tree role', () => {
