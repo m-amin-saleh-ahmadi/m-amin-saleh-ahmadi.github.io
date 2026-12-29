@@ -19,7 +19,7 @@ test('legacy duplicate navigation is removed in favour of the canonical network 
 
 test('malformed null and undefined routes are recovered to the portal', () => {
   assert.match(notFound, /rawPath===\"\/undefined\"\|\|rawPath===\"\/null\"/);
-  assert.match(notFound, /location\.replace\(\"\/\/"\)/);
+  assert.ok(notFound.includes('location.replace("/")'));
 });
 
 test('known legacy routes have explicit maintained destinations', () => {
