@@ -22,6 +22,10 @@ on:
       - "learning/index.html"
       - "data/learning-profile.json"
       - "data/learning-fabric-registry.json"
+      - "SDE/data/learning-profile.json"
+      - "assets/js/masa-engine-federation.js"
+      - "data/engine-federation-registry.json"
+      - "tests/engine-federation.test.cjs"
       - ".github/workflows/learning-fabric-tests.yml"
   pull_request:
     paths:
@@ -35,6 +39,11 @@ on:
       - "learning/index.html"
       - "data/learning-profile.json"
       - "data/learning-fabric-registry.json"
+      - "data/singular-cognitive-registry.json"
+      - "SDE/data/learning-profile.json"
+      - "assets/js/masa-engine-federation.js"
+      - "data/engine-federation-registry.json"
+      - "tests/engine-federation.test.cjs"
       - ".github/workflows/learning-fabric-tests.yml"
   workflow_dispatch:
 permissions:
@@ -47,7 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node --test tests/learning-fabric.test.cjs tests/cognitive-core-client.test.cjs tests/federated-site-bootstrap.test.cjs tests/site-route-integrity.test.cjs
+      - run: node --test tests/learning-fabric.test.cjs tests/cognitive-core-client.test.cjs tests/federated-site-bootstrap.test.cjs tests/site-route-integrity.test.cjs tests/engine-federation.test.cjs
       - run: node scripts/validate-learning-network.mjs
   statistical:
     runs-on: ubuntu-latest
