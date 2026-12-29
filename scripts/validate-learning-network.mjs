@@ -4,6 +4,7 @@ const root = "https://m-amin-saleh-ahmadi.github.io/";
 const registry = JSON.parse(fs.readFileSync("data/learning-fabric-registry.json", "utf8"));
 const localMain = JSON.parse(fs.readFileSync("data/learning-profile.json", "utf8"));
 const localSDE = JSON.parse(fs.readFileSync("SDE/data/learning-profile.json", "utf8"));
+const cognitiveRegistry = JSON.parse(fs.readFileSync("data/singular-cognitive-registry.json", "utf8"));
 const sites = [
  {id:"main",repo:"m-amin-saleh-ahmadi.github.io",profile:root+"data/learning-profile.json"},
  {id:"rd",repo:"R-D",profile:root+"R-D/data/learning-profile.json"},
@@ -14,6 +15,13 @@ const sites = [
  {id:"sde",repo:"MHRP",profile:root+"MHRP/sde/data/learning-profile.json"}
 ];
 const descriptors=new Map(registry.sites.map(x=>[x.id,x]));
+const fractal=descriptors.get("fractal");
+assert.ok(fractal,"learning fabric registry must include Fractal");
+assert.equal(fractal.parent,"main","Fractal must remain a root-owned branch");
+assert.equal(fractal.profile,root+"data/learning-profile.json","Fractal must reuse the canonical root profile");
+const fractalNode=cognitiveRegistry.sites.find(x=>x.id==="fractal");
+assert.ok(fractalNode,"cognitive registry must include Fractal");
+assert.equal(fractalNode.parent,"main","Fractal cognitive node must remain under main");
 const plugins=new Set(registry.physics_plugins.map(x=>x.id));
 const common=new Set(registry.statistical_core),summary=[];
 for(const site of sites){
