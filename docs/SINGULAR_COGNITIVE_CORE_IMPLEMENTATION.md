@@ -40,3 +40,7 @@ Validation requires disjoint train/validation data hashes, metrics, calibration,
 
 ## Honest deployment status
 The central code and D1 migration are prepared for CI. A D1 database binding and Worker configuration already exist in the repository, but migration application and live Worker availability are not claimed until the guarded deployment workflow is explicitly run and its health checks pass. No model weights, raw project datasets or field-validated predictions are implied.
+
+
+## Production D1 permission prerequisite
+The repository's push deployment workflow applies `schema.sql` and then the versioned D1 migration before deploying the Worker. The 2026-12-29 deployment attempt authenticated to Cloudflare but the D1 import endpoint returned API authorization code `10000`; the Worker deployment was therefore correctly skipped. The Cloudflare API token must include **Account → D1 → Edit** permission for the `masa-db` database. The token value is never printed or embedded in client code. After updating the token permission, rerun the Worker deployment workflow; do not bypass the schema step.
