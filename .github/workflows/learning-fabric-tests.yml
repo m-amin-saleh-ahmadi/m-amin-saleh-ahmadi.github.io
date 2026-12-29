@@ -3,6 +3,12 @@ on:
   push:
     paths:
       - "engine/learning_fabric.py"
+      - "tests/cognitive-core-client.test.cjs"
+      - "assets/js/masa-cognitive-core.js"
+      - "data/knowledge-graph.json"
+      - "data/singular-cognitive-registry.json"
+      - "engine/test_singular_cognitive_core.py"
+      - "engine/singular_cognitive_core.py"
       - "engine/test_learning_fabric.py"
       - "engine/test_learning_physics.py"
       - "assets/js/masa-learning-fabric.js"
@@ -37,7 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: node --test tests/learning-fabric.test.cjs
+      - run: node --test tests/learning-fabric.test.cjs tests/cognitive-core-client.test.cjs
       - run: node scripts/validate-learning-network.mjs
   statistical:
     runs-on: ubuntu-latest
@@ -46,7 +52,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m unittest engine.test_learning_fabric -v
+      - run: python -m unittest engine.test_learning_fabric engine.test_singular_cognitive_core -v
   physics-autograd:
     runs-on: ubuntu-latest
     timeout-minutes: 20

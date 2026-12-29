@@ -23,6 +23,10 @@ The Singularity Core is a lightweight, read-only federation layer for the M.A.S.
 | `content/social/items/` | Canonical evidence-backed content and derivatives |
 | `state/social-publication-ledger.json` | Destination-specific idempotency and delivery state |
 | `assets/js/masa-singularity-core.js` | Browser-side read-only registry and graph client |
+| `data/singular-cognitive-registry.json` | Canonical cross-site module inventory, DAG dependencies and transfer policy |
+| `data/knowledge-graph.json` | Versioned typed knowledge graph for sites, methods, governance and dependencies |
+| `engine/singular_cognitive_core.py` | Adaptive scheduler, provenance, verified transfer, statistical feedback and model governance |
+| `cloudflare/worker/migrations/0002_singular_cognitive_fabric.sql` | Persistent D1 graph, event, model, feedback and audit schema |
 
 The registry is authoritative for discovery metadata, not proof of account access, engineering validity, or permission to publish.
 
@@ -31,6 +35,9 @@ The shared footer loads `assets/js/masa-singularity-core.js` on pages that consu
 
 ```js
 await window.MASA.Singularity.getRegistry();
+await window.MASA.Cognitive.getRegistry();
+await window.MASA.Cognitive.getGraph();
+await window.MASA.Cognitive.getStatus();
 await window.MASA.Singularity.getGraph();
 await window.MASA.Singularity.find('qc');
 await window.MASA.Singularity.search('coatings', { types: ['sites','capabilities'] });
@@ -46,7 +53,7 @@ Specialist tools remain authoritative for their own calculations. Cross-site exc
 
 ## Governance
 - GitHub Pages remains the canonical public entry point. Optional Vercel or Cloudflare mirrors may be configured per repository and must be validated independently; their presence does not imply synchronization or permission to incur paid costs.
-- The core is read-only. It does not publish, schedule, queue, approve, or write to third-party platforms.
+- The browser cognitive client is read-only. Protected Worker endpoints accept typed graph metadata, pending events, candidate models and feedback; feedback verification and model promotion require authenticated server-side review. The adaptive scheduler runs in the central Python orchestration layer and does not autonomously issue operational decisions.
 - Social publication requires current explicit approval for the exact content item and exact destination.
 - Telegram remains connection-test-only with `DRY_RUN=true` and `VERIFY_CONNECTION=true` until live bot identity and channel permissions pass preflight.
 - Academic and university opportunities are restricted to the USA, Australia and New Zealand.

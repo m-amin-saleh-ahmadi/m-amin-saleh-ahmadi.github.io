@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "title": "M.A.S.A. Singular Fractal Navigation Registry",
   "principles": [
     "One canonical root identity; autonomous specialist sites.",
@@ -196,6 +196,16 @@
               "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
               "source_path": "agent/index.html",
+              "site_id": "portal"
+            },
+            {
+              "id": "page-portal-cognitive-index-html",
+              "label": "Singular Cognitive Core",
+              "path": "cognitive/",
+              "kind": "page",
+              "url": "https://m-amin-saleh-ahmadi.github.io/cognitive/",
+              "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+              "source_path": "cognitive/index.html",
               "site_id": "portal"
             }
           ]

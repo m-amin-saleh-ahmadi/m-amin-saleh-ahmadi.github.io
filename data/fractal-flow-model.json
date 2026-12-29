@@ -1624,6 +1624,10 @@
         [
           "section-mhrp-structural-risk-reduction",
           "sde"
+        ],
+        [
+          "section-portal-network-governance-integration",
+          "page-portal-cognitive-index-html"
         ]
       ]
     },
@@ -5291,6 +5295,16 @@
       "repository": "m-amin-saleh-ahmadi/MHRP",
       "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
       "site_repository": "m-amin-saleh-ahmadi/MHRP"
+    },
+    {
+      "id": "page-portal-cognitive-index-html",
+      "kind": "page",
+      "scope": "Registered static page · cognitive/index.html",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/cognitive/",
+      "site_id": "portal",
+      "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+      "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
     }
   ],
   "boundaries": {

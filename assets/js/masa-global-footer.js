@@ -7,7 +7,8 @@ function loadLearningStack(){
   ['Interoperability',()=>!!NS.Interoperability,'masa-singularity-contracts.js'],
   ['Singularity',()=>!!NS.Singularity,'masa-singularity-core.js'],
   ['Federation',()=>!!NS.Federation,'masa-federation-bridge.js'],
-  ['Learning',()=>!!NS.Learning,'masa-learning-fabric.js']
+  ['Learning',()=>!!NS.Learning,'masa-learning-fabric.js'],
+  ['Cognitive',()=>!!NS.Cognitive,'masa-cognitive-core.js']
  ];
  const load=step=>new Promise(resolve=>{
   if(step[1]())return resolve();
@@ -24,6 +25,7 @@ function loadLearningStack(){
 const websites=[
  {title:'Fractal Core · Canonical Portal',url:root,icon:'⌘',desc:'Single identity, singular control plane and canonical tree for every GitHub website and repository.'},
  {title:'Singular Control Hub',url:root+'hub/',icon:'◎',desc:'Central control plane for all specialist sites, scientific sources, API health and research intelligence.'},
+ {title:'Singular Cognitive Core',url:root+'cognitive/',icon:'◉',desc:'Federated module registry, statistical and physics learning governance, typed knowledge graph and adaptive orchestration.'},
  {title:'Autonomous Fractal Engineering Agent',url:root+'agent/',icon:'✧',desc:'Bounded recursive planning, specialist routing, verification and governed handoff.'},
  {title:'Daily Research Brief',url:root+'daily-research-news.html',icon:'◷',desc:'Peer-reviewed research, standards updates and verified academic opportunities.'},
  {title:'Fractal Social Intelligence Hub',url:root+'social/',icon:'◎',desc:'Canonical content, platform adapters, brand routing and publication governance.'},

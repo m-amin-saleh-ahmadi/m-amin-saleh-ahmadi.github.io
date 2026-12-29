@@ -52,7 +52,7 @@ test('module runner exposes statistical and physics capabilities',async()=>{
 });
 test('global footer loads contracts, core, bridge and learning stack on static sites',()=>{
  const source=fs.readFileSync('assets/js/masa-global-footer.js','utf8');
- const sequence=['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-learning-fabric.js'];
+ const sequence=['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-learning-fabric.js','masa-cognitive-core.js'];
  let previous=-1;
  for(const file of sequence){const index=source.indexOf(file);assert.ok(index>previous,file+' is in ordered shared stack');previous=index;}
  assert.match(source,/loadLearningStack\(\);/);

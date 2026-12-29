@@ -1,0 +1,1081 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "masa-federated-knowledge-graph",
+  "root": "main",
+  "nodes": [
+    {
+      "id": "main",
+      "type": "site",
+      "label": "MAIN",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "parent": null,
+      "role": "central-control-plane"
+    },
+    {
+      "id": "rd",
+      "type": "site",
+      "label": "RD",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "parent": "main",
+      "role": "research-geospatial-physical-modelling"
+    },
+    {
+      "id": "risk",
+      "type": "site",
+      "label": "RISK",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "parent": "main",
+      "role": "probabilistic-risk-decision-support"
+    },
+    {
+      "id": "mhrp",
+      "type": "site",
+      "label": "MHRP",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "parent": "main",
+      "role": "multi-hazard-resilience-planning"
+    },
+    {
+      "id": "sde",
+      "type": "site",
+      "label": "SDE",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "parent": "mhrp",
+      "role": "structural-engineering-child-module"
+    },
+    {
+      "id": "qc",
+      "type": "site",
+      "label": "QC",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "parent": "main",
+      "role": "coatings-materials-inspection"
+    },
+    {
+      "id": "cee",
+      "type": "site",
+      "label": "CEE",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "parent": "main",
+      "role": "civil-engineering-exam-learning"
+    },
+    {
+      "id": "fractal",
+      "type": "site",
+      "label": "FRACTAL",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "parent": "main",
+      "role": "recursive-systems-engineering"
+    },
+    {
+      "id": "method:statistical-learning",
+      "type": "method-family",
+      "label": "Statistical learning"
+    },
+    {
+      "id": "method:physics-informed-learning",
+      "type": "method-family",
+      "label": "Physics-informed learning"
+    },
+    {
+      "id": "method:uncertainty-quantification",
+      "type": "method-family",
+      "label": "Uncertainty quantification"
+    },
+    {
+      "id": "method:multi-criteria-decision",
+      "type": "method-family",
+      "label": "Multi-criteria decision"
+    },
+    {
+      "id": "method:provenance-governance",
+      "type": "governance",
+      "label": "Provenance and model governance"
+    },
+    {
+      "id": "main:fractal-orchestration",
+      "type": "specialist-module",
+      "label": "fractal-orchestration",
+      "site_id": "main",
+      "owner_site": "main",
+      "statistical_methods": [
+        "anomaly_detection",
+        "bayesian_evidence_fusion",
+        "network_health_trends",
+        "uncertainty_tracking"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "main:research-intelligence",
+      "type": "specialist-module",
+      "label": "research-intelligence",
+      "site_id": "main",
+      "owner_site": "main",
+      "statistical_methods": [
+        "classification",
+        "ranking",
+        "deduplication",
+        "temporal_trend_analysis"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "main:geospatial-data-hub",
+      "type": "specialist-module",
+      "label": "geospatial-data-hub",
+      "site_id": "main",
+      "owner_site": "main",
+      "statistical_methods": [
+        "quality_scoring",
+        "outlier_detection",
+        "spatiotemporal_validation"
+      ],
+      "physics_plugins": [
+        "shallow_water_2d"
+      ]
+    },
+    {
+      "id": "main:systems-planning",
+      "type": "specialist-module",
+      "label": "systems-planning",
+      "site_id": "main",
+      "owner_site": "main",
+      "statistical_methods": [
+        "forecasting",
+        "uncertainty_estimation"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "main:federation-observability",
+      "type": "specialist-module",
+      "label": "federation-observability",
+      "site_id": "main",
+      "owner_site": "main",
+      "statistical_methods": [
+        "drift_detection",
+        "ewma",
+        "calibration_monitoring"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "rd:hydrology-flood",
+      "type": "specialist-module",
+      "label": "hydrology-flood",
+      "site_id": "rd",
+      "owner_site": "rd",
+      "statistical_methods": [
+        "time_series_forecasting",
+        "uncertainty_estimation",
+        "residual_diagnostics"
+      ],
+      "physics_plugins": [
+        "shallow_water_2d"
+      ]
+    },
+    {
+      "id": "rd:geospatial-earth-observation",
+      "type": "specialist-module",
+      "label": "geospatial-earth-observation",
+      "site_id": "rd",
+      "owner_site": "rd",
+      "statistical_methods": [
+        "regression",
+        "classification",
+        "change_detection",
+        "spatiotemporal_anomaly"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "rd:site-investigation",
+      "type": "specialist-module",
+      "label": "site-investigation",
+      "site_id": "rd",
+      "owner_site": "rd",
+      "statistical_methods": [
+        "regression",
+        "uncertainty_propagation",
+        "spatial_interpolation"
+      ],
+      "physics_plugins": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ]
+    },
+    {
+      "id": "rd:structural-material-response",
+      "type": "specialist-module",
+      "label": "structural-material-response",
+      "site_id": "rd",
+      "owner_site": "rd",
+      "statistical_methods": [
+        "parameter_estimation",
+        "residual_diagnostics"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "heat_diffusion_1d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "rd:research-reproducibility",
+      "type": "specialist-module",
+      "label": "research-reproducibility",
+      "site_id": "rd",
+      "owner_site": "rd",
+      "statistical_methods": [
+        "calibration",
+        "outlier_detection",
+        "data_quality"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "risk:hazard-frequency",
+      "type": "specialist-module",
+      "label": "hazard-frequency",
+      "site_id": "risk",
+      "owner_site": "risk",
+      "statistical_methods": [
+        "poisson_models",
+        "bayesian_rate_estimation",
+        "time_series_forecasting"
+      ],
+      "physics_plugins": [
+        "shallow_water_2d"
+      ]
+    },
+    {
+      "id": "risk:fragility-vulnerability",
+      "type": "specialist-module",
+      "label": "fragility-vulnerability",
+      "site_id": "risk",
+      "owner_site": "risk",
+      "statistical_methods": [
+        "logistic_regression",
+        "lognormal_fragility",
+        "calibration",
+        "conformal_intervals"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "risk:loss-and-uncertainty",
+      "type": "specialist-module",
+      "label": "loss-and-uncertainty",
+      "site_id": "risk",
+      "owner_site": "risk",
+      "statistical_methods": [
+        "ridge_regression",
+        "gaussian_nll",
+        "bootstrap",
+        "sensitivity_analysis"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "risk:cascading-risk",
+      "type": "specialist-module",
+      "label": "cascading-risk",
+      "site_id": "risk",
+      "owner_site": "risk",
+      "statistical_methods": [
+        "network_risk",
+        "conditional_probability",
+        "scenario_analysis"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "risk:mitigation-decision",
+      "type": "specialist-module",
+      "label": "mitigation-decision",
+      "site_id": "risk",
+      "owner_site": "risk",
+      "statistical_methods": [
+        "robust_ranking",
+        "uncertainty_analysis",
+        "sensitivity_analysis"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "mhrp:multi-hazard-synthesis",
+      "type": "specialist-module",
+      "label": "multi-hazard-synthesis",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "bayesian_evidence_fusion",
+        "dependence_analysis",
+        "scenario_ensembles"
+      ],
+      "physics_plugins": [
+        "shallow_water_2d",
+        "elasticity_1d",
+        "heat_diffusion_1d",
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "mhrp:resilience-pathways",
+      "type": "specialist-module",
+      "label": "resilience-pathways",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "composite_index_calibration",
+        "uncertainty_analysis",
+        "temporal_trends"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "mhrp:recovery-and-resource",
+      "type": "specialist-module",
+      "label": "recovery-and-resource",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "demand_forecasting",
+        "recovery_curve_estimation"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "mhrp:knowledge-intelligence",
+      "type": "specialist-module",
+      "label": "knowledge-intelligence",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "classification",
+        "ranking",
+        "deduplication",
+        "topic_trends"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "mhrp:structural-resilience-and-recovery",
+      "type": "specialist-module",
+      "label": "structural-resilience-and-recovery",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "lognormal_fragility_screening",
+        "dependence_analysis",
+        "scenario_ensembles",
+        "uncertainty_analysis",
+        "recovery_curve_estimation",
+        "robust_multi_criteria_ranking"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "shallow_water_2d",
+        "darcy_seepage_2d",
+        "terzaghi_consolidation_1d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "mhrp:probabilistic-futures-and-decisions",
+      "type": "specialist-module",
+      "label": "probabilistic-futures-and-decisions",
+      "site_id": "mhrp",
+      "owner_site": "mhrp",
+      "statistical_methods": [
+        "bayesian_evidence_fusion",
+        "scenario_ensembles",
+        "uncertainty_analysis",
+        "robust_multi_criteria_ranking",
+        "ranking",
+        "riskchanges_aal_transfer",
+        "spatial_exposure_fraction",
+        "monte_carlo_uncertainty_propagation",
+        "scenario_conditional_avoided_loss"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "sde:structural-system-selection",
+      "type": "specialist-module",
+      "label": "structural-system-selection",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "ranking",
+        "robust_ranking",
+        "sensitivity_analysis",
+        "descriptive_statistics"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "sde:performance-response",
+      "type": "specialist-module",
+      "label": "performance-response",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "uncertainty_analysis",
+        "reliability_analysis",
+        "residual_diagnostics",
+        "sensitivity_analysis"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "sde:industrial-durability",
+      "type": "specialist-module",
+      "label": "industrial-durability",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "process_capability",
+        "control_charts",
+        "change_detection",
+        "descriptive_statistics"
+      ],
+      "physics_plugins": [
+        "heat_diffusion_1d",
+        "fick_diffusion_1d",
+        "arrhenius_cure_kinetics"
+      ]
+    },
+    {
+      "id": "sde:geotechnical-interaction",
+      "type": "specialist-module",
+      "label": "geotechnical-interaction",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "uncertainty_estimation",
+        "sensitivity_analysis",
+        "reliability_analysis"
+      ],
+      "physics_plugins": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ]
+    },
+    {
+      "id": "sde:asset-lifecycle-monitoring",
+      "type": "specialist-module",
+      "label": "asset-lifecycle-monitoring",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "ewma",
+        "anomaly_detection",
+        "forecasting",
+        "calibration_monitoring"
+      ],
+      "physics_plugins": [
+        "wave_equation_1d",
+        "heat_diffusion_1d"
+      ]
+    },
+    {
+      "id": "sde:multi-hazard-structural-design",
+      "type": "specialist-module",
+      "label": "multi-hazard-structural-design",
+      "site_id": "sde",
+      "owner_site": "sde",
+      "statistical_methods": [
+        "uncertainty_analysis",
+        "sensitivity_analysis",
+        "reliability_analysis",
+        "scenario_analysis",
+        "robust_ranking"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d",
+        "shallow_water_2d",
+        "darcy_seepage_2d",
+        "terzaghi_consolidation_1d"
+      ]
+    },
+    {
+      "id": "qc:coating-inspection",
+      "type": "specialist-module",
+      "label": "coating-inspection",
+      "site_id": "qc",
+      "owner_site": "qc",
+      "statistical_methods": [
+        "descriptive_statistics",
+        "process_capability",
+        "outlier_detection",
+        "control_charts"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "qc:corrosion-diffusion",
+      "type": "specialist-module",
+      "label": "corrosion-diffusion",
+      "site_id": "qc",
+      "owner_site": "qc",
+      "statistical_methods": [
+        "parameter_estimation",
+        "uncertainty_estimation"
+      ],
+      "physics_plugins": [
+        "fick_diffusion_1d"
+      ]
+    },
+    {
+      "id": "qc:thermal-cure",
+      "type": "specialist-module",
+      "label": "thermal-cure",
+      "site_id": "qc",
+      "owner_site": "qc",
+      "statistical_methods": [
+        "regression",
+        "time_series_forecasting"
+      ],
+      "physics_plugins": [
+        "heat_diffusion_1d",
+        "arrhenius_cure_kinetics"
+      ]
+    },
+    {
+      "id": "qc:material-and-structural-response",
+      "type": "specialist-module",
+      "label": "material-and-structural-response",
+      "site_id": "qc",
+      "owner_site": "qc",
+      "statistical_methods": [
+        "regression",
+        "uncertainty_propagation"
+      ],
+      "physics_plugins": [
+        "elasticity_1d"
+      ]
+    },
+    {
+      "id": "qc:abrasive-and-coating-selection",
+      "type": "specialist-module",
+      "label": "abrasive-and-coating-selection",
+      "site_id": "qc",
+      "owner_site": "qc",
+      "statistical_methods": [
+        "robust_ranking",
+        "sensitivity_analysis"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "cee:adaptive-exam",
+      "type": "specialist-module",
+      "label": "adaptive-exam",
+      "site_id": "cee",
+      "owner_site": "cee",
+      "statistical_methods": [
+        "item_difficulty",
+        "item_discrimination",
+        "response_time_analysis",
+        "knowledge_mastery_estimation"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "cee:structural-analysis",
+      "type": "specialist-module",
+      "label": "structural-analysis",
+      "site_id": "cee",
+      "owner_site": "cee",
+      "statistical_methods": [
+        "parameter_estimation",
+        "regression",
+        "uncertainty_analysis"
+      ],
+      "physics_plugins": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
+      ]
+    },
+    {
+      "id": "cee:hydraulics",
+      "type": "specialist-module",
+      "label": "hydraulics",
+      "site_id": "cee",
+      "owner_site": "cee",
+      "statistical_methods": [
+        "parameter_estimation",
+        "uncertainty_analysis"
+      ],
+      "physics_plugins": [
+        "shallow_water_2d"
+      ]
+    },
+    {
+      "id": "cee:geotechnical",
+      "type": "specialist-module",
+      "label": "geotechnical",
+      "site_id": "cee",
+      "owner_site": "cee",
+      "statistical_methods": [
+        "regression",
+        "reliability_analysis"
+      ],
+      "physics_plugins": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ]
+    },
+    {
+      "id": "cee:construction-execution",
+      "type": "specialist-module",
+      "label": "construction-execution",
+      "site_id": "cee",
+      "owner_site": "cee",
+      "statistical_methods": [
+        "process_control",
+        "forecasting",
+        "anomaly_detection"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "fractal:recursive-decomposition",
+      "type": "specialist-module",
+      "label": "recursive-decomposition",
+      "site_id": "fractal",
+      "owner_site": "fractal",
+      "statistical_methods": [
+        "systems_decomposition",
+        "dependency_graph"
+      ],
+      "physics_plugins": []
+    },
+    {
+      "id": "fractal:dependency-scheduling",
+      "type": "specialist-module",
+      "label": "dependency-scheduling",
+      "site_id": "fractal",
+      "owner_site": "fractal",
+      "statistical_methods": [
+        "critical_path",
+        "resource_constrained_scheduling"
+      ],
+      "physics_plugins": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "rd",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "risk",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "mhrp",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "qc",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "cee",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "fractal",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "rd",
+      "to": "mhrp",
+      "relation": "validated-hazard-evidence",
+      "direction": "typed-transfer",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "provenance",
+        "units",
+        "crs-or-explicit-null",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "risk",
+      "to": "mhrp",
+      "relation": "probabilistic-risk-and-loss",
+      "direction": "typed-transfer",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "scenario_id",
+        "probability_basis",
+        "units",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "structural-risk-and-performance-brief",
+      "direction": "typed-transfer",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "asset_id",
+        "hazard_context",
+        "performance_objectives",
+        "approval_status"
+      ]
+    },
+    {
+      "from": "sde",
+      "to": "mhrp",
+      "relation": "verified-structural-option-and-residual-risk",
+      "direction": "typed-transfer",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "model_version",
+        "load_cases",
+        "units",
+        "verification_status",
+        "limitations"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "risk",
+      "relation": "industrial-asset-integrity-indicators",
+      "direction": "typed-transfer",
+      "data_class": "aggregated-deidentified-only",
+      "requirements": [
+        "inspection_method",
+        "units",
+        "calibration_status",
+        "sampling_scope",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "cee",
+      "relation": "generic-coatings-methodology",
+      "direction": "typed-transfer",
+      "data_class": "public-generic-methods-only",
+      "requirements": [
+        "public_source",
+        "method_version",
+        "no-project-identifiers"
+      ]
+    },
+    {
+      "from": "cee",
+      "to": "sde",
+      "relation": "educational-structural-method-reference",
+      "direction": "typed-transfer",
+      "data_class": "public-educational-methods-only",
+      "requirements": [
+        "source_reference",
+        "edition",
+        "jurisdiction",
+        "not-project-design-approval"
+      ]
+    },
+    {
+      "from": "main",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "main",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "fractal",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "main:fractal-orchestration",
+      "to": "main:federation-observability",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "rd:hydrology-flood",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "rd:geospatial-earth-observation",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:hazard-frequency",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:fragility-vulnerability",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:loss-and-uncertainty",
+      "to": "mhrp:probabilistic-futures-and-decisions",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:cascading-risk",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "mhrp:multi-hazard-synthesis",
+      "to": "mhrp:resilience-pathways",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "qc:corrosion-diffusion",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "qc:coating-inspection",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "fractal:recursive-decomposition",
+      "to": "main:fractal-orchestration",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "mhrp:structural-resilience-and-recovery",
+      "to": "sde:performance-response",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    }
+  ],
+  "constraints": [
+    "Ownership tree is acyclic and single-parent except root.",
+    "Lateral knowledge-transfer edges are typed and do not imply write permission.",
+    "Raw project data is not transferred by default.",
+    "Physics plugins are eligible only when equations, constitutive laws, units and boundary/initial conditions are defensible.",
+    "No model is promoted automatically."
+  ]
+}

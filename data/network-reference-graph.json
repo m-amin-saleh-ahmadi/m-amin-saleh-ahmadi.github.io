@@ -387,6 +387,13 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/mechanics-lab.html",
       "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
       "scope": "Beam response, Euler buckling and cross-section properties"
+    },
+    {
+      "id": "cognitive-core",
+      "title": "Singular Cognitive Core",
+      "url": "https://m-amin-saleh-ahmadi.github.io/cognitive/",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "scope": "Federated module registry, statistical and physics learning governance, typed knowledge graph and adaptive orchestration"
     }
   ],
   "edges": [
@@ -1199,6 +1206,42 @@
       "to": "sde",
       "rationale": "SDE is the subordinate structural engineering, design, calculation and verification branch of MHRP.",
       "relation_type": "fractal_child"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "mhrp",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "qc",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "cee",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "sde",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "rd",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
+    },
+    {
+      "from": "cognitive-core",
+      "to": "risk",
+      "relation": "coordinates-specialist-learning",
+      "type": "federated-control-plane"
     }
   ],
   "updated": "2026-12-29"

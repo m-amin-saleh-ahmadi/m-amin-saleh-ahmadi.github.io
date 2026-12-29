@@ -1,0 +1,780 @@
+{
+  "schema_version": "1.0.0",
+  "core_id": "masa-singular-cognitive-core",
+  "authority": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+  "topology": "federated-fractal",
+  "principles": [
+    "one-control-plane",
+    "specialist-ownership",
+    "typed-contracts",
+    "provenance-first",
+    "verified-feedback-only",
+    "physics-only-where-governing-equations-are-valid",
+    "human-approved-model-promotion"
+  ],
+  "sites": [
+    {
+      "id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "role": "central-control-plane",
+      "parent": null,
+      "profile": "data/learning-profile.json",
+      "modules": [
+        "fractal-orchestration",
+        "research-intelligence",
+        "geospatial-data-hub",
+        "systems-planning",
+        "federation-observability"
+      ]
+    },
+    {
+      "id": "rd",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "role": "research-geospatial-physical-modelling",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json",
+      "modules": [
+        "hydrology-flood",
+        "geospatial-earth-observation",
+        "site-investigation",
+        "structural-material-response",
+        "research-reproducibility"
+      ]
+    },
+    {
+      "id": "risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "role": "probabilistic-risk-decision-support",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json",
+      "modules": [
+        "hazard-frequency",
+        "fragility-vulnerability",
+        "loss-and-uncertainty",
+        "cascading-risk",
+        "mitigation-decision"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "role": "multi-hazard-resilience-planning",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json",
+      "modules": [
+        "multi-hazard-synthesis",
+        "resilience-pathways",
+        "recovery-and-resource",
+        "knowledge-intelligence",
+        "structural-resilience-and-recovery",
+        "probabilistic-futures-and-decisions"
+      ]
+    },
+    {
+      "id": "sde",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "role": "structural-engineering-child-module",
+      "parent": "mhrp",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json",
+      "modules": [
+        "structural-system-selection",
+        "performance-response",
+        "industrial-durability",
+        "geotechnical-interaction",
+        "asset-lifecycle-monitoring",
+        "multi-hazard-structural-design"
+      ]
+    },
+    {
+      "id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "role": "coatings-materials-inspection",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json",
+      "modules": [
+        "coating-inspection",
+        "corrosion-diffusion",
+        "thermal-cure",
+        "material-and-structural-response",
+        "abrasive-and-coating-selection"
+      ]
+    },
+    {
+      "id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "role": "civil-engineering-exam-learning",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json",
+      "modules": [
+        "adaptive-exam",
+        "structural-analysis",
+        "hydraulics",
+        "geotechnical",
+        "construction-execution"
+      ]
+    },
+    {
+      "id": "fractal",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "role": "recursive-systems-engineering",
+      "parent": "main",
+      "profile": "docs/FRACTAL_FEDERATION_ARCHITECTURE.md",
+      "modules": [
+        "recursive-decomposition",
+        "dependency-scheduling"
+      ]
+    }
+  ],
+  "dependencies": [
+    [
+      "main:fractal-orchestration",
+      "main:federation-observability"
+    ],
+    [
+      "rd:hydrology-flood",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "rd:geospatial-earth-observation",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "risk:hazard-frequency",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "risk:fragility-vulnerability",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "risk:loss-and-uncertainty",
+      "mhrp:probabilistic-futures-and-decisions"
+    ],
+    [
+      "risk:cascading-risk",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "mhrp:multi-hazard-synthesis",
+      "mhrp:resilience-pathways"
+    ],
+    [
+      "qc:corrosion-diffusion",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "qc:coating-inspection",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "fractal:recursive-decomposition",
+      "main:fractal-orchestration"
+    ],
+    [
+      "mhrp:structural-resilience-and-recovery",
+      "sde:performance-response"
+    ]
+  ],
+  "transfers": [
+    {
+      "from": "rd",
+      "to": "mhrp",
+      "relation": "validated-hazard-evidence",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "provenance",
+        "units",
+        "crs-or-explicit-null",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "risk",
+      "to": "mhrp",
+      "relation": "probabilistic-risk-and-loss",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "scenario_id",
+        "probability_basis",
+        "units",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "structural-risk-and-performance-brief",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "asset_id",
+        "hazard_context",
+        "performance_objectives",
+        "approval_status"
+      ]
+    },
+    {
+      "from": "sde",
+      "to": "mhrp",
+      "relation": "verified-structural-option-and-residual-risk",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "model_version",
+        "load_cases",
+        "units",
+        "verification_status",
+        "limitations"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "risk",
+      "relation": "industrial-asset-integrity-indicators",
+      "data_class": "aggregated-deidentified-only",
+      "requirements": [
+        "inspection_method",
+        "units",
+        "calibration_status",
+        "sampling_scope",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "cee",
+      "relation": "generic-coatings-methodology",
+      "data_class": "public-generic-methods-only",
+      "requirements": [
+        "public_source",
+        "method_version",
+        "no-project-identifiers"
+      ]
+    },
+    {
+      "from": "cee",
+      "to": "sde",
+      "relation": "educational-structural-method-reference",
+      "data_class": "public-educational-methods-only",
+      "requirements": [
+        "source_reference",
+        "edition",
+        "jurisdiction",
+        "not-project-design-approval"
+      ]
+    }
+  ],
+  "learning": {
+    "statistical_core": [
+      "ridge_regression",
+      "binary_logistic",
+      "bayesian_evidence_fusion",
+      "gaussian_nll",
+      "conformal_calibration",
+      "ewma",
+      "zscore_outlier_detection",
+      "drift_detection",
+      "leakage_guard",
+      "ensemble_weighting"
+    ],
+    "physics_plugins": [
+      "shallow_water_2d",
+      "heat_diffusion_1d",
+      "fick_diffusion_1d",
+      "elasticity_1d",
+      "euler_bernoulli_beam_1d",
+      "terzaghi_consolidation_1d",
+      "darcy_seepage_2d",
+      "wave_equation_1d",
+      "arrhenius_cure_kinetics"
+    ],
+    "transfer_rule": "Share model cards, method metadata and verified aggregate diagnostics by default; raw observations and trained weights require explicit data classification, domain compatibility, licence and approval.",
+    "promotion": "No automatic model promotion. Human approval plus independent validation required."
+  },
+  "governance": {
+    "trained_weights_available": false,
+    "real_project_datasets_connected": false,
+    "field_validation_complete": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": "requires guarded Cloudflare Worker deployment"
+  },
+  "module_contracts": {
+    "main:fractal-orchestration": {
+      "statistical": [
+        "anomaly_detection",
+        "bayesian_evidence_fusion",
+        "network_health_trends",
+        "uncertainty_tracking"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-and-rule-based",
+      "profile_source": "data/learning-profile.json"
+    },
+    "main:research-intelligence": {
+      "statistical": [
+        "classification",
+        "ranking",
+        "deduplication",
+        "temporal_trend_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "data/learning-profile.json"
+    },
+    "main:geospatial-data-hub": {
+      "statistical": [
+        "quality_scoring",
+        "outlier_detection",
+        "spatiotemporal_validation"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "statistical-with-domain-physics-routing",
+      "profile_source": "data/learning-profile.json"
+    },
+    "main:systems-planning": {
+      "statistical": [
+        "forecasting",
+        "uncertainty_estimation"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-plus-cp_sat_milp_mpc",
+      "profile_source": "data/learning-profile.json"
+    },
+    "main:federation-observability": {
+      "statistical": [
+        "drift_detection",
+        "ewma",
+        "calibration_monitoring"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "data/learning-profile.json"
+    },
+    "rd:hydrology-flood": {
+      "statistical": [
+        "time_series_forecasting",
+        "uncertainty_estimation",
+        "residual_diagnostics"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "hybrid-pinn",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    "rd:geospatial-earth-observation": {
+      "statistical": [
+        "regression",
+        "classification",
+        "change_detection",
+        "spatiotemporal_anomaly"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    "rd:site-investigation": {
+      "statistical": [
+        "regression",
+        "uncertainty_propagation",
+        "spatial_interpolation"
+      ],
+      "physics": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ],
+      "learning_mode": "statistical-until-constitutive-data-and-boundary-conditions",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    "rd:structural-material-response": {
+      "statistical": [
+        "parameter_estimation",
+        "residual_diagnostics"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "heat_diffusion_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "hybrid-pinn",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    "rd:research-reproducibility": {
+      "statistical": [
+        "calibration",
+        "outlier_detection",
+        "data_quality"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json"
+    },
+    "risk:hazard-frequency": {
+      "statistical": [
+        "poisson_models",
+        "bayesian_rate_estimation",
+        "time_series_forecasting"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "statistical-with-hazard-physics",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    "risk:fragility-vulnerability": {
+      "statistical": [
+        "logistic_regression",
+        "lognormal_fragility",
+        "calibration",
+        "conformal_intervals"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "hybrid-when-structural-observations-exist",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    "risk:loss-and-uncertainty": {
+      "statistical": [
+        "ridge_regression",
+        "gaussian_nll",
+        "bootstrap",
+        "sensitivity_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    "risk:cascading-risk": {
+      "statistical": [
+        "network_risk",
+        "conditional_probability",
+        "scenario_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-and-causal",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    "risk:mitigation-decision": {
+      "statistical": [
+        "robust_ranking",
+        "uncertainty_analysis",
+        "sensitivity_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-and-optimization",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json"
+    },
+    "mhrp:multi-hazard-synthesis": {
+      "statistical": [
+        "bayesian_evidence_fusion",
+        "dependence_analysis",
+        "scenario_ensembles"
+      ],
+      "physics": [
+        "shallow_water_2d",
+        "elasticity_1d",
+        "heat_diffusion_1d",
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "hybrid-through-domain-plugins",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "mhrp:resilience-pathways": {
+      "statistical": [
+        "composite_index_calibration",
+        "uncertainty_analysis",
+        "temporal_trends"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "mhrp:recovery-and-resource": {
+      "statistical": [
+        "demand_forecasting",
+        "recovery_curve_estimation"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-plus-optimization",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "mhrp:knowledge-intelligence": {
+      "statistical": [
+        "classification",
+        "ranking",
+        "deduplication",
+        "topic_trends"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "mhrp:structural-resilience-and-recovery": {
+      "statistical": [
+        "lognormal_fragility_screening",
+        "dependence_analysis",
+        "scenario_ensembles",
+        "uncertainty_analysis",
+        "recovery_curve_estimation",
+        "robust_multi_criteria_ranking"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "shallow_water_2d",
+        "darcy_seepage_2d",
+        "terzaghi_consolidation_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "physics-informed-evidence-fusion-with-explicit-proxy-governance",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "mhrp:probabilistic-futures-and-decisions": {
+      "statistical": [
+        "bayesian_evidence_fusion",
+        "scenario_ensembles",
+        "uncertainty_analysis",
+        "robust_multi_criteria_ranking",
+        "ranking",
+        "riskchanges_aal_transfer",
+        "spatial_exposure_fraction",
+        "monte_carlo_uncertainty_propagation",
+        "scenario_conditional_avoided_loss"
+      ],
+      "physics": [],
+      "learning_mode": "riskchanges-evidence-fusion-with-probabilistic-scenario-foresight-and-transparent-multi-criteria-decision-support",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json"
+    },
+    "sde:structural-system-selection": {
+      "statistical": [
+        "ranking",
+        "robust_ranking",
+        "sensitivity_analysis",
+        "descriptive_statistics"
+      ],
+      "physics": [],
+      "learning_mode": "deterministic-MCDA-and-statistical-diagnostics",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "sde:performance-response": {
+      "statistical": [
+        "uncertainty_analysis",
+        "reliability_analysis",
+        "residual_diagnostics",
+        "sensitivity_analysis"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "physics-plugin-routing-with-verification-gates",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "sde:industrial-durability": {
+      "statistical": [
+        "process_capability",
+        "control_charts",
+        "change_detection",
+        "descriptive_statistics"
+      ],
+      "physics": [
+        "heat_diffusion_1d",
+        "fick_diffusion_1d",
+        "arrhenius_cure_kinetics"
+      ],
+      "learning_mode": "physics-informed-materials-analysis-routing",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "sde:geotechnical-interaction": {
+      "statistical": [
+        "uncertainty_estimation",
+        "sensitivity_analysis",
+        "reliability_analysis"
+      ],
+      "physics": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ],
+      "learning_mode": "geotechnical-physics-plugin-routing",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "sde:asset-lifecycle-monitoring": {
+      "statistical": [
+        "ewma",
+        "anomaly_detection",
+        "forecasting",
+        "calibration_monitoring"
+      ],
+      "physics": [
+        "wave_equation_1d",
+        "heat_diffusion_1d"
+      ],
+      "learning_mode": "statistical-monitoring-with-physics-informed-diagnostics",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "sde:multi-hazard-structural-design": {
+      "statistical": [
+        "uncertainty_analysis",
+        "sensitivity_analysis",
+        "reliability_analysis",
+        "scenario_analysis",
+        "robust_ranking"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d",
+        "shallow_water_2d",
+        "darcy_seepage_2d",
+        "terzaghi_consolidation_1d"
+      ],
+      "learning_mode": "physics-informed-model-routing-with-site-data-provenance-and-independent-verification",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
+    },
+    "qc:coating-inspection": {
+      "statistical": [
+        "descriptive_statistics",
+        "process_capability",
+        "outlier_detection",
+        "control_charts"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    "qc:corrosion-diffusion": {
+      "statistical": [
+        "parameter_estimation",
+        "uncertainty_estimation"
+      ],
+      "physics": [
+        "fick_diffusion_1d"
+      ],
+      "learning_mode": "hybrid-pinn",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    "qc:thermal-cure": {
+      "statistical": [
+        "regression",
+        "time_series_forecasting"
+      ],
+      "physics": [
+        "heat_diffusion_1d",
+        "arrhenius_cure_kinetics"
+      ],
+      "learning_mode": "hybrid-pinn",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    "qc:material-and-structural-response": {
+      "statistical": [
+        "regression",
+        "uncertainty_propagation"
+      ],
+      "physics": [
+        "elasticity_1d"
+      ],
+      "learning_mode": "hybrid-pinn",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    "qc:abrasive-and-coating-selection": {
+      "statistical": [
+        "robust_ranking",
+        "sensitivity_analysis"
+      ],
+      "physics": [],
+      "learning_mode": "statistical-and-mcda",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json"
+    },
+    "cee:adaptive-exam": {
+      "statistical": [
+        "item_difficulty",
+        "item_discrimination",
+        "response_time_analysis",
+        "knowledge_mastery_estimation"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    },
+    "cee:structural-analysis": {
+      "statistical": [
+        "parameter_estimation",
+        "regression",
+        "uncertainty_analysis"
+      ],
+      "physics": [
+        "elasticity_1d",
+        "euler_bernoulli_beam_1d",
+        "wave_equation_1d"
+      ],
+      "learning_mode": "hybrid-pinn-for-validated-physical-problems",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    },
+    "cee:hydraulics": {
+      "statistical": [
+        "parameter_estimation",
+        "uncertainty_analysis"
+      ],
+      "physics": [
+        "shallow_water_2d"
+      ],
+      "learning_mode": "hybrid-pinn-when-data-and-boundaries-exist",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    },
+    "cee:geotechnical": {
+      "statistical": [
+        "regression",
+        "reliability_analysis"
+      ],
+      "physics": [
+        "terzaghi_consolidation_1d",
+        "darcy_seepage_2d"
+      ],
+      "learning_mode": "statistical-until-constitutive-model-and-soil-data-are-specified",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    },
+    "cee:construction-execution": {
+      "statistical": [
+        "process_control",
+        "forecasting",
+        "anomaly_detection"
+      ],
+      "physics": [],
+      "learning_mode": "statistical",
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json"
+    },
+    "fractal:recursive-decomposition": {
+      "statistical": [
+        "systems_decomposition",
+        "dependency_graph"
+      ],
+      "physics": [],
+      "learning_mode": "fractal-systems-engineering",
+      "profile_source": "docs/FRACTAL_FEDERATION_ARCHITECTURE.md"
+    },
+    "fractal:dependency-scheduling": {
+      "statistical": [
+        "critical_path",
+        "resource_constrained_scheduling"
+      ],
+      "physics": [],
+      "learning_mode": "operations-research",
+      "profile_source": "docs/FRACTAL_FEDERATION_ARCHITECTURE.md"
+    }
+  }
+}

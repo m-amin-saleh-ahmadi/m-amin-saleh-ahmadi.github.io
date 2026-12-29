@@ -29,6 +29,39 @@ function makeEnv({ failReads = false } = {}) {
   };
 }
 
+
+function makeCognitiveEnv() {
+  const base=makeEnv();
+  return {...base,DB:{
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            all: async () => ({results:[]}),
+            first: async () => {
+              if (sql.includes("COUNT(*) AS count")) return {count:0};
+              if (sql.includes("SELECT event_hash FROM cognitive_audit_log")) return null;
+              if (sql.includes("SELECT node_id FROM cognitive_nodes")) return {node_id:args[0]};
+              if (sql.includes("SELECT model_id FROM cognitive_models")) return {model_id:args[0]};
+              if (sql.includes("SELECT event_id FROM cognitive_events")) return {event_id:args[0]};
+              return null;
+            },
+            run: async () => ({meta:{changes:1}})
+          };
+        },
+        all: async () => ({results:[]}),
+        first: async () => {
+          if (sql.includes("COUNT(*) AS count")) return {count:0};
+          if (sql.includes("SELECT event_hash FROM cognitive_audit_log")) return null;
+          return null;
+        },
+        run: async () => ({meta:{changes:1}})
+      };
+    },
+    batch: async statements => statements.map(()=>({meta:{changes:1}}))
+  }};
+}
+
 test("allows a narrowly-scoped CORS preflight", async () => {
   const response = await worker.fetch(new Request("https://api.example/anything", {
     method: "OPTIONS",
@@ -344,4 +377,70 @@ test("agent caps tool calls without leaving unmatched provider tool-call declara
     assert.equal(providerCalls, 2);
     assert.equal(registryCalls, 4);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test("cognitive graph public endpoint exposes metadata without bearer token", async () => {
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/graph",{headers:{origin}}),makeCognitiveEnv());
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.deepEqual(body.nodes,[]);
+  assert.deepEqual(body.edges,[]);
+});
+
+test("cognitive write endpoints require bearer authentication", async () => {
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/nodes",{
+    method:"POST",headers:{origin,"content-type":"application/json"},
+    body:JSON.stringify({node_id:"qc:inspection",site_id:"qc",label:"QC inspection"})
+  }),makeCognitiveEnv());
+  assert.equal(response.status,401);
+});
+
+test("cognitive event intake requires provenance and starts pending", async () => {
+  const env=makeCognitiveEnv();
+  const invalid=await worker.fetch(new Request("https://api.example/api/cognitive/events",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({site_id:"mhrp",event_type:"risk-result",payload:{aal:10}})
+  }),env);
+  assert.equal(invalid.status,422);
+  const valid=await worker.fetch(new Request("https://api.example/api/cognitive/events",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({site_id:"mhrp",module_id:"multi-hazard-synthesis",event_type:"risk-result",
+      artifact_id:"test-artifact-1",payload:{aal:10},provenance:{source_refs:["urn:test:dataset:1"]}})
+  }),env);
+  const body=await valid.json();
+  assert.equal(valid.status,201);
+  assert.equal(body.validation_status,"pending");
+  assert.match(body.audit.event_hash,/^[a-f0-9]{64}$/);
+});
+
+test("cognitive model intake only accepts candidate status", async () => {
+  const env=makeCognitiveEnv();
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/models",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({model_id:"qc-corrosion-v1",owner_site:"qc",domain:"corrosion",version:"1.0",lifecycle_status:"approved"})
+  }),env);
+  assert.equal(response.status,422);
+});
+
+test("cognitive event review requires independent validation evidence", async () => {
+  const env=makeCognitiveEnv();
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/events/event-123/review",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({reviewer:"Engineering reviewer",validation_status:"validated",
+      evidence:{provenance_verified:true,units_verified:true,domain_validation_passed:true,independent_review:true}})
+  }),env);
+  const body=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(body.validation_status,"validated");
+});
+
+test("cognitive feedback is recorded pending and needs validated evidence to verify", async () => {
+  const env=makeCognitiveEnv();
+  const response=await worker.fetch(new Request("https://api.example/api/cognitive/feedback",{
+    method:"POST",headers:{origin,authorization:"Bearer "+token,"content-type":"application/json"},
+    body:JSON.stringify({model_id:"model-1",source_site:"qc",task_domain:"corrosion",metric_name:"rmse",metric_value:.12,units:"dimensionless"})
+  }),env);
+  const body=await response.json();
+  assert.equal(response.status,201);
+  assert.equal(body.verification_status,"pending");
 });

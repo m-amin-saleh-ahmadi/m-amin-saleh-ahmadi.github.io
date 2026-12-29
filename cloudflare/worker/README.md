@@ -18,6 +18,25 @@ Configure these repository Actions secrets:
 
 The workflow is manual-dispatch only. To authorize a production deployment, enter `DEPLOY` in the required confirmation input. If any required secret is absent, or the confirmation text differs, it skips deployment without printing secret values.
 
+## Singular cognitive federation API
+
+Migration `migrations/0002_singular_cognitive_fabric.sql` creates persistent D1 stores for site/module nodes, typed edges, provenance-bearing events, model cards, verified feedback and a hash-chained audit log. The guarded deploy workflow applies D1 migrations before publishing the Worker.
+
+Read-only browser endpoints (allowed origins only):
+- `GET /api/cognitive/graph` — registered site/module nodes and typed edges.
+- `GET /api/cognitive/models` — approved model metadata only.
+- `GET /api/cognitive/health` — aggregate counts, no project payloads.
+
+Bearer-authenticated server endpoints:
+- `POST /api/cognitive/nodes` and `/api/cognitive/edges` — register typed nodes/relations.
+- `POST /api/cognitive/events` — append provenance-bearing events as `pending`; `POST /api/cognitive/events/{id}/review` requires a reviewer and independent provenance, units and domain-validation evidence before an event becomes validated.
+- `POST /api/cognitive/feedback` — record feedback as `pending`; `POST /api/cognitive/feedback/{id}/verify` requires a verifier and a separately validated evidence event.
+- `POST /api/cognitive/models` — register candidate models only.
+- `POST /api/cognitive/models/{id}/promote` — require independent validation evidence; approval additionally requires explicit human approval.
+- `GET /api/cognitive/audit` — authenticated audit trail.
+
+No browser token is used. New events and feedback are not trusted learning signals until independently reviewed. Model promotion is never automatic. The migration and API become persistent in production only after the manual workflow is run with `confirm_production=DEPLOY` and configured Cloudflare/GitHub secrets.
+
 ## Autonomous agent runtime
 - `POST /api/agent/run` is bearer-authenticated and origin-restricted.
 - Configure `MODEL_API_URL`, `MODEL_NAME` and `MODEL_API_KEY` as Worker secrets only; never place them in the browser or repository. The guarded deployment workflow can load these from repository Actions secrets `MASA_MODEL_API_URL`, `MASA_MODEL_NAME` and `MASA_MODEL_API_KEY` when all three are present. The model provider remains owner-selected and may incur usage charges.
