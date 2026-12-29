@@ -1,44 +1,56 @@
 # M.A.S.A. Singular Fractal Federation — Integration Contract
 
-## Singular federation
-One canonical identity, registry, node-ID namespace and governance model; six autonomous destinations: Fractal root, R&D, Risk, MHRP, QC and CEE. The Fractal Systems workspace remains a module in the root repository, not a seventh repository. Private prototypes and empty reserved repositories are not public sites.
+## Architecture objective
+One canonical identity and control plane coordinates autonomous specialist nodes. The system is singular in identity, registries, interoperability contracts, governance and observability; federated in execution, domain expertise, data ownership and release lifecycle. It is not a monolithic application or shared database.
 
-## Canonical sources of truth
-1. `data/network-tree.json`: ownership tree and repository inventory.
-2. `data/fractal-flow-model.json`: typed lateral relationships and cross-domain flow patterns; branching edges mirror the canonical tree.
-3. `data/domain-navigation.json`: site-by-site page and route registry for the explorer.
-4. `data/masa-node.json` in each specialist repository: scope, inputs, outputs, non-scope, lateral routes and governance.
-5. `schemas/domain-navigation.schema.json`: machine-checkable navigation contract.
+## Canonical layers
+1. Root/control plane: identity, node index, ownership tree, typed graph, policies and status aggregation.
+2. Trunk/integration contracts: stable IDs, result-envelope schema, provenance, event semantics, units/CRS and review gates.
+3. Branches/specialist sites: R&D, Risk, MHRP, QC and CEE retain exclusive authority over specialist methods and outputs.
+4. Modules/capabilities: recursively decompose into pages, calculators, datasets, workflows, tests and evidence.
+5. Leaves/deliverables: calculations, model outputs, reports, exam explanations, inspection records or validated datasets with provenance.
 
-## Fractal patterns
-- Branching tree: ownership and decomposition; one parent per non-root node, no cycles.
-- Capillary mesh: lateral collaboration; each edge declares source, target, relation, mode and approval boundary.
-- River pipeline: sources → intake → quality gates → specialist analysis → output artifact.
-- Respiratory loop: inbound data, reviewed outputs, corrections and re-validation.
-- Leaf venation: provenance, units, CRS, method version, assumptions and uncertainty propagation.
-- Mycelial mesh: resilient discovery; optional links are not hard dependencies.
-- Neural control plane: registry, workflow, validation and deployment state observation.
-- Delta branching: validated results rendered as maps, tables, charts, reports and exports.
+## Fractal invariants
+- Every recursive unit has stable ID, parent ID, owner, purpose, inputs, outputs, dependencies, acceptance criteria, evidence and status.
+- Ownership is a strict tree: each non-root node has one parent and no cycles.
+- Cross-domain collaboration is a separate typed capillary graph; lateral edges never create another owner.
+- Aggregation is bottom-up: evidence → capability → module → specialist node → network view. Distribution is top-down: policy/context → node → module → task.
+- Children inherit governance constraints, never permission to alter parent or sibling canonical data.
+- Every specialist node remains useful if root discovery is unavailable; federation is additive, not a hard runtime dependency.
 
-These are architectural patterns, not claims of biological simulation or automatic data exchange.
+## Singular integration
+- `data/federation-node-index.json` is read-only discovery metadata; each node descriptor remains owned by its repository at `data/masa-node.json`.
+- Node metadata contract v1.0.0 is separate from the result interchange contract.
+- Cross-node results use M.A.S.A. Result Envelope v2.
+- Preserve method, assumptions, source references, units/CRS where applicable, temporal/spatial coverage, uncertainty, limitations and validation status.
+- No silent unit conversion, CRS inference, calibration, peer-review status or engineering approval.
+- Transfers are curated references, human-reviewed sanitized hand-offs or explicitly implemented adapters with visible confirmation.
 
-## Typed hand-offs
-Allowed modes: curated reference; scope-limited reference; human-reviewed sanitized hand-off; or adapter-validated transfer with schema and provenance. A hyperlink or menu is not an API, authorization grant, data-write permission or publication approval.
+## Statistical and physics-informed learning
+- Statistical learning is domain-owned and requires versioned evidence, independent train/validation/test partitions, baselines, calibration diagnostics, uncertainty and out-of-distribution warnings.
+- Physics-informed learning requires governing equations, boundary/initial conditions, parameter domains and residual diagnostics.
+- PINN loss reduction or synthetic demonstrations are not predictive validation.
+- Monitoring creates versioned review proposals; no automatic retraining or model promotion.
+- CEE learning analytics remain educational; QC inspection evidence remains project-controlled and is not silently repurposed as general training data.
 
-## Interoperability artifact
-Transferable artifacts should include stable artifact/node IDs, schema version, timestamp, source references, method/software version, equations, parameters, units, CRS, temporal/spatial resolution, input quality, assumptions, calibration domain, uncertainty, limitations, validation evidence, reviewer/approval state and reproducibility manifest. Unknown values stay unknown. Preserve original inputs and transformation lineage.
+## Runtime control plane
+`assets/js/masa-singularity-core.js` exposes read-only registry, graph, tree and node-contract discovery. It checks descriptor identity and contract version, reporting unavailable nodes without blocking specialist sites. It does not execute remote code, transfer project records or write to another repository.
 
-## Engineering calculator contract
-Every calculator exposes purpose/applicability, input definitions and units, ranges/defaults, equations and assumptions, standard/method edition, deterministic computation, intermediate outputs, warnings, graphical results, reference examples, dimensional checks, limiting cases, regression tests, tolerance, engine version, input manifest and limitations. A GUI is not proof of numerical accuracy; software tests are not scientific validation or professional design certification.
+## Validation and release gates
+1. JSON syntax and contract version.
+2. Unique node IDs, canonical repository and URL consistency.
+3. Single-parent tree, cycle detection and valid typed lateral edges.
+4. Result provenance, units/CRS declarations and validation state.
+5. Specialist numerical regression and independent scientific review.
+6. Repository build, browser/security checks and Pages deployment.
+7. Post-deployment runtime smoke and human approval for public release.
 
-## Domain boundaries
-QC remains coatings/blasting/inspection; Risk remains probabilistic and cascading risk; R&D remains research and geospatial/hazard science; CEE remains educational exam learning; MHRP remains multi-hazard planning and resilience; Fractal root governs identity/routing and does not override specialist calculation logic.
+Merge, deployment, runtime health and scientific validation are separate states.
 
-## Lifecycle and gates
-`proposed → branch → commit → PR → merge → build → deploy → runtime smoke → scientific validation` are separate states. Validate JSON/schema, unique IDs and routes, tree/flow equality, typed lateral edges, node scope, calculator reference cases and regression tests, and each repository's build/security/browser checks. Merge does not imply deployment; deployment does not imply runtime health; runtime health does not imply scientific validity.
-
-## Security and reliability
-Specialist sites remain independently deployable and usable if the root registry or external source fails. Registry is read-only discovery data. Never commit secrets, tokens, private project records or unpublished sensitive data. Social publication requires explicit approval. No paid infrastructure or extra repository is implied. Stale data must be labeled; missing data must not be fabricated.
-
-## Implementation boundary
-The tree, flow model, node descriptors, footer and navigation registry are coordinated but distinct. Cross-node exchange remains documented reference or reviewed hand-off unless a concrete tested adapter is declared. The navigation registry is a repository snapshot dated 2026-12-28, not proof that all remote pages are deployed or healthy.
+## Scope boundaries
+- R&D: hazard science, hydrology, GIS/EO and reproducible research.
+- Risk: probabilistic risk, uncertainty, cascades and decision analysis.
+- MHRP: multi-hazard planning, resilience, recovery and knowledge-to-action.
+- QC: coatings, blasting, corrosion, inspection and industrial asset integrity.
+- CEE: Iranian civil-engineering exam learning for calculations, supervision and execution.
+- Root/Fractal: identity, recursive decomposition, integration, governance and orchestration—not ownership of specialist calculations.
