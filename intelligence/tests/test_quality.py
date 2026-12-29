@@ -1,6 +1,8 @@
 """Offline quality tests for the research discovery collector."""
 import sys
 import unittest
+from datetime import datetime, timezone, timedelta
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import collect
@@ -19,6 +21,13 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertIsNotNone(dt)
         self.assertEqual(dt.tzinfo, collect.timezone.utc)
         self.assertEqual(dt.hour, 15)
+
+    def test_future_publication_window_matches_collector_policy(self):
+        fixed_now = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+        with patch.object(collect, "NOW", fixed_now):
+            with patch.object(collect, "SINCE_DT", fixed_now - timedelta(days=45)):
+                self.assertTrue(collect.in_window((fixed_now + timedelta(hours=12)).isoformat()))
+                self.assertFalse(collect.in_window((fixed_now + timedelta(hours=12, seconds=1)).isoformat()))
 
     def test_record_preserves_doi_authors_publisher_and_type(self):
         item = collect.rec(
