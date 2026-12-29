@@ -260,7 +260,7 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.MASA?.Learning?.version === '1.0.0'
       && window.MASA?.Interoperability?.schemaVersion === '2.0.0'
-      && window.MASA?.Singularity?.version === '1.0.0'
+      && window.MASA?.Singularity?.version === '1.1.0'
       && window.MASA?.Federation?.schemaVersion === '2.0.0', null, { timeout: 30000 });
     const learningStatus = await page.evaluate(() => window.MASA.Learning.status());
     if (learningStatus.site_id !== 'main' || !learningStatus.profile_loaded || !learningStatus.registry_loaded) {
