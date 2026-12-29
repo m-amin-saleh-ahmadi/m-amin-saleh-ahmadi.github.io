@@ -237,6 +237,11 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
     await page.locator('#global-query').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#federation-health-list .card').length === 6, null, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelector('#federation-health-meta')?.textContent?.includes('6 از 6 گره معتبر'), null, { timeout: 60000 });
+    const federationStatuses = await page.locator('#federation-health-list .tag').allTextContents();
+    if (federationStatuses.length !== 6 || federationStatuses.some(status => status.trim() !== 'قرارداد معتبر')) {
+      throw new Error('The live federation health panel did not validate all six canonical node contracts');
+    }
     const federationPanelText = await page.locator('#federation-health').textContent();
     if (!federationPanelText.includes('MHRP') || !federationPanelText.includes('R&D')) {
       throw new Error('The live federation health panel did not render all specialist nodes');
@@ -252,7 +257,7 @@ const { chromium } = require('playwright');
     }
     await page.waitForFunction(() => {
       const status = document.querySelector('#search-status')?.textContent || '';
-      return status.includes('فهرست اولیه آماده است') || status.includes('فهرست هوشمند آماده است');
+      return /فهرست.*آماده است/.test(status);
     }, null, { timeout: 90000 }).catch(async error => {
       const status = await page.locator('#search-status').textContent().catch(() => 'status element missing');
       throw new Error('Federated search did not initialize; status=' + status + '; pageErrors=' + errors.join('; ') + '; ' + error.message);

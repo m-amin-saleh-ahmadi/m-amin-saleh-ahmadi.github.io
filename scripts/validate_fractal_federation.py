@@ -113,6 +113,27 @@ for node in node_index["nodes"]:
     assert node["descriptor_url"] == node["url"].rstrip("/") + "/data/masa-node.json"
 assert next(n for n in node_index["nodes"] if n["node_id"] == "fractal-core")["parent"] is None
 assert all(n["parent"] is not None for n in node_index["nodes"] if n["node_id"] != "fractal-core")
+
+# Verify that each registry parent is the actual parent in the canonical tree.
+canonical_parent = {}
+def map_canonical_parents(node, parent_id=None):
+    node_id = node.get("id")
+    assert node_id, "Canonical repository tree contains a node without an ID"
+    canonical_parent[node_id] = parent_id
+    for child in node.get("children", []):
+        map_canonical_parents(child, node_id)
+map_canonical_parents(tree_doc["root"])
+for node in node_index["nodes"]:
+    node_id = node["node_id"]
+    repository = node["repository"]
+    assert repository in repo_nodes, f"Federation node has no canonical repository-tree entry: {repository}"
+    assert repo_nodes[repository]["id"] == node_id, f"Federation node ID differs from canonical tree: {repository}"
+    assert node.get("parent") == canonical_parent.get(node_id), (
+        f"Federation parent mismatch for {node_id}: index={node.get('parent')!r}, "
+        f"canonical tree={canonical_parent.get(node_id)!r}"
+    )
+assert root_node["federation_contract"]["topology"].get("parent") is None
+print("Federation parent alignment valid: all six node-index entries match the canonical repository tree.")
 print(f"Singular federation index valid: {len(node_ids)} canonical nodes; node-contract v{node_index['contract_version']}.")
 
 
