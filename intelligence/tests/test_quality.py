@@ -39,6 +39,18 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertEqual(item["publication_type"], "article")
         self.assertEqual(item["peer_review_status"], "not_assessed")
 
+
+    def test_future_dated_records_are_excluded(self):
+        old_now, old_since = collect.NOW, collect.SINCE_DT
+        try:
+            collect.NOW = collect.datetime(2026, 12, 29, 12, 0, tzinfo=collect.timezone.utc)
+            collect.SINCE_DT = collect.NOW - collect.timedelta(days=45)
+            self.assertTrue(collect.in_window("2026-12-29T11:59:00Z"))
+            self.assertFalse(collect.in_window("2026-12-29T13:00:00Z"))
+            self.assertFalse(collect.in_window("2026-12-30T00:00:00Z"))
+        finally:
+            collect.NOW, collect.SINCE_DT = old_now, old_since
+
     def test_non_https_records_are_rejected(self):
         self.assertIsNone(collect.rec("Unsafe", "http://example.org", "news", "test"))
 
