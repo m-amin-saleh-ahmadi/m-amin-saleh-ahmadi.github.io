@@ -23,25 +23,29 @@
             "id": "integration-identity",
             "label": "Shared identity & canonical registry",
             "kind": "stem",
-            "description": "One canonical M.A.S.A. identity and site registry."
+            "description": "One canonical M.A.S.A. identity and site registry.",
+            "children": []
           },
           {
             "id": "integration-contracts",
             "label": "Interoperability contracts & shared data bus",
             "kind": "stem",
-            "description": "Typed data exchange, provenance, versioning and schema validation."
+            "description": "Typed data exchange, provenance, versioning and schema validation.",
+            "children": []
           },
           {
             "id": "integration-orchestration",
             "label": "Federation & specialist orchestration",
             "kind": "stem",
-            "description": "Bounded routing across independent specialist domains."
+            "description": "Bounded routing across independent specialist domains.",
+            "children": []
           },
           {
             "id": "integration-governance",
             "label": "Governance, security & human approval",
             "kind": "stem",
-            "description": "Access boundaries, traceability, validation and approval gates."
+            "description": "Access boundaries, traceability, validation and approval gates.",
+            "children": []
           },
           {
             "id": "integration-design-system",
@@ -53,25 +57,29 @@
                 "id": "design-tokens",
                 "label": "Design tokens & visual language",
                 "kind": "design-capability",
-                "description": "Color, typography, spacing, surfaces, borders, motion and responsive breakpoints."
+                "description": "Color, typography, spacing, surfaces, borders, motion and responsive breakpoints.",
+                "children": []
               },
               {
                 "id": "design-components",
                 "label": "Reusable components & navigation",
                 "kind": "design-capability",
-                "description": "Headers, accordion menus, cards, tables, calculators, charts, breadcrumbs and footers."
+                "description": "Headers, accordion menus, cards, tables, calculators, charts, breadcrumbs and footers.",
+                "children": []
               },
               {
                 "id": "design-accessibility",
                 "label": "Accessibility & inclusive interaction",
                 "kind": "design-capability",
-                "description": "Semantic HTML, keyboard navigation, focus, contrast, labels, reduced motion and touch targets."
+                "description": "Semantic HTML, keyboard navigation, focus, contrast, labels, reduced motion and touch targets.",
+                "children": []
               },
               {
                 "id": "design-content-architecture",
                 "label": "Information architecture & content semantics",
                 "kind": "design-capability",
-                "description": "Heading hierarchy, metadata, canonical links, search indexing and specialist terminology."
+                "description": "Heading hierarchy, metadata, canonical links, search indexing and specialist terminology.",
+                "children": []
               }
             ]
           },
@@ -85,25 +93,29 @@
                 "id": "qa-schema",
                 "label": "Schema & contract validation",
                 "kind": "quality-capability",
-                "description": "JSON parsing, schema versions, unique IDs, parent links, provenance, units and interface compatibility."
+                "description": "JSON parsing, schema versions, unique IDs, parent links, provenance, units and interface compatibility.",
+                "children": []
               },
               {
                 "id": "qa-functional",
                 "label": "Functional & regression testing",
                 "kind": "quality-capability",
-                "description": "Browser smoke tests, deterministic examples, edge cases, unit checks and regression baselines."
+                "description": "Browser smoke tests, deterministic examples, edge cases, unit checks and regression baselines.",
+                "children": []
               },
               {
                 "id": "qa-delivery",
                 "label": "CI/CD & deployment verification",
                 "kind": "quality-capability",
-                "description": "Workflow evidence, Pages deployment status, route availability and post-deploy smoke checks."
+                "description": "Workflow evidence, Pages deployment status, route availability and post-deploy smoke checks.",
+                "children": []
               },
               {
                 "id": "qa-domain",
                 "label": "Scientific & professional validation",
                 "kind": "quality-capability",
-                "description": "Expert review, calibration evidence, applicable standards and explicit limitations."
+                "description": "Expert review, calibration evidence, applicable standards and explicit limitations.",
+                "children": []
               }
             ]
           },
@@ -117,25 +129,29 @@
                 "id": "lifecycle-proposal",
                 "label": "Propose & define scope",
                 "kind": "lifecycle-stage",
-                "description": "Declare owner, outcomes, scope, non-scope, risks and acceptance criteria."
+                "description": "Declare owner, outcomes, scope, non-scope, risks and acceptance criteria.",
+                "children": []
               },
               {
                 "id": "lifecycle-branch",
                 "label": "Branch & implement",
                 "kind": "lifecycle-stage",
-                "description": "Isolated changes, small diffs and traceable commits."
+                "description": "Isolated changes, small diffs and traceable commits.",
+                "children": []
               },
               {
                 "id": "lifecycle-review",
                 "label": "Review & merge",
                 "kind": "lifecycle-stage",
-                "description": "Diff review, automated checks, approvals and protected integration."
+                "description": "Diff review, automated checks, approvals and protected integration.",
+                "children": []
               },
               {
                 "id": "lifecycle-deploy",
                 "label": "Build, deploy & verify",
                 "kind": "lifecycle-stage",
-                "description": "Separate build, deployment, runtime and domain-validation states."
+                "description": "Separate build, deployment, runtime and domain-validation states.",
+                "children": []
               }
             ]
           }
@@ -174,7 +190,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-dynamic-lab-html",
@@ -188,7 +205,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-field-methods-html",
@@ -202,7 +220,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-framework-html",
@@ -216,7 +235,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-poldokhtar-research-lab-html",
@@ -230,7 +250,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-research-briefs-2026-12-25-html",
@@ -244,7 +265,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-research-knowledge-base-html",
@@ -258,7 +280,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-research-methods-handbook-html",
@@ -272,7 +295,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-research-operations-html",
@@ -286,7 +310,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-research-2026-12-25-daily-research-engineering-brief-html",
@@ -300,7 +325,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   }
                 ],
                 "site_id": "rd",
@@ -326,7 +352,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   }
                 ],
                 "site_id": "rd",
@@ -352,7 +379,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-index-html",
@@ -366,7 +394,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   }
                 ],
                 "site_id": "rd",
@@ -392,7 +421,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-open-source-gis-index-html",
@@ -406,7 +436,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   },
                   {
                     "id": "page-rd-open-source-gis-lab-html",
@@ -420,7 +451,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/R-D",
                     "site_id": "rd",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
-                    "site_repository": "m-amin-saleh-ahmadi/R-D"
+                    "site_repository": "m-amin-saleh-ahmadi/R-D",
+                    "children": []
                   }
                 ],
                 "site_id": "rd",
@@ -460,7 +492,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-risk-engineering-manual-html",
@@ -474,7 +507,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-risk-knowledge-base-html",
@@ -488,7 +522,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-risk-operations-html",
@@ -502,7 +537,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-van-westen-risk-studio-html",
@@ -516,7 +552,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   }
                 ],
                 "site_id": "risk",
@@ -542,7 +579,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-index-html",
@@ -556,7 +594,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   }
                 ],
                 "site_id": "risk",
@@ -582,7 +621,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   },
                   {
                     "id": "page-risk-research-2026-12-25-compound-flood-methods-html",
@@ -596,7 +636,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   }
                 ],
                 "site_id": "risk",
@@ -622,7 +663,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/Risk",
                     "site_id": "risk",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
-                    "site_repository": "m-amin-saleh-ahmadi/Risk"
+                    "site_repository": "m-amin-saleh-ahmadi/Risk",
+                    "children": []
                   }
                 ],
                 "site_id": "risk",
@@ -662,7 +704,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-methodology-lab-html",
@@ -676,7 +719,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-mhrp-planning-guide-html",
@@ -690,7 +734,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-learning",
@@ -704,7 +749,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-library",
@@ -718,7 +764,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ],
                 "site_id": "mhrp",
@@ -744,7 +791,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-articles-natech-kbs-2026-html",
@@ -758,7 +806,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-engineering-handbook-html",
@@ -772,7 +821,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ],
                 "site_id": "mhrp",
@@ -798,7 +848,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-intelligence",
@@ -812,7 +863,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ],
                 "site_id": "mhrp",
@@ -838,7 +890,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "page-mhrp-social-intelligence",
@@ -852,7 +905,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ],
                 "site_id": "mhrp",
@@ -878,7 +932,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ],
                 "site_id": "mhrp",
@@ -890,7 +945,7 @@
                 "label": "Structural design, retrofit & multi-hazard risk reduction",
                 "kind": "domain-section",
                 "status": "active",
-                "description": "Core MHRP intervention pathway integrating structural design, retrofit, performance objectives, engineering verification and residual-risk feedback with SDE.",
+                "description": "Core MHRP intervention pathway. SDE is the subordinate structural engineering branch providing design, retrofit, analysis, performance objectives, engineering verification and residual-risk feedback.",
                 "site_id": "mhrp",
                 "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
                 "site_repository": "m-amin-saleh-ahmadi/MHRP",
@@ -907,7 +962,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-sde-performance-design",
@@ -915,10 +971,11 @@
                     "kind": "module",
                     "status": "active",
                     "description": "SDE analysis and performance criteria driven by MHRP hazard scenarios and risk targets.",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-based-design.html",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-sde-retrofit-options",
@@ -926,10 +983,11 @@
                     "kind": "module",
                     "status": "active",
                     "description": "Structural systems, strengthening, isolation, damping and retrofit alternatives for multi-hazard risk reduction.",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/structural-systems.html",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-sde-portfolio-selection",
@@ -937,10 +995,11 @@
                     "kind": "module",
                     "status": "active",
                     "description": "Compare feasible structural interventions by risk reduction, lifecycle cost, equity, downtime and robustness.",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-lab.html",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-residual-risk-feedback",
@@ -951,7 +1010,1187 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/structural-resilience/",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
+                  },
+                  {
+                    "id": "sde",
+                    "label": "SDE · Structural Design & Engineering Intelligence",
+                    "kind": "site",
+                    "status": "active",
+                    "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                    "description": "MHRP-owned subordinate engineering branch for structural systems, performance-based design, analysis, retrofit, verification and resilience.",
+                    "tags": [
+                      "PBD",
+                      "PBSD",
+                      "MCDM",
+                      "multi-objective optimisation",
+                      "FEM",
+                      "reliability"
+                    ],
+                    "children": [
+                      {
+                        "id": "sde-project-lifecycle",
+                        "label": "Project lifecycle & design stages",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-stage-1",
+                            "label": "Brief & asset register",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-2",
+                            "label": "Site / hazards / loads",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-3",
+                            "label": "Concept alternatives",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-4",
+                            "label": "Performance objectives",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-5",
+                            "label": "Analysis & verification",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-6",
+                            "label": "Optimisation & selection",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-7",
+                            "label": "Detailing & construction assurance",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-stage-8",
+                            "label": "Asset lifecycle",
+                            "kind": "stage",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      },
+                      {
+                        "id": "sde-structural-systems",
+                        "label": "Structural system alternatives",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-system-1",
+                            "label": "RC frames / walls / dual systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-rc-mrf",
+                                "label": "RC ductile moment frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-rc-shearwall",
+                                "label": "RC shear walls and cores",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-rc-dual",
+                                "label": "RC dual frame–wall systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-rc-pt",
+                                "label": "RC flat slab and post-tensioned floors",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-rc-precast",
+                                "label": "Precast frames, panels and tilt-up systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-2",
+                            "label": "Steel frames / braced systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-steel-mrf",
+                                "label": "Steel moment-resisting frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-cbf",
+                                "label": "Concentrically braced frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-ebf",
+                                "label": "Eccentrically braced frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-brb",
+                                "label": "Buckling-restrained braced frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-portal",
+                                "label": "Portal and gable frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-crane",
+                                "label": "Crane runway beams and gantries",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-piperack",
+                                "label": "Pipe racks and multi-tier process frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-steel-conveyor",
+                                "label": "Conveyor galleries and transfer towers",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-3",
+                            "label": "Composite & hybrid systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-composite-beams",
+                                "label": "Composite beams and slabs",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-composite-cfst",
+                                "label": "CFT / CFST composite columns",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-composite-hybrid",
+                                "label": "Hybrid cores and composite frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-4",
+                            "label": "Precast / prestressed systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-precast-frame",
+                                "label": "Precast moment and bearing frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-precast-panel",
+                                "label": "Precast wall and floor panels",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-modular",
+                                "label": "Modular and offsite assemblies",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-5",
+                            "label": "Timber & masonry systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-timber-clt",
+                                "label": "CLT shear-wall and diaphragm systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-timber-glulam",
+                                "label": "Glulam frames and long-span members",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-timber-lvl",
+                                "label": "LVL and engineered timber systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-masonry-confined",
+                                "label": "Confined and reinforced masonry",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-6",
+                            "label": "Trusses / space frames / shells",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-truss",
+                                "label": "Plane and space trusses",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-spaceframe",
+                                "label": "Space frames and gridshells",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-shell",
+                                "label": "Shells, domes and folded plates",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-cable",
+                                "label": "Cable nets and cable-supported roofs",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-arch",
+                                "label": "Arch and tied-arch systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-membrane",
+                                "label": "Tensile membrane systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-7",
+                            "label": "Tanks / silos / chimneys",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-tank",
+                                "label": "Storage and process tanks",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-silo",
+                                "label": "Silos, bins and hoppers",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-chimney",
+                                "label": "Chimneys and industrial stacks",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-cooling-tower",
+                                "label": "Cooling towers and tall shells",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-8",
+                            "label": "Pipe racks / cranes / equipment supports",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-machine-support",
+                                "label": "Machine and equipment support frames",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-machine-foundation",
+                                "label": "Dynamic machine foundations and inertia blocks",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-crane-support",
+                                "label": "Crane halls, runway supports and lifting beams",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-utility-support",
+                                "label": "Utility racks, cable supports and pipe bridges",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-system-9",
+                            "label": "Mining / agro-industrial systems",
+                            "kind": "system",
+                            "children": [
+                              {
+                                "id": "sde-mine-headframe",
+                                "label": "Mine headframes and hoist towers",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-mine-crusher",
+                                "label": "Crusher and primary processing structures",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-mine-screen",
+                                "label": "Screen decks and vibrating equipment supports",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-mine-mill",
+                                "label": "Mill foundations and process platforms",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-mine-flotation",
+                                "label": "Flotation, thickener and process towers",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-agro-elevator",
+                                "label": "Grain elevator and bucket-elevator towers",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-agro-dryer",
+                                "label": "Dryer, silo and bulk-storage structures",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-agro-coldstore",
+                                "label": "Cold stores and food-processing halls",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-agro-bioenergy",
+                                "label": "Biogas, biomass and bioenergy structures",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-foundation-systems",
+                            "label": "Foundation & ground-interface systems",
+                            "kind": "domain",
+                            "children": [
+                              {
+                                "id": "sde-found-isolated",
+                                "label": "Isolated and combined footings",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-raft",
+                                "label": "Raft and mat foundations",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-pile",
+                                "label": "Piles, drilled shafts and pile caps",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-pileraft",
+                                "label": "Pile–raft systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-dynamic",
+                                "label": "Dynamic and vibration-sensitive foundations",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-retaining",
+                                "label": "Retaining walls and basement systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-excavation",
+                                "label": "Braced excavations and deep foundations",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-found-ground",
+                                "label": "Ground improvement and soil–structure interaction",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-highrise-systems",
+                            "label": "Tall-building and high-rise systems",
+                            "kind": "domain",
+                            "children": [
+                              {
+                                "id": "sde-highrise-core",
+                                "label": "Core–outrigger and belt-truss systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-highrise-tube",
+                                "label": "Framed tube, tube-in-tube and bundled tube",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-highrise-diagrid",
+                                "label": "Diagrid and mega-frame systems",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-highrise-damping",
+                                "label": "Supplemental damping and isolation concepts",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-highrise-transfer",
+                                "label": "Transfer structures and podium–tower interfaces",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-hazard-systems",
+                            "label": "Hazard, robustness and performance-control strategies",
+                            "kind": "domain",
+                            "children": [
+                              {
+                                "id": "sde-hazard-seismic",
+                                "label": "Seismic ductility, capacity design and resilience",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-wind",
+                                "label": "Wind response, acceleration and serviceability",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-blast",
+                                "label": "Blast, impact and accidental actions",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-fire",
+                                "label": "Fire resistance and thermal actions",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-fatigue",
+                                "label": "Fatigue, vibration and cyclic degradation",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-flood",
+                                "label": "Flood, scour and debris-impact interfaces",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              },
+                              {
+                                "id": "sde-hazard-corrosion",
+                                "label": "Corrosion, chemical exposure and durability",
+                                "kind": "system",
+                                "site_id": "sde",
+                                "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                                "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                              }
+                            ],
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      },
+                      {
+                        "id": "sde-performance-based-design",
+                        "label": "Performance-Based Design & Assessment",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-pbd-1",
+                            "label": "Hazard-consistent demands",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-2",
+                            "label": "Performance objectives & limit states",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-3",
+                            "label": "Engineering demand parameters",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-4",
+                            "label": "Acceptance criteria",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-5",
+                            "label": "Nonlinear analysis & validation",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-6",
+                            "label": "Reliability / fragility / recovery",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      },
+                      {
+                        "id": "sde-decision-science",
+                        "label": "MCDM / MCDA & multi-objective optimisation",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-mcda-1",
+                            "label": "AHP / ANP / BWM",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mcda-2",
+                            "label": "TOPSIS / PROMETHEE / ELECTRE",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mcda-3",
+                            "label": "VIKOR / MOORA / WASPAS / COPRAS",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mcda-4",
+                            "label": "Entropy / CRITIC weighting",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mcda-5",
+                            "label": "Pareto fronts / NSGA-II / MOPSO",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mcda-6",
+                            "label": "Sensitivity / uncertainty / robustness",
+                            "kind": "method",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      },
+                      {
+                        "id": "sde-federation",
+                        "label": "Federated M.A.S.A. integrations",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-federation-1",
+                            "label": "R&D · GIS / FEM / PINN / scientific ML",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-federation-2",
+                            "label": "Risk · reliability / fragility / MCDA",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-federation-3",
+                            "label": "MHRP · multi-hazard / resilience",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-federation-4",
+                            "label": "QC · corrosion / coatings / inspection",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-federation-5",
+                            "label": "CEE · codes / civil engineering learning",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-federation-6",
+                            "label": "Fractal · systems / recursive work breakdown",
+                            "kind": "integration",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      },
+                      {
+                        "id": "sde-interactive-tools",
+                        "label": "Interactive engineering tools & project records",
+                        "kind": "domain",
+                        "children": [
+                          {
+                            "id": "sde-project-workflow",
+                            "label": "Stage-gated structural project workflow",
+                            "kind": "page",
+                            "path": "project-workflow.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/project-workflow.html",
+                            "source_path": "public/sde/project-workflow.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-decision-lab",
+                            "label": "Structural MCDA & Pareto decision laboratory",
+                            "kind": "page",
+                            "path": "decision-lab.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-lab.html",
+                            "source_path": "public/sde/decision-lab.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-systems-catalogue",
+                            "label": "Structural systems catalogue",
+                            "kind": "page",
+                            "path": "structural-systems.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/structural-systems.html",
+                            "source_path": "public/sde/structural-systems.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd",
+                            "label": "Performance-based design",
+                            "kind": "page",
+                            "path": "performance-based-design.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-based-design.html",
+                            "source_path": "public/sde/performance-based-design.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-methods",
+                            "label": "Decision methods reference",
+                            "kind": "page",
+                            "path": "decision-methods.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-methods.html",
+                            "source_path": "public/sde/decision-methods.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-industrial",
+                            "label": "Industrial, mining & agro-industry structures",
+                            "kind": "page",
+                            "path": "industrial-structures.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/industrial-structures.html",
+                            "source_path": "public/sde/industrial-structures.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-lifecycle",
+                            "label": "Lifecycle engineering & assurance",
+                            "kind": "page",
+                            "path": "lifecycle-engineering.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/lifecycle-engineering.html",
+                            "source_path": "public/sde/lifecycle-engineering.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-pbd-matrix",
+                            "label": "Performance-Based Design Acceptance Matrix",
+                            "kind": "page",
+                            "path": "performance-matrix.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Editable performance-state, EDP, threshold and evidence register.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-matrix.html",
+                            "source_path": "public/sde/performance-matrix.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-load-takeoff",
+                            "label": "Preliminary Tributary Load Take-off",
+                            "kind": "page",
+                            "path": "load-takeoff.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Transparent tributary-area actions, layer self-weight and user-entered factors.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/load-takeoff.html",
+                            "source_path": "public/sde/load-takeoff.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-learning-profile",
+                            "label": "SDE Scientific Learning Profile",
+                            "kind": "data-artifact",
+                            "path": "data/learning-profile.json",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-agent",
+                            "label": "Fractal Engineering Agent",
+                            "kind": "reference",
+                            "path": "agent/",
+                            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                            "description": "Structural engineering intent routing through the SDE declarative skill.",
+                            "site_id": "sde",
+                            "target_site_id": "portal",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-research-hub",
+                            "label": "Research & Standards Intelligence",
+                            "kind": "reference",
+                            "path": "daily-research-news.html",
+                            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                            "description": "Research and standards discovery service.",
+                            "site_id": "sde",
+                            "target_site_id": "portal",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-data-hub",
+                            "label": "Scientific Data & API Hub",
+                            "kind": "reference",
+                            "path": "data-hub.html",
+                            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                            "description": "Public datasets and scientific API discovery.",
+                            "site_id": "sde",
+                            "target_site_id": "portal",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-engineering-lab",
+                            "label": "Integrated Engineering Calculation Lab",
+                            "kind": "reference",
+                            "path": "engineering-lab.html",
+                            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                            "description": "Shared engineering equations, calculations and worked examples.",
+                            "site_id": "sde",
+                            "target_site_id": "portal",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-open-api-lab",
+                            "label": "Open Scientific API Lab",
+                            "kind": "reference",
+                            "path": "open-data-api-lab.html",
+                            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                            "description": "Reproducible public API integrations and data workflows.",
+                            "site_id": "sde",
+                            "target_site_id": "portal",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "sde-mechanics-lab",
+                            "label": "Structural Mechanics Laboratory",
+                            "kind": "page",
+                            "path": "mechanics-lab.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "description": "Simply supported beam response, ideal Euler column stability and symmetric section properties.",
+                            "site_id": "sde",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/mechanics-lab.html",
+                            "source_path": "public/sde/mechanics-lab.html",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "page-sde-index-html",
+                            "label": "Structural Design Portal",
+                            "kind": "page",
+                            "status": "registered",
+                            "description": "Registered page · index.html",
+                            "path": "index.html",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/index.html",
+                            "source_path": "public/sde/index.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          },
+                          {
+                            "id": "page-sde-integrated-multihazard-workbench-html",
+                            "label": "Integrated structural & multi-hazard workbench",
+                            "kind": "page",
+                            "status": "registered",
+                            "description": "Registered page · integrated-multihazard-workbench.html",
+                            "path": "integrated-multihazard-workbench.html",
+                            "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/integrated-multihazard-workbench.html",
+                            "source_path": "public/sde/integrated-multihazard-workbench.html",
+                            "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                            "site_id": "sde",
+                            "keywords": [
+                              "structural capacity",
+                              "loads",
+                              "bearing capacity",
+                              "seismic isolation",
+                              "damping",
+                              "flood",
+                              "multi-hazard",
+                              "GIS fusion"
+                            ],
+                            "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                            "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                          }
+                        ],
+                        "site_id": "sde",
+                        "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                        "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                      }
+                    ],
+                    "site_id": "sde",
+                    "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "source_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "parent": "mhrp"
                   }
                 ]
               },
@@ -977,7 +2216,8 @@
                     "source_repository": "m-amin-saleh-ahmadi/MHRP",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-probabilistic-scenarios",
@@ -988,7 +2228,8 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-integrated-mitigation-portfolios",
@@ -999,7 +2240,8 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-mcda-mcdm",
@@ -1010,7 +2252,8 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   },
                   {
                     "id": "module-mhrp-pareto-robustness",
@@ -1021,7 +2264,8 @@
                     "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/future-foresight/",
                     "site_id": "mhrp",
                     "site_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-                    "site_repository": "m-amin-saleh-ahmadi/MHRP"
+                    "site_repository": "m-amin-saleh-ahmadi/MHRP",
+                    "children": []
                   }
                 ]
               }
@@ -1053,1184 +2297,6 @@
             ],
             "site_id": "fractal-workspace",
             "site_url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
-            "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-            "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-          },
-          {
-            "id": "sde",
-            "label": "SDE · Structural Design & Engineering Intelligence",
-            "kind": "site",
-            "status": "active",
-            "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-            "description": "Performance-based structural design and decision intelligence for buildings, industrial facilities, factories, mines, energy, infrastructure and agro-industry.",
-            "tags": [
-              "PBD",
-              "PBSD",
-              "MCDM",
-              "multi-objective optimisation",
-              "FEM",
-              "reliability"
-            ],
-            "children": [
-              {
-                "id": "sde-project-lifecycle",
-                "label": "Project lifecycle & design stages",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-stage-1",
-                    "label": "Brief & asset register",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-2",
-                    "label": "Site / hazards / loads",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-3",
-                    "label": "Concept alternatives",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-4",
-                    "label": "Performance objectives",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-5",
-                    "label": "Analysis & verification",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-6",
-                    "label": "Optimisation & selection",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-7",
-                    "label": "Detailing & construction assurance",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-stage-8",
-                    "label": "Asset lifecycle",
-                    "kind": "stage",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
-                "id": "sde-structural-systems",
-                "label": "Structural system alternatives",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-system-1",
-                    "label": "RC frames / walls / dual systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-rc-mrf",
-                        "label": "RC ductile moment frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-rc-shearwall",
-                        "label": "RC shear walls and cores",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-rc-dual",
-                        "label": "RC dual frame–wall systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-rc-pt",
-                        "label": "RC flat slab and post-tensioned floors",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-rc-precast",
-                        "label": "Precast frames, panels and tilt-up systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-2",
-                    "label": "Steel frames / braced systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-steel-mrf",
-                        "label": "Steel moment-resisting frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-cbf",
-                        "label": "Concentrically braced frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-ebf",
-                        "label": "Eccentrically braced frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-brb",
-                        "label": "Buckling-restrained braced frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-portal",
-                        "label": "Portal and gable frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-crane",
-                        "label": "Crane runway beams and gantries",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-piperack",
-                        "label": "Pipe racks and multi-tier process frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-steel-conveyor",
-                        "label": "Conveyor galleries and transfer towers",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-3",
-                    "label": "Composite & hybrid systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-composite-beams",
-                        "label": "Composite beams and slabs",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-composite-cfst",
-                        "label": "CFT / CFST composite columns",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-composite-hybrid",
-                        "label": "Hybrid cores and composite frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-4",
-                    "label": "Precast / prestressed systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-precast-frame",
-                        "label": "Precast moment and bearing frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-precast-panel",
-                        "label": "Precast wall and floor panels",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-modular",
-                        "label": "Modular and offsite assemblies",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-5",
-                    "label": "Timber & masonry systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-timber-clt",
-                        "label": "CLT shear-wall and diaphragm systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-timber-glulam",
-                        "label": "Glulam frames and long-span members",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-timber-lvl",
-                        "label": "LVL and engineered timber systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-masonry-confined",
-                        "label": "Confined and reinforced masonry",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-6",
-                    "label": "Trusses / space frames / shells",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-truss",
-                        "label": "Plane and space trusses",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-spaceframe",
-                        "label": "Space frames and gridshells",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-shell",
-                        "label": "Shells, domes and folded plates",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-cable",
-                        "label": "Cable nets and cable-supported roofs",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-arch",
-                        "label": "Arch and tied-arch systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-membrane",
-                        "label": "Tensile membrane systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-7",
-                    "label": "Tanks / silos / chimneys",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-tank",
-                        "label": "Storage and process tanks",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-silo",
-                        "label": "Silos, bins and hoppers",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-chimney",
-                        "label": "Chimneys and industrial stacks",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-cooling-tower",
-                        "label": "Cooling towers and tall shells",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-8",
-                    "label": "Pipe racks / cranes / equipment supports",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-machine-support",
-                        "label": "Machine and equipment support frames",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-machine-foundation",
-                        "label": "Dynamic machine foundations and inertia blocks",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-crane-support",
-                        "label": "Crane halls, runway supports and lifting beams",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-utility-support",
-                        "label": "Utility racks, cable supports and pipe bridges",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-system-9",
-                    "label": "Mining / agro-industrial systems",
-                    "kind": "system",
-                    "children": [
-                      {
-                        "id": "sde-mine-headframe",
-                        "label": "Mine headframes and hoist towers",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-mine-crusher",
-                        "label": "Crusher and primary processing structures",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-mine-screen",
-                        "label": "Screen decks and vibrating equipment supports",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-mine-mill",
-                        "label": "Mill foundations and process platforms",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-mine-flotation",
-                        "label": "Flotation, thickener and process towers",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-agro-elevator",
-                        "label": "Grain elevator and bucket-elevator towers",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-agro-dryer",
-                        "label": "Dryer, silo and bulk-storage structures",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-agro-coldstore",
-                        "label": "Cold stores and food-processing halls",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-agro-bioenergy",
-                        "label": "Biogas, biomass and bioenergy structures",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-foundation-systems",
-                    "label": "Foundation & ground-interface systems",
-                    "kind": "domain",
-                    "children": [
-                      {
-                        "id": "sde-found-isolated",
-                        "label": "Isolated and combined footings",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-raft",
-                        "label": "Raft and mat foundations",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-pile",
-                        "label": "Piles, drilled shafts and pile caps",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-pileraft",
-                        "label": "Pile–raft systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-dynamic",
-                        "label": "Dynamic and vibration-sensitive foundations",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-retaining",
-                        "label": "Retaining walls and basement systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-excavation",
-                        "label": "Braced excavations and deep foundations",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-found-ground",
-                        "label": "Ground improvement and soil–structure interaction",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-highrise-systems",
-                    "label": "Tall-building and high-rise systems",
-                    "kind": "domain",
-                    "children": [
-                      {
-                        "id": "sde-highrise-core",
-                        "label": "Core–outrigger and belt-truss systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-highrise-tube",
-                        "label": "Framed tube, tube-in-tube and bundled tube",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-highrise-diagrid",
-                        "label": "Diagrid and mega-frame systems",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-highrise-damping",
-                        "label": "Supplemental damping and isolation concepts",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-highrise-transfer",
-                        "label": "Transfer structures and podium–tower interfaces",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-hazard-systems",
-                    "label": "Hazard, robustness and performance-control strategies",
-                    "kind": "domain",
-                    "children": [
-                      {
-                        "id": "sde-hazard-seismic",
-                        "label": "Seismic ductility, capacity design and resilience",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-wind",
-                        "label": "Wind response, acceleration and serviceability",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-blast",
-                        "label": "Blast, impact and accidental actions",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-fire",
-                        "label": "Fire resistance and thermal actions",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-fatigue",
-                        "label": "Fatigue, vibration and cyclic degradation",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-flood",
-                        "label": "Flood, scour and debris-impact interfaces",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      },
-                      {
-                        "id": "sde-hazard-corrosion",
-                        "label": "Corrosion, chemical exposure and durability",
-                        "kind": "system",
-                        "site_id": "sde",
-                        "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                        "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                      }
-                    ],
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
-                "id": "sde-performance-based-design",
-                "label": "Performance-Based Design & Assessment",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-pbd-1",
-                    "label": "Hazard-consistent demands",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-2",
-                    "label": "Performance objectives & limit states",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-3",
-                    "label": "Engineering demand parameters",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-4",
-                    "label": "Acceptance criteria",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-5",
-                    "label": "Nonlinear analysis & validation",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-6",
-                    "label": "Reliability / fragility / recovery",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
-                "id": "sde-decision-science",
-                "label": "MCDM / MCDA & multi-objective optimisation",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-mcda-1",
-                    "label": "AHP / ANP / BWM",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mcda-2",
-                    "label": "TOPSIS / PROMETHEE / ELECTRE",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mcda-3",
-                    "label": "VIKOR / MOORA / WASPAS / COPRAS",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mcda-4",
-                    "label": "Entropy / CRITIC weighting",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mcda-5",
-                    "label": "Pareto fronts / NSGA-II / MOPSO",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mcda-6",
-                    "label": "Sensitivity / uncertainty / robustness",
-                    "kind": "method",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
-                "id": "sde-federation",
-                "label": "Federated M.A.S.A. integrations",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-federation-1",
-                    "label": "R&D · GIS / FEM / PINN / scientific ML",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-federation-2",
-                    "label": "Risk · reliability / fragility / MCDA",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-federation-3",
-                    "label": "MHRP · multi-hazard / resilience",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-federation-4",
-                    "label": "QC · corrosion / coatings / inspection",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-federation-5",
-                    "label": "CEE · codes / civil engineering learning",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-federation-6",
-                    "label": "Fractal · systems / recursive work breakdown",
-                    "kind": "integration",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              },
-              {
-                "id": "sde-interactive-tools",
-                "label": "Interactive engineering tools & project records",
-                "kind": "domain",
-                "children": [
-                  {
-                    "id": "sde-project-workflow",
-                    "label": "Stage-gated structural project workflow",
-                    "kind": "page",
-                    "path": "SDE/project-workflow.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Structured project brief, site/hazard register, design basis, analysis, PBD, decision and asset lifecycle gates.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
-                    "source_path": "SDE/project-workflow.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-decision-lab",
-                    "label": "Structural MCDA & Pareto decision laboratory",
-                    "kind": "page",
-                    "path": "SDE/decision-lab.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Nine implemented ranking methods, AHP weights, feasibility gates, Pareto screening and Monte Carlo weight sensitivity.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
-                    "source_path": "SDE/decision-lab.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-systems-catalogue",
-                    "label": "Structural systems catalogue",
-                    "kind": "page",
-                    "path": "SDE/structural-systems.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
-                    "source_path": "SDE/structural-systems.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd",
-                    "label": "Performance-based design",
-                    "kind": "page",
-                    "path": "SDE/performance-based-design.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
-                    "source_path": "SDE/performance-based-design.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-methods",
-                    "label": "Decision methods reference",
-                    "kind": "page",
-                    "path": "SDE/decision-methods.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-methods.html",
-                    "source_path": "SDE/decision-methods.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-industrial",
-                    "label": "Industrial, mining & agro-industry structures",
-                    "kind": "page",
-                    "path": "SDE/industrial-structures.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/industrial-structures.html",
-                    "source_path": "SDE/industrial-structures.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-lifecycle",
-                    "label": "Lifecycle engineering & assurance",
-                    "kind": "page",
-                    "path": "SDE/lifecycle-engineering.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/lifecycle-engineering.html",
-                    "source_path": "SDE/lifecycle-engineering.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-pbd-matrix",
-                    "label": "Performance-Based Design Acceptance Matrix",
-                    "kind": "page",
-                    "path": "SDE/performance-matrix.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Editable performance-state, EDP, threshold and evidence register.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
-                    "source_path": "SDE/performance-matrix.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-load-takeoff",
-                    "label": "Preliminary Tributary Load Take-off",
-                    "kind": "page",
-                    "path": "SDE/load-takeoff.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Transparent tributary-area actions, layer self-weight and user-entered factors.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
-                    "source_path": "SDE/load-takeoff.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-learning-profile",
-                    "label": "SDE Scientific Learning Profile",
-                    "kind": "data-artifact",
-                    "path": "SDE/data/learning-profile.json",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Specialist statistical methods and structural, material, thermal and geotechnical physics-plugin routing; governance declares no trained weights or field validation.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-agent",
-                    "label": "Fractal Engineering Agent",
-                    "kind": "reference",
-                    "path": "agent/",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Structural engineering intent routing through the SDE declarative skill.",
-                    "site_id": "sde",
-                    "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/agent/",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-research-hub",
-                    "label": "Research & Standards Intelligence",
-                    "kind": "reference",
-                    "path": "daily-research-news.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Research and standards discovery service.",
-                    "site_id": "sde",
-                    "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-news.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-data-hub",
-                    "label": "Scientific Data & API Hub",
-                    "kind": "reference",
-                    "path": "data-hub.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Public datasets and scientific API discovery.",
-                    "site_id": "sde",
-                    "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/data-hub.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-engineering-lab",
-                    "label": "Integrated Engineering Calculation Lab",
-                    "kind": "reference",
-                    "path": "engineering-lab.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Shared engineering equations, calculations and worked examples.",
-                    "site_id": "sde",
-                    "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/engineering-lab.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-open-api-lab",
-                    "label": "Open Scientific API Lab",
-                    "kind": "reference",
-                    "path": "open-data-api-lab.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Reproducible public API integrations and data workflows.",
-                    "site_id": "sde",
-                    "target_site_id": "portal",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/open-data-api-lab.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "sde-mechanics-lab",
-                    "label": "Structural Mechanics Laboratory",
-                    "kind": "page",
-                    "path": "SDE/mechanics-lab.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "description": "Simply supported beam response, ideal Euler column stability and symmetric section properties.",
-                    "site_id": "sde",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
-                    "source_path": "SDE/mechanics-lab.html",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "page-sde-index-html",
-                    "label": "Structural Design Portal",
-                    "kind": "page",
-                    "status": "registered",
-                    "description": "Registered page · index.html",
-                    "path": "SDE/index.html",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/index.html",
-                    "source_path": "SDE/index.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  },
-                  {
-                    "id": "page-sde-integrated-multihazard-workbench-html",
-                    "label": "Integrated structural & multi-hazard workbench",
-                    "kind": "page",
-                    "status": "registered",
-                    "description": "Registered page · integrated-multihazard-workbench.html",
-                    "path": "SDE/integrated-multihazard-workbench.html",
-                    "url": "https://m-amin-saleh-ahmadi.github.io/SDE/integrated-multihazard-workbench.html",
-                    "source_path": "SDE/integrated-multihazard-workbench.html",
-                    "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-                    "site_id": "sde",
-                    "keywords": [
-                      "structural capacity",
-                      "loads",
-                      "bearing capacity",
-                      "seismic isolation",
-                      "damping",
-                      "flood",
-                      "multi-hazard",
-                      "GIS fusion"
-                    ],
-                    "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                    "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-                  }
-                ],
-                "site_id": "sde",
-                "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
-              }
-            ],
-            "site_id": "sde",
-            "site_url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
             "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
             "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
           }

@@ -386,10 +386,6 @@
           "section-fractal-workspace-systems"
         ],
         [
-          "research-domain",
-          "sde"
-        ],
-        [
           "sde",
           "sde-project-lifecycle"
         ],
@@ -1624,6 +1620,10 @@
         [
           "section-portal-hazard-risk-resilience",
           "page-portal-riskchanges-index-html"
+        ],
+        [
+          "section-mhrp-structural-risk-reduction",
+          "sde"
         ]
       ]
     },

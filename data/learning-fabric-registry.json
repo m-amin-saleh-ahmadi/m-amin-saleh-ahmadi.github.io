@@ -144,8 +144,10 @@
     {
       "id": "sde",
       "name": "SDE · Structural Design & Engineering Intelligence",
-      "url": "https://m-amin-saleh-ahmadi.github.io/SDE/",
-      "profile": "https://m-amin-saleh-ahmadi.github.io/SDE/data/learning-profile.json"
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "parent": "mhrp"
     }
   ],
   "governance": {

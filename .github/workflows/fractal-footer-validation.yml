@@ -35,7 +35,7 @@ jobs:
           const source = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
           const required = [
             "root+'R-D/'", "root+'Risk/'", "root+'QC/'", "root+'CEE/'",
-            "root+'MHRP/'", "root+'Fractal/'", "root+'SDE/'", "root+'data-hub.html'",
+            "root+'MHRP/'", "root+'Fractal/'", "root+'MHRP/sde/'", "root+'data-hub.html'",
             "https://t.me/disaster_engineering", "https://t.me/rehabillation",
             "https://www.instagram.com/disasters.engineering/",
             "https://www.instagram.com/m.a.s.a.qc/",
