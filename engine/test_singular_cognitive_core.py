@@ -78,7 +78,7 @@ class SingularCognitiveCoreTests(unittest.TestCase):
 
     def test_physics_gate_fails_closed(self):
         gate=PhysicsResidualGate()
-        self.assertFalse(gate.evaluate({"mass":.01},{"mass":.1})["passed"])
+        self.assertFalse(gate.evaluate({"mass":.5},{"mass":.1})["passed"])
         self.assertFalse(gate.evaluate({},{"mass":.1})["passed"])
         self.assertTrue(gate.evaluate({"mass":.01},{"mass":.1})["passed"])
 
