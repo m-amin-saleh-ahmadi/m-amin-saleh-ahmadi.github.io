@@ -9,7 +9,7 @@ const profileSiteId=siteId==='fractal'?'main':siteId;
 const site=({main:'',rd:'R-D/',risk:'Risk/',mhrp:'MHRP/',qc:'QC/',cee:'CEE/',sde:'MHRP/sde/',fractal:''})[profileSiteId];
 const profileUrl=ROOT+site+'data/learning-profile.json';
 let registryPromise=null,profilePromise=null,registry=null,profile=null;
-const finiteArray=a=>Array.from(a||[],Number).filter(Number.isFinite);
+const finiteArray=a=>{const values=Array.from(a||[],Number);if(values.some(value=>!Number.isFinite(value)))throw new TypeError('All statistical inputs must be finite; invalid values are not silently discarded');return values;};
 function regressionMetrics(actual,predicted){
  const y=finiteArray(actual),p=finiteArray(predicted);
  if(!y.length||y.length!==p.length)throw new TypeError('Matching non-empty finite arrays are required');
