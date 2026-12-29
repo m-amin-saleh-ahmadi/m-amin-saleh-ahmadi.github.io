@@ -10,6 +10,14 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any, Callable, Iterable
 import json, math
+from engine.learning_fabric import (
+    regression_metrics as statistical_regression_metrics,
+    gaussian_nll as statistical_gaussian_nll,
+    interval_coverage as statistical_interval_coverage,
+    conformal_radius as statistical_conformal_radius,
+    assert_disjoint_ids as statistical_assert_disjoint_ids,
+)
+from engine.pinn_feedback import FeedbackController, residual_sampling_probabilities
 
 @dataclass(frozen=True)
 class Module:
@@ -213,6 +221,7 @@ class SingularCognitiveCore:
         self.statistical=StatisticalEnsemble(["statistical-baseline","physics-informed-hybrid","domain-specialist"])
         self.physics=PhysicsResidualGate()
         self.governance=ModelGovernance()
+        self.physics_feedback: dict[str,FeedbackController]={}
         self.shared_memory={"verified_knowledge":[],"feedback":[],"decisions":[]}
         self.ledger.append("core_initialized",{"sites":sorted(registry.sites),"modules":len(registry.modules),"graph_nodes":len(graph.nodes)})
     def schedule(self, priorities: dict[str,dict[str,float]] | None=None) -> list[dict[str,Any]]:
@@ -255,6 +264,44 @@ class SingularCognitiveCore:
         result.update({"module_key":module_key,"physics_plugin":plugin_id})
         self.ledger.append("physics_gate_evaluated",result)
         return result
+    def evaluate_regression(self, y_true: Iterable[float], y_pred: Iterable[float], *, module_key: str) -> dict[str,Any]:
+        if module_key not in self.registry.modules: raise KeyError(module_key)
+        metrics=statistical_regression_metrics(list(y_true),list(y_pred))
+        result={"module_key":module_key,"metrics":metrics}
+        self.ledger.append("statistical_metrics_evaluated",result)
+        return result
+
+    def evaluate_uncertainty(self, y_true: Iterable[float], mean: Iterable[float], variance: Iterable[float],
+                             lower: Iterable[float], upper: Iterable[float], calibration_residuals: Iterable[float],
+                             *, module_key: str, alpha: float=0.1) -> dict[str,Any]:
+        if module_key not in self.registry.modules: raise KeyError(module_key)
+        actual, predicted, var = list(y_true), list(mean), list(variance)
+        result={"module_key":module_key,
+                "gaussian_nll":statistical_gaussian_nll(actual,predicted,var),
+                "interval":statistical_interval_coverage(actual,list(lower),list(upper)),
+                "conformal_radius":statistical_conformal_radius(list(calibration_residuals),alpha)}
+        self.ledger.append("uncertainty_calibration_evaluated",result)
+        return result
+
+    def assert_no_data_leakage(self, train_ids: Iterable[str], evaluation_ids: Iterable[str]) -> None:
+        statistical_assert_disjoint_ids(list(train_ids),list(evaluation_ids))
+
+    def update_physics_loss_weights(self, module_key: str, plugin_id: str, losses: dict[str,float],
+                                    *, verified: bool) -> dict[str,float]:
+        module=self.registry.modules.get(module_key)
+        if module is None: raise KeyError(module_key)
+        if plugin_id not in module.physics_plugins:
+            raise PermissionError(f"Physics plugin {plugin_id} is not registered for {module_key}")
+        if not verified: raise PermissionError("PINN loss reweighting requires independently verified feedback")
+        controller=self.physics_feedback.setdefault(module_key,FeedbackController())
+        weights=controller.update(losses)
+        self.ledger.append("physics_loss_weights_updated",{"module_key":module_key,"plugin_id":plugin_id,"weights":weights,"verified":True})
+        return weights
+
+    @staticmethod
+    def residual_sampling_plan(residuals: Iterable[float], *, power: float=1.0, uniform_fraction: float=0.1) -> list[float]:
+        return residual_sampling_probabilities(list(residuals),power,uniform_fraction)
+
     def run_cycle(self, handlers: dict[str,Callable[[dict[str,Any]],ModuleOutcome]], priorities=None) -> dict[str,Any]:
         plan=self.schedule(priorities); results={}
         context={"registry":self.registry,"graph":self.graph,"memory":self.shared_memory,"results":results}
