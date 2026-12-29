@@ -112,7 +112,8 @@ The example is a contract template, not a claim that every existing page current
 
 - GitHub Pages remains the website hosting target.
 - Each repository deploys independently through its own GitHub Actions workflow.
-- Shared navigation and the root registry provide discovery; they are not a shared database or authenticated API.
+- Shared navigation and static registries provide discovery. A D1-backed knowledge graph and authenticated Worker write API are defined in `cloudflare/worker/migrations/0002_singular_cognitive_fabric.sql` and `cloudflare/worker/src/index.js`; they are not considered live until guarded deployment and health checks succeed.
+- Browser clients never receive the Worker bearer token. Public browser access is read-only metadata; ingestion, feedback verification and model lifecycle changes are protected server-side operations.
 - Static pages must remain useful if the root network scripts or an external data source fail.
 - No secrets, private records, access tokens or unpublished sensitive project data belong in public repositories.
 - Social publication remains approval-gated and destination-specific.
