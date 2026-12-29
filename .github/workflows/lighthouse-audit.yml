@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Wait for the matching GitHub Pages deployment
+      - name: Wait for the exact GitHub Pages build and route fixes
         run: |
           set -euo pipefail
           ready=0
@@ -37,19 +37,38 @@ jobs:
               "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-home.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
               "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-search.js || true
-            if grep -q 'data-masa-network-static="true"' /tmp/masa-home.html 2>/dev/null \
-              && grep -q 'id="masa-dynamic-search"' /tmp/masa-home.html 2>/dev/null \
-              && grep -q 'display=optional' /tmp/masa-home.html 2>/dev/null \
-              && grep -q 'aFTU7PB1QTsUX8KYthqQBK6PYK0.woff2' /tmp/masa-home.html 2>/dev/null \
-              && grep -q 'xn7gYHE41ni1AdIRggexSvfedN4.woff2' /tmp/masa-home.html 2>/dev/null \
-              && grep -q "let trigger=document.getElementById('masa-dynamic-search')" /tmp/masa-search.js 2>/dev/null; then
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/assets/css/masa-fractal-home.css?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-fractal.css || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/404.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-404.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/undefined/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-undefined.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/null/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-null.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/network/relations.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-relations.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/masa-academic-website/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-academic.html || true
+            curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
+              "https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-risk.html || true
+            if grep -Fq "name=\"masa-build-sha\" content=\"${GITHUB_SHA}\"" /tmp/masa-home.html 2>/dev/null \
+              && grep -Fq 'id="fractal-live-tree" class="ft-live-tree" role="region"' /tmp/masa-home.html 2>/dev/null \
+              && ! grep -Fq 'id="fractal-live-tree" class="ft-live-tree" role="tree"' /tmp/masa-home.html 2>/dev/null \
+              && grep -Fq 'let trigger=document.getElementById('\''masa-dynamic-search'\'')' /tmp/masa-search.js 2>/dev/null \
+              && grep -Fq 'min-height:24px' /tmp/masa-fractal.css 2>/dev/null \
+              && grep -Fq 'rawPath==="/undefined"||rawPath==="/null"' /tmp/masa-404.html 2>/dev/null \
+              && grep -Fq 'location.replace("/")' /tmp/masa-undefined.html 2>/dev/null \
+              && grep -Fq 'location.replace("/")' /tmp/masa-null.html 2>/dev/null \
+              && grep -Fq '/network/tree.html' /tmp/masa-relations.html 2>/dev/null \
+              && grep -Fq '/social/intelligence.html' /tmp/masa-academic.html 2>/dev/null \
+              && grep -Fq '/MHRP/singular-risk-engine/' /tmp/masa-risk.html 2>/dev/null; then
               ready=1
               break
             fi
-            echo "Waiting for the deployed HTML and dynamic-search script to match ${GITHUB_SHA} (attempt ${attempt}/36)"
+            echo "Waiting for exact Pages SHA and all route/accessibility markers for ${GITHUB_SHA} (attempt ${attempt}/36)"
             sleep 5
           done
-          test "${ready}" = 1 || { echo "Latest Pages deployment did not expose the expected Lighthouse fix markers."; exit 1; }
+          test "${ready}" = 1 || { echo "GitHub Pages did not expose the exact build SHA and expected route/accessibility markers."; exit 1; }
       - name: Run three clean-browser Lighthouse audits
         run: |
           mkdir -p artifacts
@@ -73,7 +92,7 @@ jobs:
           const reports = files.map(file => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')));
           const median = values => values.slice().sort((a,b)=>a-b)[Math.floor(values.length/2)];
           const score = (report, key) => report.categories?.[key]?.score == null ? null : Math.round(report.categories[key].score * 100);
-          const baseline = { performance: 44, accessibility: 92, 'best-practices': 96, seo: 100, 'agentic-browsing': 28 };
+          const baseline = { performance: 61, accessibility: 86, 'best-practices': 96, seo: null, 'agentic-browsing': 50 };
           const categories = ['performance','accessibility','best-practices','seo','agentic-browsing'];
           const metricKeys = ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'];
           const fmt = v => v == null ? 'not reported' : (typeof v === 'number' ? (v < 1 ? v.toFixed(3) : `${(v/1000).toFixed(2)} s`) : String(v));
@@ -84,31 +103,39 @@ jobs:
           rows.push(`- Lighthouse: ${reports[0].lighthouseVersion || '13.6.0'}; samples: ${reports.length}; preset: desktop; extensions disabled.`);
           rows.push(`- Run time: ${new Date().toISOString()}`);
           rows.push('');
-          rows.push('| Category | Baseline /100 | New median /100 | Change |');
-          rows.push('|---|---:|---:|---:|');
+          rows.push('| Category | Supplied baseline /100 | New median /100 | Sample range | Change |');
+          rows.push('|---|---:|---:|---:|---:|');
           for (const key of categories) {
             const vals = reports.map(r => score(r,key)).filter(v => v != null);
             if (!vals.length) continue;
             const current = median(vals);
             const old = baseline[key];
-            rows.push(`| ${key} | ${old == null ? '—' : old} | ${current} | ${old == null ? '—' : `${current-old>0?'+':''}${current-old}`} |`);
+            const range = `${Math.min(...vals)}–${Math.max(...vals)}`;
+            rows.push(`| ${key} | ${old == null ? '—' : old} | ${current} | ${range} | ${old == null ? '—' : `${current-old>0?'+':''}${current-old}`} |`);
           }
           rows.push('');
-          rows.push('## Median key metrics');
-          rows.push('| Metric | Median |');
-          rows.push('|---|---:|');
+          rows.push('## Median key metrics and sample ranges');
+          rows.push('| Metric | Median | Range |');
+          rows.push('|---|---:|---:|');
           for (const key of metricKeys) {
             const vals = reports.map(r => r.audits?.[key]?.numericValue).filter(v => typeof v === 'number');
-            if (vals.length) rows.push(`| ${key} | ${fmt(median(vals))} |`);
+            if (vals.length) rows.push(`| ${key} | ${fmt(median(vals))} | ${fmt(Math.min(...vals))}–${fmt(Math.max(...vals))} |`);
           }
           rows.push('');
-          rows.push('## Failed audits in median-score sample');
-          const medReport = reports.slice().sort((a,b)=>(score(a,'performance')??0)-(score(b,'performance')??0))[1];
-          const failed = Object.entries(medReport.audits || {}).filter(([,a]) => a.score === 0 && a.scoreDisplayMode !== 'notApplicable' && a.scoreDisplayMode !== 'manual');
-          if (!failed.length) rows.push('- None.');
-          else for (const [id,a] of failed.slice(0,30)) rows.push(`- **${a.title || id}** (${id})${a.displayValue ? ` — ${a.displayValue}` : ''}`);
+          rows.push('## Binary audits with failures across the three samples');
+          const failures = new Map();
+          for (const [index, report] of reports.entries()) {
+            for (const [id, audit] of Object.entries(report.audits || {})) {
+              if (audit.score !== 0 || audit.scoreDisplayMode !== 'binary') continue;
+              const entry = failures.get(id) || { title: audit.title || id, samples: [] };
+              entry.samples.push(index + 1);
+              failures.set(id, entry);
+            }
+          }
+          if (!failures.size) rows.push('- None.');
+          else for (const [id, item] of failures) rows.push(`- **${item.title}** (${id}) — failed in sample(s): ${item.samples.join(', ')}.`);
           rows.push('');
-          rows.push('The previous report was collected with browser extensions present. These new runs use fresh headless Chrome profiles with extensions disabled. Score changes are indicative, not a perfectly controlled comparison, because runner hardware and network conditions differ.');
+          rows.push('The previous report was collected with browser extensions present. These new runs use fresh headless Chrome profiles with extensions disabled. The baseline uses the user-supplied scores (Performance 61, Accessibility 86, Best Practices 96, Agentic Browsing 50); the original device preset is not confirmed, and SEO was not supplied. Score changes are indicative, not a perfectly controlled comparison, because runner hardware, network conditions and device presets can differ.');
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, rows.join('\n') + '\n');
           console.log(rows.join('\n'));
           NODE
