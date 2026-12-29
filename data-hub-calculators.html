@@ -19,7 +19,7 @@
 <section class="foot"><b>محدودیت‌های کاربرد:</b> دوره بازگشت، EAL، مانینگ و شاخص وزنی مدل‌های ساده‌شده‌اند. برای ارزیابی واقعی باید ورودی‌ها از داده معتبر منطقه‌ای استخراج، فرض‌ها مستند، عدم‌قطعیت تحلیل و نتایج با داده مستقل اعتبارسنجی شوند. در EAL نرخ‌های کلاس‌ها باید غیرهم‌پوشان باشند؛ در مانینگ جریان ناپایا/دشت سیلابی لحاظ نشده؛ شاخص مکانی نیز احتمال یا زیان پولی نیست.</section></main>
 <script>
 const $=id=>document.getElementById(id);
-const val=id=>{const x=Number($(id).value);if(!Number.isFinite(x))throw Error("همه ورودی‌ها باید عدد معتبر باشند.");return x};
+const val=id=>{const raw=$(id).value;if(raw===null||String(raw).trim()==="")throw Error("همه ورودی‌ها الزامی هستند.");const x=Number(raw);if(!Number.isFinite(x))throw Error("همه ورودی‌ها باید عدد معتبر باشند.");return x};
 const fmt=(x,d=4)=>Number(x).toLocaleString("en-US",{maximumFractionDigits:d});
 function run(id,fn){try{$(id).innerHTML=fn()}catch(e){$(id).innerHTML='<span class="error">'+e.message+'</span>'}}
 $("calc-rp").onclick=()=>run("rp-out",()=>{const T=val("rp"),n=val("years");if(T<1||n<0||!Number.isInteger(n))throw Error("T باید حداقل ۱ و n تعداد صحیح و نامنفی سال باشد.");const p=1-Math.pow(1-1/T,n);return '<b>احتمال حداقل یک رخداد: '+fmt(p*100,3)+'٪</b><div class="resultrow"><span>احتمال سالانه</span><strong>'+fmt(100/T,3)+'٪</strong></div><div class="resultrow"><span>احتمال عدم وقوع طی افق</span><strong>'+fmt((1-p)*100,3)+'٪</strong></div><p class="note">مدل ایستا و مستقل؛ تغییر اقلیم یا وابستگی زمانی در این محاسبه لحاظ نشده است.</p>'});
