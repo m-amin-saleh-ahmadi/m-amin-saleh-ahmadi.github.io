@@ -99,6 +99,258 @@
       "id": "method:provenance-governance",
       "type": "governance",
       "label": "Provenance and model governance"
+    },
+    {
+      "id": "main:fractal-orchestration",
+      "type": "specialist-module",
+      "label": "fractal-orchestration",
+      "site_id": "main",
+      "owner_site": "main"
+    },
+    {
+      "id": "main:research-intelligence",
+      "type": "specialist-module",
+      "label": "research-intelligence",
+      "site_id": "main",
+      "owner_site": "main"
+    },
+    {
+      "id": "main:geospatial-data-hub",
+      "type": "specialist-module",
+      "label": "geospatial-data-hub",
+      "site_id": "main",
+      "owner_site": "main"
+    },
+    {
+      "id": "main:systems-planning",
+      "type": "specialist-module",
+      "label": "systems-planning",
+      "site_id": "main",
+      "owner_site": "main"
+    },
+    {
+      "id": "main:federation-observability",
+      "type": "specialist-module",
+      "label": "federation-observability",
+      "site_id": "main",
+      "owner_site": "main"
+    },
+    {
+      "id": "rd:hydrology-flood",
+      "type": "specialist-module",
+      "label": "hydrology-flood",
+      "site_id": "rd",
+      "owner_site": "rd"
+    },
+    {
+      "id": "rd:geospatial-earth-observation",
+      "type": "specialist-module",
+      "label": "geospatial-earth-observation",
+      "site_id": "rd",
+      "owner_site": "rd"
+    },
+    {
+      "id": "rd:site-investigation",
+      "type": "specialist-module",
+      "label": "site-investigation",
+      "site_id": "rd",
+      "owner_site": "rd"
+    },
+    {
+      "id": "rd:structural-material-response",
+      "type": "specialist-module",
+      "label": "structural-material-response",
+      "site_id": "rd",
+      "owner_site": "rd"
+    },
+    {
+      "id": "rd:research-reproducibility",
+      "type": "specialist-module",
+      "label": "research-reproducibility",
+      "site_id": "rd",
+      "owner_site": "rd"
+    },
+    {
+      "id": "risk:hazard-frequency",
+      "type": "specialist-module",
+      "label": "hazard-frequency",
+      "site_id": "risk",
+      "owner_site": "risk"
+    },
+    {
+      "id": "risk:fragility-vulnerability",
+      "type": "specialist-module",
+      "label": "fragility-vulnerability",
+      "site_id": "risk",
+      "owner_site": "risk"
+    },
+    {
+      "id": "risk:loss-and-uncertainty",
+      "type": "specialist-module",
+      "label": "loss-and-uncertainty",
+      "site_id": "risk",
+      "owner_site": "risk"
+    },
+    {
+      "id": "risk:cascading-risk",
+      "type": "specialist-module",
+      "label": "cascading-risk",
+      "site_id": "risk",
+      "owner_site": "risk"
+    },
+    {
+      "id": "risk:mitigation-decision",
+      "type": "specialist-module",
+      "label": "mitigation-decision",
+      "site_id": "risk",
+      "owner_site": "risk"
+    },
+    {
+      "id": "mhrp:multi-hazard-synthesis",
+      "type": "specialist-module",
+      "label": "multi-hazard-synthesis",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "mhrp:resilience-pathways",
+      "type": "specialist-module",
+      "label": "resilience-pathways",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "mhrp:recovery-and-resource",
+      "type": "specialist-module",
+      "label": "recovery-and-resource",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "mhrp:knowledge-intelligence",
+      "type": "specialist-module",
+      "label": "knowledge-intelligence",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "mhrp:structural-resilience-and-recovery",
+      "type": "specialist-module",
+      "label": "structural-resilience-and-recovery",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "mhrp:probabilistic-futures-and-decisions",
+      "type": "specialist-module",
+      "label": "probabilistic-futures-and-decisions",
+      "site_id": "mhrp",
+      "owner_site": "mhrp"
+    },
+    {
+      "id": "sde:structural-performance",
+      "type": "specialist-module",
+      "label": "structural-performance",
+      "site_id": "sde",
+      "owner_site": "sde"
+    },
+    {
+      "id": "sde:structural-retrofit",
+      "type": "specialist-module",
+      "label": "structural-retrofit",
+      "site_id": "sde",
+      "owner_site": "sde"
+    },
+    {
+      "id": "sde:structural-verification",
+      "type": "specialist-module",
+      "label": "structural-verification",
+      "site_id": "sde",
+      "owner_site": "sde"
+    },
+    {
+      "id": "qc:coating-inspection",
+      "type": "specialist-module",
+      "label": "coating-inspection",
+      "site_id": "qc",
+      "owner_site": "qc"
+    },
+    {
+      "id": "qc:corrosion-diffusion",
+      "type": "specialist-module",
+      "label": "corrosion-diffusion",
+      "site_id": "qc",
+      "owner_site": "qc"
+    },
+    {
+      "id": "qc:thermal-cure",
+      "type": "specialist-module",
+      "label": "thermal-cure",
+      "site_id": "qc",
+      "owner_site": "qc"
+    },
+    {
+      "id": "qc:material-and-structural-response",
+      "type": "specialist-module",
+      "label": "material-and-structural-response",
+      "site_id": "qc",
+      "owner_site": "qc"
+    },
+    {
+      "id": "qc:abrasive-and-coating-selection",
+      "type": "specialist-module",
+      "label": "abrasive-and-coating-selection",
+      "site_id": "qc",
+      "owner_site": "qc"
+    },
+    {
+      "id": "cee:adaptive-exam",
+      "type": "specialist-module",
+      "label": "adaptive-exam",
+      "site_id": "cee",
+      "owner_site": "cee"
+    },
+    {
+      "id": "cee:structural-analysis",
+      "type": "specialist-module",
+      "label": "structural-analysis",
+      "site_id": "cee",
+      "owner_site": "cee"
+    },
+    {
+      "id": "cee:hydraulics",
+      "type": "specialist-module",
+      "label": "hydraulics",
+      "site_id": "cee",
+      "owner_site": "cee"
+    },
+    {
+      "id": "cee:geotechnical",
+      "type": "specialist-module",
+      "label": "geotechnical",
+      "site_id": "cee",
+      "owner_site": "cee"
+    },
+    {
+      "id": "cee:construction-execution",
+      "type": "specialist-module",
+      "label": "construction-execution",
+      "site_id": "cee",
+      "owner_site": "cee"
+    },
+    {
+      "id": "fractal:recursive-decomposition",
+      "type": "specialist-module",
+      "label": "recursive-decomposition",
+      "site_id": "fractal",
+      "owner_site": "fractal"
+    },
+    {
+      "id": "fractal:dependency-scheduling",
+      "type": "specialist-module",
+      "label": "dependency-scheduling",
+      "site_id": "fractal",
+      "owner_site": "fractal"
     }
   ],
   "edges": [
