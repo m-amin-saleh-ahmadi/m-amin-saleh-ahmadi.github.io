@@ -116,7 +116,7 @@ test('Fractal systems branch uses the canonical root learning profile',async()=>
 
 const sdeProfile=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
 const sdeWindow={MASA:{},dispatchEvent:e=>events.push(e)};
-const sdeContext={window:sdeWindow,location:{pathname:'/SDE/'},CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},
+const sdeContext={window:sdeWindow,location:{pathname:'/MHRP/sde/'},CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail}},
  fetch:async url=>({ok:true,json:async()=>url.includes('learning-fabric-registry')?registry:sdeProfile}),
  console,Promise,Set,Map,Math,Array,Number,Object,Error,TypeError,Date};
 vm.runInNewContext(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8'),sdeContext);
