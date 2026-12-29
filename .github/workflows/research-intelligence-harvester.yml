@@ -14,7 +14,8 @@ permissions:
   contents: write
   pull-requests: write
 concurrency:
-  group: research-intelligence-harvester
+  # Isolate PR validation from scheduled/main publishing runs so queued PR checks cannot be displaced.
+  group: research-intelligence-harvester-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   collect-and-publish:
