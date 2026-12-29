@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "core_id": "masa-singular-cognitive-core",
+  "authority": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+  "topology": "federated-fractal",
+  "principles": [
+    "one-control-plane",
+    "specialist-ownership",
+    "typed-contracts",
+    "provenance-first",
+    "verified-feedback-only",
+    "physics-only-where-governing-equations-are-valid",
+    "human-approved-model-promotion"
+  ],
+  "sites": [
+    {
+      "id": "main",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "role": "central-control-plane",
+      "parent": null,
+      "profile": "data/learning-profile.json",
+      "modules": [
+        "fractal-orchestration",
+        "research-intelligence",
+        "geospatial-data-hub",
+        "systems-planning",
+        "federation-observability"
+      ]
+    },
+    {
+      "id": "rd",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "role": "research-geospatial-physical-modelling",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/R-D/data/learning-profile.json",
+      "modules": [
+        "hydrology-flood",
+        "geospatial-earth-observation",
+        "site-investigation",
+        "structural-material-response",
+        "research-reproducibility"
+      ]
+    },
+    {
+      "id": "risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "role": "probabilistic-risk-decision-support",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/Risk/data/learning-profile.json",
+      "modules": [
+        "hazard-frequency",
+        "fragility-vulnerability",
+        "loss-and-uncertainty",
+        "cascading-risk",
+        "mitigation-decision"
+      ]
+    },
+    {
+      "id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "role": "multi-hazard-resilience-planning",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/learning-profile.json",
+      "modules": [
+        "multi-hazard-synthesis",
+        "resilience-pathways",
+        "recovery-and-resource",
+        "knowledge-intelligence",
+        "structural-resilience-and-recovery",
+        "probabilistic-futures-and-decisions"
+      ]
+    },
+    {
+      "id": "sde",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "role": "structural-engineering-child-module",
+      "parent": "mhrp",
+      "profile": "MHRP/sde/data/learning-profile.json",
+      "modules": [
+        "structural-performance",
+        "structural-retrofit",
+        "structural-verification"
+      ]
+    },
+    {
+      "id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "role": "coatings-materials-inspection",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/QC/data/learning-profile.json",
+      "modules": [
+        "coating-inspection",
+        "corrosion-diffusion",
+        "thermal-cure",
+        "material-and-structural-response",
+        "abrasive-and-coating-selection"
+      ]
+    },
+    {
+      "id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "role": "civil-engineering-exam-learning",
+      "parent": "main",
+      "profile": "https://m-amin-saleh-ahmadi.github.io/CEE/data/learning-profile.json",
+      "modules": [
+        "adaptive-exam",
+        "structural-analysis",
+        "hydraulics",
+        "geotechnical",
+        "construction-execution"
+      ]
+    },
+    {
+      "id": "fractal",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "role": "recursive-systems-engineering",
+      "parent": "main",
+      "profile": "data/learning-profile.json",
+      "modules": [
+        "recursive-decomposition",
+        "dependency-scheduling"
+      ]
+    }
+  ],
+  "dependencies": [
+    [
+      "main:fractal-orchestration",
+      "main:federation-observability"
+    ],
+    [
+      "rd:hydrology-flood",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "rd:geospatial-earth-observation",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "risk:hazard-frequency",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "risk:fragility-vulnerability",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "risk:loss-and-uncertainty",
+      "mhrp:probabilistic-futures-and-decisions"
+    ],
+    [
+      "risk:cascading-risk",
+      "mhrp:multi-hazard-synthesis"
+    ],
+    [
+      "mhrp:multi-hazard-synthesis",
+      "mhrp:resilience-pathways"
+    ],
+    [
+      "mhrp:structural-resilience-and-recovery",
+      "sde:structural-performance"
+    ],
+    [
+      "sde:structural-performance",
+      "sde:structural-verification"
+    ],
+    [
+      "qc:corrosion-diffusion",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "qc:coating-inspection",
+      "risk:loss-and-uncertainty"
+    ],
+    [
+      "cee:structural-analysis",
+      "sde:structural-performance"
+    ],
+    [
+      "fractal:recursive-decomposition",
+      "main:fractal-orchestration"
+    ]
+  ],
+  "transfers": [
+    {
+      "from": "rd",
+      "to": "mhrp",
+      "relation": "validated-hazard-evidence",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "provenance",
+        "units",
+        "crs-or-explicit-null",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "risk",
+      "to": "mhrp",
+      "relation": "probabilistic-risk-and-loss",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "scenario_id",
+        "probability_basis",
+        "units",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "structural-risk-and-performance-brief",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "asset_id",
+        "hazard_context",
+        "performance_objectives",
+        "approval_status"
+      ]
+    },
+    {
+      "from": "sde",
+      "to": "mhrp",
+      "relation": "verified-structural-option-and-residual-risk",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "model_version",
+        "load_cases",
+        "units",
+        "verification_status",
+        "limitations"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "risk",
+      "relation": "industrial-asset-integrity-indicators",
+      "data_class": "aggregated-deidentified-only",
+      "requirements": [
+        "inspection_method",
+        "units",
+        "calibration_status",
+        "sampling_scope",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "cee",
+      "relation": "generic-coatings-methodology",
+      "data_class": "public-generic-methods-only",
+      "requirements": [
+        "public_source",
+        "method_version",
+        "no-project-identifiers"
+      ]
+    },
+    {
+      "from": "cee",
+      "to": "sde",
+      "relation": "educational-structural-method-reference",
+      "data_class": "public-educational-methods-only",
+      "requirements": [
+        "source_reference",
+        "edition",
+        "jurisdiction",
+        "not-project-design-approval"
+      ]
+    }
+  ],
+  "learning": {
+    "statistical_core": [
+      "ridge_regression",
+      "binary_logistic",
+      "bayesian_evidence_fusion",
+      "gaussian_nll",
+      "conformal_calibration",
+      "ewma",
+      "zscore_outlier_detection",
+      "drift_detection",
+      "leakage_guard",
+      "ensemble_weighting"
+    ],
+    "physics_plugins": [
+      "shallow_water_2d",
+      "heat_diffusion_1d",
+      "fick_diffusion_1d",
+      "elasticity_1d",
+      "euler_bernoulli_beam_1d",
+      "terzaghi_consolidation_1d",
+      "darcy_seepage_2d",
+      "wave_equation_1d",
+      "arrhenius_cure_kinetics"
+    ],
+    "transfer_rule": "Share model cards, method metadata and verified aggregate diagnostics by default; raw observations and trained weights require explicit data classification, domain compatibility, licence and approval.",
+    "promotion": "No automatic model promotion. Human approval plus independent validation required."
+  },
+  "governance": {
+    "trained_weights_available": false,
+    "real_project_datasets_connected": false,
+    "field_validation_complete": false,
+    "automatic_promotion": false,
+    "server_side_event_bus": "requires guarded Cloudflare Worker deployment"
+  }
+}
