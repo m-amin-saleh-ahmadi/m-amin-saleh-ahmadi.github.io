@@ -336,6 +336,20 @@
         "Pareto",
         "robust decisions"
       ]
+    },
+    {
+      "id": "singular-cognitive-core",
+      "name": "Singular Cognitive Core",
+      "url": "https://m-amin-saleh-ahmadi.github.io/cognitive/",
+      "scope": "Federated module orchestration, knowledge graph, statistical and physics-informed learning governance, feedback and model lifecycle",
+      "tags": [
+        "singularity",
+        "federation",
+        "statistical-learning",
+        "physics-informed-learning",
+        "knowledge-graph",
+        "model-governance"
+      ]
     }
   ],
   "social_channels": [
