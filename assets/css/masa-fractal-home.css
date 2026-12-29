@@ -147,3 +147,7 @@
 .ft-node[data-site-id] .ft-leaf-row{border-left:2px solid #4b9d9a}
 .ft-node[data-site-id] .ft-node-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ft-node[data-site-id] .ft-node-meta .ft-node-link{color:#9ed7d9}
+
+/* Lighthouse accessibility: keep recursive navigation links comfortably tappable. */
+.ft-node details>summary .ft-node-label-link{display:inline-flex;align-items:center;min-height:24px}
+.ft-node .ft-node-link{display:inline-flex;align-items:center;min-height:24px;padding:2px 4px}

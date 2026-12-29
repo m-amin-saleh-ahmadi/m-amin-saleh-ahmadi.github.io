@@ -366,6 +366,9 @@ function ensureSingularityRuntime(){
 }
 function build(){
  if(!document.body)return;
+ // Remove legacy duplicate navigation that contains retired destinations; the canonical network bar below owns all site links.
+ document.getElementById('masa-global-nav')?.remove();
+ document.getElementById('masa-global-nav-footer')?.remove();
  ensureNetworkStyles();
  ensureNetworkBar();
  ensureSingularityRuntime().catch(error=>console.error(error));
