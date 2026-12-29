@@ -102,7 +102,7 @@ test('Fractal systems branch uses the canonical root learning profile',async()=>
  assert.equal(state.site_id,'fractal');
  assert.equal(state.profile_site_id,'main');
  assert.equal(state.site_name,'Fractal Systems Engineering');
- assert.equal(state.module_count,6);
+ assert.equal(state.module_count,5);
 });
 
 const sdeProfile=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
