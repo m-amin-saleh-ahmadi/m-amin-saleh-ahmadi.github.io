@@ -35,5 +35,5 @@ input('xT').value='';cards[0].button.callback();assert.match(cards[0].output.tex
 input('xH').value='.7';input('xE').value='.8';input('xV').value='.6';cards[1].button.callback();assert.match(cards[1].output.textContent,/0.3360/);
 input('xH').value='';cards[1].button.callback();assert.match(cards[1].output.textContent,/required/);
 input('xFV').value='1000000';input('xRate').value='5';input('xN').value='10';cards[2].button.callback();assert.match(cards[2].output.textContent,/613,913/);
-input('xRate').value='101';cards[2].button.callback();assert.match(cards[2].output.textContent,/non-negative/);
+input('xRate').value='101';cards[2].button.callback();assert.match(cards[2].output.textContent,/discount rate/);
 console.log('M.A.S.A. root calculator pages passed numerical and input-boundary regressions.');
