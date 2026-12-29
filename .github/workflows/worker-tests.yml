@@ -11,6 +11,7 @@ on:
       - main
     paths:
       - "cloudflare/worker/**"
+      - "tests/cognitive-d1-schema.test.cjs"
       - ".github/workflows/worker-tests.yml"
 
 permissions:
