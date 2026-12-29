@@ -234,6 +234,11 @@ const { chromium } = require('playwright');
     if ((await page.locator('#graphresult tbody tr').count()) !== 4) throw new Error('Network graph did not update from edge list');
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
     await page.locator('#global-query').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#federation-health-list .card').length === 6, null, { timeout: 30000 });
+    const federationPanelText = await page.locator('#federation-health').textContent();
+    if (!federationPanelText.includes('MHRP') || !federationPanelText.includes('R&D')) {
+      throw new Error('The live federation health panel did not render all specialist nodes');
+    }
     await page.locator('#masa-fractal-explorer .mfe-trigger').waitFor({ state: 'visible', timeout: 15000 });
     await page.locator('#mf-tree-root').waitFor({ state: 'attached', timeout: 15000 });
     await page.waitForFunction(() => document.querySelector('#mf-tree-root')?.textContent?.includes('Bilingual Intelligent Site Search'), null, { timeout: 15000 });
@@ -260,7 +265,7 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.MASA?.Learning?.version === '1.0.0'
       && window.MASA?.Interoperability?.schemaVersion === '2.0.0'
-      && window.MASA?.Singularity?.version === '1.0.0'
+      && window.MASA?.Singularity?.version === '1.1.0'
       && window.MASA?.Federation?.schemaVersion === '2.0.0', null, { timeout: 30000 });
     const learningStatus = await page.evaluate(() => window.MASA.Learning.status());
     if (learningStatus.site_id !== 'main' || !learningStatus.profile_loaded || !learningStatus.registry_loaded) {
@@ -279,6 +284,6 @@ const { chromium } = require('playwright');
     const physicsRoute = await page.evaluate(() => window.MASA.Learning.supportsPhysics('geospatial-data-hub', 'shallow_water_2d'));
     if (!physicsRoute) throw new Error('Module-level physics plugin routing is unavailable');
     if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join('; '));
-    console.log('Fractal smoke passed: calculations, all seven specialist branches, recursive explorer, bilingual search and nine specialist skills.');
+    console.log('Fractal smoke passed: calculations, all seven specialist branches, recursive explorer, bilingual search and ten specialist skills.');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
