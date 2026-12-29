@@ -15,6 +15,7 @@ permissions:
 jobs:
   codeql:
     name: CodeQL static analysis
+    if: github.repository_visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       actions: read
