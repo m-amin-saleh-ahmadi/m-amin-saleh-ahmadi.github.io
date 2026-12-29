@@ -21,10 +21,17 @@ class CollectorQualityTests(unittest.TestCase):
         self.assertEqual(dt.tzinfo, collect.timezone.utc)
         self.assertEqual(dt.hour, 15)
 
-    def test_future_date_window_matches_ci_validation(self):
-        self.assertTrue(collect.in_window((collect.NOW + timedelta(hours=11)).isoformat()))
-        self.assertTrue(collect.in_window((collect.NOW + timedelta(hours=12)).isoformat()))
-        self.assertFalse(collect.in_window((collect.NOW + timedelta(hours=12, seconds=1)).isoformat()))
+    def test_future_dated_records_are_excluded(self):
+        old_now, old_since = collect.NOW, collect.SINCE_DT
+        try:
+            collect.NOW = collect.datetime(2026, 12, 29, 12, 0, tzinfo=collect.timezone.utc)
+            collect.SINCE_DT = collect.NOW - collect.timedelta(days=45)
+            self.assertTrue(collect.in_window("2026-12-29T11:59:00Z"))
+            self.assertTrue(collect.in_window("2026-12-29T12:00:00Z"))
+            self.assertFalse(collect.in_window("2026-12-29T12:00:01Z"))
+            self.assertFalse(collect.in_window("2026-12-30T00:00:00Z"))
+        finally:
+            collect.NOW, collect.SINCE_DT = old_now, old_since
 
     def test_record_preserves_doi_authors_publisher_and_type(self):
         item = collect.rec(
