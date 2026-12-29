@@ -39,7 +39,7 @@ Validation requires disjoint train/validation data hashes, metrics, calibration,
 - GitHub Pages does not run Python or provide cross-device server persistence by itself.
 
 ## Honest deployment status
-The central code and D1 migration are prepared for CI. A D1 database binding and Worker configuration already exist in the repository, but migration application and live Worker availability are not claimed until the guarded deployment workflow is explicitly run and its health checks pass. No model weights, raw project datasets or field-validated predictions are implied.
+The central code and D1 migration pass CI, but the first post-merge production attempt failed at the D1 import endpoint with Cloudflare authorization code `10000`; the Worker deployment was skipped. The Cloudflare API token needs Account → D1 → Edit permission before the automatic push deployment can complete. No model weights, raw project datasets or field-validated predictions are implied.
 
 
 ## Production D1 permission prerequisite
