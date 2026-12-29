@@ -48,3 +48,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_telegram_publish.py' -v
       - name: Validate portal structure and network navigation
         run: python3 tests/validate_portal.py
+      - name: Audit every HTML page, local asset, anchor and inline script
+        run: node scripts/site-audit.js
