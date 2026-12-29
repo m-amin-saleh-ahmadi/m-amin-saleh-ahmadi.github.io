@@ -63,7 +63,7 @@
   function ahpWeights(a){
     if(!Array.isArray(a)||a.length<2||a.some(r=>!Array.isArray(r)||r.length!==a.length))throw new Error("AHP matrix must be square with at least two criteria");
     const n=a.length;if(n>15)throw new Error("AHP consistency-ratio reference values are supported for 2–15 criteria.");
-    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=Number(a[i][j]);if(!Number.isFinite(x)||x<=0)throw new Error("AHP comparisons must be positive");if(Math.abs(x*Number(a[j][i])-1)>0.03)throw new Error("AHP matrix must be reciprocal (aᵢⱼ ≈ 1/aⱼᵢ)");}
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=Number(a[i][j]);if(!Number.isFinite(x)||x<1/9||x>9)throw new Error("AHP comparisons must use Saaty's positive 1/9–9 scale.");if(i===j&&Math.abs(x-1)>1e-8)throw new Error("AHP diagonal entries must equal 1.");if(Math.abs(x*Number(a[j][i])-1)>0.03)throw new Error("AHP matrix must be reciprocal (aᵢⱼ ≈ 1/aⱼᵢ)");}
     const gm=a.map(r=>Math.pow(r.reduce((p,x)=>p*Number(x),1),1/n)),sum=gm.reduce((x,y)=>x+y,0),w=gm.map(x=>x/sum);
     const aw=a.map(r=>r.reduce((s,x,j)=>s+Number(x)*w[j],0)),lambda=aw.reduce((s,x,i)=>s+x/w[i],0)/n,ci=n>1?(lambda-n)/(n-1):0,ri={1:0,2:0,3:.58,4:.90,5:1.12,6:1.24,7:1.32,8:1.41,9:1.45,10:1.49,11:1.51,12:1.48,13:1.56,14:1.57,15:1.59}[n],cr=ri===undefined?null:(ri?ci/ri:0);
     return {weights:w,lambdaMax:lambda,consistencyIndex:ci,consistencyRatio:cr,consistent:cr===null?null:cr<=.1};
