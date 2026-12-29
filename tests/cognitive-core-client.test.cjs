@@ -38,3 +38,13 @@ test("persistent graph reader is unavailable until API base is explicitly config
   const {api}=runtime();
   await assert.rejects(api.getServerGraph(),/not configured/);
 });
+
+test("published cognitive dashboard has a useful no-JavaScript fallback",()=>{
+  const page=fs.readFileSync("cognitive/index.html","utf8");
+  assert.match(page,/id="site-count">8</);
+  assert.match(page,/id="module-count">39</);
+  assert.match(page,/id="node-count">52</);
+  assert.match(page,/id="edge-count">55</);
+  for(const site of ["MAIN","R&D","RISK","MHRP","SDE","QC","CEE","FRACTAL"]) assert.ok(page.includes(">"+site+"</a>"));
+  assert.match(page,/Account → D1 → Edit/);
+});
