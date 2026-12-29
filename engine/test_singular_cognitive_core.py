@@ -38,6 +38,12 @@ class SingularCognitiveCoreTests(unittest.TestCase):
             for source in sources: self.assertLess(positions[source],positions[target])
         self.assertEqual(len(plan),len(self.core.registry.modules))
 
+    def test_scheduler_rejects_non_priority_mutations(self):
+        with self.assertRaises(ValueError):
+            self.core.schedule({"qc:corrosion-diffusion":{"physics_plugins":[]}})
+        with self.assertRaises(ValueError):
+            self.core.schedule({"qc:corrosion-diffusion":{"uncertainty":1.5}})
+
     def test_scheduler_uses_priority_only_among_ready_nodes(self):
         modules={"a":Module("a","main","a",criticality=1),"b":Module("b","main","b",criticality=8)}
         schedule=AdaptiveScheduler(modules).schedule({"a":set(),"b":set()})
@@ -81,7 +87,7 @@ class SingularCognitiveCoreTests(unittest.TestCase):
         with self.assertRaises(ValueError): gov.promote("flood-pinn","validated",{})
         evidence={"train_data_hash":"a"*64,"validation_data_hash":"b"*64,"metrics":{"rmse":.1},"calibration_passed":True,
                   "leakage_check_passed":True,"independent_validation_passed":True,"reproducibility_record":"commit:abc",
-                  "model_card_url":"https://example.org/model-card","artifact_sha256":"c"*64,"physics_model":True,"physics_residuals_passed":True}
+                  "model_card_url":"https://example.org/model-card","artifact_sha256":"c"*64,"physics_model":True,"physics_residuals_passed":True,"approver":"Independent engineering reviewer"}
         self.assertEqual(gov.promote("flood-pinn","validated",evidence)["status"],"validated")
         with self.assertRaises(PermissionError): gov.promote("flood-pinn","approved",evidence,human_approved=False)
         self.assertEqual(gov.promote("flood-pinn","approved",evidence,human_approved=True)["status"],"approved")
