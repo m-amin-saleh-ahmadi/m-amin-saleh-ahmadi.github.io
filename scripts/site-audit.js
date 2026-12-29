@@ -99,7 +99,7 @@ for (const file of htmlFiles) {
         try { fragment = decodeURIComponent(value.slice(hashAt + 1)); } catch { fragment = value.slice(hashAt + 1); }
         if (fragment) {
           const targetSource = fs.readFileSync(target, 'utf8');
-          const isRedirectAlias = /<meta\\b[^>]*http-equiv=["']refresh["']|location\\.replace\\(/i.test(targetSource);
+          const isRedirectAlias = targetSource.includes('http-equiv="refresh"') || targetSource.includes("http-equiv='refresh'") || targetSource.includes('location.replace(');
           if (!isRedirectAlias && !idsIn(targetSource).has(fragment)) errors.push(file + ': missing target anchor ' + value);
         }
       }
