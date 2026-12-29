@@ -41,3 +41,13 @@ test('fractal tree uses a named region rather than an invalid ARIA tree role', (
   assert.ok(home.includes('id="fractal-live-tree" class="ft-live-tree" role="region"'));
   assert.ok(!home.includes('id="fractal-live-tree" class="ft-live-tree" role="tree"'));
 });
+
+test('malformed nullish routes have explicit static recovery pages', () => {
+  const undefinedAlias = fs.readFileSync('undefined/index.html', 'utf8');
+  const nullAlias = fs.readFileSync('null/index.html', 'utf8');
+  for (const alias of [undefinedAlias, nullAlias]) {
+    assert.ok(alias.includes('<meta http-equiv="refresh" content="0;url=/">'));
+    assert.ok(alias.includes('location.replace("/")'));
+    assert.ok(alias.includes('href="/"'));
+  }
+});
