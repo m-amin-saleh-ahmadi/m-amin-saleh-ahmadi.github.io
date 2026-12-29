@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "masa-federated-knowledge-graph",
+  "root": "main",
+  "nodes": [
+    {
+      "id": "main",
+      "type": "site",
+      "label": "MAIN",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "parent": null,
+      "role": "central-control-plane"
+    },
+    {
+      "id": "rd",
+      "type": "site",
+      "label": "RD",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "parent": "main",
+      "role": "research-geospatial-physical-modelling"
+    },
+    {
+      "id": "risk",
+      "type": "site",
+      "label": "RISK",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "parent": "main",
+      "role": "probabilistic-risk-decision-support"
+    },
+    {
+      "id": "mhrp",
+      "type": "site",
+      "label": "MHRP",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "parent": "main",
+      "role": "multi-hazard-resilience-planning"
+    },
+    {
+      "id": "sde",
+      "type": "site",
+      "label": "SDE",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/",
+      "parent": "mhrp",
+      "role": "structural-engineering-child-module"
+    },
+    {
+      "id": "qc",
+      "type": "site",
+      "label": "QC",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "parent": "main",
+      "role": "coatings-materials-inspection"
+    },
+    {
+      "id": "cee",
+      "type": "site",
+      "label": "CEE",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "parent": "main",
+      "role": "civil-engineering-exam-learning"
+    },
+    {
+      "id": "fractal",
+      "type": "site",
+      "label": "FRACTAL",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
+      "parent": "main",
+      "role": "recursive-systems-engineering"
+    },
+    {
+      "id": "method:statistical-learning",
+      "type": "method-family",
+      "label": "Statistical learning"
+    },
+    {
+      "id": "method:physics-informed-learning",
+      "type": "method-family",
+      "label": "Physics-informed learning"
+    },
+    {
+      "id": "method:uncertainty-quantification",
+      "type": "method-family",
+      "label": "Uncertainty quantification"
+    },
+    {
+      "id": "method:multi-criteria-decision",
+      "type": "method-family",
+      "label": "Multi-criteria decision"
+    },
+    {
+      "id": "method:provenance-governance",
+      "type": "governance",
+      "label": "Provenance and model governance"
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "rd",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "risk",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "mhrp",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "qc",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "cee",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main",
+      "to": "fractal",
+      "relation": "owns-child",
+      "direction": "parent-to-child"
+    },
+    {
+      "from": "main:fractal-orchestration",
+      "to": "main:federation-observability",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "rd:hydrology-flood",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "rd:geospatial-earth-observation",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:hazard-frequency",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:fragility-vulnerability",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:loss-and-uncertainty",
+      "to": "mhrp:probabilistic-futures-and-decisions",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "risk:cascading-risk",
+      "to": "mhrp:multi-hazard-synthesis",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "mhrp:multi-hazard-synthesis",
+      "to": "mhrp:resilience-pathways",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "mhrp:structural-resilience-and-recovery",
+      "to": "sde:structural-performance",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "sde:structural-performance",
+      "to": "sde:structural-verification",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "qc:corrosion-diffusion",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "qc:coating-inspection",
+      "to": "risk:loss-and-uncertainty",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "cee:structural-analysis",
+      "to": "sde:structural-performance",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "fractal:recursive-decomposition",
+      "to": "main:fractal-orchestration",
+      "relation": "execution-dependency",
+      "direction": "directed"
+    },
+    {
+      "from": "rd",
+      "to": "mhrp",
+      "relation": "validated-hazard-evidence",
+      "direction": "typed-transfer",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "provenance",
+        "units",
+        "crs-or-explicit-null",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "risk",
+      "to": "mhrp",
+      "relation": "probabilistic-risk-and-loss",
+      "direction": "typed-transfer",
+      "data_class": "derived-results-only",
+      "requirements": [
+        "scenario_id",
+        "probability_basis",
+        "units",
+        "uncertainty",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "mhrp",
+      "to": "sde",
+      "relation": "structural-risk-and-performance-brief",
+      "direction": "typed-transfer",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "asset_id",
+        "hazard_context",
+        "performance_objectives",
+        "approval_status"
+      ]
+    },
+    {
+      "from": "sde",
+      "to": "mhrp",
+      "relation": "verified-structural-option-and-residual-risk",
+      "direction": "typed-transfer",
+      "data_class": "project-scoped-authorized",
+      "requirements": [
+        "model_version",
+        "load_cases",
+        "units",
+        "verification_status",
+        "limitations"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "risk",
+      "relation": "industrial-asset-integrity-indicators",
+      "direction": "typed-transfer",
+      "data_class": "aggregated-deidentified-only",
+      "requirements": [
+        "inspection_method",
+        "units",
+        "calibration_status",
+        "sampling_scope",
+        "validation_status"
+      ]
+    },
+    {
+      "from": "qc",
+      "to": "cee",
+      "relation": "generic-coatings-methodology",
+      "direction": "typed-transfer",
+      "data_class": "public-generic-methods-only",
+      "requirements": [
+        "public_source",
+        "method_version",
+        "no-project-identifiers"
+      ]
+    },
+    {
+      "from": "cee",
+      "to": "sde",
+      "relation": "educational-structural-method-reference",
+      "direction": "typed-transfer",
+      "data_class": "public-educational-methods-only",
+      "requirements": [
+        "source_reference",
+        "edition",
+        "jurisdiction",
+        "not-project-design-approval"
+      ]
+    },
+    {
+      "from": "main",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:statistical-learning",
+      "relation": "uses-shared-method-family",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:physics-informed-learning",
+      "relation": "uses-eligible-physics-plugins",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:uncertainty-quantification",
+      "relation": "uses-uncertainty-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:multi-criteria-decision",
+      "relation": "uses-decision-methods",
+      "direction": "reference"
+    },
+    {
+      "from": "main",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "rd",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "risk",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "mhrp",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "sde",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "qc",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "cee",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    },
+    {
+      "from": "fractal",
+      "to": "method:provenance-governance",
+      "relation": "governed-by",
+      "direction": "reference"
+    }
+  ],
+  "constraints": [
+    "Ownership tree is acyclic and single-parent except root.",
+    "Lateral knowledge-transfer edges are typed and do not imply write permission.",
+    "Raw project data is not transferred by default.",
+    "Physics plugins are eligible only when equations, constitutive laws, units and boundary/initial conditions are defensible.",
+    "No model is promoted automatically."
+  ]
+}
