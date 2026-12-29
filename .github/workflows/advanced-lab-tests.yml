@@ -4,6 +4,11 @@ on:
     paths:
       - 'assets/js/advanced-lab-engine.js'
       - 'tests/advanced-lab-engine.test.js'
+      - 'SDE/assets/js/sde-decision-kernel.js'
+      - 'tests/sde-decision-kernel.test.cjs'
+      - 'data-hub-calculators.html'
+      - 'engineering-lab.html'
+      - 'tests/root-calculator-pages.test.cjs'
       - '.github/workflows/advanced-lab-tests.yml'
   push:
     branches: [main]
@@ -16,4 +21,4 @@ jobs:
         with:
           node-version: 20
       - name: Run numerical and decision-engine regression tests
-        run: node --test tests/advanced-lab-engine.test.js
+        run: node --test tests/advanced-lab-engine.test.js tests/sde-decision-kernel.test.cjs && node tests/root-calculator-pages.test.cjs
