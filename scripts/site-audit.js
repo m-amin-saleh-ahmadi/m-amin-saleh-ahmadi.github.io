@@ -22,7 +22,7 @@ if (fs.existsSync(registryPath)) {
   const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
   for (const site of registry.sites || []) {
     if (!site.url || !site.repository || site.repository === 'm-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io') continue;
-    const prefix = new URL(site.url).pathname.replace(/^\\/+|\\/+$/g, '').split('/')[0];
+    const prefix = new URL(site.url).pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
     if (prefix) federatedSitePrefixes.add(prefix);
   }
 }
@@ -83,7 +83,7 @@ for (const file of htmlFiles) {
         continue;
       }
       const pathname = value.split('#')[0].split('?')[0];
-      const firstSegment = pathname.replace(/^\\.\\//, '').replace(/^\\//, '').split('/')[0];
+      const firstSegment = pathname.replace(/^\.\//, '').replace(/^\//, '').split('/')[0];
       if (federatedSitePrefixes.has(firstSegment)) continue;
       const target = resolveLocalTarget(file, value);
       if (!fs.existsSync(target)) {
