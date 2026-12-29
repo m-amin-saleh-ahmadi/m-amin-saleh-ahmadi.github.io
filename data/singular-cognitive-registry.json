@@ -568,7 +568,7 @@
       ],
       "physics": [],
       "learning_mode": "deterministic-MCDA-and-statistical-diagnostics",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "sde:performance-response": {
       "statistical": [
@@ -583,7 +583,7 @@
         "wave_equation_1d"
       ],
       "learning_mode": "physics-plugin-routing-with-verification-gates",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "sde:industrial-durability": {
       "statistical": [
@@ -598,7 +598,7 @@
         "arrhenius_cure_kinetics"
       ],
       "learning_mode": "physics-informed-materials-analysis-routing",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "sde:geotechnical-interaction": {
       "statistical": [
@@ -611,7 +611,7 @@
         "darcy_seepage_2d"
       ],
       "learning_mode": "geotechnical-physics-plugin-routing",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "sde:asset-lifecycle-monitoring": {
       "statistical": [
@@ -625,7 +625,7 @@
         "heat_diffusion_1d"
       ],
       "learning_mode": "statistical-monitoring-with-physics-informed-diagnostics",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "sde:multi-hazard-structural-design": {
       "statistical": [
@@ -644,7 +644,7 @@
         "terzaghi_consolidation_1d"
       ],
       "learning_mode": "physics-informed-model-routing-with-site-data-provenance-and-independent-verification",
-      "profile_source": "MHRP/sde/data/learning-profile.json"
+      "profile_source": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/data/learning-profile.json"
     },
     "qc:coating-inspection": {
       "statistical": [
