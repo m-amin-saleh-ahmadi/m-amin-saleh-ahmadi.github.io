@@ -13,12 +13,18 @@ on:
         required: false
         type: boolean
         default: true
+      run_codeql:
+        description: Run CodeQL upload when code scanning is enabled for the repository.
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
   codeql:
+    if: inputs.run_codeql
     name: CodeQL static analysis
     runs-on: ubuntu-latest
     permissions:
