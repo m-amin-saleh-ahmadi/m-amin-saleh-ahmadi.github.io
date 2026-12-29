@@ -83,7 +83,10 @@ for (const file of htmlFiles) {
         continue;
       }
       const pathname = value.split('#')[0].split('?')[0];
-      const firstSegment = pathname.replace(/^\.\//, '').replace(/^\//, '').split('/')[0];
+      const resolvedPath = pathname.startsWith('/')
+        ? pathname.replace(/^\//, '')
+        : path.relative(process.cwd(), path.resolve(path.dirname(file), decodeURIComponent(pathname)));
+      const firstSegment = resolvedPath.split(path.sep)[0];
       if (federatedSitePrefixes.has(firstSegment)) continue;
       const target = resolveLocalTarget(file, value);
       if (!fs.existsSync(target)) {
@@ -94,7 +97,11 @@ for (const file of htmlFiles) {
       if (hashAt >= 0 && target.toLowerCase().endsWith('.html')) {
         let fragment;
         try { fragment = decodeURIComponent(value.slice(hashAt + 1)); } catch { fragment = value.slice(hashAt + 1); }
-        if (fragment && !idsIn(fs.readFileSync(target, 'utf8')).has(fragment)) errors.push(file + ': missing target anchor ' + value);
+        if (fragment) {
+          const targetSource = fs.readFileSync(target, 'utf8');
+          const isRedirectAlias = /<meta\\b[^>]*http-equiv=["']refresh["']|location\\.replace\\(/i.test(targetSource);
+          if (!isRedirectAlias && !idsIn(targetSource).has(fragment)) errors.push(file + ': missing target anchor ' + value);
+        }
       }
     }
   }
