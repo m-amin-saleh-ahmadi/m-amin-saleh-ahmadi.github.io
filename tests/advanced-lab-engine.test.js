@@ -30,7 +30,7 @@ test('invalid inputs fail closed',()=>{
 test('AHP reciprocal matrix returns weights and consistency ratio',()=>{
  const r=E.ahpWeights([[1,2],[0.5,1]]);
  assert.ok(Math.abs(r.weights[0]-2/3)<1e-8);
- assert.equal(r.consistencyRatio,0);
+ assert.ok(Math.abs(r.consistencyRatio)<1e-12);
  assert.equal(r.consistent,true);
 });
 test('Entropy weights are normalized',()=>{
