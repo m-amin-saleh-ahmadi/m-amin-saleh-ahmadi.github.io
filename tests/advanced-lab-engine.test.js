@@ -20,8 +20,7 @@ test('TOPSIS ranks an alternative with superior benefit and lower cost',()=>{
  assert.equal(r[0].alternative,1);
 });
 test('CSV parser maps lat/lon to GeoJSON',()=>{
- const g=E.parseCsv('name,latitude,longitude
-A,52.5,13.4');
+ const g=E.parseCsv('name,latitude,longitude\\nA,52.5,13.4');
  assert.equal(g.features.length,1); assert.deepEqual(g.features[0].geometry.coordinates,[13.4,52.5]);
 });
 test('invalid inputs fail closed',()=>{
