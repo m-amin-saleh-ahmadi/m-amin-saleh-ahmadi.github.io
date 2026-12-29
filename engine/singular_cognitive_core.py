@@ -197,13 +197,20 @@ class ModelGovernance:
         if target not in self.STATES: raise ValueError("Unknown target model state")
         model=self.models[model_id]
         if target=="validated":
+            if model.get("status")!="candidate": raise ValueError("Only candidate models can enter validation")
             required=("train_data_hash","validation_data_hash","metrics","calibration_passed","leakage_check_passed","independent_validation_passed","reproducibility_record","model_card_url","artifact_sha256")
             missing=[k for k in required if not evidence.get(k)]
             if missing: raise ValueError("Validation evidence missing: "+", ".join(missing))
+            digest=lambda value: isinstance(value,str) and len(value)==64 and all(ch in "0123456789abcdefABCDEF" for ch in value)
+            if not digest(evidence["train_data_hash"]) or not digest(evidence["validation_data_hash"]) or not digest(evidence["artifact_sha256"]):
+                raise ValueError("Dataset and artifact identifiers must be SHA-256 digests")
             if evidence["train_data_hash"]==evidence["validation_data_hash"]: raise ValueError("Training and validation data hashes must differ")
+            if not isinstance(evidence["metrics"],dict) or not evidence["metrics"]: raise ValueError("Validation metrics must be a non-empty object")
+            if not str(evidence["model_card_url"]).startswith("https://"): raise ValueError("Model card must use HTTPS")
             if evidence.get("physics_model") and evidence.get("physics_residuals_passed") is not True: raise ValueError("Physics residual validation is required")
         elif target=="approved":
-            if model.get("status")!="validated" or not human_approved: raise PermissionError("Only validated models with explicit human approval can be approved")
+            if model.get("status")!="validated" or not human_approved or len(str(evidence.get("approver","")).strip())<2:
+                raise PermissionError("Approval requires a validated model, named approver and explicit human approval")
         elif target=="deprecated":
             if model.get("status") not in {"approved","validated","candidate"}: raise ValueError("Invalid deprecation transition")
         elif target=="candidate" and model.get("status") not in {"draft","candidate"}: raise ValueError("Cannot downgrade to candidate through promotion")
@@ -226,8 +233,11 @@ class SingularCognitiveCore:
         self.ledger.append("core_initialized",{"sites":sorted(registry.sites),"modules":len(registry.modules),"graph_nodes":len(graph.nodes)})
     def schedule(self, priorities: dict[str,dict[str,float]] | None=None) -> list[dict[str,Any]]:
         if priorities:
+            allowed={"criticality","expected_impact","uncertainty","freshness","compute_cost"}
             for key,values in priorities.items():
                 if key not in self.registry.modules: raise KeyError(key)
+                if not isinstance(values,dict) or set(values)-allowed:
+                    raise ValueError("Scheduler may update priority attributes only: "+", ".join(sorted(allowed)))
                 current=self.registry.modules[key]
                 self.registry.modules[key]=Module(**{**asdict(current),**values})
             self.scheduler=AdaptiveScheduler(self.registry.modules)
