@@ -3,9 +3,10 @@ const ROOT='https://m-amin-saleh-ahmadi.github.io/';
 const REGISTRY_URL=ROOT+'data/learning-fabric-registry.json';
 const NS=window.MASA=window.MASA||{};
 if(NS.Learning&&NS.Learning.version)return;
-const SITE_PATHS=[['/MHRP/sde/','sde'],['/R-D/','rd'],['/Risk/','risk'],['/MHRP/','mhrp'],['/QC/','qc'],['/CEE/','cee'],['/SDE/','sde']];
+const SITE_PATHS=[['/MHRP/sde/','sde'],['/R-D/','rd'],['/Risk/','risk'],['/MHRP/','mhrp'],['/QC/','qc'],['/CEE/','cee'],['/Fractal/','fractal'],['/SDE/','sde']];
 const siteId=SITE_PATHS.find(([prefix])=>location.pathname.startsWith(prefix))?.[1]||'main';
-const site=({main:'',rd:'R-D/',risk:'Risk/',mhrp:'MHRP/',qc:'QC/',cee:'CEE/',sde:'MHRP/sde/'})[siteId];
+const profileSiteId=siteId==='fractal'?'main':siteId;
+const site=({main:'',rd:'R-D/',risk:'Risk/',mhrp:'MHRP/',qc:'QC/',cee:'CEE/',sde:'MHRP/sde/',fractal:''})[profileSiteId];
 const profileUrl=ROOT+site+'data/learning-profile.json';
 let registryPromise=null,profilePromise=null,registry=null,profile=null;
 const finiteArray=a=>Array.from(a||[],Number).filter(Number.isFinite);
@@ -52,9 +53,9 @@ function rollingMeanForecast(values,windowSize=3,horizon=1){
 }
 async function readJson(url){const r=await fetch(url,{cache:'no-cache',credentials:'omit'});if(!r.ok)throw new Error('Learning registry HTTP '+r.status);return r.json();}
 function getRegistry(refresh=false){if(refresh)registryPromise=null;if(!registryPromise)registryPromise=readJson(REGISTRY_URL).then(v=>{if(v.schema_version!=='1.0.0'||!Array.isArray(v.sites)||!Array.isArray(v.physics_plugins))throw Error('Invalid learning registry schema');registry=v;emit('registry:loaded',{site_count:v.sites.length,plugin_count:v.physics_plugins.length});return v;}).catch(e=>{registryPromise=null;emit('registry:error',{message:e.message});throw e;});return registryPromise;}
-function getProfile(refresh=false){if(refresh)profilePromise=null;if(!profilePromise)profilePromise=readJson(profileUrl).then(v=>{if(v.schema_version!=='1.0.0'||v.site_id!==siteId||!Array.isArray(v.modules))throw Error('Invalid learning profile for '+siteId);profile=v;emit('profile:loaded',{site_id:siteId,module_count:v.modules.length});return v;}).catch(e=>{profilePromise=null;emit('profile:error',{site_id:siteId,message:e.message});throw e;});return profilePromise;}
+function getProfile(refresh=false){if(refresh)profilePromise=null;if(!profilePromise)profilePromise=readJson(profileUrl).then(v=>{if(v.schema_version!=='1.0.0'||v.site_id!==profileSiteId||!Array.isArray(v.modules))throw Error('Invalid learning profile for '+siteId);profile=v;emit('profile:loaded',{site_id:siteId,module_count:v.modules.length});return v;}).catch(e=>{profilePromise=null;emit('profile:error',{site_id:siteId,message:e.message});throw e;});return profilePromise;}
 function emit(type,detail){window.dispatchEvent(new CustomEvent('masa:learning:'+type,{detail}));}
-async function status(){const [r,p]=await Promise.all([getRegistry(),getProfile()]);return{version:'1.0.0',site_id:siteId,site_name:p.site_name,module_count:p.modules.length,physics_plugins:p.physics_plugins,statistical_methods:p.statistical_core,trained_weights:r.governance.trained_weights_available,field_validated:r.governance.field_validation_complete,profile_loaded:true,registry_loaded:true};}
+async function status(){const [r,p]=await Promise.all([getRegistry(),getProfile()]);return{version:'1.0.0',site_id:siteId,profile_site_id:profileSiteId,site_name:siteId==='fractal'?'Fractal Systems Engineering':p.site_name,module_count:p.modules.length,physics_plugins:p.physics_plugins,statistical_methods:p.statistical_core,trained_weights:r.governance.trained_weights_available===true,field_validated:r.governance.field_validation_complete===true,training_status:r.governance.training_status||'framework-and-tests-only',profile_loaded:true,registry_loaded:true};}
 function createRunEnvelope(input){
  if(!NS.Interoperability)throw new Error('Singularity interoperability contract is not loaded');
  const p=profile||null;if(!p)throw new Error('Load the learning profile before creating a run envelope');
