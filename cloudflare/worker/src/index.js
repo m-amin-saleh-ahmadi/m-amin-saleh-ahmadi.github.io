@@ -214,6 +214,10 @@ export default {
         const parent = body.parent_node_id ? String(body.parent_node_id) : null;
         if (parent === id) return json({ error: "A node cannot be its own parent." }, 422, cors);
         if (parent && !(await env.DB.prepare("SELECT node_id FROM cognitive_nodes WHERE node_id=?").bind(parent).first())) return json({ error: "Parent node not found." }, 422, cors);
+        if (parent) {
+          const cycle = await env.DB.prepare("WITH RECURSIVE ancestors(node_id,parent_node_id) AS (SELECT node_id,parent_node_id FROM cognitive_nodes WHERE node_id=? UNION ALL SELECT n.node_id,n.parent_node_id FROM cognitive_nodes n JOIN ancestors a ON n.node_id=a.parent_node_id) SELECT node_id FROM ancestors WHERE node_id=? LIMIT 1").bind(parent,id).first();
+          if (cycle) return json({ error: "Cognitive ownership tree cycle rejected." }, 422, cors);
+        }
         await env.DB.prepare("INSERT INTO cognitive_nodes (node_id,site_id,module_id,node_type,label,repository,canonical_url,parent_node_id,contract_version,status,metadata_json,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(node_id) DO UPDATE SET site_id=excluded.site_id,module_id=excluded.module_id,node_type=excluded.node_type,label=excluded.label,repository=excluded.repository,canonical_url=excluded.canonical_url,parent_node_id=excluded.parent_node_id,contract_version=excluded.contract_version,status=excluded.status,metadata_json=excluded.metadata_json,updated_at=CURRENT_TIMESTAMP")
           .bind(id,site,body.module_id||null,body.node_type||"module",label,body.repository||null,body.canonical_url||null,parent,body.contract_version||"1.0.0",body.status||"registered",JSON.stringify(isRecord(body.metadata)?body.metadata:{})).run();
         const audit = await appendCognitiveAudit(env,"node_registered",site,id,{node_id:id,label,parent_node_id:parent});
@@ -246,6 +250,18 @@ export default {
         return json({event_id:audit.event_id,validation_status:"pending",audit},201,cors);
       }
 
+      const reviewEventMatch=url.pathname.match(/^\/api\/cognitive\/events\/([a-zA-Z0-9:_-]+)\/review$/);
+      if (reviewEventMatch && request.method === "POST") {
+        const body=await bodyJson(request), reviewer=String(body.reviewer||"").trim(), status=body.validation_status;
+        const evidence=isRecord(body.evidence)?body.evidence:{};
+        if (reviewer.length<2 || !["validated","rejected"].includes(status)) return json({error:"Review requires reviewer and validated/rejected status."},422,cors);
+        if (status==="validated" && (evidence.provenance_verified!==true || evidence.units_verified!==true || evidence.domain_validation_passed!==true || evidence.independent_review!==true)) return json({error:"Independent evidence, provenance, units and domain validation must all pass."},422,cors);
+        const updated=await env.DB.prepare("UPDATE cognitive_events SET validation_status=? WHERE event_id=? AND validation_status='pending'").bind(status,reviewEventMatch[1]).run();
+        if (!(updated?.meta?.changes>0)) return json({error:"Pending event not found or already reviewed."},404,cors);
+        const audit=await appendCognitiveAudit(env,"event_reviewed","main",reviewEventMatch[1],{reviewer,validation_status:status,evidence});
+        return json({event_id:reviewEventMatch[1],validation_status:status,audit},200,cors);
+      }
+
       if (url.pathname === "/api/cognitive/models" && request.method === "POST") {
         const body = await bodyJson(request);
         const id = String(body.model_id||"").trim(), owner=String(body.owner_site||"").trim(), domain=String(body.domain||"").trim(), version=String(body.version||"").trim();
@@ -260,6 +276,8 @@ export default {
         const body=await bodyJson(request);
         const model=String(body.model_id||"").trim(),site=String(body.source_site||"").trim(),task=String(body.task_domain||"").trim(),metric=String(body.metric_name||"").trim(),units=String(body.units||"").trim(),value=Number(body.metric_value);
         if (!model || !COGNITIVE_SITES.has(site) || !task || !metric || !units || !Number.isFinite(value) || value<0) return json({error:"Feedback requires model, registered site, task domain, non-negative metric and units."},422,cors);
+        const modelRow=await env.DB.prepare("SELECT model_id FROM cognitive_models WHERE model_id=?").bind(model).first();
+        if (!modelRow) return json({error:"Model not found."},404,cors);
         const feedbackId=body.feedback_id||crypto.randomUUID();
         await env.DB.prepare("INSERT INTO cognitive_feedback (feedback_id,model_id,source_site,task_domain,metric_name,metric_value,units,verification_status,evidence_event_id,metadata_json) VALUES (?,?,?,?,?,?,?,?,?,?)")
           .bind(feedbackId,model,site,task,metric,value,units,"pending",body.evidence_event_id||null,JSON.stringify(isRecord(body.metadata)?body.metadata:{})).run();
@@ -271,6 +289,8 @@ export default {
       if (verifyFeedbackMatch && request.method === "POST") {
         const body=await bodyJson(request), verifier=String(body.verifier||"").trim(), evidence=String(body.evidence_event_id||"").trim();
         if (verifier.length<2 || !evidence) return json({error:"Verification requires verifier and evidence_event_id."},422,cors);
+        const evidenceRow=await env.DB.prepare("SELECT event_id FROM cognitive_events WHERE event_id=? AND validation_status='validated'").bind(evidence).first();
+        if (!evidenceRow) return json({error:"Feedback verification requires a separately validated evidence event."},422,cors);
         const result=await env.DB.prepare("UPDATE cognitive_feedback SET verification_status='verified',verifier=?,evidence_event_id=? WHERE feedback_id=? AND verification_status='pending'").bind(verifier,evidence,verifyFeedbackMatch[1]).run();
         if (!(result?.meta?.changes>0)) return json({error:"Pending feedback not found or already reviewed."},404,cors);
         const audit=await appendCognitiveAudit(env,"feedback_verified", "main", verifyFeedbackMatch[1], {verifier,evidence_event_id:evidence});
