@@ -21,7 +21,7 @@ const toolRoutes={
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeRoute=raw=>{try{const u=new URL(raw,ROOT);return u.protocol==='https:'&&u.hostname==='m-amin-saleh-ahmadi.github.io'?u.href:null;}catch{return null;}};
+const safeRoute=raw=>{if(typeof raw!=='string'||!raw.trim()||/^(undefined|null)$/i.test(raw.trim()))return null;try{const u=new URL(raw,ROOT);return u.protocol==='https:'&&u.hostname==='m-amin-saleh-ahmadi.github.io'?u.href:null;}catch{return null;}};
 const safeExternalUrl=raw=>{try{const u=new URL(raw);const allowed=["linkedin.com","t.me","instagram.com","tiktok.com","youtube.com","techhub.social","substack.com","bsky.app","researchgate.net","academia.edu","slideshare.net","publons.com","cdri.world","github.com"];return u.protocol==="https:"&&allowed.some(d=>u.hostname===d||u.hostname.endsWith("."+d))?u.href:null;}catch{return null;}};
 const nodeDirectUrl=n=>safeRoute(n.url)||(["social-channel","profile"].includes(String(n.kind||"").toLowerCase())?safeExternalUrl(n.url):null);
 const nodeTotal=n=>1+(n.children||[]).reduce((sum,c)=>sum+nodeTotal(c),0);
