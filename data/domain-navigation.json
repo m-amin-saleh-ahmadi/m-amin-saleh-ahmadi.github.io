@@ -1572,7 +1572,7 @@
     {
       "id": "sde",
       "label": "SDE · Structural Design & Engineering Intelligence",
-      "base_path": "/SDE/",
+      "base_path": "/MHRP/sde/",
       "sections": [
         {
           "id": "engineering-computation-calculators",
@@ -1582,100 +1582,111 @@
               "label": "Structural Design Portal",
               "path": "index.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/index.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/index.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/index.html",
-              "site_id": "sde"
+              "source_path": "public/sde/index.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Structural Systems Catalogue",
               "path": "structural-systems.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/structural-systems.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/structural-systems.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/structural-systems.html",
-              "site_id": "sde"
+              "source_path": "public/sde/structural-systems.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Performance-Based Design",
               "path": "performance-based-design.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-based-design.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-based-design.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/performance-based-design.html",
-              "site_id": "sde"
+              "source_path": "public/sde/performance-based-design.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "MCDA & Multi-objective Methods",
               "path": "decision-methods.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-methods.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-methods.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/decision-methods.html",
-              "site_id": "sde"
+              "source_path": "public/sde/decision-methods.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Industrial & Sector Structures",
               "path": "industrial-structures.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/industrial-structures.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/industrial-structures.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/industrial-structures.html",
-              "site_id": "sde"
+              "source_path": "public/sde/industrial-structures.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Lifecycle Engineering & Assurance",
               "path": "lifecycle-engineering.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/lifecycle-engineering.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/lifecycle-engineering.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/lifecycle-engineering.html",
-              "site_id": "sde"
+              "source_path": "public/sde/lifecycle-engineering.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Stage-gated Project Workflow",
               "path": "project-workflow.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/project-workflow.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/project-workflow.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/project-workflow.html",
-              "site_id": "sde"
+              "source_path": "public/sde/project-workflow.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Advanced Structural Decision Laboratory",
               "path": "decision-lab.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/decision-lab.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/decision-lab.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/decision-lab.html",
-              "site_id": "sde"
+              "source_path": "public/sde/decision-lab.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "PBD Performance Acceptance Matrix",
               "path": "performance-matrix.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/performance-matrix.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/performance-matrix.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/performance-matrix.html",
-              "site_id": "sde"
+              "source_path": "public/sde/performance-matrix.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Preliminary Load Take-off",
               "path": "load-takeoff.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/load-takeoff.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/load-takeoff.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/load-takeoff.html",
-              "site_id": "sde"
+              "source_path": "public/sde/load-takeoff.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Structural Mechanics Laboratory",
               "path": "mechanics-lab.html",
               "kind": "page",
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/mechanics-lab.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/mechanics-lab.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/mechanics-lab.html",
-              "site_id": "sde"
+              "source_path": "public/sde/mechanics-lab.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             },
             {
               "label": "Integrated structural & multi-hazard workbench",
@@ -1691,10 +1702,11 @@
                 "multi-hazard",
                 "GIS fusion"
               ],
-              "url": "https://m-amin-saleh-ahmadi.github.io/SDE/integrated-multihazard-workbench.html",
+              "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/sde/integrated-multihazard-workbench.html",
               "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
-              "source_path": "SDE/integrated-multihazard-workbench.html",
-              "site_id": "sde"
+              "source_path": "public/sde/integrated-multihazard-workbench.html",
+              "site_id": "sde",
+              "site_repository": "m-amin-saleh-ahmadi/MHRP"
             }
           ]
         }

@@ -41,7 +41,7 @@ const websites=[
  {title:'CEE · Civil Engineering Exam',url:root+'CEE/',icon:'▤',desc:'Civil engineering exam preparation and mock examinations.'},
  {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/',icon:'◎',desc:'Knowledge, technology, data and impact for multi-hazard risk reduction.'},
  {title:'Fractal · Systems Engineering Network',url:root+'Fractal/',icon:'⌘',desc:'Recursive problem decomposition, interdisciplinary integration, planning, scheduling and specialist knowledge exchange.'},
- {title:'SDE · Structural Design & Engineering Intelligence',url:root+'SDE/',icon:'▦',desc:'Performance-based structural design, industrial and mining systems, MCDA and multi-objective optimisation.'},
+ {title:'MHRP · SDE Structural Design & Engineering Intelligence',url:root+'MHRP/sde/',icon:'▦',desc:'Performance-based structural design, industrial and mining systems, MCDA and multi-objective optimisation.'},
  {title:'Open Data & API Hub',url:root+'data-hub.html',icon:'⌗',desc:'Catalogue of public hazard and GIS datasets and APIs.'}
 ];
 
@@ -51,7 +51,7 @@ const fractalTree={title:'M.A.S.A. · Fractal Core',url:root,children:[
   {title:'Risk · Risk & decision science',url:root+'Risk/'},
   {title:'MHRP · Multi-Hazard Risk Planning',url:root+'MHRP/'},
   {title:'Fractal · Systems engineering',url:root+'Fractal/'},
-  {title:'SDE · Structural design & engineering intelligence',url:root+'SDE/'},
+  {title:'SDE · Structural design & engineering intelligence',url:root+'MHRP/sde/'},
   {title:'Creation Tree · PINN & adaptive planning',url:root+'network/creation-tree.html'}
  ]},
  {title:'Applied engineering & professional practice',url:root+'QC/',children:[
@@ -130,7 +130,7 @@ const tools=[
  {title:'MHRP Methodology Lab',url:root+'MHRP/methodology-lab.html',icon:'◎',desc:'Risk-reduction indicators and the pathway from knowledge to impact.'},
  {title:'Risk-to-Action',url:root+'platform/',icon:'◎',desc:'Turning risk assessment into action.'},
  {title:'Fractal Planning Workspace',url:root+'Fractal/',icon:'⌘',desc:'Root-cause analysis, methods sequencing, WBS, CPM scheduling and knowledge exchange.'},
- {title:'SDE · Structural Design Decision Lab',url:root+'SDE/',icon:'▦',desc:'Performance-based design, structural system alternatives, MCDA, Pareto optimisation and lifecycle engineering.'},
+ {title:'MHRP · SDE Structural Design Decision Lab',url:root+'MHRP/sde/',icon:'▦',desc:'Performance-based design, structural system alternatives, MCDA, Pareto optimisation and lifecycle engineering.'},
  {title:'Bilingual Intelligent Site Search',url:root+'hub/#search',icon:'⌕',desc:'Ranked search across page content, research records and public data/API catalogues.'},
  {title:'Autonomous Fractal Agent',url:root+'agent/',icon:'✧',desc:'Agent workspace for task decomposition, recursive work plans and specialist handoff.'},
  {title:'Fractal Federation Architecture',url:root+'docs/FRACTAL_FEDERATION_ARCHITECTURE.md',icon:'⌘',desc:'Tree, capillary, river, respiratory, leaf-vein and mycelial network patterns.'},

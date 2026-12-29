@@ -33,10 +33,10 @@ assert.ok(footer.includes('ensureSingularityRuntime().catch(error=>console.error
 assert.ok(footer.includes("['masa-singularity-contracts.js','masa-singularity-core.js','masa-federation-bridge.js','masa-dynamic-network.js','masa-learning-fabric.js']"),'Runtime dependency order is missing or incorrect');
 assert.ok(footer.includes('script.async=false'),'Runtime scripts must execute in deterministic insertion order');
 assert.ok(footer.includes('masa:runtime:ready') && footer.includes('masa:runtime:error'),'Runtime lifecycle events are missing');
-for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/','./SDE/']) {
+for (const path of ['./','./R-D/','./Risk/','./QC/','./CEE/','./MHRP/','./Fractal/','./MHRP/sde/']) {
   assert.ok(directory.includes('href="' + path + '"'), 'Directory missing ' + path);
 }
-for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'","url:root+'SDE/'"]) {
+for (const path of ['url:root,',"url:root+'R-D/'","url:root+'Risk/'","url:root+'QC/'","url:root+'CEE/'","url:root+'MHRP/'","url:root+'Fractal/'","url:root+'MHRP/sde/'"]) {
   assert.ok(footer.includes(path), 'Global footer missing ' + path);
 }
 const registry = JSON.parse(fs.readFileSync('data/network-registry.json','utf8'));
@@ -150,7 +150,7 @@ const sdeNavigation=JSON.parse(fs.readFileSync('data/domain-navigation.json','ut
 const sdeNav=sdeNavigation.sites.find(site=>site.id==='sde');
 assert.ok(sdeNav.sections.some(section=>section.children.some(item=>item.path==='decision-lab.html')),'SDE decision lab is absent from domain navigation');
 assert.ok(sdeNav.sections.some(section=>section.children.some(item=>item.path==='project-workflow.html')),'SDE project workflow is absent from domain navigation');
-assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/decision-lab.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/project-workflow.html'),'SDE interactive tools are absent from sitemap');
+assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/MHRP/sde/decision-lab.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/MHRP/sde/project-workflow.html'),'SDE interactive tools are absent from sitemap');
 console.log('SDE validation passed: interactive workflow, nine-method decision kernel, recursive route registration and sitemap.');
 
 const pbdMatrix = fs.readFileSync('SDE/performance-matrix.html','utf8');
@@ -160,7 +160,7 @@ for (const term of ['Euler–Bernoulli beam','Pcr = π²EI','Circular hollow sec
 const loadTakeoff = fs.readFileSync('SDE/load-takeoff.html','utf8');
 for (const term of ['Tributary area A','layer_self_weight_kN_m2','user_factor_G','No automatic code combination','Share to M.A.S.A. local federation']) assert.ok(loadTakeoff.includes(term),'SDE load take-off missing '+term);
 for (const id of ['sde-pbd-matrix','sde-load-takeoff','sde-mechanics-lab']) assert.ok(locate(sdeTree.root,id),'Canonical fractal tree missing '+id);
-assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/SDE/performance-matrix.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/load-takeoff.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/SDE/mechanics-lab.html'),'SDE PBD or load tools missing from sitemap');
+assert.ok(fs.readFileSync('sitemap.xml','utf8').includes('/MHRP/sde/performance-matrix.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/MHRP/sde/load-takeoff.html')&&fs.readFileSync('sitemap.xml','utf8').includes('/MHRP/sde/mechanics-lab.html'),'SDE PBD or load tools missing from sitemap');
 
 const sdeLearning=JSON.parse(fs.readFileSync('SDE/data/learning-profile.json','utf8'));
 assert.equal(sdeLearning.site_id,'sde','SDE learning profile has incorrect site identity');
@@ -168,5 +168,5 @@ assert.ok(sdeLearning.modules.some(m=>m.id==='performance-response'&&m.physics.i
 assert.equal(sdeLearning.governance.trained_weights,false,'SDE learning profile must not claim trained weights');
 assert.equal(sdeLearning.governance.field_validated,false,'SDE learning profile must not claim field validation');
 const learningRegistry=JSON.parse(fs.readFileSync('data/learning-fabric-registry.json','utf8'));
-assert.ok(learningRegistry.sites.some(s=>s.id==='sde'&&s.profile.endsWith('/SDE/data/learning-profile.json')),'SDE profile missing from shared Learning Fabric registry');
-assert.ok(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8').includes("['/SDE/','sde']"),'Shared Learning Fabric does not route SDE pages to the SDE profile');
+assert.ok(learningRegistry.sites.some(s=>s.id==='sde'&&s.profile.endsWith('/MHRP/sde/data/learning-profile.json')),'SDE profile missing from shared Learning Fabric registry');
+assert.ok(fs.readFileSync('assets/js/masa-learning-fabric.js','utf8').includes("['/MHRP/sde/','sde']"),'Shared Learning Fabric does not route SDE pages to the SDE profile');
