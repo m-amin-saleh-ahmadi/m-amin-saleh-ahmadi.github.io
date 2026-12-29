@@ -29,8 +29,8 @@ Read-only browser endpoints (allowed origins only):
 
 Bearer-authenticated server endpoints:
 - `POST /api/cognitive/nodes` and `/api/cognitive/edges` — register typed nodes/relations.
-- `POST /api/cognitive/events` — append provenance-bearing events as `pending`.
-- `POST /api/cognitive/feedback` — record feedback as `pending`; `POST /api/cognitive/feedback/{id}/verify` requires a verifier and evidence event.
+- `POST /api/cognitive/events` — append provenance-bearing events as `pending`; `POST /api/cognitive/events/{id}/review` requires a reviewer and independent provenance, units and domain-validation evidence before an event becomes validated.
+- `POST /api/cognitive/feedback` — record feedback as `pending`; `POST /api/cognitive/feedback/{id}/verify` requires a verifier and a separately validated evidence event.
 - `POST /api/cognitive/models` — register candidate models only.
 - `POST /api/cognitive/models/{id}/promote` — require independent validation evidence; approval additionally requires explicit human approval.
 - `GET /api/cognitive/audit` — authenticated audit trail.
