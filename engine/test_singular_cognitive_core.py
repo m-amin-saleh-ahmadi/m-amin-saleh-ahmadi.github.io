@@ -86,6 +86,31 @@ class SingularCognitiveCoreTests(unittest.TestCase):
         with self.assertRaises(PermissionError): gov.promote("flood-pinn","approved",evidence,human_approved=False)
         self.assertEqual(gov.promote("flood-pinn","approved",evidence,human_approved=True)["status"],"approved")
 
+    def test_shared_statistical_learning_primitives_are_exposed(self):
+        result=self.core.evaluate_regression([1,2,3],[1,2,4],module_key="risk:loss-and-uncertainty")
+        self.assertAlmostEqual(result["metrics"]["rmse"],(1/3)**0.5)
+        self.core.assert_no_data_leakage(["train-1"],["test-1"])
+        with self.assertRaises(ValueError): self.core.assert_no_data_leakage(["same"],["same"])
+        uncertainty=self.core.evaluate_uncertainty([1,2],[1,2],[.5,.5],[0,1],[2,3],[.1,.2,.3],module_key="risk:loss-and-uncertainty")
+        self.assertIn("gaussian_nll",uncertainty)
+        self.assertIn("conformal_radius",uncertainty)
+
+    def test_verified_physics_feedback_reweights_only_eligible_pinn_losses(self):
+        with self.assertRaises(PermissionError):
+            self.core.update_physics_loss_weights("rd:hydrology-flood","shallow_water_2d",
+                {"data":1.0,"continuity":2.0,"momentum":3.0},verified=False)
+        with self.assertRaises(PermissionError):
+            self.core.update_physics_loss_weights("cee:adaptive-exam","shallow_water_2d",
+                {"data":1.0,"continuity":2.0},verified=True)
+        weights=self.core.update_physics_loss_weights("rd:hydrology-flood","shallow_water_2d",
+            {"data":1.0,"continuity":2.0,"momentum":3.0},verified=True)
+        self.assertEqual(set(weights),{"data","continuity","momentum"})
+
+    def test_residual_sampling_is_a_probability_distribution(self):
+        probabilities=self.core.residual_sampling_plan([.1,1.0,2.0],uniform_fraction=.2)
+        self.assertAlmostEqual(sum(probabilities),1.0)
+        self.assertTrue(all(x>0 for x in probabilities))
+
     def test_hash_chain_detects_tampering(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/"events.jsonl"; ledger=HashChainLedger(p); ledger.append("event",{"x":1})
