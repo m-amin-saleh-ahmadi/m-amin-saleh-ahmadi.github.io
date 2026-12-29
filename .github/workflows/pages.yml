@@ -63,7 +63,7 @@ jobs:
           if '</head>' not in home_source:
               raise SystemExit('Homepage is missing </head>; cannot stamp the deployment SHA.')
           if build_marker not in home_source:
-              home_source = home_source.replace('</head>', build_marker + '\\n</head>', 1)
+              home_source = home_source.replace('</head>', build_marker + '\n</head>', 1)
               home.write_text(home_source, encoding='utf-8')
           print(f'Homepage deployment marker stamped with {build_sha}.')
           PY
