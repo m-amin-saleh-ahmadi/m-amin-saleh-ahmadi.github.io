@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "id": "masa-learning-singularity",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "principles": [
     "One shared statistical-learning and model-governance core",
     "Physics-informed deep learning only where governing equations and boundary/initial conditions are defensible",
@@ -155,7 +155,18 @@
     "real_project_datasets_connected": false,
     "field_validation_complete": false,
     "automatic_promotion": false,
-    "server_side_event_bus": false,
-    "local_browser_exchange_only": true
+    "server_side_event_bus": "D1 schema and protected endpoints implemented; not live until guarded deployment",
+    "local_browser_exchange_only": true,
+    "persistent_knowledge_store": "D1 migration implemented; deployment pending",
+    "cross_module_feedback": "verified-only contract implemented; no production training claimed"
+  },
+  "cognitive_core": {
+    "id": "masa-singular-cognitive-core",
+    "registry": "data/singular-cognitive-registry.json",
+    "knowledge_graph": "data/knowledge-graph.json",
+    "scheduler": "dependency-first-adaptive-priority",
+    "cross_module_learning": "verified-feedback-only; compatible-task-and-unit-gated",
+    "model_governance": "candidate-validated-approved-deprecated; no automatic promotion",
+    "persistent_store": "Cloudflare D1 migration and protected API implemented; production migration pending guarded deployment"
   }
 }
