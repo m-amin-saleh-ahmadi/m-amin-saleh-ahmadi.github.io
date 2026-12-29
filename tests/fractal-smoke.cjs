@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('pageerror', e => { errors.push(e.message); console.error('[browser-pageerror]', e.message); });
   page.on('console', msg => { if (msg.type() === 'error') console.error('[browser-console-error]', msg.text()); });
+  page.on('requestfailed', req => console.error('[browser-request-failed]', req.url(), req.failure()?.errorText || 'unknown'));
+  page.on('response', res => { if (res.status() >= 400) console.error('[browser-http]', res.status(), res.url()); });
   try {
     const routeCases = [
       { source: '/undefined', target: '/' },
@@ -248,7 +250,10 @@ const { chromium } = require('playwright');
     if (!treeText.includes('Autonomous Fractal Agent') || !treeText.includes('Intelligent federated search')) {
       throw new Error('Recursive global explorer does not expose the canonical agent and search branches');
     }
-    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست اولیه آماده است'), null, { timeout: 90000 });
+    await page.waitForFunction(() => document.querySelector('#search-status')?.textContent?.includes('فهرست اولیه آماده است'), null, { timeout: 90000 }).catch(async error => {
+      const status = await page.locator('#search-status').textContent().catch(() => 'status element missing');
+      throw new Error('Federated search did not initialize; status=' + status + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
+    });
     await page.locator('#global-query').fill('سیلاب');
     await page.locator('#global-results .result').first().waitFor({ state: 'visible', timeout: 15000 });
     const searchText = await page.locator('#global-results').textContent();
