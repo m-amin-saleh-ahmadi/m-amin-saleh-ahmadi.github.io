@@ -3504,7 +3504,7 @@
             "label": "Network, governance & integration",
             "kind": "domain-section",
             "status": "active",
-            "description": "Recursive site branch · 19 registered routes",
+            "description": "Recursive site branch · 20 registered routes",
             "children": [
               {
                 "id": "page-portal-404-html",
@@ -3767,6 +3767,20 @@
                 "path": "Fractal/singular-control-center/index.html",
                 "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/singular-control-center/index.html",
                 "source_path": "Fractal/singular-control-center/index.html",
+                "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+                "site_id": "portal",
+                "site_url": "https://m-amin-saleh-ahmadi.github.io/",
+                "site_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+              },
+              {
+                "id": "page-portal-cognitive-index-html",
+                "label": "Singular Cognitive Core",
+                "kind": "page",
+                "status": "registered",
+                "description": "Registered static page · cognitive/index.html",
+                "path": "cognitive/",
+                "url": "https://m-amin-saleh-ahmadi.github.io/cognitive/",
+                "source_path": "cognitive/index.html",
                 "source_repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
                 "site_id": "portal",
                 "site_url": "https://m-amin-saleh-ahmadi.github.io/",
