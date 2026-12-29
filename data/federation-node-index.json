@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "network": "M.A.S.A. Singular Fractal Federation",
+  "updated": "2026-12-29",
+  "contract_version": "1.0.0",
+  "source_of_truth": "Each descriptor remains owned by its repository; this index is read-only discovery metadata.",
+  "nodes": [
+    {
+      "node_id": "fractal-core",
+      "repository": "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io",
+      "url": "https://m-amin-saleh-ahmadi.github.io/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/data/masa-node.json",
+      "role": "federation-core",
+      "parent": null
+    },
+    {
+      "node_id": "rd",
+      "repository": "m-amin-saleh-ahmadi/R-D",
+      "url": "https://m-amin-saleh-ahmadi.github.io/R-D/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/R-D/data/masa-node.json",
+      "role": "specialist-site",
+      "parent": "research-domain"
+    },
+    {
+      "node_id": "risk",
+      "repository": "m-amin-saleh-ahmadi/Risk",
+      "url": "https://m-amin-saleh-ahmadi.github.io/Risk/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/Risk/data/masa-node.json",
+      "role": "specialist-site",
+      "parent": "research-domain"
+    },
+    {
+      "node_id": "mhrp",
+      "repository": "m-amin-saleh-ahmadi/MHRP",
+      "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/masa-node.json",
+      "role": "specialist-site",
+      "parent": "research-domain"
+    },
+    {
+      "node_id": "qc",
+      "repository": "m-amin-saleh-ahmadi/QC",
+      "url": "https://m-amin-saleh-ahmadi.github.io/QC/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/QC/data/masa-node.json",
+      "role": "specialist-site",
+      "parent": "applied-domain"
+    },
+    {
+      "node_id": "cee",
+      "repository": "m-amin-saleh-ahmadi/CEE",
+      "url": "https://m-amin-saleh-ahmadi.github.io/CEE/",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/CEE/data/masa-node.json",
+      "role": "specialist-site",
+      "parent": "applied-domain"
+    }
+  ],
+  "invariants": [
+    "One canonical identity root.",
+    "Each non-root node has exactly one ownership parent.",
+    "Lateral links are typed references, not extra ownership parents.",
+    "Cross-node results use a versioned provenance envelope.",
+    "Specialist engines retain local authority and independent deployment.",
+    "Statistical and physics-informed learning is domain-owned and never auto-promoted.",
+    "Human approval gates cross-node transfers and public publication."
+  ]
+}

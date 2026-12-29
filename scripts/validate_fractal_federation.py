@@ -93,6 +93,29 @@ agent_system = json.loads(Path("data/agent-system.json").read_text(encoding="utf
 network_graph = json.loads(Path("data/network-reference-graph.json").read_text(encoding="utf-8"))
 network_registry = json.loads(Path("data/network-registry.json").read_text(encoding="utf-8"))
 
+# Validate the canonical root descriptor and singular federation node index.
+root_node = json.loads(Path("data/masa-node.json").read_text(encoding="utf-8"))
+node_index = json.loads(Path("data/federation-node-index.json").read_text(encoding="utf-8"))
+assert root_node.get("node_id") == "fractal-core" and root_node.get("parent") is None
+assert root_node.get("repository") == "m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io"
+assert root_node.get("federation_contract", {}).get("contract_version") == "1.0.0"
+assert root_node["federation_contract"]["identity"]["node_id"] == "fractal-core"
+assert root_node["federation_contract"]["topology"]["ownership"] == "single-parent-tree"
+assert root_node["federation_contract"]["interoperability"]["result_envelope"] == "M.A.S.A.-Result-Envelope-v2"
+assert root_node["federation_contract"]["governance"]["cross_node_write"] == "disabled-by-default"
+assert root_node["federation_contract"]["cognition"]["feedback"].find("no automatic") >= 0
+assert node_index.get("contract_version") == "1.0.0"
+node_ids = [node.get("node_id") for node in node_index.get("nodes", [])]
+assert len(node_ids) == len(set(node_ids)), "Duplicate federation node-index IDs"
+assert set(node_ids) == {"fractal-core", "rd", "risk", "mhrp", "qc", "cee"}
+for node in node_index["nodes"]:
+    assert node.get("repository") and node.get("url") and node.get("descriptor_url")
+    assert node["descriptor_url"] == node["url"].rstrip("/") + "/data/masa-node.json"
+assert next(n for n in node_index["nodes"] if n["node_id"] == "fractal-core")["parent"] is None
+assert all(n["parent"] is not None for n in node_index["nodes"] if n["node_id"] != "fractal-core")
+print(f"Singular federation index valid: {len(node_ids)} canonical nodes; node-contract v{node_index['contract_version']}.")
+
+
 # Validate the singular cognitive module registry and semantic knowledge graph.
 cognitive_registry = json.loads(Path("data/singular-cognitive-registry.json").read_text(encoding="utf-8"))
 knowledge_graph = json.loads(Path("data/knowledge-graph.json").read_text(encoding="utf-8"))
