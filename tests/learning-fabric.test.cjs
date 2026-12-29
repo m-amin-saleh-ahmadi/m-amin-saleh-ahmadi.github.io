@@ -21,6 +21,15 @@ test('Gaussian NLL and interval calibration diagnostics',()=>{
  assert.equal(api.intervalCoverage([1,2],[0,1.5],[1.5,2.5]).coverage,1);
  assert.equal(api.conformalRadius([1,2,3,4],.25),4);
 });
+test('statistical diagnostics reject non-finite values without silently dropping or misaligning samples',()=>{
+ assert.throws(()=>api.regressionMetrics([1,NaN,3],[1,2,NaN]),/finite/i);
+ assert.throws(()=>api.gaussianNll([1,NaN],[1,2],[1,1]),/finite/i);
+ assert.throws(()=>api.intervalCoverage([1,2],[0,NaN],[2,3]),/finite/i);
+ assert.throws(()=>api.conformalRadius([1,NaN]),/finite/i);
+ assert.throws(()=>api.ewma([1,Infinity,3]),/finite/i);
+ assert.throws(()=>api.zscoreOutliers([1,2,NaN]),/finite/i);
+ assert.throws(()=>api.rollingMeanForecast([1,2,Infinity],2,1),/finite/i);
+});
 test('leakage guard rejects intersecting partitions',()=>{
  assert.equal(api.assertNoLeakage(['a'],['b']),true);
  assert.throws(()=>api.assertNoLeakage(['a'],['a']),/leakage/i);
