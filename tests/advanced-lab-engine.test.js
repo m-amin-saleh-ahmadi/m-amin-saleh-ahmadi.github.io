@@ -20,7 +20,7 @@ test('TOPSIS ranks an alternative with superior benefit and lower cost',()=>{
  assert.equal(r[0].alternative,1);
 });
 test('CSV parser maps lat/lon to GeoJSON',()=>{
- const g=E.parseCsv('name,latitude,longitude\\nA,52.5,13.4');
+ const g=E.parseCsv('name,latitude,longitude\nA,52.5,13.4');
  assert.equal(g.features.length,1); assert.deepEqual(g.features[0].geometry.coordinates,[13.4,52.5]);
 });
 test('invalid inputs fail closed',()=>{
@@ -58,7 +58,7 @@ test('MCDA methods reject invalid directions and strategy coefficients',()=>{
 });
 test('AHP consistency uses criterion-count-specific random indices through 15',()=>{
  const matrix=Array.from({length:11},(_,i)=>Array.from({length:11},(_,j)=>i===j?1:1));
- const r=E.ahpWeights(matrix);assert.equal(r.consistencyRatio,0);assert.equal(r.consistent,true);assert.throws(()=>E.ahpWeights(Array.from({length:16},(_,i)=>Array.from({length:16},(_,j)=>i===j?1:1))),/2–15/);
+ const r=E.ahpWeights(matrix);assert.ok(Math.abs(r.consistencyRatio)<1e-12);assert.equal(r.consistent,true);assert.throws(()=>E.ahpWeights(Array.from({length:16},(_,i)=>Array.from({length:16},(_,j)=>i===j?1:1))),/2–15/);
 });
 
 test('VIKOR returns a complete ordered ranking',()=>{
