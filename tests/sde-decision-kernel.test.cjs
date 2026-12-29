@@ -28,6 +28,8 @@ assert.deepEqual(sim1,sim2,'Seeded sensitivity simulation must be deterministic'
 assert.ok(Math.abs(sim1.reduce((s,x)=>s+x.frequency,0)-1)<1e-10,'Sensitivity winner frequencies must sum to one');
 const w=[.4,.3,.2,.1],matrix=w.map((a,i)=>w.map((b,j)=>a/b));
 const ahp=K.ahpWeights(matrix);
+assert.throws(()=>K.ahpWeights([[1,10],[.1,1]]),/1\/9–9/);
+assert.throws(()=>K.ahpWeights([[1.1,2],[.5,1]]),/diagonal/);
 assert.ok(Math.abs(ahp.weights[0]-.4)<1e-10&&ahp.CR<1e-10,'AHP must recover a perfectly consistent priority vector');
 assert.ok(K.csv(K.evaluate(K.alternatives,K.criteria,'ws').ranked,K.criteria).startsWith('"id","name"'),'CSV export header missing');
 
