@@ -126,7 +126,7 @@
       "url": "https://m-amin-saleh-ahmadi.github.io/Fractal/",
       "role": "recursive-systems-engineering",
       "parent": "main",
-      "profile": "data/learning-profile.json",
+      "profile": "docs/FRACTAL_FEDERATION_ARCHITECTURE.md",
       "modules": [
         "recursive-decomposition",
         "dependency-scheduling"
