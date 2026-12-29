@@ -35,4 +35,5 @@ assert.throws(()=>K.normalWeights(K.criteria,[-1,...K.criteria.slice(1).map(x=>x
 assert.throws(()=>K.ahpWeights(Array.from({length:16},(_,i)=>Array.from({length:16},(_,j)=>i===j?1:1))),/2–15/);
 assert.throws(()=>K.evaluate([{id:'a',feasible:true,values:[1,0]},{id:'b',feasible:true,values:[2,0]}],[{direction:'benefit',weight:.5},{direction:'cost',weight:.5}],'copras'),/positive aggregate cost/);
 assert.throws(()=>K.evaluate(K.alternatives,K.criteria,'vikor',undefined,{v:1.2}),/between 0 and 1/);
-\nconsole.log('SDE decision kernel tests passed: 9 ranking methods, feasibility gates, Pareto, deterministic sensitivity, AHP and CSV export.');
+
+console.log('SDE decision kernel tests passed: 9 ranking methods, feasibility gates, Pareto, deterministic sensitivity, AHP and CSV export.');
