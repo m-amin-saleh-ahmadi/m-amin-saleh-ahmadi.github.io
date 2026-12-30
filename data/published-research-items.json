@@ -3,6 +3,21 @@
   "policy": "Only items already published on the M.A.S.A. network may appear here. Discovery records and drafts are excluded.",
   "items": [
     {
+      "id": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-30.html",
+      "title": "30 Dec 2026 — Verified Geospatial, SHM, Site Investigation and Coatings Intelligence",
+      "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-30.html",
+      "published": "2026-12-30T19:45:00Z",
+      "summary": "Verified public-source update covering RustGIS and PostGIS releases, ArcGIS Gaussian-splat reality mapping, new bridge SHM research, Australian PhD listings and AMPP’s proposed fleet-wide study of in-service ship coating performance.",
+      "categories": [
+        "research",
+        "geospatial",
+        "SHM",
+        "hydrology",
+        "coatings",
+        "opportunities"
+      ]
+    },
+    {
       "id": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-25.html",
       "title": "25 Dec 2026 — Compound Flooding, Neural Operators, ISO 22500:2026 and PhD Opportunities",
       "url": "https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-25.html",
