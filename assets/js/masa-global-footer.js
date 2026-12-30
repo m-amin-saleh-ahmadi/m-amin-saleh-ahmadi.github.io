@@ -365,6 +365,68 @@ function ensureSingularityRuntime(){
  });
  return runtimePromise;
 }
+
+async function loadSiteIntelligence(host){
+ const list=host?.querySelector('[data-mf-intel-list]');
+ const status=host?.querySelector('[data-mf-intel-status]');
+ if(!list||host.dataset.loaded==='true')return;
+ host.dataset.loaded='true';
+ const path=window.location.pathname||'/';
+ const profiles=[
+  {id:'rd',match:p=>p==='/R-D/'||p.startsWith('/R-D/'),label:'Research & Development',re:/structural health|\bshm\b|site response|site-specific|geotechnical|seismic site|soil.structure|modal analysis|vibration|damage detection|non.destructive|\bndt\b|\bnde\b|performance.based|fragility|structural performance|infrastructure performance|multi.hazard|compound flood|hydrology|flood|pinn|neural operator|scientific computing|research|journal|paper|scholarship|phd|doctoral|fellowship/i},
+  {id:'risk',match:p=>p==='/Risk/'||p.startsWith('/Risk/'),label:'Risk & Decision Science',re:/probabilistic risk|risk assessment|uncertainty|cascading|compound hazard|multi.hazard|climate risk|asset risk|fragility|vulnerability|expected annual loss|digital twin|resilience|disaster risk/i},
+  {id:'mhrp',match:p=>p==='/MHRP/'||p.startsWith('/MHRP/'),label:'Multi-Hazard Risk Planning',re:/multi.hazard|multi risk|compound|cascading|disaster|risk reduction|resilience|early warning|preparedness|response|recovery|humanitarian|climate adaptation|natech|lessons learned/i},
+  {id:'qc',match:p=>p==='/QC/'||p.startsWith('/QC/'),label:'Coatings, Inspection & Asset Integrity',re:/coating|paint|corrosion|abrasive|blasting|surface preparation|protective coating|\bndt\b|\bnde\b|inspection|thickness|steel|tank|pipeline|rubber lining|asset integrity|reliability centered|rbi|instrument|sensor/i},
+  {id:'cee',match:p=>p==='/CEE/'||p.startsWith('/CEE/'),label:'Civil Engineering Education',re:/civil engineering|structural design|building code|iranian building|concrete|steel design|geotechnical|construction|bridge|bim|execution|supervision|exam|earthquake engineering/i},
+  {id:'portal',match:p=>p==='/'||p==='/index.html'||p==='/sites.html',label:'Network-wide Engineering Intelligence',re:/.*/},
+  {id:'other',match:p=>true,label:'Specialist Engineering Intelligence',re:/.*/}
+ ];
+ const profile=profiles.find(x=>x.match(path))||profiles[profiles.length-1];
+ const records=[];
+ const seen=new Set();
+ const add=(r)=>{
+  const title=String(r.title||r.name||'').trim();
+  const url=String(r.url||r.link||'').trim();
+  if(!title||!/^https:\/\//i.test(url)||seen.has(title.toLowerCase()))return;
+  seen.add(title.toLowerCase());
+  records.push({title,url,description:String(r.description||r.summary||r.snippet||'').trim(),date:String(r.publishedAt||r.published||r.date||r.updated||'').trim(),type:String(r.type||r.source_type||r.category||'Research & technology'),source:String(r.source||r.publisher||r.actor_id||'Primary source'),tags:Array.isArray(r.tags)?r.tags.join(' '):String(r.tags||''),verified:true});
+ };
+ try{
+  const [dataResp,atomResp]=await Promise.allSettled([
+   fetch('https://m-amin-saleh-ahmadi.github.io/apify/data/latest.json',{cache:'no-store'}),
+   fetch('https://m-amin-saleh-ahmadi.github.io/daily-research-feed.xml',{cache:'no-store'})
+  ]);
+  if(dataResp.status==='fulfilled'&&dataResp.value.ok){
+   const data=await dataResp.value.json();
+   for(const r of (Array.isArray(data.records)?data.records:[])){
+    const approved=r.verified===true||r.review_status==='approved'||r.verification_status==='verified'||r.status==='verified';
+    if(approved)add(r);
+   }
+  }
+  if(atomResp.status==='fulfilled'&&atomResp.value.ok){
+   const xml=new DOMParser().parseFromString(await atomResp.value.text(),'application/xml');
+   for(const entry of Array.from(xml.querySelectorAll('entry'))){
+    const link=entry.querySelector('link[rel="alternate"]')?.getAttribute('href')||entry.querySelector('link')?.getAttribute('href')||'';
+    add({title:entry.querySelector('title')?.textContent,url:link,description:entry.querySelector('summary')?.textContent,date:entry.querySelector('published')?.textContent||entry.querySelector('updated')?.textContent,type:'Editorial research digest',source:'M.A.S.A. Research Brief',tags:Array.from(entry.querySelectorAll('category')).map(x=>x.getAttribute('term')).join(' ')});
+   }
+  }
+  const matches=records.filter(r=>profile.re.test([r.title,r.description,r.type,r.tags].join(' '))).sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,4);
+  const escHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateLabel=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'Date not supplied':d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});};
+  if(matches.length){
+   list.innerHTML=matches.map(r=>'<article class="mf-intel-card"><div class="mf-intel-meta"><span>'+escHtml(r.type)+'</span><time>'+escHtml(dateLabel(r.date))+'</time></div><h4><a href="'+escHtml(r.url)+'" target="_blank" rel="noopener noreferrer">'+escHtml(r.title)+' ↗</a></h4>'+(r.description?'<p>'+escHtml(r.description)+'</p>':'')+'<div class="mf-intel-source">'+escHtml(r.source)+'</div></article>').join('');
+   if(status)status.textContent=profile.label+' · '+matches.length+' verified item(s)';
+  }else{
+   list.innerHTML='<article class="mf-intel-empty">No newly verified items currently match this site’s specialist scope. The section will populate when the research workflow adds eligible, source-checked records; no unrelated items are substituted.</article>';
+   if(status)status.textContent=profile.label+' · no qualifying update in the current feed';
+  }
+ }catch(error){
+  list.innerHTML='<article class="mf-intel-empty">The intelligence feed is temporarily unavailable. The rest of the website remains usable.</article>';
+  if(status)status.textContent='Feed temporarily unavailable';
+  console.warn('M.A.S.A. site intelligence:',error);
+ }
+}
+
 function build(){
  if(!document.body)return;
  // Remove legacy duplicate navigation that contains retired destinations; the canonical network bar below owns all site links.
@@ -376,8 +438,9 @@ function build(){
  if(document.getElementById('masa-network-footer'))return;
  document.querySelectorAll('footer.masa-footer').forEach(x=>x.remove());
  const footer=document.createElement('footer');footer.id='masa-network-footer';footer.className='masa-network-footer';footer.setAttribute('aria-label','M.A.S.A. websites and social profiles');
- footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.Fractal<small>ENGINEERING INTELLIGENCE · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal system-of-systems tree</h3><span>Root → trunk → branches → leaves → fruits</span></div><details class="mf-tree-details"><summary>Expand the complete fractal website & repository tree</summary><ul class="mf-tree-root" id="mf-tree-root">'+treeNode(fractalTree)+'</ul></details></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
+ footer.innerHTML='<div class="mf-inner">'+relatedSection()+'<div class="mf-head"><a class="mf-brand" href="'+root+'">M.A.S.A.Fractal<small>ENGINEERING INTELLIGENCE · RESEARCH · DIGITAL PLATFORMS</small></a><a class="mf-toplink" href="'+root+'sites.html">All websites ↗</a></div><section class="mf-directory"><div class="mf-section-head"><h3>Websites & platforms</h3><span>One connected network</span></div><div class="mf-site-grid">'+websites.map(siteCard).join('')+'</div><div class="mf-tools-title">Selected tools & knowledge hubs</div><div class="mf-tool-grid">'+tools.map(siteCard).join('')+'</div></section><section class="mf-site-intelligence" id="mf-site-intelligence" aria-labelledby="mf-intelligence-title"><div class="mf-section-head"><h3 id="mf-intelligence-title">Latest specialist intelligence</h3><span data-mf-intel-status>Loading verified research & technology updates…</span></div><p class="mf-intel-intro">Curated, site-specific scientific publications, specialist technology and software releases, authoritative technical news and relevant professional opportunities.</p><div class="mf-intel-grid" data-mf-intel-list><article class="mf-intel-empty">Loading the latest verified items…</article></div><div class="mf-intel-actions"><a href="https://m-amin-saleh-ahmadi.github.io/intelligence/">Open live research & opportunity search ↗</a><a href="https://m-amin-saleh-ahmadi.github.io/daily-research-feed.xml">Atom research feed ↗</a></div><small class="mf-intel-note">Items are filtered by each site’s specialist scope. Publication status, source type and dates are shown; verify technical claims against the linked primary source.</small></section><section class="mf-fractal"><div class="mf-section-head"><h3>Fractal system-of-systems tree</h3><span>Root → trunk → branches → leaves → fruits</span></div><details class="mf-tree-details"><summary>Expand the complete fractal website & repository tree</summary><ul class="mf-tree-root" id="mf-tree-root">'+treeNode(fractalTree)+'</ul></details></section><div class="mf-groups">'+groups.map(g=>'<section class="mf-group"><h3>'+esc(g.title)+'</h3><div class="mf-links">'+g.links.map(([label,url,key])=>'<a class="mf-chip" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+brandIcon(key)+'<span>'+esc(label)+'</span></a>').join('')+'</div></section>').join('')+'</div><div class="mf-groups">'+resourceGroups.map(resourceGroup).join('')+'</div><div class="mf-bottom"><span>© M.A.S.A. · Mohammad Amin Saleh Ahmadi</span><span>Official websites & public profiles</span></div></div>';
  document.body.appendChild(footer);
+ loadSiteIntelligence(footer.querySelector('#mf-site-intelligence'));
  loadCanonicalFooterTree();
  loadFractalExplorer();
  loadLearningStack();
