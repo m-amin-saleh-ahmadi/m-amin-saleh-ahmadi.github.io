@@ -1,0 +1,35 @@
+name: Atom Research Feed Validation
+
+on:
+  pull_request:
+    paths:
+      - "daily-research-feed.xml"
+      - "data/published-research-items.json"
+      - "scripts/build_atom_feed.py"
+      - "tests/test_atom_feed.py"
+      - ".github/workflows/atom-feed-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "daily-research-feed.xml"
+      - "data/published-research-items.json"
+      - "scripts/build_atom_feed.py"
+      - "tests/test_atom_feed.py"
+      - ".github/workflows/atom-feed-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify manifest-to-Atom synchronization
+        run: python scripts/build_atom_feed.py --check
+      - name: Run Atom feed tests
+        run: python -m unittest tests/test_atom_feed.py -v
