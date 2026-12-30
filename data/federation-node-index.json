@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "network": "M.A.S.A. Singular Fractal Federation",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "contract_version": "1.0.0",
   "source_of_truth": "Each descriptor remains owned by its repository; this index is read-only discovery metadata.",
   "nodes": [
@@ -33,7 +33,7 @@
       "node_id": "mhrp",
       "repository": "m-amin-saleh-ahmadi/MHRP",
       "url": "https://m-amin-saleh-ahmadi.github.io/MHRP/",
-      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/masa-node.json",
+      "descriptor_url": "https://m-amin-saleh-ahmadi.github.io/MHRP/data/federation-node.json",
       "role": "specialist-site",
       "parent": "research-domain"
     },
