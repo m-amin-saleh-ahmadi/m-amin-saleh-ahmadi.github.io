@@ -110,7 +110,8 @@ assert len(node_ids) == len(set(node_ids)), "Duplicate federation node-index IDs
 assert set(node_ids) == {"fractal-core", "rd", "risk", "mhrp", "qc", "cee"}
 for node in node_index["nodes"]:
     assert node.get("repository") and node.get("url") and node.get("descriptor_url")
-    assert node["descriptor_url"] == node["url"].rstrip("/") + "/data/masa-node.json"
+    expected_descriptor = node["url"].rstrip("/") + ("/data/federation-node.json" if node["node_id"] == "mhrp" else "/data/masa-node.json")
+    assert node["descriptor_url"] == expected_descriptor, "Unexpected descriptor endpoint for " + node["node_id"] + ": " + node["descriptor_url"]
 assert next(n for n in node_index["nodes"] if n["node_id"] == "fractal-core")["parent"] is None
 assert all(n["parent"] is not None for n in node_index["nodes"] if n["node_id"] != "fractal-core")
 
