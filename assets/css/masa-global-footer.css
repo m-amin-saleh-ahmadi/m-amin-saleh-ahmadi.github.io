@@ -90,3 +90,21 @@
 .masa-network-footer .mf-tree-node>.mf-tree-status{display:inline-block;border:1px solid #365c70;border-radius:99px;padding:2px 6px;margin:3px auto 0;color:#a9d8bd}
 .masa-network-footer .mf-tree-node>.mf-status-prototype-private,.masa-network-footer .mf-tree-node>.mf-status-private-template,.masa-network-footer .mf-tree-node>.mf-status-empty-reserved{color:#f0d08b;border-color:#816b42}
 .masa-network-footer .mf-tree-node>ul>.mf-tree-node>.mf-tree-label{justify-content:flex-start;width:100%;text-align:left}
+
+/* Site-specific scientific, technology and specialist-news stream, placed before the fractal tree. */
+.masa-network-footer .mf-site-intelligence{margin:10px 0;padding:14px;border:1px solid #31566b;border-radius:12px;background:radial-gradient(ellipse at 10% 0,#173b50,#0a1a29 75%)}
+.masa-network-footer .mf-intel-intro{margin:0 0 11px;color:#9eb8c8;font-size:10px;line-height:1.65}
+.masa-network-footer .mf-intel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.masa-network-footer .mf-intel-card,.masa-network-footer .mf-intel-empty{min-width:0;padding:12px;border:1px solid #29495e;border-radius:9px;background:#102438}
+.masa-network-footer .mf-intel-meta{display:flex;justify-content:space-between;gap:8px;color:#83d9d2;font-size:8px;font-weight:800}
+.masa-network-footer .mf-intel-meta time{color:#8fa9bb;font-weight:500;white-space:nowrap}
+.masa-network-footer .mf-intel-card h4{margin:9px 0 6px;font-size:12px;line-height:1.45}
+.masa-network-footer .mf-intel-card h4 a{color:#e5f5fb;text-decoration:none}
+.masa-network-footer .mf-intel-card h4 a:hover{color:#8fe0df}
+.masa-network-footer .mf-intel-card p{margin:0;color:#a9bfcc;font-size:9px;line-height:1.6}
+.masa-network-footer .mf-intel-source{margin-top:8px;color:#7f9db0;font-size:8px}
+.masa-network-footer .mf-intel-empty{grid-column:1/-1;color:#a9bfcc;font-size:10px;line-height:1.7}
+.masa-network-footer .mf-intel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.masa-network-footer .mf-intel-actions a{padding:7px 10px;border:1px solid #3c7280;border-radius:7px;color:#9ce7de;text-decoration:none;font-size:9px;font-weight:750}
+.masa-network-footer .mf-intel-note{display:block;margin-top:9px;color:#7995a9;font-size:8px;line-height:1.6}
+@media(max-width:600px){.masa-network-footer .mf-intel-grid{grid-template-columns:1fr}.masa-network-footer .mf-intel-meta{flex-wrap:wrap}}
