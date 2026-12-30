@@ -257,11 +257,27 @@ const { chromium } = require('playwright');
     }
     await page.waitForFunction(() => {
       const status = document.querySelector('#search-status')?.textContent || '';
-      return /فهرست.*آماده است/.test(status);
-    }, null, { timeout: 90000 }).catch(async error => {
-      const status = await page.locator('#search-status').textContent().catch(() => 'status element missing');
-      throw new Error('Federated search did not initialize; status=' + status + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
+      return /فهرست.*آماده است/.test(status) || /نمایه‌سازی محتوا ناموفق بود/.test(status);
+    }, null, { timeout: 30000 }).catch(async error => {
+      const diagnostic = await page.evaluate(() => ({
+        status: document.querySelector('#search-status')?.textContent || 'status element missing',
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean),
+        resources: performance.getEntriesByType('resource')
+          .filter(entry => /masa-fractal-search|domain-navigation|latest\.json|source-registry|agent-skills/.test(entry.name))
+          .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), transferSize: entry.transferSize }))
+      }));
+      throw new Error('Federated search did not publish a ready/error state; diagnostic=' + JSON.stringify(diagnostic) + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
     });
+    const searchInitStatus = await page.locator('#search-status').textContent();
+    if (/نمایه‌سازی محتوا ناموفق بود/.test(searchInitStatus)) {
+      const diagnostic = await page.evaluate(() => ({
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean),
+        resources: performance.getEntriesByType('resource')
+          .filter(entry => /masa-fractal-search|domain-navigation|latest\.json|source-registry|agent-skills/.test(entry.name))
+          .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), transferSize: entry.transferSize }))
+      }));
+      throw new Error('Federated search initialization failed; status=' + searchInitStatus + '; diagnostic=' + JSON.stringify(diagnostic) + '; pageErrors=' + errors.join('; '));
+    }
     await page.locator('#global-query').fill('سیلاب');
     await page.locator('#global-results .result').first().waitFor({ state: 'visible', timeout: 15000 });
     const searchText = await page.locator('#global-results').textContent();
