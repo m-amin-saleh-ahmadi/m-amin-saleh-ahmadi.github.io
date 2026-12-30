@@ -150,6 +150,43 @@
         "deadline": "Not stated",
         "limitations": "Posting date, closing date, salary and work-authorisation conditions are not shown on the employer page.",
         "priority": "P2"
+      },
+      {
+        "id": "utas-dam-landslide-wave-phd-2027",
+        "title": "Predicting Dam Vulnerability to Landslide-Induced Waves",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years if awarded RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants listed; scholarship selection competitive; international tuition offset not guaranteed.",
+        "language_requirements": "General UTAS HDR minimum entry requirements apply; exact English score not stated.",
+        "application_route": "Contact Dr Ashley Dyson; submit exact project title, supervisory support form, CV with two referees and research proposal.",
+        "eligibility": "Strong background in civil/mechanical or related engineering; honours or research master's; geotechnical/soil mechanics, fluid mechanics and computational modelling.",
+        "methods": "Coupled CFD and geotechnical modelling of debris-flow runout, reservoir entry, impulse-wave generation/propagation and dam response, including overtopping, dynamic loads, stress and erosion.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12314",
+        "source_quality": "A — official university project page",
+        "priority": "P1"
+      },
+      {
+        "id": "utas-hydropower-intake-vibration-phd-2027",
+        "title": "Improving Vibration Resilience in Hydropower Intake Screens",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years for PhD if awarded RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants listed; scholarship selection competitive; international tuition offset not guaranteed.",
+        "language_requirements": "General UTAS HDR minimum entry requirements apply; exact English score not stated.",
+        "application_route": "Contact Associate Professor Alan Henderson; submit exact project title, supervisory support form, CV with two referees and research proposal.",
+        "methods": "CFD/simulation and experimental validation of vortex-induced vibration and fluid-structure interaction in hydropower trash racks; potential on-site measurements and industry internship.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12370",
+        "source_quality": "A — official university project page",
+        "priority": "P1"
       }
     ],
     "QC": [
