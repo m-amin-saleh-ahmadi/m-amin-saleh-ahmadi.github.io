@@ -237,7 +237,22 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:4173/hub/#search', { waitUntil: 'domcontentloaded' });
     await page.locator('#global-query').waitFor({ state: 'visible' });
     await page.waitForFunction(() => document.querySelectorAll('#federation-health-list .card').length === 6, null, { timeout: 30000 });
-    await page.waitForFunction(() => document.querySelector('#federation-health-meta')?.textContent?.includes('6 از 6 گره معتبر'), null, { timeout: 60000 });
+    await page.waitForFunction(() => {
+      const meta = document.querySelector('#federation-health-meta')?.textContent || '';
+      return meta.includes('6 از 6 گره معتبر') || meta.includes('خطا') || meta.includes('نامعلوم');
+    }, null, { timeout: 60000 }).catch(async error => {
+      const diagnostic = await page.evaluate(() => ({
+        meta: document.querySelector('#federation-health-meta')?.textContent || 'meta element missing',
+        cards: [...document.querySelectorAll('#federation-health-list .card')].map(card => card.innerText),
+        scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+      }));
+      throw new Error('Federation health did not publish a final state; diagnostic=' + JSON.stringify(diagnostic) + '; pageErrors=' + errors.join('; ') + '; ' + error.message);
+    });
+    const federationHealthMeta = await page.locator('#federation-health-meta').textContent();
+    if (!federationHealthMeta.includes('6 از 6 گره معتبر')) {
+      const diagnostic = await page.locator('#federation-health-list').innerText();
+      throw new Error('Federation health is degraded; meta=' + federationHealthMeta + '; nodes=' + diagnostic + '; pageErrors=' + errors.join('; '));
+    }
     const federationStatuses = await page.locator('#federation-health-list .tag').allTextContents();
     if (federationStatuses.length !== 6 || federationStatuses.some(status => status.trim() !== 'قرارداد معتبر')) {
       throw new Error('The live federation health panel did not validate all six canonical node contracts');
