@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "checked_at": "2026-12-30T20:45:35+01:00",
+  "run_date": "2026-12-30",
+  "scope": "Public sources only; no private Inoreader access; no social publishing.",
+  "deduplication": {
+    "checked_against": [
+      "intelligence/data/latest.json (119 discovery records, generated 2026-12-26)",
+      "content/social/intelligence/2026-12-27.json canonical items",
+      "data/published-research-items.json",
+      "daily-research-feed.xml",
+      "daily-research-brief-2026-12-25.html",
+      "R-D and QC default-branch research pages"
+    ],
+    "note": "The HESS neural-operator paper already appeared in the 25 Dec digest and was not republished. UQ rainfall project was already in the canonical social intelligence ledger and was not repeated. The AMPP article existed only as an unverified discovery lead; its official AMPP page was opened and verified in this run."
+  },
+  "new_items_per_site": {
+    "M.A.S.A.": [
+      {
+        "id": "rustgis-v0.14.0",
+        "title": "RustGIS v0.14.0",
+        "source_type": "software_release",
+        "publisher": "opengeos / GitHub",
+        "published": "2026-12-29",
+        "url": "https://github.com/opengeos/RustGIS/releases/tag/v0.14.0",
+        "source_quality": "A — primary signed GitHub release",
+        "contribution": "Local OSM/timetable pedestrian and transit travel-time analysis; Python/Jupyter interaction with active desktop project; Z/M preservation; layout ground sections; background jobs; five security fixes.",
+        "validation": "Release notes and signed tag; no independent performance benchmark cited.",
+        "limitations": "Viewshed default interpolation changes; memory-sharing behavior for bulk database loads; test affected workflows before upgrade.",
+        "priority": "P1"
+      },
+      {
+        "id": "postgis-dec-2026-patch",
+        "title": "PostGIS Patch Releases",
+        "source_type": "software_release",
+        "publisher": "PostGIS Project / OSGeo",
+        "published": "2026-12-23",
+        "url": "https://postgis.net/2026/12/PostGIS-Patch-Releases/",
+        "source_quality": "A — official project release announcement",
+        "contribution": "Bug-fix and security patch releases for PostGIS 3.2–3.7 series, including 3.7.1.",
+        "validation": "Official release and version list; exact fixed issues must be read from each NEWS file.",
+        "limitations": "Compatibility and upgrade impact depend on PostgreSQL/PostGIS versions and deployed extensions.",
+        "priority": "P1"
+      },
+      {
+        "id": "esri-gaussian-splats-dec23",
+        "title": "Esri Expands Gaussian Splats Across the ArcGIS Platform",
+        "source_type": "product_announcement",
+        "publisher": "Esri",
+        "published": "2026-12-23",
+        "url": "https://www.esri.com/arcgis-blog/products/arcgis-reality-server/announcements/esri-expands-gaussian-splats-across-the-arcgis-platform",
+        "source_quality": "A — primary manufacturer announcement",
+        "contribution": "Integration of georeferenced Gaussian splats with GIS layers, enterprise services and digital-twin workflows; ground imagery/lidar early access; full release planned H1 2027.",
+        "validation": "Product capabilities and rollout status from vendor announcement; no independent survey-accuracy benchmark.",
+        "limitations": "Georeferencing and survey accuracy depend on control, capture quality and coordinate registration; early-access features are not general release.",
+        "priority": "P2"
+      }
+    ],
+    "R-D": [
+      {
+        "id": "psocnn-bridge-shm-2026",
+        "title": "Vibration-Based Damage Identification in a Simply Supported Bridge Span Using PSO–1DCNN and a Field-Calibrated Finite Element Model",
+        "source_type": "peer_reviewed_open_access_article",
+        "authors": [
+          "Nga T. T. Nguyen",
+          "Jose C. Matos",
+          "Tuan A. Nguyen",
+          "Son N. Dang"
+        ],
+        "publisher": "Applied Sciences / MDPI",
+        "published": "2026-12-22",
+        "doi": "10.3390/app0004750884",
+        "url": "https://doi.org/10.3390/app0004750884",
+        "source_quality": "A — publisher full text",
+        "methods": "About 20 min traffic-induced vibration, seven accelerometers at 1651 Hz, covariance-driven SSI, field-calibrated FE model, 11,551 simulated intact/single-/two-damage states, PSO–1DCNN.",
+        "validation": "Ten-run model evaluation on simulated damage states; single-damage MAE 0.88 ± 0.05 percentage points and R² 0.833 ± 0.016; two-damage MAE 1.67 ± 0.09 and R² 0.730 ± 0.025; exact location recovery 86.8% single and 66.4% two-damage.",
+        "limitations": "Field vibration calibrated intact model, but damage classification validated only against simulated states; known-damage field validation remains necessary.",
+        "priority": "P1"
+      },
+      {
+        "id": "utas-tower-shm-phd-2027",
+        "title": "Structural condition monitoring of towers",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum",
+        "tuition": "Unconfirmed on project listing",
+        "international_eligibility": "Domestic and international student types are listed; confirm scholarship/fee conditions with the university.",
+        "language_requirements": "Project listing does not state a project-specific English threshold; university HDR requirements apply and should be checked.",
+        "application_route": "Apply through the UTAS research-project listing; project supervisor is Associate Professor Damien Holloway.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects",
+        "source_quality": "A — official university project listing",
+        "relevance": "SHM of towers using instrumentation and environmental loads, with AI/ML decision tools.",
+        "priority": "P1"
+      },
+      {
+        "id": "utas-climate-flood-phd-2027",
+        "title": "Understanding Scenario Sensitivity in Climate-Informed Flood Risk Mapping for Emergency Management",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-01-15",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years; relocation allowance up to AUD 2,000",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; international offset may be offered following competitive assessment.",
+        "international_eligibility": "Domestic and international student types are listed; international tuition support is not guaranteed.",
+        "language_requirements": "Project listing refers to general HDR minimum entry requirements; exact English score not stated on the project page.",
+        "application_route": "Contact Associate Professor Kathleen Beyer, then submit project title, supervisory support form, CV with two referees and research proposal through the UTAS research-degree process.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12096",
+        "source_quality": "A — official university project page",
+        "methods": "Multivariate sensitivity analysis of hydrologic/hydraulic model permutations using ICM InfoWorks with RAFTS and WBNM; rainfall intensity, temporal patterns and climate scenarios; Tasmania SES and Climate Futures support.",
+        "limitations": "Project-specific funding for international tuition is competitive; project start date and exact language score are not stated.",
+        "priority": "P1"
+      }
+    ],
+    "QC": [
+      {
+        "id": "ampp-pspc-inservice-coating-study-2026",
+        "title": "AMPP Calls for Global Study of Ship Coating Performance Nearly Two Decades After Adoption of IMO Standard",
+        "source_type": "official_industry_news_and_technical_submission",
+        "publisher": "AMPP",
+        "published": "2026-12-15",
+        "url": "https://www.ampp.org/blogs/webmasternaceorg/2026/12/14/ampp-calls-for-global-study-of-ship-coating-performance-nearly-two-decades-after-adoption-of-imo-standard",
+        "source_quality": "A — official AMPP announcement and linked IMO information paper MSC 112/INF.24",
+        "contribution": "Calls for a structured fleet-wide in-service evaluation of protective coatings under IMO PSPC, testing the 15-year target and links among qualification, application, inspection competence and actual durability.",
+        "data": "Potential sources include class-society survey records, steel-thickness measurements, coating condition assessments, qualification records, Coating Technical Files and port State Control observations.",
+        "validation": "A proposed study design, not completed empirical results.",
+        "limitations": "Not a newly adopted mandatory standard; AMPP explicitly states no immediate new mandatory requirement is requested.",
+        "priority": "P1"
+      }
+    ],
+    "Risk": [],
+    "MHRP": [],
+    "CEE": []
+  },
+  "no_update_categories": {
+    "M.A.S.A.": [
+      "No new qualifying open geospatial data catalog or public sensor/hardware release verified beyond the listed software/product announcements."
+    ],
+    "R-D": [
+      "No new qualifying site-response/microzonation paper; no structural performance-function paper; no NDT/NDE method update; no non-university job, tender or implementation project verified. The previous HESS neural-operator paper was deduplicated against the 25 Dec digest."
+    ],
+    "Risk": [
+      "No new verified probabilistic risk/uncertainty, climate/asset risk, cascading infrastructure or digital-twin methods item."
+    ],
+    "MHRP": [
+      "No new verified compound/multi-hazard, early warning, DRR governance, preparedness/response/recovery or impact item."
+    ],
+    "QC": [
+      "No new standard revision or NDT/RBI method release verified; AMPP item is an official technical-news submission, not a new standard."
+    ],
+    "CEE": [
+      "No new official Iranian civil-engineering exam, civil/structural code, BIM or construction-technology update verified."
+    ]
+  },
+  "social_publication": {
+    "status": "draft-only; no posts created, queued, scheduled, sent or published."
+  },
+  "github_status": {
+    "status": "staged_for_review",
+    "live_website_updated": false,
+    "approval_required": true,
+    "merge_performed": false,
+    "deployment_performed": false
+  }
+}
