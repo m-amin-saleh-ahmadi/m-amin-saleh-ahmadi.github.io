@@ -133,6 +133,22 @@
         "limitations": "Not a calibrated hydro-mechanical reconstruction; GPR depth scale uncertain without site-specific velocity calibration; no spatially correlated borehole ground-truth; plane-strain model cannot reproduce the localized three-dimensional groundwater breakthrough; causal mechanism is not uniquely determined.",
         "regional_applicability": "Central Israel coastal plain, Kurkar formation and shallow coastal aquifer; transfer requires local geological, groundwater and excavation characterization.",
         "priority": "P2"
+      },
+      {
+        "id": "sbp-bridge-monitoring-engineer-germany",
+        "title": "Structural Engineer – Bridge Monitoring and Structural Assessment",
+        "source_type": "employer_job_listing",
+        "employer": "sbp SE",
+        "location": "Stuttgart, Germany",
+        "published": "Not stated by employer; active listing checked 2026-12-30",
+        "url": "https://www.sbp.de/en/joboffer/structural-engineer-bridge-monitoring-and-structural-assessment/",
+        "source_quality": "A — primary employer career page",
+        "responsibilities": "Instrumentation-based structural monitoring, service-life assessment, existing structures and bridge monitoring.",
+        "eligibility": "Civil-engineering degree with structural engineering knowledge; several years of relevant structural design/monitoring/inspection experience; SOFiSTiK and basic CAD capability; excellent German and good English.",
+        "salary": "Not stated",
+        "deadline": "Not stated",
+        "limitations": "Posting date, closing date, salary and work-authorisation conditions are not shown on the employer page.",
+        "priority": "P2"
       }
     ],
     "QC": [
@@ -149,27 +165,99 @@
         "validation": "A proposed study design, not completed empirical results.",
         "limitations": "Not a newly adopted mandatory standard; AMPP explicitly states no immediate new mandatory requirement is requested.",
         "priority": "P1"
+      },
+      {
+        "id": "spie-life-extension-corrosion-static-equipment-qatar",
+        "title": "Life Extension Corrosion / Static Eqpt Engineer M/F",
+        "source_type": "employer_job_listing",
+        "employer": "SPIE Global Services Energy",
+        "published": "2026-12-27",
+        "location": "Doha, Qatar",
+        "contract": "Full-time fixed-term, 2 years",
+        "url": "https://spiegse-career.talent-soft.com/job/job-life-extension-corrosion-static-eqpt-engineer-m-f_45468.aspx?LCID=2057",
+        "source_quality": "A — primary employer career page",
+        "responsibilities": "Corrosion/materials and static-equipment integrity, CSCC, RBI, FFS, NDT method selection, coatings and life-extension planning.",
+        "eligibility": "Bachelor's in materials/metallurgy/corrosion/mechanical engineering; job description requests 12 years oil-and-gas experience including 7 years in corrosion/materials/inspection/static-equipment integrity; English C professional working proficiency. Vacancy metadata separately says 6+ years, so the discrepancy needs employer clarification.",
+        "salary": "Not stated; page mentions daily rate, insurance, transport and expatriate-standard accommodation.",
+        "deadline": "Not stated",
+        "priority": "P1"
+      },
+      {
+        "id": "isar-aerospace-ndt-inspector-germany",
+        "title": "NDT Inspector (m/f/d)",
+        "source_type": "employer_job_listing",
+        "employer": "Isar Aerospace SE",
+        "published": "Not stated; active application page checked 2026-12-30",
+        "location": "Ottobrunn and Parsdorf, Bavaria, Germany",
+        "url": "https://job-boards.greenhouse.io/isaraerospace/jobs/4940784101",
+        "source_quality": "A — primary employer ATS/application page",
+        "responsibilities": "NDT of metallic/non-metallic materials, composites, bonded joints, welds and additive-manufactured parts; inspection planning, calibration, evaluation and traceable reporting.",
+        "eligibility": "Vocational materials-testing qualification or comparable experience; first NDT experience or strong entry-level performance; UT Level 2 and/or PT Level 2 under EN 4179 or DIN EN ISO 9712 desirable; fluent German and English B2. Application asks about legal work entitlement and citizenship; international eligibility is not assumed.",
+        "salary": "Not stated",
+        "deadline": "Not stated",
+        "limitations": "Publication date and closing date not displayed; legal work entitlement/security clearance may affect eligibility.",
+        "priority": "P2"
       }
     ],
     "Risk": [],
-    "MHRP": [],
+    "MHRP": [
+      {
+        "id": "westport-flood-protection-engineering-design-2026",
+        "title": "Westport Flood Protection Scheme — Engineering Design Services (Advance Notice)",
+        "source_type": "official_public_procurement_advance_notice",
+        "publisher": "West Coast Regional Council / New Zealand GETS",
+        "published": "2026-12-18",
+        "open_date": "2026-12-18T16:00:00+13:00",
+        "deadline": "2027-01-27T12:00:00+13:00",
+        "reference": "26-27-27A; RFx 35923579",
+        "location": "West Coast, New Zealand",
+        "url": "https://www.gets.govt.nz/WCRC/ExternalTenderDetails.htm?id=35923579",
+        "source_quality": "A — official Government Electronic Tenders Service",
+        "scope": "Design of flood protection infrastructure for Westport and Carters Beach against the Buller and Orowaiti Rivers; five packages; site investigations, geotechnical inputs, consenting and detailed design, safety in design, tendering and construction support.",
+        "schedule": "Design services scheduled from April 2027; staged design deliverables through July 2028; construction support through anticipated completion in December 2029.",
+        "procurement": "Advance Notice / Notice of Information; no prequalification stated; contract under CCCS; pricing basis described but public budget not disclosed.",
+        "contact": "Rikki-Lee Hanna, westportfps@wcrc.govt.nz",
+        "limitations": "Formal tender documents, drawings, project value and final bid requirements not included in the public advance notice.",
+        "priority": "P1"
+      },
+      {
+        "id": "kairaki-creek-floodgate-construction-roi-2026",
+        "title": "Kairaki Creek Floodgate — Registration of Interest",
+        "source_type": "official_public_procurement_roi",
+        "publisher": "Environment Canterbury / New Zealand GETS",
+        "published": "2026-12-18",
+        "open_date": "2026-12-18T09:00:00+13:00",
+        "deadline": "2027-01-13T23:30:00+13:00",
+        "reference": "RIV_2600945; RFx 35920867",
+        "location": "Canterbury, New Zealand",
+        "url": "https://www.gets.govt.nz/CRC/ExternalTenderDetails.htm?id=35920867",
+        "source_quality": "A — official Government Electronic Tenders Service",
+        "scope": "Shortlist civil engineering contractors for floodgate construction: temporary staging, sheet piling, dewatering, ground improvement, piles, precast and in-situ concrete, embankment tie-ins and floodgate installation/testing/commissioning.",
+        "prequalification": "None stated in notice",
+        "contact": "Craig Prebble, 0272395638",
+        "cost": "Not stated publicly",
+        "limitations": "Registration of Interest stage; detailed tender specifications and contract value are not in the notice.",
+        "priority": "P1"
+      }
+    ],
     "CEE": []
   },
   "no_update_categories": {
     "M.A.S.A.": [
-      "No new qualifying open geospatial data catalog or public sensor/hardware release verified beyond the listed software/product announcements."
+      "No new qualifying open geospatial data catalog or public sensor/hardware release verified beyond the listed software/product announcements.",
+      "No new public geospatial sensor/hardware product announcement verified; software and reality-mapping releases are listed."
     ],
     "R-D": [
-      "No new qualifying site-response/microzonation paper; no structural performance-function paper; no NDT/NDE method update; no non-university job, tender or implementation project verified. The previous HESS neural-operator paper was deduplicated against the 25 Dec digest."
+      "No new site-response/microzonation or structural performance-function paper; no new NDT method release. New SHM and site-specific studies plus one current bridge-monitoring job were verified."
     ],
     "Risk": [
       "No new verified probabilistic risk/uncertainty, climate/asset risk, cascading infrastructure or digital-twin methods item."
     ],
     "MHRP": [
-      "No new verified compound/multi-hazard, early warning, DRR governance, preparedness/response/recovery or impact item."
+      "No new peer-reviewed multi-hazard/compound-risk, early-warning or DRR-governance research item verified; two current official New Zealand flood-resilience procurement notices were added as implementation opportunities."
     ],
     "QC": [
-      "No new standard revision or NDT/RBI method release verified; AMPP item is an official technical-news submission, not a new standard."
+      "No new standard revision or NDT/RBI method release verified; one AMPP technical-news submission and two employer job listings were verified."
     ],
     "CEE": [
       "No new official Iranian civil-engineering exam, civil/structural code, BIM or construction-technology update verified."
