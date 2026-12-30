@@ -85,15 +85,16 @@
         "published": "Current official listing checked 2026-12-30; original announcement date not stated",
         "deadline": "2027-03-01",
         "start_date": "Unconfirmed",
-        "stipend": "AUD 34,315 per annum",
-        "tuition": "Unconfirmed on project listing",
-        "international_eligibility": "Domestic and international student types are listed; confirm scholarship/fee conditions with the university.",
-        "language_requirements": "Project listing does not state a project-specific English threshold; university HDR requirements apply and should be checked.",
-        "application_route": "Apply through the UTAS research-project listing; project supervisor is Associate Professor Damien Holloway.",
-        "url": "https://www.utas.edu.au/research/degrees/available-projects",
+        "stipend": "AUD 34,315 per annum for 3.5 years if awarded an RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants are listed; scholarship selection is competitive and international tuition offset is not guaranteed.",
+        "language_requirements": "Project page refers to general UTAS HDR minimum entry requirements; exact English score not stated.",
+        "application_route": "Contact Associate Professor Damien Holloway, then submit the exact project title, supervisory support form, CV with two referees and research proposal; applicants must be able to undertake the project on campus.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12114",
         "source_quality": "A — official university project listing",
         "relevance": "SHM of towers using instrumentation and environmental loads, with AI/ML decision tools.",
-        "priority": "P1"
+        "priority": "P1",
+        "eligibility": "Strong mathematics; structural mechanics/dynamics/vibrations/SHM or related knowledge; basic programming and structural/FE software; low-cost sensors, data acquisition and ML are desirable."
       },
       {
         "id": "utas-climate-flood-phd-2027",
