@@ -113,6 +113,26 @@
         "methods": "Multivariate sensitivity analysis of hydrologic/hydraulic model permutations using ICM InfoWorks with RAFTS and WBNM; rainfall intensity, temporal patterns and climate scenarios; Tasmania SES and Climate Futures support.",
         "limitations": "Project-specific funding for international tuition is competitive; project start date and exact language score are not stated.",
         "priority": "P1"
+      },
+      {
+        "id": "gpr-fem-excavation-subsidence-2026",
+        "title": "Integrated GPR and numerical scenario analysis of building subsidence adjacent to a deep excavation: a post-event investigation",
+        "source_type": "peer_reviewed_open_access_article",
+        "authors": [
+          "Michael Frid",
+          "Vladimir Frid",
+          "Wafa Elias"
+        ],
+        "publisher": "Environmental Earth Sciences / Springer Nature",
+        "published": "2026-11-27",
+        "doi": "10.1007/s12665-026-13217-4",
+        "url": "https://doi.org/10.1007/s12665-026-13217-4",
+        "source_quality": "A — Springer open-access full text",
+        "methods": "55 ground-based GPR profiles with 250 MHz antenna; UAV-borne 100 MHz GPR; field observations and reported inclinometer maximum; 2D plane-strain finite-element scenario analysis in RS2; five Young's-modulus spatial-variability realizations with 20% coefficient of variation.",
+        "validation": "Scenario-consistency comparison only: modeled maximum displacement 5.0–5.4 cm versus reported inclinometer maximum about 6.5 cm.",
+        "limitations": "Not a calibrated hydro-mechanical reconstruction; GPR depth scale uncertain without site-specific velocity calibration; no spatially correlated borehole ground-truth; plane-strain model cannot reproduce the localized three-dimensional groundwater breakthrough; causal mechanism is not uniquely determined.",
+        "regional_applicability": "Central Israel coastal plain, Kurkar formation and shallow coastal aquifer; transfer requires local geological, groundwater and excavation characterization.",
+        "priority": "P2"
       }
     ],
     "QC": [
