@@ -46,7 +46,8 @@ for node in nodes:
         raise SystemExit(
             f"Parent mismatch for {node['node_id']}: index={node.get('parent')!r}, tree={expected_parent!r}"
         )
-    expected_descriptor = node.get("url", "").rstrip("/") + "/data/masa-node.json"
+    descriptor_file = "federation-node.json" if node.get("node_id") == "mhrp" else "masa-node.json"
+    expected_descriptor = node.get("url", "").rstrip("/") + "/data/" + descriptor_file
     if node.get("descriptor_url") != expected_descriptor:
         raise SystemExit(f"Descriptor URL mismatch for {node['node_id']}")
 
