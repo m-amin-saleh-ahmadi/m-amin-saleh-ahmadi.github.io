@@ -1,0 +1,27 @@
+name: Refresh unified M.A.S.A. RSS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/unified-rss.yml", "scripts/build_unified_rss.py"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Generate single RSS feed
+        env: {GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}}
+        run: python scripts/build_unified_rss.py
+      - name: Commit feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml
+          git diff --cached --quiet || git commit -m "chore: refresh unified RSS"
+          git push
