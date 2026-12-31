@@ -1,0 +1,54 @@
+name: Apify scheduled collection
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */12 * * *"
+  push:
+    paths:
+      - "data/apify/actors.json"
+      - "scripts/apify_collect.py"
+      - ".github/workflows/apify-collection.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apify-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline projection tests
+        run: python -m unittest discover -s tests -p "test_apify_collect.py" -v
+
+      - name: Validate configuration and connect to Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python scripts/apify_collect.py
+
+      - name: Publish latest public feed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apify/data/latest.json apify/data/status.json
+          if git diff --cached --quiet; then
+            echo "No data changes to publish."
+          else
+            git commit -m "Update Apify public intelligence feed"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
