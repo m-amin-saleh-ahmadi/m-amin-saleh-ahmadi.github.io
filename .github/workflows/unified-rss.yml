@@ -5,7 +5,9 @@ on:
     - cron: "11 * * * *"
   push:
     branches: [main]
-    paths: [".github/workflows/unified-rss.yml", "scripts/build_unified_rss.py"]
+    paths:
+      - ".github/workflows/unified-rss.yml"
+      - "scripts/build_unified_rss.py"
 permissions:
   contents: write
 jobs:
@@ -14,9 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with:
+          python-version: "3.12"
       - name: Generate single RSS feed
-        env: {GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_unified_rss.py
       - name: Commit feed
         run: |
