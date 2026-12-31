@@ -1,0 +1,36 @@
+name: Scientific core validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/js/masa-scientific-core.js'
+      - 'tests/scientific-core.test.cjs'
+      - '.github/workflows/scientific-core-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/js/masa-scientific-core.js'
+      - 'tests/scientific-core.test.cjs'
+      - '.github/workflows/scientific-core-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scientific-core-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run scientific core regression tests
+        run: node tests/scientific-core.test.cjs
+      - name: Check browser module syntax
+        run: node --check assets/js/masa-scientific-core.js
