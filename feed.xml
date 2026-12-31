@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>M.A.S.A. — One Unified GitHub Websites &amp; Projects RSS</title>
+    <link>https://github.com/m-amin-saleh-ahmadi</link>
+    <description>Single digest feed covering all public GitHub repositories and Pages sites.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 31 Dec 2026 13:34:59 +0000</lastBuildDate>
+    <item>
+      <title>m-amin-saleh-ahmadi.github.io — GitHub Pages website digest</title>
+      <link>https://m-amin-saleh-ahmadi.github.io/</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io#rss-digest</guid>
+      <description>M.A.S.A. — Personal Academic and Engineering Website Latest update: Enable PR-based RSS feed publishing</description>
+      <pubDate>Thu, 31 Dec 2026 13:34:40 +0000</pubDate>
+    </item>
+    <item>
+      <title>Risk — GitHub Pages website digest</title>
+      <link>https://m-amin-saleh-ahmadi.github.io/Risk/</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/Risk#rss-digest</guid>
+      <description>Physics-informed multi-hazard risk analysis, systems thinking, RiskChanges-inspired risk reduction planning and multi-criteria/multi-objective structural system prioritization. Latest update: Standardize accessible typography and reading spacing</description>
+      <pubDate>Thu, 31 Dec 2026 07:06:29 +0000</pubDate>
+    </item>
+    <item>
+      <title>MHRP — GitHub Pages website digest</title>
+      <link>https://mhrp-beta.vercel.app</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/MHRP#rss-digest</guid>
+      <description>Multi-Hazard Risk Planning — Global Knowledge &amp; Impacts Hub Latest update: chore: refresh daily intelligence feeds</description>
+      <pubDate>Thu, 31 Dec 2026 06:01:13 +0000</pubDate>
+    </item>
+    <item>
+      <title>CEE — GitHub Pages website digest</title>
+      <link>https://m-amin-saleh-ahmadi.github.io/CEE/</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/CEE#rss-digest</guid>
+      <description>Persian engineering exam preparation platform for Iran's Building Engineering Organization ( نظام مهندسی ساختمان ) with timed multiple-choice mock exams and detailed answer explanations. Latest update: Standardize accessible typography and reading spacing</description>
+      <pubDate>Thu, 31 Dec 2026 00:34:32 +0000</pubDate>
+    </item>
+    <item>
+      <title>QC — GitHub Pages website digest</title>
+      <link>https://m-amin-saleh-ahmadi.github.io/QC/</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/QC#rss-digest</guid>
+      <description>M.A.S.A.QC - Industrial Coating Inspection and Quality Control Latest update: Standardize accessible typography and reading spacing</description>
+      <pubDate>Wed, 30 Dec 2026 19:56:37 +0000</pubDate>
+    </item>
+    <item>
+      <title>R-D — GitHub Pages website digest</title>
+      <link>https://masa-academic-web.vercel.app</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/R-D#rss-digest</guid>
+      <description>Bilingual academic and professional website for Mohammad Amin Saleh Ahmadi, focused on Natural Disasters Engineering, multi-hazard risk assessment and resilience engineering. Latest update: Standardize accessible typography and reading spacing</description>
+      <pubDate>Wed, 30 Dec 2026 19:55:02 +0000</pubDate>
+    </item>
+    <item>
+      <title>M.A.S.A. — Unified GitHub ecosystem summary</title>
+      <link>https://github.com/m-amin-saleh-ahmadi</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi#unified-feed</guid>
+      <description>Summary of public M.A.S.A. websites and repositories. Repositories indexed: 8. One feed contains repo/site synopsis, newest commit subject and latest release.</description>
+      <pubDate>Wed, 23 Dec 2026 12:45:52 +0000</pubDate>
+    </item>
+    <item>
+      <title>m-amin-saleh-ahmadi-github.io — Repository digest</title>
+      <link>https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi-github.io#rss-digest</guid>
+      <description>M.A.S.A. — Personal Academic and Engineering Website</description>
+      <pubDate>Sat, 19 Dec 2026 13:44:43 +0000</pubDate>
+    </item>
+    <item>
+      <title>m-amin-saleh-ahmadi — Repository digest</title>
+      <link>https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi</link>
+      <guid isPermaLink="false">https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi#rss-digest</guid>
+      <description>M.A.S.A. — Academic and Engineering Platform</description>
+      <pubDate>Sat, 19 Dec 2026 13:41:03 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
