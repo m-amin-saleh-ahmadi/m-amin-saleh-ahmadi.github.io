@@ -15,6 +15,26 @@
 <div class="actions"><button id="run">Run reproducible experiment</button><button id="download" class="secondary">Export fused dataset CSV</button></div><div id="status" class="status" role="status">Ready. Synthetic data only; no information is uploaded or stored.</div>
 <div class="metricgrid"><div class="metric"><b id="qAcc">—</b><small>Quantum-kernel test accuracy</small></div><div class="metric"><b id="cAcc">—</b><small>Classical RBF test accuracy</small></div><div class="metric"><b id="nSamples">—</b><small>Samples / held-out test set</small></div></div>
 </section>
+<section class="panel span12" id="liveFusion"><h2>Live public-source fusion · USGS × Open-Meteo</h2>
+<p class="muted">Retrieve earthquake events and historical hourly weather directly from the providers in your browser. Events are filtered by distance to the selected WGS84 point and matched to the nearest hourly weather sample within a configurable time tolerance. No data is uploaded to M.A.S.A. or stored by this page.</p>
+<div class="grid">
+<div class="panel span6"><h3>Earthquake query</h3>
+<div class="field"><label for="eventStart">Start date (UTC)</label><input id="eventStart" type="date" value="2026-12-01"></div>
+<div class="field"><label for="eventEnd">End date (UTC)</label><input id="eventEnd" type="date" value="2026-12-07"></div>
+<div class="field"><label for="minMag">Minimum magnitude</label><input id="minMag" type="number" min="-1" max="10" step="0.1" value="3.5"></div>
+</div>
+<div class="panel span6"><h3>Spatial and temporal alignment</h3>
+<div class="field"><label for="siteLat">Latitude · WGS84</label><input id="siteLat" type="number" min="-90" max="90" step="0.0001" placeholder="e.g. 35.70"></div>
+<div class="field"><label for="siteLon">Longitude · WGS84</label><input id="siteLon" type="number" min="-180" max="180" step="0.0001" placeholder="e.g. 51.40"></div>
+<div class="field"><label for="radiusKm">Search radius (km)</label><input id="radiusKm" type="number" min="1" max="1000" step="1" value="250"></div>
+<div class="field"><label for="timeTolerance">Maximum time offset (minutes)</label><input id="timeTolerance" type="number" min="0" max="720" step="15" value="180"></div>
+</div>
+</div>
+<div class="actions"><button id="fetchLive">Fetch and fuse public data</button><button id="exportLive" class="secondary">Export matched events CSV</button></div>
+<div id="liveStatus" class="status" role="status">Enter a location and run a bounded query (maximum 31 calendar days).</div>
+<div class="tablewrap"><table><thead><tr><th>Event UTC</th><th>Magnitude</th><th>Depth (km)</th><th>Distance (km)</th><th>Weather offset (min)</th><th>Temp (°C)</th><th>Precip (mm)</th><th>RH (%)</th><th>Wind (km/h)</th></tr></thead><tbody id="liveResults"><tr><td colspan="9" class="muted">No live records loaded.</td></tr></tbody></table></div>
+<p class="muted">Sources: USGS FDSN Earthquake Catalog (event catalogue) and Open-Meteo Historical Weather API (gridded reanalysis). The selected weather grid cell is not a station observation. Spatial/temporal co-occurrence is contextual evidence only and does not establish causation or a physical triggering relationship.</p>
+</section>
 <section class="panel span4"><h2>Fusion model</h2><p class="muted">Reliability-normalized linear opinion pool for aligned continuous observations.</p><div class="equation">x_f = (r_A x_A + r_B x_B) / (r_A + r_B)</div><p class="muted">The current example uses two noisy observations of the same latent features. Production fusion must additionally model bias, covariance, missingness, spatial/temporal alignment and source dependence.</p><div class="field"><label>Sensor A weight</label><div class="bar"><i id="weightA"></i></div></div><div class="field"><label>Sensor B weight</label><div class="bar"><i id="weightB"></i></div></div></section>
 <section class="panel span6"><h2>Quantum feature map</h2><p class="muted">Two-qubit statevector map: encode normalized features with RY rotations and apply an entangling CZ gate. The fidelity kernel is the squared state overlap.</p><div class="equation">K_Q(x,z) = |⟨φ(x)|φ(z)⟩|²</div><p class="muted">A four-amplitude statevector is simulated exactly in JavaScript. This is a small classical simulation of a quantum circuit—not execution on quantum hardware.</p></section>
 <section class="panel span6"><h2>Classical benchmark</h2><p class="muted">An RBF kernel is fitted to the same fused train/test split and the same kernel-ridge regularization. This makes the comparison reproducible and avoids comparing different data partitions.</p><div class="equation">K_RBF(x,z) = exp(−γ ||x−z||²)</div><p class="muted">Accuracy alone is insufficient for scientific selection; add calibration, balanced accuracy, confidence intervals, runtime, memory, noise sensitivity and external validation for research-grade comparisons.</p></section>
