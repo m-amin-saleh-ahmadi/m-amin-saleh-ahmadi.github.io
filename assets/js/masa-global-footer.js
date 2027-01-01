@@ -389,7 +389,7 @@ async function loadSiteIntelligence(host){
   const url=String(r.url||r.link||'').trim();
   if(!title||!/^https:\/\//i.test(url)||seen.has(title.toLowerCase()))return;
   seen.add(title.toLowerCase());
-  records.push({title,url,description:String(r.description||r.summary||r.snippet||'').trim(),date:String(r.publishedAt||r.published||r.date||r.updated||'').trim(),type:String(r.type||r.source_type||r.category||'Research & technology'),source:String(r.source||r.publisher||r.actor_id||'Primary source'),tags:Array.isArray(r.tags)?r.tags.join(' '):String(r.tags||''),verified:true});
+  records.push({title,url,description:String(r.description||r.summary||r.snippet||'').trim(),date:String(r.publishedAt||r.published||r.date||r.updated||'').trim(),type:String(r.type||r.source_type||r.category||'Research & technology'),source:String(r.source||r.publisher||r.actor_id||'Primary source'),tags:Array.isArray(r.tags)?r.tags.join(' '):String(r.tags||''),verified:r.verified===true||r.review_status==='approved'||r.verification_status==='verified'||r.status==='verified'});
  };
  try{
   const [dataResp,atomResp]=await Promise.allSettled([
@@ -407,7 +407,7 @@ async function loadSiteIntelligence(host){
    const xml=new DOMParser().parseFromString(await atomResp.value.text(),'application/xml');
    for(const entry of Array.from(xml.querySelectorAll('entry'))){
     const link=entry.querySelector('link[rel="alternate"]')?.getAttribute('href')||entry.querySelector('link')?.getAttribute('href')||'';
-    add({title:entry.querySelector('title')?.textContent,url:link,description:entry.querySelector('summary')?.textContent,date:entry.querySelector('published')?.textContent||entry.querySelector('updated')?.textContent,type:'Editorial research digest',source:'M.A.S.A. Research Brief',tags:Array.from(entry.querySelectorAll('category')).map(x=>x.getAttribute('term')).join(' ')});
+    add({title:entry.querySelector('title')?.textContent,url:link,description:entry.querySelector('summary')?.textContent,date:entry.querySelector('published')?.textContent||entry.querySelector('updated')?.textContent,type:'Editorial research digest · not independently verified',source:'M.A.S.A. Research Brief',tags:Array.from(entry.querySelectorAll('category')).map(x=>x.getAttribute('term')).join(' ')});
    }
   }
   const matches=records.filter(r=>profile.re.test([r.title,r.description,r.type,r.tags].join(' '))).sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,4);
@@ -415,9 +415,9 @@ async function loadSiteIntelligence(host){
   const dateLabel=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'Date not supplied':d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});};
   if(matches.length){
    list.innerHTML=matches.map(r=>'<article class="mf-intel-card"><div class="mf-intel-meta"><span>'+escHtml(r.type)+'</span><time>'+escHtml(dateLabel(r.date))+'</time></div><h4><a href="'+escHtml(r.url)+'" target="_blank" rel="noopener noreferrer">'+escHtml(r.title)+' ↗</a></h4>'+(r.description?'<p>'+escHtml(r.description)+'</p>':'')+'<div class="mf-intel-source">'+escHtml(r.source)+'</div></article>').join('');
-   if(status)status.textContent=profile.label+' · '+matches.length+' verified item(s)';
+   if(status)status.textContent=profile.label+' · '+matches.length+' relevant item(s), '+matches.filter(r=>r.verified).length+' reviewed feed record(s)';
   }else{
-   list.innerHTML='<article class="mf-intel-empty">No newly verified items currently match this site’s specialist scope. The section will populate when the research workflow adds eligible, source-checked records; no unrelated items are substituted.</article>';
+   list.innerHTML='<article class="mf-intel-empty">No qualifying items currently match this site’s specialist scope. Editorial digest entries are labelled separately from reviewed feed records; no unrelated items are substituted.</article>';
    if(status)status.textContent=profile.label+' · no qualifying update in the current feed';
   }
  }catch(error){
