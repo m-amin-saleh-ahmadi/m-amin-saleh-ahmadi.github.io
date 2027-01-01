@@ -117,7 +117,7 @@ async function fetchLiveFusion(){
    if(nearest<0||offsetMin>tolerance)continue;
    const val=name=>Array.isArray(h[name])?h[name][nearest]??null:null;
    matched.push({
-    event_id:feature.id||'',event_utc:new Date(p.time).toISOString().replace('T',' ').replace('Z',''),
+    event_id:feature.id||'',event_url:p.url||'',event_utc:new Date(p.time).toISOString().replace('T',' ').replace('Z',''),
     magnitude:p.mag??null,depth_km:coords[2]??null,distance_km:dist,weather_time_utc:h.time[nearest],
     weather_offset_min:offsetMin,temperature_2m:val('temperature_2m'),precipitation:val('precipitation'),
     relative_humidity_2m:val('relative_humidity_2m'),wind_speed_10m:val('wind_speed_10m'),
@@ -135,7 +135,7 @@ async function fetchLiveFusion(){
 $('fetchLive').addEventListener('click',fetchLiveFusion);
 $('exportLive').addEventListener('click',()=>{
  if(!liveRows.length){$('liveStatus').textContent='No matched live records to export.';$('liveStatus').className='status warn';return}
- const columns=['event_id','event_utc','magnitude','depth_km','distance_km','weather_time_utc','weather_offset_min','temperature_2m','precipitation','relative_humidity_2m','wind_speed_10m','source_id'];
+ const columns=['event_id','event_url','event_utc','magnitude','depth_km','distance_km','weather_time_utc','weather_offset_min','temperature_2m','precipitation','relative_humidity_2m','wind_speed_10m','source_id'];
  const lines=[columns.join(','),...liveRows.map(row=>columns.map(key=>csvValue(row[key])).join(','))];
  const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='masa-usgs-open-meteo-fused-events.csv';a.click();URL.revokeObjectURL(url);
