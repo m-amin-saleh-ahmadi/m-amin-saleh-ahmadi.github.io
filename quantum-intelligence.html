@@ -63,6 +63,84 @@ function accuracy(y,p){return y.reduce((s,v,i)=>s+(v===p[i]?1:0),0)/y.length}
 function run(){const ra=+$('relA').value,rb=+$('relB').value,noise=+$('noise').value,rows=fuse(dataset(noise),ra,rb);const train=rows.filter((_,i)=>i%5!==0),test=rows.filter((_,i)=>i%5===0);const q=fitPredict(train,qkernel),c=fitPredict(train,rbf),qp=q(test),cp=c(test),qa=accuracy(test.map(x=>x.y),qp),ca=accuracy(test.map(x=>x.y),cp);lastRows=rows;$('qAcc').textContent=(qa*100).toFixed(1)+'%';$('cAcc').textContent=(ca*100).toFixed(1)+'%';$('nSamples').textContent=rows.length+' / '+test.length;$('weightA').style.width=(ra/(ra+rb)*100)+'%';$('weightB').style.width=(rb/(ra+rb)*100)+'%';$('results').innerHTML='<tr><td>2-qubit fidelity quantum kernel + kernel ridge</td><td>'+ (qa*100).toFixed(1)+'%</td><td>'+test.length+'</td><td>Exact statevector simulation</td><td>Experimental quantum feature representation</td></tr><tr><td>Classical RBF kernel + kernel ridge</td><td>'+ (ca*100).toFixed(1)+'%</td><td>'+test.length+'</td><td>Classical CPU / JavaScript</td><td>Reference baseline</td></tr>';$('status').textContent='Completed deterministically: 80 training / 20 held-out test records. Dataset seed 20270101. Same fusion, split and regularization for both models.';$('status').className='status good'}
 ['relA','relB','noise'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Out').textContent=(+$(id).value).toFixed(2)}));
 $('run').addEventListener('click',run);$('download').addEventListener('click',()=>{run();const head='fused_feature_1,fused_feature_2,label,sensor_a_1,sensor_a_2,sensor_b_1,sensor_b_2';const lines=lastRows.map(r=>{const ra=+$('relA').value,rb=+$('relB').value;return[(ra*r.a1+rb*r.b1)/(ra+rb),(ra*r.a2+rb*r.b2)/(ra+rb),r.y,r.a1,r.a2,r.b1,r.b2].join(',')});const blob=new Blob([[head,...lines].join('\n')],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='masa-fused-synthetic-dataset.csv';a.click();URL.revokeObjectURL(url)});
+
+let liveRows=[];
+const EARTH_RADIUS_KM=6371.0088;
+function distanceKm(lat1,lon1,lat2,lon2){
+ const rad=v=>v*Math.PI/180,dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 2*EARTH_RADIUS_KM*Math.asin(Math.sqrt(Math.min(1,a)));
+}
+function csvValue(value){const s=value===null||value===undefined?'':String(value);return '"'+s.replace(/"/g,'""')+'"'}
+function renderLive(rows){
+ const body=$('liveResults');body.replaceChildren();
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='muted';td.textContent='No earthquake events matched the selected spatial and temporal tolerances.';tr.appendChild(td);body.appendChild(tr);return}
+ rows.slice(0,50).forEach(row=>{
+  const tr=document.createElement('tr');
+  const vals=[row.event_utc,row.magnitude,row.depth_km,row.distance_km,row.weather_offset_min,row.temperature_2m,row.precipitation,row.relative_humidity_2m,row.wind_speed_10m];
+  vals.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value===null||value===undefined?'—':(typeof value==='number'?value.toFixed(index===1?1: index===2?1: index===3?1: index===4?0:1):String(value));tr.appendChild(td)});
+  body.appendChild(tr);
+ });
+}
+async function fetchLiveFusion(){
+ const button=$('fetchLive'),status=$('liveStatus');
+ const start=$('eventStart').value,end=$('eventEnd').value,lat=Number($('siteLat').value),lon=Number($('siteLon').value);
+ const minMag=Number($('minMag').value),radius=Number($('radiusKm').value),tolerance=Number($('timeTolerance').value);
+ const startMs=Date.parse(start+'T00:00:00Z'),endMs=Date.parse(end+'T00:00:00Z');
+ if(!start||!end||!Number.isFinite(startMs)||!Number.isFinite(endMs)||endMs<startMs||(endMs-startMs)>30*86400000){status.textContent='Invalid date range. Select an ordered interval of at most 31 calendar days.';status.className='status warn';return}
+ if(!Number.isFinite(lat)||lat < -90||lat>90||!Number.isFinite(lon)||lon < -180||lon>180){status.textContent='Enter valid WGS84 latitude and longitude.';status.className='status warn';return}
+ if(!Number.isFinite(minMag)||minMag < -1||minMag>10||!Number.isFinite(radius)||radius<1||radius>1000||!Number.isFinite(tolerance)||tolerance<0||tolerance>720){status.textContent='Check magnitude, radius and time-tolerance limits.';status.className='status warn';return}
+ button.disabled=true;status.textContent='Retrieving USGS events and Open-Meteo hourly reanalysis…';status.className='status';
+ try{
+  const usgsUrl=new URL('https://earthquake.usgs.gov/fdsnws/event/1/query');
+  Object.entries({format:'geojson',starttime:start,endtime:end,minmagnitude:minMag,limit:1000,orderby:'time'}).forEach(([k,v])=>usgsUrl.searchParams.set(k,v));
+  const meteoUrl=new URL('https://archive-api.open-meteo.com/v1/archive');
+  Object.entries({latitude:lat,longitude:lon,start_date:start,end_date:end,hourly:'temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m',timezone:'UTC'}).forEach(([k,v])=>meteoUrl.searchParams.set(k,v));
+  const [usgsResponse,meteoResponse]=await Promise.all([
+   fetch(usgsUrl,{headers:{Accept:'application/geo+json'},signal:AbortSignal.timeout(30000)}),
+   fetch(meteoUrl,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)})
+  ]);
+  if(!usgsResponse.ok)throw new Error('USGS returned HTTP '+usgsResponse.status);
+  if(!meteoResponse.ok)throw new Error('Open-Meteo returned HTTP '+meteoResponse.status);
+  const [usgs,meteo]=await Promise.all([usgsResponse.json(),meteoResponse.json()]);
+  if(!Array.isArray(usgs.features)||!meteo.hourly||!Array.isArray(meteo.hourly.time))throw new Error('An upstream source returned an unexpected data structure.');
+  const times=meteo.hourly.time.map(t=>Date.parse(t.endsWith('Z')?t:t+'Z'));
+  const h=meteo.hourly,matched=[];
+  for(const feature of usgs.features){
+   const p=feature.properties||{},coords=(feature.geometry||{}).coordinates||[];
+   if(coords.length<3||!Number.isFinite(p.time))continue;
+   const dist=distanceKm(lat,lon,coords[1],coords[0]);
+   if(dist>radius)continue;
+   let nearest=-1,offset=Infinity;
+   for(let i=0;i<times.length;i++){const delta=Math.abs(times[i]-p.time);if(delta<offset){offset=delta;nearest=i}}
+   const offsetMin=offset/60000;
+   if(nearest<0||offsetMin>tolerance)continue;
+   const val=name=>Array.isArray(h[name])?h[name][nearest]??null:null;
+   matched.push({
+    event_id:feature.id||'',event_utc:new Date(p.time).toISOString().replace('T',' ').replace('Z',''),
+    magnitude:p.mag??null,depth_km:coords[2]??null,distance_km:dist,weather_time_utc:h.time[nearest],
+    weather_offset_min:offsetMin,temperature_2m:val('temperature_2m'),precipitation:val('precipitation'),
+    relative_humidity_2m:val('relative_humidity_2m'),wind_speed_10m:val('wind_speed_10m'),
+    source_id:'usgs_fdsn_event+open_meteo_archive'
+   });
+  }
+  matched.sort((a,b)=>a.event_utc.localeCompare(b.event_utc));liveRows=matched;renderLive(matched);
+  const gridLat=Number.isFinite(meteo.latitude)?meteo.latitude:lat,gridLon=Number.isFinite(meteo.longitude)?meteo.longitude:lon;
+  status.textContent='Retrieved '+usgs.features.length+' USGS events; '+matched.length+' matched within '+radius+' km and ±'+tolerance+' min. Open-Meteo grid cell: '+gridLat.toFixed(3)+', '+gridLon.toFixed(3)+'. '+(matched.length?'Results are contextual associations, not causal evidence.':'No records met both matching tolerances.');
+  status.className=matched.length?'status good':'status warn';
+ }catch(error){
+  liveRows=[];renderLive([]);status.textContent='Live fusion failed: '+(error&&error.message?error.message:'unknown network or parsing error')+'. Check network access and try again.';status.className='status warn';
+ }finally{button.disabled=false}
+}
+$('fetchLive').addEventListener('click',fetchLiveFusion);
+$('exportLive').addEventListener('click',()=>{
+ if(!liveRows.length){$('liveStatus').textContent='No matched live records to export.';$('liveStatus').className='status warn';return}
+ const columns=['event_id','event_utc','magnitude','depth_km','distance_km','weather_time_utc','weather_offset_min','temperature_2m','precipitation','relative_humidity_2m','wind_speed_10m','source_id'];
+ const lines=[columns.join(','),...liveRows.map(row=>columns.map(key=>csvValue(row[key])).join(','))];
+ const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='masa-usgs-open-meteo-fused-events.csv';a.click();URL.revokeObjectURL(url);
+});
+
 run();
 })();
 </script></body></html>
