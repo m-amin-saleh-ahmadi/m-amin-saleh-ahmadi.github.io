@@ -30,7 +30,7 @@
 :where(.metric,.panel,.discipline-card,.method-card,.governance-card){border-radius:14px}
 @media(max-width:820px){
  .app-shell{grid-template-columns:minmax(0,1fr)}
- .sidebar{display:flex;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:15;background:rgba(8,21,34,.97);backdrop-filter:blur(14px)}
+ .sidebar{display:flex;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:68px;z-index:15;background:rgba(8,21,34,.97);backdrop-filter:blur(14px)}
  .main{padding-inline:clamp(12px,3vw,24px)}
  .hero{grid-template-columns:minmax(0,1fr)}
 }
