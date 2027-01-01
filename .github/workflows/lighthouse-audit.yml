@@ -56,7 +56,8 @@ jobs:
               && ! grep -Fq 'id="fractal-live-tree" class="ft-live-tree" role="tree"' /tmp/masa-home.html 2>/dev/null \
               && grep -Fq 'let trigger=document.getElementById('\''masa-dynamic-search'\'')' /tmp/masa-search.js 2>/dev/null \
               && grep -Fq 'min-height:24px' /tmp/masa-fractal.css 2>/dev/null \
-              && grep -Fq 'rawPath==="/undefined"||rawPath==="/null"' /tmp/masa-404.html 2>/dev/null \
+              && grep -Fq 'id="calculate"' /tmp/masa-404.html 2>/dev/null \
+              && grep -Fq 'p = ρ g h' /tmp/masa-404.html 2>/dev/null \
               && grep -Fq 'location.replace("/")' /tmp/masa-undefined.html 2>/dev/null \
               && grep -Fq 'location.replace("/")' /tmp/masa-null.html 2>/dev/null \
               && grep -Fq '/network/tree.html' /tmp/masa-relations.html 2>/dev/null \
