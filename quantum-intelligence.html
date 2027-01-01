@@ -84,7 +84,7 @@ function renderLive(rows){
 }
 async function fetchLiveFusion(){
  const button=$('fetchLive'),status=$('liveStatus');
- const start=$('eventStart').value,end=$('eventEnd').value,lat=Number($('siteLat').value),lon=Number($('siteLon').value);
+ const start=$('eventStart').value,end=$('eventEnd').value,latText=$('siteLat').value,lonText=$('siteLon').value,lat=latText===''?NaN:Number(latText),lon=lonText===''?NaN:Number(lonText);
  const minMag=Number($('minMag').value),radius=Number($('radiusKm').value),tolerance=Number($('timeTolerance').value);
  const startMs=Date.parse(start+'T00:00:00Z'),endMs=Date.parse(end+'T00:00:00Z');
  if(!start||!end||!Number.isFinite(startMs)||!Number.isFinite(endMs)||endMs<startMs||(endMs-startMs)>30*86400000){status.textContent='Invalid date range. Select an ordered interval of at most 31 calendar days.';status.className='status warn';return}
@@ -93,7 +93,7 @@ async function fetchLiveFusion(){
  button.disabled=true;status.textContent='Retrieving USGS events and Open-Meteo hourly reanalysis…';status.className='status';
  try{
   const usgsUrl=new URL('https://earthquake.usgs.gov/fdsnws/event/1/query');
-  Object.entries({format:'geojson',starttime:start,endtime:end,minmagnitude:minMag,limit:1000,orderby:'time'}).forEach(([k,v])=>usgsUrl.searchParams.set(k,v));
+  Object.entries({format:'geojson',starttime:start+'T00:00:00',endtime:end+'T23:59:59',minmagnitude:minMag,limit:1000,orderby:'time'}).forEach(([k,v])=>usgsUrl.searchParams.set(k,v));
   const meteoUrl=new URL('https://archive-api.open-meteo.com/v1/archive');
   Object.entries({latitude:lat,longitude:lon,start_date:start,end_date:end,hourly:'temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m',timezone:'UTC'}).forEach(([k,v])=>meteoUrl.searchParams.set(k,v));
   const [usgsResponse,meteoResponse]=await Promise.all([
