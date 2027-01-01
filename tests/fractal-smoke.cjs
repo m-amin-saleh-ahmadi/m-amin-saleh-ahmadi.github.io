@@ -13,13 +13,23 @@ const { chromium } = require('playwright');
       { source: '/null', target: '/' },
       { source: '/network/relations.html', target: '/network/tree.html' },
       { source: '/masa-academic-website/', target: '/social/intelligence.html' },
-      { source: '/masa-physics-informed-riskchanges/', target: '/MHRP/singular-risk-engine/' }
+      { source: '/masa-physics-informed-riskchanges/', targetUrl: 'https://m-amin-saleh-ahmadi.github.io/MHRP/singular-risk-engine/' }
     ];
     for (const route of routeCases) {
-      const response = await page.goto('http://127.0.0.1:4173' + route.source, { waitUntil: 'domcontentloaded' });
-      await page.waitForURL(url => url.pathname === route.target, { timeout: 10000 });
-      if (!response || response.status() >= 400) {
-        throw new Error('Legacy route did not return a successful navigation response: ' + route.source);
+      if (route.targetUrl) {
+        const destinationResponsePromise = page.waitForResponse(response => response.url().startsWith(route.targetUrl), { timeout: 20000 });
+        await page.goto('http://127.0.0.1:4173' + route.source, { waitUntil: 'domcontentloaded' });
+        const destinationResponse = await destinationResponsePromise;
+        await page.waitForURL(url => url.href.startsWith(route.targetUrl), { timeout: 10000 });
+        if (destinationResponse.status() >= 400) {
+          throw new Error('Legacy cross-repository destination returned HTTP ' + destinationResponse.status() + ': ' + route.targetUrl);
+        }
+      } else {
+        const response = await page.goto('http://127.0.0.1:4173' + route.source, { waitUntil: 'domcontentloaded' });
+        await page.waitForURL(url => url.pathname === route.target, { timeout: 10000 });
+        if (!response || response.status() >= 400) {
+          throw new Error('Legacy route did not return a successful navigation response: ' + route.source);
+        }
       }
     }
 
