@@ -17,10 +17,15 @@ const { chromium } = require('playwright');
     ];
     for (const route of routeCases) {
       if (route.targetUrl) {
-        const destinationResponsePromise = page.waitForResponse(response => response.url().startsWith(route.targetUrl), { timeout: 20000 });
+        const expectedDestination = new URL(route.targetUrl);
+        const isExpectedDestination = candidate => {
+          const actual = new URL(candidate);
+          return actual.origin === expectedDestination.origin && actual.pathname === expectedDestination.pathname;
+        };
+        const destinationResponsePromise = page.waitForResponse(response => isExpectedDestination(response.url()), { timeout: 20000 });
         await page.goto('http://127.0.0.1:4173' + route.source, { waitUntil: 'domcontentloaded' });
         const destinationResponse = await destinationResponsePromise;
-        await page.waitForURL(url => url.href.startsWith(route.targetUrl), { timeout: 10000 });
+        await page.waitForURL(url => isExpectedDestination(url.href), { timeout: 10000 });
         if (destinationResponse.status() >= 400) {
           throw new Error('Legacy cross-repository destination returned HTTP ' + destinationResponse.status() + ': ' + route.targetUrl);
         }
