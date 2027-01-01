@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.A.S.A. | Data Fusion & Quantum Machine Learning</title>
+<meta name="description" content="Auditable multimodal data fusion and hybrid quantum machine learning research workbench.">
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#102237;--panel2:#142b42;--line:#29445b;--text:#e9f2fa;--muted:#a2b6c7;--cyan:#62c5d8;--teal:#54cfb5;--gold:#e8bd70;--red:#ef8585}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#173c52 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.65 Inter,system-ui,sans-serif}a{color:var(--cyan)}.wrap{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 18px}.brand{font-weight:900;letter-spacing:.1em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}.nav{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.hero{padding:42px 0 28px}.eyebrow{font:11px ui-monospace,monospace;color:var(--teal);letter-spacing:.16em}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-.04em;margin:12px 0}.hero p{max-width:850px;color:var(--muted)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#10283b;border-radius:30px;padding:5px 10px;font-size:11px;color:#c9e3ee}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.panel{background:linear-gradient(145deg,var(--panel),#0d1c2d);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.metric{padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}.metric b{display:block;font:700 24px ui-monospace,monospace;color:var(--cyan)}.metric small{color:var(--muted);font-size:10px}.field{margin:12px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#c7d7e4;margin-bottom:5px}.field input{width:100%;accent-color:var(--teal)}.field input[type=date],.field input[type=number]{background:#091827;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;min-height:40px}button{border:1px solid #3d8090;background:#1a5366;color:white;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}button.secondary{background:#132b40;border-color:var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.status{padding:10px 12px;border:1px solid var(--line);background:#0b1b2b;border-radius:9px;color:var(--muted);font-size:11px;margin-top:12px}.status.good{border-color:#327b70;color:#a6eadb}.status.warn{border-color:#8b6d39;color:#f1d6a3}.bar{height:9px;background:#263d51;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--teal));width:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--cyan)}.equation{font:12px ui-monospace,monospace;background:#091827;border:1px solid var(--line);border-radius:8px;padding:11px;overflow:auto}.foot{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;color:var(--muted);font-size:11px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#2a2419;color:#e9d8b6;border-radius:6px;font-size:11px;margin-top:12px}@media(max-width:800px){.span8,.span4,.span6{grid-column:span 12}.wrap{padding:16px}.metricgrid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand">M.A.S.A.<small>ENGINEERING INTELLIGENCE · QUANTUM RESEARCH</small></div><nav class="nav"><a href="/">Fractal Core</a><a href="/R-D/">R&D</a><a href="/Risk/">Risk</a><a href="/MHRP/">MHRP</a><a href="/QC/">QC</a><a href="/CEE/">CEE</a></nav></header>
+<section class="hero"><div class="eyebrow">RESEARCH WORKBENCH · DF/QML-01</div><h1>Data Fusion &<br>Quantum Machine Learning</h1><p>A reproducible browser-side demonstrator for reliability-weighted sensor fusion, quantum feature maps, fidelity kernels and classical baselines. The same governed methods can support geospatial, multi-hazard, structural, inspection and educational workflows without mixing specialist scopes.</p><div class="chips"><span class="chip">Multisource fusion</span><span class="chip">Uncertainty-aware inputs</span><span class="chip">2-qubit statevector simulator</span><span class="chip">Quantum kernel ridge</span><span class="chip">Classical RBF benchmark</span></div></section>
+<div class="grid">
+<section class="panel span8"><h2>Interactive experiment</h2><p class="muted">Generate a deterministic synthetic two-sensor dataset, fuse each observation according to source reliability, then compare an exact statevector fidelity-kernel classifier with an RBF-kernel baseline. Change reliability assumptions and rerun.</p>
+<div class="field"><label for="relA">Sensor A reliability <output id="relAOut">0.80</output></label><input id="relA" type="range" min="0.1" max="1" step="0.05" value="0.8"></div>
+<div class="field"><label for="relB">Sensor B reliability <output id="relBOut">0.65</output></label><input id="relB" type="range" min="0.1" max="1" step="0.05" value="0.65"></div>
+<div class="field"><label for="noise">Measurement noise scale <output id="noiseOut">0.25</output></label><input id="noise" type="range" min="0.05" max="0.8" step="0.05" value="0.25"></div>
+<div class="actions"><button id="run">Run reproducible experiment</button><button id="download" class="secondary">Export fused dataset CSV</button></div><div id="status" class="status" role="status">Ready. Synthetic data only; no information is uploaded or stored.</div>
+<div class="metricgrid"><div class="metric"><b id="qAcc">—</b><small>Quantum-kernel test accuracy</small></div><div class="metric"><b id="cAcc">—</b><small>Classical RBF test accuracy</small></div><div class="metric"><b id="nSamples">—</b><small>Samples / held-out test set</small></div></div>
+</section>
+<section class="panel span12" id="liveFusion"><h2>Live public-source fusion · USGS × Open-Meteo</h2>
+<p class="muted">Retrieve earthquake events and historical hourly weather directly from the providers in your browser. Events are filtered by distance to the selected WGS84 point and matched to the nearest hourly weather sample within a configurable time tolerance. Your selected coordinates and dates are sent to Open-Meteo; your date and magnitude filters are sent to USGS. No personal identifiers are sent to M.A.S.A., and this page does not store the returned data.</p>
+<div class="grid">
+<div class="panel span6"><h3>Earthquake query</h3>
+<div class="field"><label for="eventStart">Start date (UTC)</label><input id="eventStart" type="date" value="2026-12-01"></div>
+<div class="field"><label for="eventEnd">End date (UTC)</label><input id="eventEnd" type="date" value="2026-12-07"></div>
+<div class="field"><label for="minMag">Minimum magnitude</label><input id="minMag" type="number" min="-1" max="10" step="0.1" value="3.5"></div>
+</div>
+<div class="panel span6"><h3>Spatial and temporal alignment</h3>
+<div class="field"><label for="siteLat">Latitude · WGS84</label><input id="siteLat" type="number" min="-90" max="90" step="0.0001" placeholder="e.g. 35.70"></div>
+<div class="field"><label for="siteLon">Longitude · WGS84</label><input id="siteLon" type="number" min="-180" max="180" step="0.0001" placeholder="e.g. 51.40"></div>
+<div class="field"><label for="radiusKm">Search radius (km)</label><input id="radiusKm" type="number" min="1" max="1000" step="1" value="250"></div>
+<div class="field"><label for="timeTolerance">Maximum time offset (minutes)</label><input id="timeTolerance" type="number" min="0" max="720" step="15" value="180"></div>
+</div>
+</div>
+<div class="actions"><button id="fetchLive">Fetch and fuse public data</button><button id="exportLive" class="secondary">Export matched events CSV</button></div>
+<div id="liveStatus" class="status" role="status">Enter a location and run a bounded query (maximum 31 calendar days).</div>
+<div class="tablewrap"><table><thead><tr><th>Event UTC</th><th>Magnitude</th><th>Depth (km)</th><th>Distance (km)</th><th>Weather offset (min)</th><th>Temp (°C)</th><th>Precip (mm)</th><th>RH (%)</th><th>Wind (km/h)</th></tr></thead><tbody id="liveResults"><tr><td colspan="9" class="muted">No live records loaded.</td></tr></tbody></table></div>
+<p class="muted">Sources: USGS FDSN Earthquake Catalog (event catalogue) and Open-Meteo Historical Weather API (gridded reanalysis). The selected weather grid cell is not a station observation and is not sampled at each earthquake epicentre; the radius filter is proximity screening, not spatial co-location. Spatial/temporal co-occurrence is contextual evidence only and does not establish causation or a physical triggering relationship. Sources: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS FDSN</a> · <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo Historical Weather</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Weather data by Open-Meteo.com; processed by M.A.S.A. with spatial-radius screening and nearest-hour temporal matching. Open-Meteo's public free endpoint is for non-commercial use; commercial use requires provider approval.</p>
+</section>
+<section class="panel span4"><h2>Fusion model</h2><p class="muted">Reliability-normalized linear opinion pool for aligned continuous observations.</p><div class="equation">x_f = (r_A x_A + r_B x_B) / (r_A + r_B)</div><p class="muted">The current example uses two noisy observations of the same latent features. Production fusion must additionally model bias, covariance, missingness, spatial/temporal alignment and source dependence.</p><div class="field"><label>Sensor A weight</label><div class="bar"><i id="weightA"></i></div></div><div class="field"><label>Sensor B weight</label><div class="bar"><i id="weightB"></i></div></div></section>
+<section class="panel span6"><h2>Quantum feature map</h2><p class="muted">Two-qubit statevector map: encode normalized features with RY rotations and apply an entangling CZ gate. The fidelity kernel is the squared state overlap.</p><div class="equation">K_Q(x,z) = |⟨φ(x)|φ(z)⟩|²</div><p class="muted">A four-amplitude statevector is simulated exactly in JavaScript. This is a small classical simulation of a quantum circuit—not execution on quantum hardware.</p></section>
+<section class="panel span6"><h2>Classical benchmark</h2><p class="muted">An RBF kernel is fitted to the same fused train/test split and the same kernel-ridge regularization. This makes the comparison reproducible and avoids comparing different data partitions.</p><div class="equation">K_RBF(x,z) = exp(−γ ||x−z||²)</div><p class="muted">Accuracy alone is insufficient for scientific selection; add calibration, balanced accuracy, confidence intervals, runtime, memory, noise sensitivity and external validation for research-grade comparisons.</p></section>
+<section class="panel span12"><h2>Experiment results</h2><div class="tablewrap"><table><thead><tr><th>Method</th><th>Test accuracy</th><th>Test samples</th><th>Execution mode</th><th>Interpretation</th></tr></thead><tbody id="results"><tr><td colspan="5" class="muted">Run the experiment to populate results.</td></tr></tbody></table></div><div class="notice">Scientific boundary: the synthetic example is a software demonstrator, not a validated hazard, structural, coating-inspection or design model. No quantum advantage is claimed. Validate against representative labelled field data, leakage-safe splits, classical baselines and independent review before any operational use.</div></section>
+<section class="panel span12"><h2>Federated M.A.S.A. applications</h2><div class="grid">
+<div class="panel span4"><h3>R&D · Geospatial research</h3><p class="muted">Satellite, SAR, DEM, land-cover and field-observation alignment; spatial/temporal feature fusion.</p><a href="/R-D/data-fusion-quantum-ml.html">Open R&D method note →</a></div>
+<div class="panel span4"><h3>Risk & MHRP · Hazard intelligence</h3><p class="muted">Hazard observations, exposure, vulnerability, fragility and cascading-event evidence; preserve dependence and uncertainty.</p><a href="/MHRP/sde/data-fusion-quantum-ml.html">Open MHRP method note →</a></div>
+<div class="panel span4"><h3>QC · Inspection evidence</h3><p class="muted">Inspection readings, environmental conditions, batch traceability and NDT evidence fusion.</p><a href="/QC/data-fusion-quantum-ml.html">Open QC method note →</a></div>
+<div class="panel span4"><h3>Risk · Risk evidence fusion</h3><p class="muted">Hazard, exposure, vulnerability, fragility and consequence evidence with uncertainty and dependence controls.</p><a href="/Risk/data-fusion-quantum-ml.html">Open Risk method note →</a></div>
+<div class="panel span4"><h3>CEE · Engineering education</h3><p class="muted">Learning modules for multimodal data, sensor fusion and responsible quantum/classical model comparison.</p><a href="/CEE/data-fusion-quantum-ml.html">Open CEE learning note →</a></div>
+</div></section></div>
+<footer class="foot">M.A.S.A. Data Fusion & Quantum Intelligence · Version 0.1.0 · Synthetic research demonstrator · <a href="https://github.com/m-amin-saleh-ahmadi/m-amin-saleh-ahmadi.github.io">Source repository</a></footer></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let lastRows=[];
+function rng(seed){let s=seed>>>0;return()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296}}
+function gauss(rand){const u=Math.max(rand(),1e-12),v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function dataset(noise){const rand=rng(20270101),rows=[];for(let i=0;i<100;i++){const x1=(rand()*2-1)*Math.PI,x2=(rand()*2-1)*Math.PI;const a1=x1+gauss(rand)*noise,a2=x2+gauss(rand)*noise*1.25,b1=x1+gauss(rand)*noise*1.2,b2=x2+gauss(rand)*noise*.85;const y=(Math.sin(x1*x2)+.28*Math.cos(2*x1)-.1*x2)>0?1:-1;rows.push({a1,a2,b1,b2,y})}return rows}
+function fuse(rows,ra,rb){return rows.map(r=>{const den=ra+rb;return{x:(ra*r.a1+rb*r.b1)/den,z:(ra*r.a2+rb*r.b2)/den,y:r.y,a1:r.a1,a2:r.a2,b1:r.b1,b2:r.b2}})}
+function state(x){const a=x.x/2,b=x.z/2,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);return[ca*cb,ca*sb,sa*cb,-sa*sb]}
+function qkernel(a,b){const va=state(a),vb=state(b);let dot=0;for(let i=0;i<4;i++)dot+=va[i]*vb[i];return dot*dot}
+function rbf(a,b){const d=(a.x-b.x)**2+(a.z-b.z)**2;return Math.exp(-.7*d)}
+function solve(A,b){const n=b.length,M=A.map((r,i)=>r.slice().concat([b[i]]));for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;[M[i],M[p]]=[M[p],M[i]];if(Math.abs(M[i][i])<1e-10)M[i][i]+=1e-8;const v=M[i][i];for(let k=i;k<=n;k++)M[i][k]/=v;for(let j=0;j<n;j++)if(j!==i){const f=M[j][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k]}}return M.map(r=>r[n])}
+function fitPredict(rows,kernel){const n=rows.length,K=rows.map(a=>rows.map(b=>kernel(a,b)));for(let i=0;i<n;i++)K[i][i]+=.18;const alpha=solve(K,rows.map(r=>r.y));return test=>test.map(t=>{let v=0;for(let i=0;i<n;i++)v+=kernel(t,rows[i])*alpha[i];return v>=0?1:-1})}
+function accuracy(y,p){return y.reduce((s,v,i)=>s+(v===p[i]?1:0),0)/y.length}
+function run(){const ra=+$('relA').value,rb=+$('relB').value,noise=+$('noise').value,rows=fuse(dataset(noise),ra,rb);const train=rows.filter((_,i)=>i%5!==0),test=rows.filter((_,i)=>i%5===0);const q=fitPredict(train,qkernel),c=fitPredict(train,rbf),qp=q(test),cp=c(test),qa=accuracy(test.map(x=>x.y),qp),ca=accuracy(test.map(x=>x.y),cp);lastRows=rows;$('qAcc').textContent=(qa*100).toFixed(1)+'%';$('cAcc').textContent=(ca*100).toFixed(1)+'%';$('nSamples').textContent=rows.length+' / '+test.length;$('weightA').style.width=(ra/(ra+rb)*100)+'%';$('weightB').style.width=(rb/(ra+rb)*100)+'%';$('results').innerHTML='<tr><td>2-qubit fidelity quantum kernel + kernel ridge</td><td>'+ (qa*100).toFixed(1)+'%</td><td>'+test.length+'</td><td>Exact statevector simulation</td><td>Experimental quantum feature representation</td></tr><tr><td>Classical RBF kernel + kernel ridge</td><td>'+ (ca*100).toFixed(1)+'%</td><td>'+test.length+'</td><td>Classical CPU / JavaScript</td><td>Reference baseline</td></tr>';$('status').textContent='Completed deterministically: 80 training / 20 held-out test records. Dataset seed 20270101. Same fusion, split and regularization for both models.';$('status').className='status good'}
+['relA','relB','noise'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Out').textContent=(+$(id).value).toFixed(2)}));
+$('run').addEventListener('click',run);$('download').addEventListener('click',()=>{run();const head='fused_feature_1,fused_feature_2,label,sensor_a_1,sensor_a_2,sensor_b_1,sensor_b_2';const lines=lastRows.map(r=>{const ra=+$('relA').value,rb=+$('relB').value;return[(ra*r.a1+rb*r.b1)/(ra+rb),(ra*r.a2+rb*r.b2)/(ra+rb),r.y,r.a1,r.a2,r.b1,r.b2].join(',')});const blob=new Blob([[head,...lines].join('\n')],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='masa-fused-synthetic-dataset.csv';a.click();URL.revokeObjectURL(url)});
+
+let liveRows=[];
+const EARTH_RADIUS_KM=6371.0088;
+function distanceKm(lat1,lon1,lat2,lon2){
+ const rad=v=>v*Math.PI/180,dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 2*EARTH_RADIUS_KM*Math.asin(Math.sqrt(Math.min(1,a)));
+}
+function csvValue(value){const s=value===null||value===undefined?'':String(value);return '"'+s.replace(/"/g,'""')+'"'}
+function renderLive(rows){
+ const body=$('liveResults');body.replaceChildren();
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='muted';td.textContent='No earthquake events matched the selected spatial and temporal tolerances.';tr.appendChild(td);body.appendChild(tr);return}
+ rows.slice(0,50).forEach(row=>{
+  const tr=document.createElement('tr');
+  const vals=[row.event_utc,row.magnitude,row.depth_km,row.distance_km,row.weather_offset_min,row.temperature_2m,row.precipitation,row.relative_humidity_2m,row.wind_speed_10m];
+  vals.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value===null||value===undefined?'—':(typeof value==='number'?value.toFixed(index===1?1: index===2?1: index===3?1: index===4?0:1):String(value));tr.appendChild(td)});
+  body.appendChild(tr);
+ });
+}
+async function fetchLiveFusion(){
+ const button=$('fetchLive'),status=$('liveStatus');
+ const start=$('eventStart').value,end=$('eventEnd').value,latText=$('siteLat').value,lonText=$('siteLon').value,lat=latText===''?NaN:Number(latText),lon=lonText===''?NaN:Number(lonText);
+ const minMag=Number($('minMag').value),radius=Number($('radiusKm').value),tolerance=Number($('timeTolerance').value);
+ const startMs=Date.parse(start+'T00:00:00Z'),endMs=Date.parse(end+'T00:00:00Z');
+ if(!start||!end||!Number.isFinite(startMs)||!Number.isFinite(endMs)||endMs<startMs||(endMs-startMs)>30*86400000){status.textContent='Invalid date range. Select an ordered interval of at most 31 calendar days.';status.className='status warn';return}
+ if(!Number.isFinite(lat)||lat < -90||lat>90||!Number.isFinite(lon)||lon < -180||lon>180){status.textContent='Enter valid WGS84 latitude and longitude.';status.className='status warn';return}
+ if(!Number.isFinite(minMag)||minMag < -1||minMag>10||!Number.isFinite(radius)||radius<1||radius>1000||!Number.isFinite(tolerance)||tolerance<0||tolerance>720){status.textContent='Check magnitude, radius and time-tolerance limits.';status.className='status warn';return}
+ button.disabled=true;status.textContent='Retrieving USGS events and Open-Meteo hourly reanalysis…';status.className='status';
+ try{
+  const usgsUrl=new URL('https://earthquake.usgs.gov/fdsnws/event/1/query');
+  Object.entries({format:'geojson',starttime:start+'T00:00:00',endtime:end+'T23:59:59',minmagnitude:minMag,limit:1000,orderby:'time'}).forEach(([k,v])=>usgsUrl.searchParams.set(k,v));
+  const meteoUrl=new URL('https://archive-api.open-meteo.com/v1/archive');
+  Object.entries({latitude:lat,longitude:lon,start_date:start,end_date:end,hourly:'temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m',timezone:'UTC'}).forEach(([k,v])=>meteoUrl.searchParams.set(k,v));
+  const [usgsResponse,meteoResponse]=await Promise.all([
+   fetch(usgsUrl,{headers:{Accept:'application/geo+json'},signal:AbortSignal.timeout(30000)}),
+   fetch(meteoUrl,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)})
+  ]);
+  if(!usgsResponse.ok)throw new Error('USGS returned HTTP '+usgsResponse.status);
+  if(!meteoResponse.ok)throw new Error('Open-Meteo returned HTTP '+meteoResponse.status);
+  const [usgs,meteo]=await Promise.all([usgsResponse.json(),meteoResponse.json()]);
+  if(!Array.isArray(usgs.features)||!meteo.hourly||!Array.isArray(meteo.hourly.time))throw new Error('An upstream source returned an unexpected data structure.');
+  const times=meteo.hourly.time.map(t=>Date.parse(t.endsWith('Z')?t:t+'Z'));
+  const h=meteo.hourly,matched=[];
+  for(const feature of usgs.features){
+   const p=feature.properties||{},coords=(feature.geometry||{}).coordinates||[];
+   if(coords.length<3||!Number.isFinite(p.time))continue;
+   const dist=distanceKm(lat,lon,coords[1],coords[0]);
+   if(dist>radius)continue;
+   let nearest=-1,offset=Infinity;
+   for(let i=0;i<times.length;i++){const delta=Math.abs(times[i]-p.time);if(delta<offset){offset=delta;nearest=i}}
+   const offsetMin=offset/60000;
+   if(nearest<0||offsetMin>tolerance)continue;
+   const val=name=>Array.isArray(h[name])?h[name][nearest]??null:null;
+   matched.push({
+    event_id:feature.id||'',event_url:p.url||'',event_utc:new Date(p.time).toISOString().replace('T',' ').replace('Z',''),
+    magnitude:p.mag??null,depth_km:coords[2]??null,distance_km:dist,weather_time_utc:h.time[nearest],
+    weather_offset_min:offsetMin,temperature_2m:val('temperature_2m'),precipitation:val('precipitation'),
+    relative_humidity_2m:val('relative_humidity_2m'),wind_speed_10m:val('wind_speed_10m'),
+    source_id:'usgs_fdsn_event+open_meteo_archive'
+   });
+  }
+  matched.sort((a,b)=>a.event_utc.localeCompare(b.event_utc));liveRows=matched;renderLive(matched);
+  const gridLat=Number.isFinite(meteo.latitude)?meteo.latitude:lat,gridLon=Number.isFinite(meteo.longitude)?meteo.longitude:lon;
+  status.textContent='Retrieved '+usgs.features.length+' USGS events; '+matched.length+' matched within '+radius+' km and ±'+tolerance+' min. Open-Meteo grid cell: '+gridLat.toFixed(3)+', '+gridLon.toFixed(3)+'. '+(matched.length?'Results are contextual associations, not causal evidence.':'No records met both matching tolerances.');
+  status.className=matched.length?'status good':'status warn';
+ }catch(error){
+  liveRows=[];renderLive([]);status.textContent='Live fusion failed: '+(error&&error.message?error.message:'unknown network or parsing error')+'. Check network access and try again.';status.className='status warn';
+ }finally{button.disabled=false}
+}
+$('fetchLive').addEventListener('click',fetchLiveFusion);
+$('exportLive').addEventListener('click',()=>{
+ if(!liveRows.length){$('liveStatus').textContent='No matched live records to export.';$('liveStatus').className='status warn';return}
+ const columns=['event_id','event_url','event_utc','magnitude','depth_km','distance_km','weather_time_utc','weather_offset_min','temperature_2m','precipitation','relative_humidity_2m','wind_speed_10m','source_id'];
+ const lines=[columns.join(','),...liveRows.map(row=>columns.map(key=>csvValue(row[key])).join(','))];
+ const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='masa-usgs-open-meteo-fused-events.csv';a.click();URL.revokeObjectURL(url);
+});
+
+run();
+})();
+</script></body></html>

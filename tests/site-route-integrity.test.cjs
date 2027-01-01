@@ -5,11 +5,13 @@ const fs = require('node:fs');
 const notFound = fs.readFileSync('404.html', 'utf8');
 const footer = fs.readFileSync('assets/js/masa-global-footer.js', 'utf8');
 
-test('legacy academic and risk destinations no longer appear in the 404 navigation', () => {
-  assert.ok(notFound.includes('/social/intelligence.html'));
-  assert.ok(notFound.includes('/MHRP/singular-risk-engine/'));
+test('404 recovery page lists maintained specialist portals and excludes retired aliases', () => {
+  for (const path of ['/MHRP/', '/QC/', '/CEE/', '/Risk/', '/R-D/']) {
+    assert.ok(notFound.includes(path), 'Missing maintained portal link: ' + path);
+  }
   assert.ok(!notFound.includes('/masa-academic-website/'));
   assert.ok(!notFound.includes('/masa-physics-informed-riskchanges/'));
+  assert.ok(notFound.includes('id="calculate"'), '404 recovery must retain its local engineering calculator');
 });
 
 test('legacy duplicate navigation is removed in favour of the canonical network shell', () => {
@@ -17,16 +19,18 @@ test('legacy duplicate navigation is removed in favour of the canonical network 
   assert.match(footer, /getElementById\('masa-global-nav-footer'\)\?\.remove\(\)/);
 });
 
-test('malformed null and undefined routes are recovered to the portal', () => {
-  assert.ok(notFound.includes('rawPath==="/undefined"||rawPath==="/null"'));
-  assert.ok(notFound.includes('location.replace("/")'));
+test('404 recovery calculator exposes the hydrostatic pressure method and local-only execution', () => {
+  assert.ok(notFound.includes('p = ρ g h'));
+  assert.ok(notFound.includes('id="calculate"'));
+  assert.ok(notFound.includes('All calculations run locally in your browser'));
 });
 
 test('known legacy routes have explicit maintained destinations', () => {
   const riskAlias = fs.readFileSync('masa-physics-informed-riskchanges/index.html', 'utf8');
   const academicAlias = fs.readFileSync('masa-academic-website/index.html', 'utf8');
   const relationAlias = fs.readFileSync('network/relations.html', 'utf8');
-  assert.ok(riskAlias.includes('/MHRP/singular-risk-engine/'));
+  assert.match(riskAlias, /<link rel="canonical" href="https:\/\/m-amin-saleh-ahmadi\.github\.io\/MHRP\/singular-risk-engine\/">/);
+  assert.match(riskAlias, /location\.replace\("https:\/\/m-amin-saleh-ahmadi\.github\.io\/MHRP\/singular-risk-engine\/"\)/);
   assert.ok(academicAlias.includes('/social/intelligence.html'));
   assert.ok(relationAlias.includes('/network/tree.html'));
 });
