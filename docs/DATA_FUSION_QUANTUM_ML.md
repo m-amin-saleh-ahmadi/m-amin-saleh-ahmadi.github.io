@@ -10,3 +10,13 @@ The canonical M.A.S.A. workbench is [Quantum Intelligence](https://m-amin-saleh-
 - [CEE educational method note](../CEE/data-fusion-quantum-ml.html)
 
 The browser demonstrator uses synthetic data and an exact two-qubit statevector fidelity kernel. It is not quantum hardware execution, not a validated engineering model and does not claim quantum advantage. See the platform architecture document for provenance, uncertainty, security and validation requirements.
+
+## 9. Live browser-side public-source fusion
+
+The canonical workbench also offers an optional browser-only USGS × Open-Meteo workflow:
+- Fetch up to 1,000 USGS FDSN earthquake events for a maximum 31-calendar-day window.
+- Fetch Open-Meteo hourly historical reanalysis for a user-entered WGS84 site and the same date window.
+- Filter events by great-circle distance to the selected site and match each event to the nearest hourly weather record within a user-selected time tolerance.
+- Display the matched event/weather context and export a provenance-bearing CSV including event ID and source URL.
+
+This is explicitly a site-proxy screening method: weather is sampled at the selected site's nearest grid cell, not at each earthquake epicentre. Radius filtering is not spatial co-location. The matched values are contextual covariates only and do not establish causation, triggering, or a validated multi-hazard relationship. Open-Meteo values are reanalysis/downscaled estimates rather than station observations. No credentials are required; the browser requests only the fixed public provider endpoints, and the page does not upload or persist user data. Open-Meteo attribution and CC BY 4.0 licensing are displayed in the workbench.
