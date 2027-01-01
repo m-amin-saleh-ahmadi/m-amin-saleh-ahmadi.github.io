@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html','SDE/index.html','SDE/decision-lab.html','SDE/project-workflow.html','SDE/performance-matrix.html','SDE/load-takeoff.html','SDE/mechanics-lab.html','SDE/structural-systems.html','SDE/performance-based-design.html','SDE/decision-methods.html','SDE/industrial-structures.html','SDE/lifecycle-engineering.html'];
+const htmlFiles = ['index.html','sites.html','data-hub.html','open-data-api-lab.html','Fractal/index.html','network/index.html','social/index.html','social/control-center.html','intelligence/index.html','SDE/index.html','SDE/decision-lab.html','SDE/project-workflow.html','SDE/performance-matrix.html','SDE/load-takeoff.html','SDE/mechanics-lab.html','SDE/structural-systems.html','SDE/performance-based-design.html','SDE/decision-methods.html','SDE/industrial-structures.html','SDE/lifecycle-engineering.html','quantum-intelligence.html'];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const ids = [...html.matchAll(/<[a-z][^>]*\bid=["']([^"']+)["'][^>]*>/gi)].map(m => m[1]);
@@ -61,13 +61,20 @@ for (const node of siteNodes) {
 }
 const graph = JSON.parse(fs.readFileSync('data/network-reference-graph.json','utf8'));
 for (const id of ['social-hub','social-control','brand-disasters','brand-masa-qc','channel-linkedin','channel-telegram-drr']) assert.ok(graph.nodes.some(n=>n.id===id),'Fractal graph missing '+id);
+const quantumWorkbench = fs.readFileSync('quantum-intelligence.html','utf8');
+for (const id of ['liveFusion','eventStart','eventEnd','siteLat','siteLon','radiusKm','timeTolerance','fetchLive','exportLive','liveStatus','liveResults']) {
+  assert.ok(quantumWorkbench.includes('id="'+id+'"'), 'Quantum workbench is missing live fusion control '+id);
+}
+for (const source of ['earthquake.usgs.gov/fdsnws/event/1/query','archive-api.open-meteo.com/v1/archive','function fetchLiveFusion(','function distanceKm(','masa-usgs-open-meteo-fused-events.csv']) {
+  assert.ok(quantumWorkbench.includes(source), 'Quantum workbench is missing live fusion capability '+source);
+}
 const apiLab = fs.readFileSync('open-data-api-lab.html','utf8');
 assert.equal((apiLab.match(/<span class="tag">0[1-6] ·/g)||[]).length,6,'API lab must expose six documented APIs');
 for (const fn of ['loadUSGS','loadGBIF','loadWiki','loadWorldBank','loadOpenMeteo']) assert.ok(apiLab.includes('function '+fn+'('),'Missing API demonstration: '+fn);
 for (const source of ['ssd-api.jpl.nasa.gov','earthquake.usgs.gov','api.gbif.org','wikimedia.org','api.worldbank.org','archive-api.open-meteo.com']) assert.ok(apiLab.includes(source),'Missing provider endpoint: '+source);
 assert.ok(apiLab.includes('Cross-API research designs'),'Cross-API integration guidance missing');
 assert.ok(fs.readFileSync('assets/css/masa-design-system.css','utf8').includes('@media(max-width:620px)'),'Shared mobile design breakpoint missing');
-console.log('M.A.S.A. network validation passed: 5 central HTML pages, inline JavaScript syntax, unique IDs, all 8 public site routes, shared footer, Fractal scripts and 6 API modules.');
+console.log('M.A.S.A. network validation passed: 6 central HTML pages plus quantum workbench, inline JavaScript syntax, unique IDs, all 8 public site routes, shared footer, Fractal scripts and 6 API modules.');
 
 
 const contractSource = fs.readFileSync('assets/js/masa-singularity-contracts.js','utf8');
