@@ -1,14 +1,9 @@
 name: Clean-browser Lighthouse audit
 on:
-  push:
+  workflow_run:
+    workflows: ["Deploy M.A.S.A. GitHub Pages"]
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/lighthouse-audit.yml'
-      - 'index.html'
-      - 'assets/js/masa-dynamic-network.js'
-      - 'assets/js/masa-global-footer.js'
-      - 'assets/js/masa-accessibility.js'
-      - 'assets/css/masa-dynamic-network.css'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,40 +13,45 @@ concurrency:
   cancel-in-progress: true
 jobs:
   lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     name: Lighthouse 13.6.0 (clean Chrome, desktop)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - name: Checkout the exact Pages source commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Wait for the exact GitHub Pages build and route fixes
+        env:
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
           ready=0
           for attempt in $(seq 1 36); do
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-home.html || true
+              "https://m-amin-saleh-ahmadi.github.io/?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-home.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-search.js || true
+              "https://m-amin-saleh-ahmadi.github.io/assets/js/masa-dynamic-network.js?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-search.js || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/assets/css/masa-fractal-home.css?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-fractal.css || true
+              "https://m-amin-saleh-ahmadi.github.io/assets/css/masa-fractal-home.css?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-fractal.css || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/404.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-404.html || true
+              "https://m-amin-saleh-ahmadi.github.io/404.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-404.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/undefined/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-undefined.html || true
+              "https://m-amin-saleh-ahmadi.github.io/undefined/index.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-undefined.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/null/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-null.html || true
+              "https://m-amin-saleh-ahmadi.github.io/null/index.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-null.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/network/relations.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-relations.html || true
+              "https://m-amin-saleh-ahmadi.github.io/network/relations.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-relations.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/masa-academic-website/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-academic.html || true
+              "https://m-amin-saleh-ahmadi.github.io/masa-academic-website/index.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-academic.html || true
             curl --fail --silent --show-error --location --retry 1 --retry-delay 2 --retry-all-errors \
-              "https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/index.html?lighthouse_deploy=${GITHUB_SHA}" -o /tmp/masa-risk.html || true
-            if grep -Fq "name=\"masa-build-sha\" content=\"${GITHUB_SHA}\"" /tmp/masa-home.html 2>/dev/null \
+              "https://m-amin-saleh-ahmadi.github.io/masa-physics-informed-riskchanges/index.html?lighthouse_deploy=${TARGET_SHA}" -o /tmp/masa-risk.html || true
+            if grep -Fq "name=\"masa-build-sha\" content=\"${TARGET_SHA}\"" /tmp/masa-home.html 2>/dev/null \
               && grep -Fq 'id="fractal-live-tree" class="ft-live-tree" role="region"' /tmp/masa-home.html 2>/dev/null \
               && ! grep -Fq 'id="fractal-live-tree" class="ft-live-tree" role="tree"' /tmp/masa-home.html 2>/dev/null \
               && grep -Fq 'let trigger=document.getElementById('\''masa-dynamic-search'\'')' /tmp/masa-search.js 2>/dev/null \
@@ -66,7 +66,7 @@ jobs:
               ready=1
               break
             fi
-            echo "Waiting for exact Pages SHA and all route/accessibility markers for ${GITHUB_SHA} (attempt ${attempt}/36)"
+            echo "Waiting for exact Pages SHA and all route/accessibility markers for ${TARGET_SHA} (attempt ${attempt}/36)"
             sleep 5
           done
           test "${ready}" = 1 || { echo "GitHub Pages did not expose the exact build SHA and expected route/accessibility markers."; exit 1; }
