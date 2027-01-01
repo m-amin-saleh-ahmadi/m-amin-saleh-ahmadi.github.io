@@ -29,7 +29,8 @@ test('known legacy routes have explicit maintained destinations', () => {
   const riskAlias = fs.readFileSync('masa-physics-informed-riskchanges/index.html', 'utf8');
   const academicAlias = fs.readFileSync('masa-academic-website/index.html', 'utf8');
   const relationAlias = fs.readFileSync('network/relations.html', 'utf8');
-  assert.ok(riskAlias.includes('https://m-amin-saleh-ahmadi.github.io/MHRP/singular-risk-engine/'));
+  assert.match(riskAlias, /<link rel="canonical" href="https:\/\/m-amin-saleh-ahmadi\.github\.io\/MHRP\/singular-risk-engine\/">/);
+  assert.match(riskAlias, /location\.replace\("https:\/\/m-amin-saleh-ahmadi\.github\.io\/MHRP\/singular-risk-engine\/"\)/);
   assert.ok(academicAlias.includes('/social/intelligence.html'));
   assert.ok(relationAlias.includes('/network/tree.html'));
 });
