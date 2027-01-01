@@ -19,7 +19,7 @@ jobs:
       - name: Validate dynamic network registry
         run: python3 scripts/validate_network_registry.py
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Inject universal fractal network shell into every HTML page
         run: |
           python3 - <<'PY'
