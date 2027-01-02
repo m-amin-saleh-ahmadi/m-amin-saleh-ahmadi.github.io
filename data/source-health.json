@@ -1,11 +1,120 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": null,
+  "generated_at": "2027-01-02T13:07:25.760871+00:00",
   "check_scope": "availability_only",
-  "quality_note": "No scheduled API availability sample has been recorded yet. HTTP availability does not establish scientific validity, data quality, freshness, completeness, license compliance or operational SLA.",
-  "total": 0,
-  "healthy": 0,
+  "quality_note": "HTTP availability is not a measure of scientific validity, data quality, freshness, completeness, license compliance or operational SLA. Endpoints are sampled with low-volume public requests. No credentials are used.",
+  "total": 11,
+  "healthy": 10,
   "degraded": 0,
-  "unavailable": 0,
-  "checks": []
+  "unavailable": 1,
+  "checks": [
+    {
+      "source": "OpenAlex",
+      "endpoint": "https://api.openalex.org/works",
+      "checked_at": "2027-01-02T13:07:06.053282+00:00",
+      "http_status": 200,
+      "latency_ms": 460,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 1084
+    },
+    {
+      "source": "Crossref",
+      "endpoint": "https://api.crossref.org/works",
+      "checked_at": "2027-01-02T13:07:06.512964+00:00",
+      "http_status": 200,
+      "latency_ms": 1161,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 3442
+    },
+    {
+      "source": "PubMed",
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+      "checked_at": "2027-01-02T13:07:07.674082+00:00",
+      "http_status": 200,
+      "latency_ms": 200,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 896
+    },
+    {
+      "source": "Europe PMC",
+      "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "checked_at": "2027-01-02T13:07:07.873923+00:00",
+      "http_status": 200,
+      "latency_ms": 857,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 1061
+    },
+    {
+      "source": "arXiv",
+      "endpoint": "https://export.arxiv.org/api/query",
+      "checked_at": "2027-01-02T13:07:08.731315+00:00",
+      "http_status": 200,
+      "latency_ms": 234,
+      "state": "healthy",
+      "content_type": "application/atom+xml",
+      "response_bytes": 4022
+    },
+    {
+      "source": "Zenodo",
+      "endpoint": "https://zenodo.org/api/records/",
+      "checked_at": "2027-01-02T13:07:08.965409+00:00",
+      "http_status": 200,
+      "latency_ms": 947,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 14314
+    },
+    {
+      "source": "DataCite",
+      "endpoint": "https://api.datacite.org/dois",
+      "checked_at": "2027-01-02T13:07:09.912478+00:00",
+      "latency_ms": 15371,
+      "state": "unavailable",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "source": "USGS Earthquake Hazards",
+      "endpoint": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+      "checked_at": "2027-01-02T13:07:25.283823+00:00",
+      "http_status": 200,
+      "latency_ms": 82,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 950
+    },
+    {
+      "source": "World Bank Open Data",
+      "endpoint": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL",
+      "checked_at": "2027-01-02T13:07:25.365815+00:00",
+      "http_status": 200,
+      "latency_ms": 137,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 314
+    },
+    {
+      "source": "Open-Meteo",
+      "endpoint": "https://api.open-meteo.com/v1/forecast",
+      "checked_at": "2027-01-02T13:07:25.502984+00:00",
+      "http_status": 200,
+      "latency_ms": 30,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 321
+    },
+    {
+      "source": "FEMA OpenFEMA",
+      "endpoint": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+      "checked_at": "2027-01-02T13:07:25.532768+00:00",
+      "http_status": 200,
+      "latency_ms": 228,
+      "state": "healthy",
+      "content_type": "application/json",
+      "response_bytes": 1159
+    }
+  ]
 }
