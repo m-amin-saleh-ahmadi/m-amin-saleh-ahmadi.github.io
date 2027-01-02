@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "checked_at": "2026-12-30T20:45:35+01:00",
+  "run_date": "2026-12-30",
+  "scope": "Public sources only; no private Inoreader access; no social publishing.",
+  "deduplication": {
+    "checked_against": [
+      "intelligence/data/latest.json (119 discovery records, generated 2026-12-26)",
+      "content/social/intelligence/2026-12-27.json canonical items",
+      "data/published-research-items.json",
+      "daily-research-feed.xml",
+      "daily-research-brief-2026-12-25.html",
+      "R-D and QC default-branch research pages"
+    ],
+    "note": "The HESS neural-operator paper already appeared in the 25 Dec digest and was not republished. UQ rainfall project was already in the canonical social intelligence ledger and was not repeated. The AMPP article existed only as an unverified discovery lead; its official AMPP page was opened and verified in this run."
+  },
+  "new_items_per_site": {
+    "M.A.S.A.": [
+      {
+        "id": "rustgis-v0.14.0",
+        "title": "RustGIS v0.14.0",
+        "source_type": "software_release",
+        "publisher": "opengeos / GitHub",
+        "published": "2026-12-29",
+        "url": "https://github.com/opengeos/RustGIS/releases/tag/v0.14.0",
+        "source_quality": "A — primary signed GitHub release",
+        "contribution": "Local OSM/timetable pedestrian and transit travel-time analysis; Python/Jupyter interaction with active desktop project; Z/M preservation; layout ground sections; background jobs; five security fixes.",
+        "validation": "Release notes and signed tag; no independent performance benchmark cited.",
+        "limitations": "Viewshed default interpolation changes; memory-sharing behavior for bulk database loads; test affected workflows before upgrade.",
+        "priority": "P1"
+      },
+      {
+        "id": "postgis-dec-2026-patch",
+        "title": "PostGIS Patch Releases",
+        "source_type": "software_release",
+        "publisher": "PostGIS Project / OSGeo",
+        "published": "2026-12-23",
+        "url": "https://postgis.net/2026/12/PostGIS-Patch-Releases/",
+        "source_quality": "A — official project release announcement",
+        "contribution": "Bug-fix and security patch releases for PostGIS 3.2–3.7 series, including 3.7.1.",
+        "validation": "Official release and version list; exact fixed issues must be read from each NEWS file.",
+        "limitations": "Compatibility and upgrade impact depend on PostgreSQL/PostGIS versions and deployed extensions.",
+        "priority": "P1"
+      },
+      {
+        "id": "esri-gaussian-splats-dec23",
+        "title": "Esri Expands Gaussian Splats Across the ArcGIS Platform",
+        "source_type": "product_announcement",
+        "publisher": "Esri",
+        "published": "2026-12-23",
+        "url": "https://www.esri.com/arcgis-blog/products/arcgis-reality-server/announcements/esri-expands-gaussian-splats-across-the-arcgis-platform",
+        "source_quality": "A — primary manufacturer announcement",
+        "contribution": "Integration of georeferenced Gaussian splats with GIS layers, enterprise services and digital-twin workflows; ground imagery/lidar early access; full release planned H1 2027.",
+        "validation": "Product capabilities and rollout status from vendor announcement; no independent survey-accuracy benchmark.",
+        "limitations": "Georeferencing and survey accuracy depend on control, capture quality and coordinate registration; early-access features are not general release.",
+        "priority": "P2"
+      }
+    ],
+    "R-D": [
+      {
+        "id": "psocnn-bridge-shm-2026",
+        "title": "Vibration-Based Damage Identification in a Simply Supported Bridge Span Using PSO–1DCNN and a Field-Calibrated Finite Element Model",
+        "source_type": "peer_reviewed_open_access_article",
+        "authors": [
+          "Nga T. T. Nguyen",
+          "Jose C. Matos",
+          "Tuan A. Nguyen",
+          "Son N. Dang"
+        ],
+        "publisher": "Applied Sciences / MDPI",
+        "published": "2026-12-22",
+        "doi": "10.3390/app0004750884",
+        "url": "https://doi.org/10.3390/app0004750884",
+        "source_quality": "A — publisher full text",
+        "methods": "About 20 min traffic-induced vibration, seven accelerometers at 1651 Hz, covariance-driven SSI, field-calibrated FE model, 11,551 simulated intact/single-/two-damage states, PSO–1DCNN.",
+        "validation": "Ten-run model evaluation on simulated damage states; single-damage MAE 0.88 ± 0.05 percentage points and R² 0.833 ± 0.016; two-damage MAE 1.67 ± 0.09 and R² 0.730 ± 0.025; exact location recovery 86.8% single and 66.4% two-damage.",
+        "limitations": "Field vibration calibrated intact model, but damage classification validated only against simulated states; known-damage field validation remains necessary.",
+        "priority": "P1"
+      },
+      {
+        "id": "utas-tower-shm-phd-2027",
+        "title": "Structural condition monitoring of towers",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years if awarded an RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants are listed; scholarship selection is competitive and international tuition offset is not guaranteed.",
+        "language_requirements": "Project page refers to general UTAS HDR minimum entry requirements; exact English score not stated.",
+        "application_route": "Contact Associate Professor Damien Holloway, then submit the exact project title, supervisory support form, CV with two referees and research proposal; applicants must be able to undertake the project on campus.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12114",
+        "source_quality": "A — official university project listing",
+        "relevance": "SHM of towers using instrumentation and environmental loads, with AI/ML decision tools.",
+        "priority": "P1",
+        "eligibility": "Strong mathematics; structural mechanics/dynamics/vibrations/SHM or related knowledge; basic programming and structural/FE software; low-cost sensors, data acquisition and ML are desirable."
+      },
+      {
+        "id": "utas-climate-flood-phd-2027",
+        "title": "Understanding Scenario Sensitivity in Climate-Informed Flood Risk Mapping for Emergency Management",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-01-15",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years; relocation allowance up to AUD 2,000",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; international offset may be offered following competitive assessment.",
+        "international_eligibility": "Domestic and international student types are listed; international tuition support is not guaranteed.",
+        "language_requirements": "Project listing refers to general HDR minimum entry requirements; exact English score not stated on the project page.",
+        "application_route": "Contact Associate Professor Kathleen Beyer, then submit project title, supervisory support form, CV with two referees and research proposal through the UTAS research-degree process.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12096",
+        "source_quality": "A — official university project page",
+        "methods": "Multivariate sensitivity analysis of hydrologic/hydraulic model permutations using ICM InfoWorks with RAFTS and WBNM; rainfall intensity, temporal patterns and climate scenarios; Tasmania SES and Climate Futures support.",
+        "limitations": "Project-specific funding for international tuition is competitive; project start date and exact language score are not stated.",
+        "priority": "P1"
+      },
+      {
+        "id": "gpr-fem-excavation-subsidence-2026",
+        "title": "Integrated GPR and numerical scenario analysis of building subsidence adjacent to a deep excavation: a post-event investigation",
+        "source_type": "peer_reviewed_open_access_article",
+        "authors": [
+          "Michael Frid",
+          "Vladimir Frid",
+          "Wafa Elias"
+        ],
+        "publisher": "Environmental Earth Sciences / Springer Nature",
+        "published": "2026-11-27",
+        "doi": "10.1007/s12665-026-13217-4",
+        "url": "https://doi.org/10.1007/s12665-026-13217-4",
+        "source_quality": "A — Springer open-access full text",
+        "methods": "55 ground-based GPR profiles with 250 MHz antenna; UAV-borne 100 MHz GPR; field observations and reported inclinometer maximum; 2D plane-strain finite-element scenario analysis in RS2; five Young's-modulus spatial-variability realizations with 20% coefficient of variation.",
+        "validation": "Scenario-consistency comparison only: modeled maximum displacement 5.0–5.4 cm versus reported inclinometer maximum about 6.5 cm.",
+        "limitations": "Not a calibrated hydro-mechanical reconstruction; GPR depth scale uncertain without site-specific velocity calibration; no spatially correlated borehole ground-truth; plane-strain model cannot reproduce the localized three-dimensional groundwater breakthrough; causal mechanism is not uniquely determined.",
+        "regional_applicability": "Central Israel coastal plain, Kurkar formation and shallow coastal aquifer; transfer requires local geological, groundwater and excavation characterization.",
+        "priority": "P2"
+      },
+      {
+        "id": "sbp-bridge-monitoring-engineer-germany",
+        "title": "Structural Engineer – Bridge Monitoring and Structural Assessment",
+        "source_type": "employer_job_listing",
+        "employer": "sbp SE",
+        "location": "Stuttgart, Germany",
+        "published": "Not stated by employer; active listing checked 2026-12-30",
+        "url": "https://www.sbp.de/en/joboffer/structural-engineer-bridge-monitoring-and-structural-assessment/",
+        "source_quality": "A — primary employer career page",
+        "responsibilities": "Instrumentation-based structural monitoring, service-life assessment, existing structures and bridge monitoring.",
+        "eligibility": "Civil-engineering degree with structural engineering knowledge; several years of relevant structural design/monitoring/inspection experience; SOFiSTiK and basic CAD capability; excellent German and good English.",
+        "salary": "Not stated",
+        "deadline": "Not stated",
+        "limitations": "Posting date, closing date, salary and work-authorisation conditions are not shown on the employer page.",
+        "priority": "P2"
+      },
+      {
+        "id": "utas-dam-landslide-wave-phd-2027",
+        "title": "Predicting Dam Vulnerability to Landslide-Induced Waves",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years if awarded RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants listed; scholarship selection competitive; international tuition offset not guaranteed.",
+        "language_requirements": "General UTAS HDR minimum entry requirements apply; exact English score not stated.",
+        "application_route": "Contact Dr Ashley Dyson; submit exact project title, supervisory support form, CV with two referees and research proposal.",
+        "eligibility": "Strong background in civil/mechanical or related engineering; honours or research master's; geotechnical/soil mechanics, fluid mechanics and computational modelling.",
+        "methods": "Coupled CFD and geotechnical modelling of debris-flow runout, reservoir entry, impulse-wave generation/propagation and dam response, including overtopping, dynamic loads, stress and erosion.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12314",
+        "source_quality": "A — official university project page",
+        "priority": "P1"
+      },
+      {
+        "id": "utas-hydropower-intake-vibration-phd-2027",
+        "title": "Improving Vibration Resilience in Hydropower Intake Screens",
+        "source_type": "funded_phd_opportunity",
+        "institution": "University of Tasmania, Australia",
+        "published": "Current official listing checked 2026-12-30; original announcement date not stated",
+        "deadline": "2027-03-01",
+        "start_date": "Unconfirmed",
+        "stipend": "AUD 34,315 per annum for 3.5 years for PhD if awarded RTP/TGRS scholarship; relocation allowance up to AUD 2,000.",
+        "tuition": "Tuition-fee offset up to four years for domestic applicants; an offset may be offered to eligible international applicants following competitive assessment.",
+        "international_eligibility": "Domestic and international applicants listed; scholarship selection competitive; international tuition offset not guaranteed.",
+        "language_requirements": "General UTAS HDR minimum entry requirements apply; exact English score not stated.",
+        "application_route": "Contact Associate Professor Alan Henderson; submit exact project title, supervisory support form, CV with two referees and research proposal.",
+        "methods": "CFD/simulation and experimental validation of vortex-induced vibration and fluid-structure interaction in hydropower trash racks; potential on-site measurements and industry internship.",
+        "url": "https://www.utas.edu.au/research/degrees/available-projects?id=12370",
+        "source_quality": "A — official university project page",
+        "priority": "P1"
+      }
+    ],
+    "QC": [
+      {
+        "id": "ampp-pspc-inservice-coating-study-2026",
+        "title": "AMPP Calls for Global Study of Ship Coating Performance Nearly Two Decades After Adoption of IMO Standard",
+        "source_type": "official_industry_news_and_technical_submission",
+        "publisher": "AMPP",
+        "published": "2026-12-15",
+        "url": "https://www.ampp.org/blogs/webmasternaceorg/2026/12/14/ampp-calls-for-global-study-of-ship-coating-performance-nearly-two-decades-after-adoption-of-imo-standard",
+        "source_quality": "A — official AMPP announcement and linked IMO information paper MSC 112/INF.24",
+        "contribution": "Calls for a structured fleet-wide in-service evaluation of protective coatings under IMO PSPC, testing the 15-year target and links among qualification, application, inspection competence and actual durability.",
+        "data": "Potential sources include class-society survey records, steel-thickness measurements, coating condition assessments, qualification records, Coating Technical Files and port State Control observations.",
+        "validation": "A proposed study design, not completed empirical results.",
+        "limitations": "Not a newly adopted mandatory standard; AMPP explicitly states no immediate new mandatory requirement is requested.",
+        "priority": "P1"
+      },
+      {
+        "id": "spie-life-extension-corrosion-static-equipment-qatar",
+        "title": "Life Extension Corrosion / Static Eqpt Engineer M/F",
+        "source_type": "employer_job_listing",
+        "employer": "SPIE Global Services Energy",
+        "published": "2026-12-27",
+        "location": "Doha, Qatar",
+        "contract": "Full-time fixed-term, 2 years",
+        "url": "https://spiegse-career.talent-soft.com/job/job-life-extension-corrosion-static-eqpt-engineer-m-f_45468.aspx?LCID=2057",
+        "source_quality": "A — primary employer career page",
+        "responsibilities": "Corrosion/materials and static-equipment integrity, CSCC, RBI, FFS, NDT method selection, coatings and life-extension planning.",
+        "eligibility": "Bachelor's in materials/metallurgy/corrosion/mechanical engineering; job description requests 12 years oil-and-gas experience including 7 years in corrosion/materials/inspection/static-equipment integrity; English C professional working proficiency. Vacancy metadata separately says 6+ years, so the discrepancy needs employer clarification.",
+        "salary": "Not stated; page mentions daily rate, insurance, transport and expatriate-standard accommodation.",
+        "deadline": "Not stated",
+        "priority": "P1"
+      },
+      {
+        "id": "isar-aerospace-ndt-inspector-germany",
+        "title": "NDT Inspector (m/f/d)",
+        "source_type": "employer_job_listing",
+        "employer": "Isar Aerospace SE",
+        "published": "Not stated; active application page checked 2026-12-30",
+        "location": "Ottobrunn and Parsdorf, Bavaria, Germany",
+        "url": "https://job-boards.greenhouse.io/isaraerospace/jobs/4940784101",
+        "source_quality": "A — primary employer ATS/application page",
+        "responsibilities": "NDT of metallic/non-metallic materials, composites, bonded joints, welds and additive-manufactured parts; inspection planning, calibration, evaluation and traceable reporting.",
+        "eligibility": "Vocational materials-testing qualification or comparable experience; first NDT experience or strong entry-level performance; UT Level 2 and/or PT Level 2 under EN 4179 or DIN EN ISO 9712 desirable; fluent German and English B2. Employer notes security-clearance-related country affiliations may affect the application process; specific work-authorisation criteria and international eligibility are not stated.",
+        "salary": "Not stated",
+        "deadline": "Not stated",
+        "limitations": "Publication date and closing date not displayed; legal work entitlement/security clearance may affect eligibility.",
+        "priority": "P2"
+      }
+    ],
+    "Risk": [],
+    "MHRP": [
+      {
+        "id": "westport-flood-protection-engineering-design-2026",
+        "title": "Westport Flood Protection Scheme — Engineering Design Services (Advance Notice)",
+        "source_type": "official_public_procurement_advance_notice",
+        "publisher": "West Coast Regional Council / New Zealand GETS",
+        "published": "2026-12-18",
+        "open_date": "2026-12-18T16:00:00+13:00",
+        "deadline": "2027-01-27T12:00:00+13:00",
+        "reference": "26-27-27A; RFx 35923579",
+        "location": "West Coast, New Zealand",
+        "url": "https://www.gets.govt.nz/WCRC/ExternalTenderDetails.htm?id=35923579",
+        "source_quality": "A — official Government Electronic Tenders Service",
+        "scope": "Design of flood protection infrastructure for Westport and Carters Beach against the Buller and Orowaiti Rivers; five packages; site investigations, geotechnical inputs, consenting and detailed design, safety in design, tendering and construction support.",
+        "schedule": "Design services scheduled from April 2027; staged design deliverables through July 2028; construction support through anticipated completion in December 2029.",
+        "procurement": "Advance Notice / Notice of Information; no prequalification stated; contract under CCCS; pricing basis described but public budget not disclosed.",
+        "contact": "Rikki-Lee Hanna, westportfps@wcrc.govt.nz",
+        "limitations": "Formal tender documents, drawings, project value and final bid requirements not included in the public advance notice.",
+        "priority": "P1"
+      },
+      {
+        "id": "kairaki-creek-floodgate-construction-roi-2026",
+        "title": "Kairaki Creek Floodgate — Registration of Interest",
+        "source_type": "official_public_procurement_roi",
+        "publisher": "Environment Canterbury / New Zealand GETS",
+        "published": "2026-12-18",
+        "open_date": "2026-12-18T09:00:00+13:00",
+        "deadline": "2027-01-13T23:30:00+13:00",
+        "reference": "RIV_2600945; RFx 35920867",
+        "location": "Canterbury, New Zealand",
+        "url": "https://www.gets.govt.nz/CRC/ExternalTenderDetails.htm?id=35920867",
+        "source_quality": "A — official Government Electronic Tenders Service",
+        "scope": "Shortlist civil engineering contractors for floodgate construction: temporary staging, sheet piling, dewatering, ground improvement, piles, precast and in-situ concrete, embankment tie-ins and floodgate installation/testing/commissioning.",
+        "prequalification": "None stated in notice",
+        "contact": "Craig Prebble, 0272395638",
+        "cost": "Not stated publicly",
+        "limitations": "Registration of Interest stage; detailed tender specifications and contract value are not in the notice.",
+        "priority": "P1"
+      }
+    ],
+    "CEE": []
+  },
+  "no_update_categories": {
+    "M.A.S.A.": [
+      "No new qualifying open geospatial data catalog or public sensor/hardware release verified beyond the listed software/product announcements.",
+      "No new public geospatial sensor/hardware product announcement verified; software and reality-mapping releases are listed."
+    ],
+    "R-D": [
+      "No new site-response/microzonation or structural performance-function paper; no new NDT method release. New SHM and site-specific studies plus one current bridge-monitoring job were verified."
+    ],
+    "Risk": [
+      "No new verified probabilistic risk/uncertainty, climate/asset risk, cascading infrastructure or digital-twin methods item."
+    ],
+    "MHRP": [
+      "No new peer-reviewed multi-hazard/compound-risk, early-warning or DRR-governance research item verified; two current official New Zealand flood-resilience procurement notices were added as implementation opportunities."
+    ],
+    "QC": [
+      "No new standard revision or NDT/RBI method release verified; one AMPP technical-news submission and two employer job listings were verified."
+    ],
+    "CEE": [
+      "No new official Iranian civil-engineering exam, civil/structural code, BIM or construction-technology update verified."
+    ]
+  },
+  "social_publication": {
+    "status": "draft-only; no posts created, queued, scheduled, sent or published."
+  },
+  "github_status": {
+    "status": "staged_for_review",
+    "live_website_updated": false,
+    "approval_required": true,
+    "merge_performed": false,
+    "deployment_performed": false
+  }
+}

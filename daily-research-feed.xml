@@ -2,12 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>M.A.S.A. Daily Research &amp; Engineering Brief</title>
   <id>https://m-amin-saleh-ahmadi.github.io/daily-research-feed.xml</id>
-  <updated>2026-12-25T00:00:00Z</updated>
+  <updated>2026-12-30T19:45:00Z</updated>
   <link href="https://m-amin-saleh-ahmadi.github.io/daily-research-news.html" rel="alternate" type="text/html" />
   <link href="https://m-amin-saleh-ahmadi.github.io/daily-research-feed.xml" rel="self" type="application/atom+xml" />
   <author>
     <name>M.A.S.A. Engineering Intelligence</name>
   </author>
+  <entry>
+    <title>30 Dec 2026 — Verified Geospatial, SHM, Site Investigation and Coatings Intelligence</title>
+    <id>https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-30.html</id>
+    <updated>2026-12-30T19:45:00Z</updated>
+    <published>2026-12-30T19:45:00Z</published>
+    <link href="https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-30.html" rel="alternate" />
+    <summary type="text">Verified public-source update covering RustGIS and PostGIS releases, ArcGIS Gaussian-splat reality mapping, bridge SHM and site-specific geotechnical research, Australian PhD listings, specialist engineering roles, New Zealand flood-resilience procurement notices and AMPP’s proposed in-service ship coating study.</summary>
+    <category term="research" />
+    <category term="geospatial" />
+    <category term="SHM" />
+    <category term="hydrology" />
+    <category term="coatings" />
+    <category term="opportunities" />
+  </entry>
   <entry>
     <title>25 Dec 2026 — Compound Flooding, Neural Operators, ISO 22500:2026 and PhD Opportunities</title>
     <id>https://m-amin-saleh-ahmadi.github.io/daily-research-brief-2026-12-25.html</id>
